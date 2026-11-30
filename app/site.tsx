@@ -5,10 +5,11 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-
 import { useEffect, useRef, useState } from "react";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
+import { LeakCheckMain } from "./leak-check";
 import s from "./site.module.css";
+import { Arrow, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
-const OUT_EASE = [0.22, 1, 0.36, 1] as const;
 const COLS = 6;
 const LOGO = 2.2;
 const CURTAINS_START = LOGO + 0.1;
@@ -59,25 +60,6 @@ function Intro() {
   );
 }
 
-function Roll({ children }: { children: string }) {
-  return (
-    <span className={s.roll}>
-      <span className={s.rollInner}>
-        <span>{children}</span>
-        <span aria-hidden="true">{children}</span>
-      </span>
-    </span>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className={s.arrow} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-      <path d="M6.5 17.5L16 8M8 8h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
-    </svg>
-  );
-}
-
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -108,7 +90,9 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
 }));
 
 const MENU: Row[] = [
-  ...CONTACT,
+  CONTACT[0],
+  { label: "Leak check", detail: "8 questions, 60 seconds", href: "/check" },
+  ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
 ];
 
@@ -222,18 +206,6 @@ function LabsList({ title }: { title: string }) {
   );
 }
 
-const rise = (delay: number) => ({
-  initial: { y: "110%" },
-  animate: { y: "0%" },
-  transition: { duration: 0.7, ease: OUT_EASE, delay },
-});
-
-const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: OUT_EASE, delay },
-});
-
 function HomeMain() {
   const base = INTRO_DONE - 0.45;
   return (
@@ -288,32 +260,15 @@ function HomeMain() {
 }
 
 function LabsMain() {
-  const base = 0.1;
   return (
     <main>
-      <section className={`${s.hero} ${s.pageHero}`}>
-        <h1 className={s.headline}>
-          {LABS_HEADLINE.map((l, i) => (
-            <span key={l.text} className={s.lineMask}>
-              <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
-                {l.text}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-        <div className={s.heroFoot}>
-          <motion.p className={s.lede} {...fade(base + 0.25)}>
-            Tools built at 1655. Each one runs in your browser and opens in its own tab.
-          </motion.p>
-        </div>
-      </section>
-
+      <PageHero lines={LABS_HEADLINE} lede="Tools built at 1655. Each one runs in your browser and opens in its own tab." />
       <LabsList title="Tools" />
     </main>
   );
 }
 
-export default function Site({ page = "home" }: { page?: "home" | "labs" }) {
+export default function Site({ page = "home" }: { page?: "home" | "labs" | "check" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const home = page === "home";
@@ -350,7 +305,7 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" }) {
 
       <Menu open={menuOpen} onClose={closeMenu} />
 
-      {home ? <HomeMain /> : <LabsMain />}
+      {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : <LeakCheckMain />}
 
       <footer className={s.footer}>
         <div className={s.footRow}>
