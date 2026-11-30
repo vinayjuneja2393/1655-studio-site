@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-
 import { useEffect, useRef, useState } from "react";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
-import { LeakCheckMain } from "./leak-check";
+import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
 import { Arrow, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
 
@@ -91,7 +91,7 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
 
 const MENU: Row[] = [
   CONTACT[0],
-  { label: "Leak check", detail: "8 questions, 60 seconds", href: "/check" },
+  { label: "Path check", detail: "Free · 8 questions · PDF plan", href: "/check" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
 ];
@@ -241,7 +241,7 @@ function HomeMain() {
               </span>
             </motion.a>
             <motion.a className={s.textBtn} href="/check" {...fade(base + 0.55)}>
-              Not ready to talk? Take the 60-second Leak Check
+              Not ready to talk? Take the free 60-second Sales Path Check
             </motion.a>
           </div>
         </div>
@@ -310,7 +310,7 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
 
       <Menu open={menuOpen} onClose={closeMenu} />
 
-      {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : <LeakCheckMain />}
+      {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : <PathCheckMain />}
 
       <footer className={s.footer}>
         <div className={s.footRow}>
