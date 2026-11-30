@@ -469,6 +469,18 @@
   text-wrap: pretty;
 }
 
+.heroActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.heroActions .textBtn {
+  display: inline-flex;
+  align-items: center;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;
@@ -819,6 +831,9 @@
     grid-template-columns: 1fr;
     justify-items: start;
   }
+  .heroActions {
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 720px) {
@@ -845,6 +860,9 @@
   }
   .lineMask:nth-child(even) {
     text-align: start;
+  }
+  .heroActions {
+    align-self: stretch;
   }
   .cta {
     width: 100%;

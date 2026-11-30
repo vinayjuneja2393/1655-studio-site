@@ -227,18 +227,23 @@ function HomeMain() {
             consultants who already sell a named offer. The full site is on its way. You don&rsquo;t have to wait for it.
           </motion.p>
 
-          <motion.a
-            className={s.cta}
-            href={CAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...fade(base + 0.45)}
-          >
-            <Roll>Book a call</Roll>
-            <span className={s.ctaIcon}>
-              <Arrow />
-            </span>
-          </motion.a>
+          <div className={s.heroActions}>
+            <motion.a
+              className={s.cta}
+              href={CAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...fade(base + 0.45)}
+            >
+              <Roll>Book a call</Roll>
+              <span className={s.ctaIcon}>
+                <Arrow />
+              </span>
+            </motion.a>
+            <motion.a className={s.textBtn} href="/check" {...fade(base + 0.55)}>
+              Not ready to talk? Take the 60-second Leak Check
+            </motion.a>
+          </div>
         </div>
       </section>
 
