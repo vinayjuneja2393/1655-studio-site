@@ -42,7 +42,7 @@ export function PageHero({ lines, lede, children }: { lines: Line[]; lede: strin
   const base = 0.1;
   return (
     <section className={`${s.hero} ${s.pageHero}`}>
-      <h1 className={s.headline}>
+      <h1 className={s.headline} aria-label={lines.map((l) => l.text).join(" ")}>
         {lines.map((l, i) => (
           <span key={l.text} className={s.lineMask}>
             <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>

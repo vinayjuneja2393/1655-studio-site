@@ -182,8 +182,8 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
 const HEADLINE = [
   { text: "Your content", pink: false },
   { text: "sells.", pink: false },
-  { text: "Your link", pink: false },
-  { text: "leaks.", pink: true },
+  { text: "Your page", pink: false },
+  { text: "should too.", pink: true },
 ];
 
 const LABS_HEADLINE = [
@@ -211,7 +211,7 @@ function HomeMain() {
   return (
     <main>
       <section className={s.hero}>
-        <h1 className={s.headline}>
+        <h1 className={s.headline} aria-label={HEADLINE.map((l) => l.text).join(" ")}>
           {HEADLINE.map((l, i) => (
             <span key={l.text} className={s.lineMask}>
               <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>

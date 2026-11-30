@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://1655.studio"),
   openGraph: {
     title: "1655 Studio",
-    description: "Your content sells. Your link leaks. 1655 fixes the path in between.",
+    description: "Your content sells. Your page should too. 1655 builds the path from your post to your checkout.",
     url: "https://1655.studio",
     siteName: "1655 Studio",
     type: "website",
