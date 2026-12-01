@@ -45,7 +45,7 @@ export async function downloadPlan(opts: {
   };
 
   // Header band
-  doc.setFillColor(10, 10, 10);
+  doc.setFillColor(0, 0, 0);
   doc.rect(0, 0, W, 96, "F");
   doc.setFillColor(255, 29, 103);
   doc.rect(0, 96, W, 4, "F");
@@ -94,7 +94,7 @@ export async function downloadPlan(opts: {
   ensure(90);
   doc.setFillColor(255, 29, 103);
   doc.rect(M, y, CW, 74, "F");
-  doc.setTextColor(10);
+  doc.setTextColor(0);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
   doc.text("Want these fixed for you?", M + 18, y + 30);

@@ -13,8 +13,9 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const COLS = 6;
 const LOGO = 2.2;
 const CURTAINS_START = LOGO + 0.1;
-// Last pink curtain: starts 0.25s after the black row, staggered across 6 columns.
-const INTRO_DONE = CURTAINS_START + 0.25 + (COLS - 1) * 0.09 + 0.9;
+// Three curtains lift in turn (black, pink, yellow), each row staggered across 6 columns.
+const LAYER_GAP = 0.18;
+const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * 0.09 + 0.9;
 
 function Intro() {
   const reduce = useReducedMotion();
@@ -32,10 +33,16 @@ function Intro() {
       {Array.from({ length: COLS }).map((_, i) => (
         <div key={i} className={s.introCol}>
           <motion.div
+            className={s.introYellow}
+            initial={{ scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP * 2 + i * 0.09 }}
+          />
+          <motion.div
             className={s.introPink}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + 0.25 + i * 0.09 }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP + i * 0.09 }}
           />
           <motion.div
             className={s.introBlack}

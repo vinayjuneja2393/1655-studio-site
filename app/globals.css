@@ -1,11 +1,16 @@
 :root {
-  --pink: #ff1d67;
-  --orange: #f08a24;
-  --ink: #0a0a0a;
-  --paper: #ffffff;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(255, 255, 255, 0.28);
-  --muted: rgba(255, 255, 255, 0.62);
+  /* Brand palette. Text on any of the three accents is always ink: white on pink is only 3.7:1. */
+  --pink: oklch(0.646 0.248 11.226); /* #FF1D67, the primary action and the one hero accent */
+  --coral: oklch(0.676 0.212 24.811); /* #FF5050, "needs work" signals; never placed next to pink */
+  --yellow: oklch(0.832 0.165 81.235); /* #FEBB22, hover, highlight and "working" signals */
+  --ink: oklch(0 0 0); /* #000000 */
+  --paper: oklch(1 0 0); /* #FFFFFF */
+
+  --text-soft: oklch(1 0 0 / 0.84);
+  --muted: oklch(1 0 0 / 0.62);
+  --faint: oklch(1 0 0 / 0.4);
+  --line: oklch(1 0 0 / 0.14);
+  --line-strong: oklch(1 0 0 / 0.28);
 
   --gutter: clamp(16px, 2.2vw, 32px);
   --header-h: 76px;
@@ -25,7 +30,9 @@
 html {
   background: var(--ink);
   color: var(--paper);
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -57,10 +64,17 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 ::selection {
-  background: var(--pink);
+  background: var(--yellow);
   color: var(--ink);
 }
 

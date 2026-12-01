@@ -107,7 +107,11 @@ function Question({
           ))}
         </div>
         <p className={s.qVerdict} aria-live="polite">
-          {value === "yes" && "Good. That part is working."}
+          {value === "yes" && (
+            <>
+              <span className={s.qGood}>Good.</span> That part is working.
+            </>
+          )}
           {needsWork && (
             <>
               <span className={s.qFixLabel}>Fix:</span> {step.fix}. It’s in your plan below.

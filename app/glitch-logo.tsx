@@ -23,8 +23,9 @@ export function GlitchMark({ duration }: { duration: number }) {
         <img key={src} src={src} alt="" className={s.markFrame} style={{ opacity: k === i ? 1 : 0 }} />
       ))}
       <div key={i} className={s.markGlitch}>
-        <img src={MARKS[i]} alt="" className={s.markGhostA} />
-        <img src={MARKS[i]} alt="" className={s.markGhostB} />
+        {/* Ghosts are solid brand colour cut to the frame's shape, so the split shows true pink and yellow. */}
+        <div className={s.markGhostA} style={{ maskImage: `url(${MARKS[i]})` }} />
+        <div className={s.markGhostB} style={{ maskImage: `url(${MARKS[i]})` }} />
         <img src={MARKS[i]} alt="" className={s.markSlice} />
       </div>
     </div>
