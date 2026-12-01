@@ -608,29 +608,43 @@
   color: var(--faint);
 }
 
-/* What you get: three outcomes as big rows */
+/* What you get: rows that flood yellow on hover or keyboard focus */
 
 .outcomes {
   border-bottom: 2px solid var(--line-strong);
 }
 
 .outcome {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: start;
   gap: clamp(16px, 3vw, 48px);
-  padding: clamp(24px, 3vw, 40px) 0;
+  padding: clamp(28px, 3.4vw, 48px) 0;
   border-top: 2px solid var(--line-strong);
+  transition: color 200ms ease-out;
+}
+
+.outcomeFill {
+  position: absolute;
+  inset: -2px calc(-1 * var(--gutter)) 0;
+  z-index: -1;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
 }
 
 .outcomeName {
-  font-size: clamp(40px, 6.4vw, 96px);
+  font-size: clamp(44px, 7vw, 112px);
   font-weight: 900;
   font-stretch: 70%;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: -0.01em;
   word-spacing: 0.08em;
   text-transform: uppercase;
+  transition: transform 420ms var(--ease-out);
 }
 
 .outcomeText {
@@ -639,6 +653,11 @@
   font-weight: 600;
   line-height: 1.35;
   text-wrap: pretty;
+}
+
+.outcomeSide {
+  display: grid;
+  gap: 18px;
 }
 
 .outcomeIncludes {
@@ -650,11 +669,58 @@
   line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--muted);
+  transition: color 200ms ease-out;
 }
 
 .outcomeIncludes li::before {
   content: "+ ";
-  color: var(--paper);
+}
+
+.outcomeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  justify-self: start;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.outcomeLink .arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.outcome:focus-within .outcomeFill {
+  transform: scaleX(1);
+}
+
+.outcome:focus-within {
+  color: var(--ink);
+}
+
+.outcome:focus-within .outcomeIncludes {
+  color: oklch(0 0 0 / 0.72);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outcome:hover .outcomeFill {
+    transform: scaleX(1);
+  }
+  .outcome:hover {
+    color: var(--ink);
+  }
+  .outcome:hover .outcomeIncludes {
+    color: oklch(0 0 0 / 0.72);
+  }
+  .outcome:hover .outcomeName {
+    transform: translateX(12px);
+  }
 }
 
 .sectionNote {
@@ -665,7 +731,268 @@
   color: var(--muted);
 }
 
-/* How it works: numbered steps */
+/* How it works: a pinned path. The section is tall; the inner stage sticks while the steps slide past. */
+
+.path {
+  position: relative;
+}
+
+.pathSticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2.4vh, 28px);
+  padding: calc(var(--header-h) + clamp(16px, 3vh, 36px)) 0 clamp(16px, 3vh, 32px);
+  overflow: hidden;
+}
+
+.pathHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 var(--gutter);
+}
+
+.pathHead .listTitle {
+  margin-bottom: 8px;
+}
+
+.pathHint {
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.pathCount {
+  display: flex;
+  align-items: flex-end;
+  font-size: clamp(64px, 10vw, 160px);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pathCountMask {
+  display: inline-grid;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.pathCountMask > span {
+  grid-area: 1 / 1;
+}
+
+.pathCountTotal {
+  margin-left: 0.08em;
+  font-size: 0.32em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.pathViewport {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pathTrack {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 32px);
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+
+.pathPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 0 0 min(78vw, 680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: min(52svh, 460px);
+  padding: clamp(20px, 3vw, 36px);
+  border: 2px solid var(--line-strong);
+  opacity: 0.38;
+  transform: scale(0.94);
+  transform-origin: left center;
+  transition: opacity 300ms ease-out, transform 420ms var(--ease-out), border-color 300ms ease-out;
+}
+
+.pathPanel[data-active="true"] {
+  opacity: 1;
+  transform: none;
+  border-color: var(--paper);
+}
+
+.pathNum {
+  position: absolute;
+  top: clamp(12px, 2vw, 24px);
+  left: clamp(16px, 2.6vw, 32px);
+  z-index: -1;
+  font-size: clamp(120px, 17vw, 240px);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--line-strong);
+  transition: color 300ms ease-out, -webkit-text-stroke-color 300ms ease-out;
+}
+
+.pathPanel[data-active="true"] .pathNum {
+  color: var(--yellow);
+  -webkit-text-stroke-color: var(--yellow);
+}
+
+.pathTime {
+  margin-bottom: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pathTitle {
+  font-size: clamp(32px, 4.4vw, 68px);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.pathText {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+/* The closing panel is solid yellow: the loudest moment in the section. */
+.pathPanelCta {
+  justify-content: center;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.pathPanelCta[data-active="true"] {
+  border-color: var(--yellow);
+}
+
+.pathPanelCta .pathTitle {
+  font-size: clamp(48px, 7vw, 112px);
+}
+
+.pathPanelCta .pathText {
+  color: oklch(0 0 0 / 0.78);
+}
+
+.pathPanelCta .stepsFoot {
+  margin-top: clamp(20px, 3vh, 32px);
+}
+
+.ctaGhostInk {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Progress rail: clickable, so any step is one tap away, including going back. */
+.rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0 var(--gutter);
+}
+
+.railLine {
+  position: absolute;
+  top: 21px;
+  left: calc(100% / (var(--n) * 2));
+  right: calc(100% / (var(--n) * 2));
+  height: 2px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+
+.railFill {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transform-origin: left;
+}
+
+.railNode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-top: 14px;
+}
+
+.railDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--ink);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 300ms var(--ease-out);
+}
+
+.railNode[data-done="true"] .railDot,
+.railNode[aria-current="step"] .railDot {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.railNode[aria-current="step"] .railDot {
+  transform: scale(1.5);
+}
+
+.railLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 200ms ease-out;
+}
+
+.railNode[aria-current="step"] .railLabel {
+  color: var(--paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .railNode:hover .railLabel {
+    color: var(--paper);
+  }
+  .railNode:hover .railDot {
+    border-color: var(--paper);
+  }
+  .ctaGhostInk:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--yellow);
+  }
+}
+
+/* Reduced-motion fallback for How it works */
 
 .steps {
   list-style: none;
@@ -686,7 +1013,7 @@
   font-weight: 900;
   font-stretch: 62%;
   line-height: 0.8;
-  color: var(--muted);
+  color: var(--yellow);
   font-variant-numeric: tabular-nums;
 }
 
@@ -725,7 +1052,7 @@
   margin-top: clamp(28px, 4vw, 48px);
 }
 
-/* Works with: a slow, endless marquee of tool names */
+/* Works with: two marquee rows driven by scroll velocity (motion values, no re-renders) */
 
 .toolsSection {
   padding-left: 0;
@@ -737,17 +1064,23 @@
 }
 
 .marquee {
+  display: grid;
+  gap: clamp(6px, 1vw, 14px);
   overflow: hidden;
-  padding: clamp(12px, 2vw, 24px) 0;
+  padding: clamp(16px, 2.4vw, 28px) 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
-.marqueeTrack {
+.vRow {
+  overflow: hidden;
+}
+
+.vTrack {
   display: flex;
   width: max-content;
-  animation: marquee 70s linear infinite;
+  will-change: transform;
 }
 
 .marqueeList {
@@ -759,7 +1092,7 @@
 .marqueeList li {
   display: flex;
   align-items: center;
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(44px, 7vw, 112px);
   font-weight: 900;
   font-stretch: 70%;
   line-height: 1;
@@ -771,39 +1104,20 @@
 .marqueeList li::after {
   content: "●";
   margin: 0 clamp(18px, 2.4vw, 36px);
-  font-size: 0.3em;
-  color: var(--muted);
+  font-size: 0.24em;
+  color: var(--yellow);
+  -webkit-text-stroke: 0;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+.vOutline .marqueeList li {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .marquee:hover .marqueeTrack {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    width: auto;
-    animation: none;
-  }
-  .marqueeList {
-    flex-wrap: wrap;
-    flex-shrink: 1;
-    padding: 0 var(--gutter);
-    row-gap: 12px;
-  }
-  .marqueeList[aria-hidden="true"] {
-    display: none;
-  }
-  .marquee {
-    mask-image: none;
-  }
+.marqueeStatic {
+  flex-wrap: wrap;
+  row-gap: 12px;
+  padding: 0 var(--gutter);
 }
 
 /* FAQ accordion. Height opens through grid rows (0fr -> 1fr), so no measuring and it can reverse mid-way.
@@ -1410,6 +1724,21 @@
   }
   .stepsFoot > a {
     width: 100%;
+  }
+  .pathHead {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .pathHint {
+    display: none;
+  }
+  .pathPanel {
+    flex-basis: 84vw;
+    height: min(56svh, 460px);
+  }
+  .railLabel {
+    font-size: 10px;
   }
   .ctaGhost {
     width: 100%;

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FAQ } from "./faq";
-import { OUTCOMES, PROCESS, TOOLS } from "./home-data";
+import { Outcomes, Process, Tools } from "./sections";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
 import { PathCheckMain } from "./path-check";
@@ -66,96 +66,6 @@ function Intro() {
         </div>
       </motion.div>
     </div>
-  );
-}
-
-const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.6, ease: OUT_EASE, delay: i * 0.06 },
-});
-
-function Outcomes() {
-  return (
-    <section className={s.list} aria-labelledby="offer-title">
-      <h2 id="offer-title" className={s.listTitle}>
-        What you get
-      </h2>
-      <div className={s.outcomes}>
-        {OUTCOMES.map((o, i) => (
-          <motion.article key={o.name} className={s.outcome} {...reveal(i)}>
-            <h3 className={s.outcomeName}>{o.name}</h3>
-            <p className={s.outcomeText}>{o.outcome}</p>
-            <ul className={s.outcomeIncludes}>
-              {o.includes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </motion.article>
-        ))}
-      </div>
-      <p className={s.sectionNote}>Every plan is shaped around you and quoted at a fixed price on a short call.</p>
-    </section>
-  );
-}
-
-function Process() {
-  return (
-    <section className={s.list} aria-labelledby="process-title">
-      <h2 id="process-title" className={s.listTitle}>
-        How it works
-      </h2>
-      <ol className={s.steps}>
-        {PROCESS.map((p, i) => (
-          <motion.li key={p.title} className={s.step} {...reveal(i)}>
-            <span className={s.stepNum} aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <h3 className={s.stepTitle}>{p.title}</h3>
-              <p className={s.stepText}>{p.text}</p>
-            </div>
-            <span className={s.stepTime}>{p.time}</span>
-          </motion.li>
-        ))}
-      </ol>
-      <div className={s.stepsFoot}>
-        <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-          <Roll>Book a call</Roll>
-          <span className={s.ctaIcon}>
-            <Arrow />
-          </span>
-        </a>
-        <a className={s.ctaGhost} href="/check">
-          <Roll>Free path check</Roll>
-        </a>
-      </div>
-    </section>
-  );
-}
-
-function Tools() {
-  const list = (hidden: boolean) => (
-    <ul className={s.marqueeList} aria-hidden={hidden || undefined}>
-      {TOOLS.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
-    </ul>
-  );
-  return (
-    <section className={`${s.list} ${s.toolsSection}`} aria-labelledby="tools-title">
-      <h2 id="tools-title" className={s.listTitle}>
-        Works with
-      </h2>
-      <div className={s.marquee}>
-        {/* Two identical lists; the track slides by half its width so the loop is seamless. */}
-        <div className={s.marqueeTrack}>
-          {list(false)}
-          {list(true)}
-        </div>
-      </div>
-    </section>
   );
 }
 
