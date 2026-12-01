@@ -1,6 +1,22 @@
 // Home page content. Rendered on the page and reused by the schema and llms files,
 // so every place a person or an engine reads says the same thing.
 
+/** The moment after someone taps the bio link: today, and after a 1655 build. */
+export const LANES = {
+  today: [
+    "A post does well.",
+    "Your bio link opens nine buttons.",
+    "“How much is it?” lands in your DMs.",
+    "You reply at midnight. Maybe they buy.",
+  ],
+  after: [
+    "A post does well.",
+    "Your bio link opens one page that sells.",
+    "They see the offer, the price and the proof.",
+    "They book or pay. You were asleep.",
+  ],
+};
+
 /** How a typical project runs, week by week. "you" is the client's part that week. */
 export const WEEKS = [
   {

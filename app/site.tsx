@@ -3,7 +3,8 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FAQ } from "./faq";
-import { Services, Tools, Weeks, Work } from "./sections";
+import { Chat, openChat } from "./chat";
+import { HowIHelp, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
@@ -20,11 +21,23 @@ const CURTAINS_START = LOGO + 0.1;
 const LAYER_GAP = 0.18;
 const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * 0.09 + 0.9;
 
+/** Set before first paint by the layout script when this visit has already watched the intro. */
+const introSeen = () => typeof document !== "undefined" && document.documentElement.dataset.introSeen === "1";
+
 function Intro() {
   const reduce = useReducedMotion();
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
+    if (introSeen()) {
+      setGone(true);
+      return;
+    }
+    try {
+      sessionStorage.setItem("intro", "1");
+    } catch {
+      // Storage blocked: the intro just plays again next time.
+    }
     const t = setTimeout(() => setGone(true), INTRO_DONE * 1000 + 200);
     return () => clearTimeout(t);
   }, []);
@@ -321,7 +334,7 @@ function LabsList({ title }: { title: string }) {
 }
 
 function HomeMain() {
-  const base = INTRO_DONE - 0.45;
+  const base = introSeen() ? 0.1 : INTRO_DONE - 0.45;
   return (
     <main>
       <section className={s.hero}>
@@ -337,8 +350,8 @@ function HomeMain() {
 
         <div className={s.heroFoot}>
           <motion.p className={s.lede} {...fade(base + 0.35)}>
-            A one-person studio for creators, coaches and consultants who already sell a named offer. I write the offer,
-            build the page your bio link points to, and wire up checkout and emails.
+            You already sell a program, course or community. I build the page your bio link opens, write every word on it,
+            and set up checkout and emails, so people who are ready can pay without waiting on your DMs.
           </motion.p>
 
           <div className={s.heroActions}>
@@ -362,8 +375,9 @@ function HomeMain() {
         </div>
       </section>
 
-      <Work />
+      <HowIHelp />
       <Services />
+      <Work />
       <Weeks />
       <MeetVinay />
       <Tools />
@@ -484,7 +498,9 @@ export default function Site({
             <div className={s.footCol}>
               <p className={s.footLabel}>Contact</p>
               <a href={`mailto:${EMAIL}`}>Email me</a>
-              <a href="/#contact">All options</a>
+              <button type="button" onClick={openChat}>
+                Ask 1655 AI
+              </button>
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Follow</p>
@@ -506,6 +522,8 @@ export default function Site({
           1655<span className={s.giantDot}>●</span>studio
         </div>
       </footer>
+
+      <Chat />
     </MotionConfig>
   );
 }

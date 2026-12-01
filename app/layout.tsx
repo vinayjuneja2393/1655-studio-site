@@ -51,7 +51,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: a saved choice wins, otherwise the device setting. Avoids a flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+// Also marks a visit that has already seen the intro, so it plays once per session, not on every page load.
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t}catch(e){d.dataset.theme="dark"}try{if(sessionStorage.getItem("intro")==="1")d.dataset.introSeen="1"}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

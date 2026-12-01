@@ -1,18 +1,19 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { CONCEPTS, WEEKS, WEEKS_NOTE } from "./home-data";
+import { openChat } from "./chat";
+import { WEEKS, WEEKS_NOTE } from "./home-data";
 import { INSTAGRAM_URL, X_URL } from "./links";
-import { BookCta, ConceptCard, Services, pad } from "./sections";
-import { SERVICES, serviceHref } from "./services-data";
+import { BookCta, Services, SketchArrow, pad } from "./sections";
+import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, OUT_EASE, PageHero, Roll } from "./ui";
-import { Wordmark } from "./wordmark";
+import { Arrow, ArrowRight, PageHero, Roll } from "./ui";
 
-/* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere ---------- */
+/* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
+   The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
 
 export function HeaderNav() {
   const [open, setOpen] = useState(false);
@@ -77,32 +78,21 @@ export function HeaderNav() {
             <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id="services-menu"
-              className={t.dropdown}
-              initial={{ opacity: 0, y: -6, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.2, ease: OUT_EASE }}
-            >
-              {SERVICES.map((sv, i) => (
-                <a key={sv.slug} className={t.dropItem} href={serviceHref(sv.slug)}>
-                  <span className={t.dropNum}>{pad(i + 1)}</span>
-                  <span>
-                    <span className={t.dropName}>{sv.name}</span>
-                    <span className={t.dropShort}>{sv.short}</span>
-                  </span>
-                </a>
-              ))}
-              <a className={t.dropAll} href="/services">
-                All services
-                <ArrowRight />
-              </a>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div id="services-menu" className={t.dropdown} data-open={open} inert={!open}>
+          {SERVICES.map((sv, i) => (
+            <a key={sv.slug} className={t.dropItem} href={serviceHref(sv.slug)}>
+              <span className={t.dropNum}>{pad(i + 1)}</span>
+              <span>
+                <span className={t.dropName}>{sv.name}</span>
+                <span className={t.dropShort}>{sv.short}</span>
+              </span>
+            </a>
+          ))}
+          <a className={t.dropAll} href="/services">
+            All services
+            <ArrowRight />
+          </a>
+        </div>
       </div>
       <a className={t.navLink} href="/#work">
         Work
@@ -126,23 +116,39 @@ const BELIEFS = [
   "You should be able to edit your own site.",
 ];
 
+export function AskButton({ label = "Ask 1655 AI" }: { label?: string }) {
+  return (
+    <button type="button" className={t.askBtn} onClick={openChat}>
+      <Image src="/vinay-avatar.png" alt="" width={36} height={36} className={t.askAvatar} />
+      {label}
+      <ArrowRight />
+    </button>
+  );
+}
+
 export function MeetVinay() {
   return (
     <section id="about" className={s.list} aria-labelledby="about-title">
       <p className={s.listTitle}>Meet the studio</p>
       <div className={t.meet}>
-        {/* Photo slot: the brand tile stands in until Vinay's portrait goes in /public. */}
-        <div className={t.meetPhoto}>
-          <Wordmark className={t.meetMark} />
-          <span className={t.meetCaption}>Vinay Juneja · Founder</span>
-        </div>
+        <figure className={t.meetPhoto}>
+          <Image
+            src="/vinay.jpg"
+            alt="Vinay Juneja, founder of 1655 Studio"
+            width={880}
+            height={1100}
+            sizes="(max-width: 800px) 90vw, 36vw"
+            className={t.meetImg}
+          />
+          <figcaption className={t.meetCaption}>Vinay Juneja · Founder</figcaption>
+        </figure>
         <div className={t.meetBody}>
           <h2 id="about-title" className={t.bigTitle}>
             Hey, I’m Vinay.
           </h2>
           <p className={t.meetLead}>
-            1655 is me. One person, from the first call to launch day. No account managers, no handoffs, no one learning on
-            your project.
+            1655 is me. One person from the first call to launch day, so the person who hears your goals is the person who
+            builds your page.
           </p>
           <p className={t.meetText}>
             I work from India with clients mostly in the US, through async updates and calls booked in your time zone. When a
@@ -157,16 +163,17 @@ export function MeetVinay() {
               ))}
             </ul>
           </div>
-          <p className={t.meetLinks}>
+          <div className={t.meetActions}>
+            <AskButton label="Ask my AI a question" />
             <a className={t.headLink} href={X_URL} target="_blank" rel="noopener noreferrer">
-              Say hi on X
+              X
               <Arrow />
             </a>
             <a className={t.headLink} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               Instagram
               <Arrow />
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </section>
@@ -191,14 +198,8 @@ function PostCover({ post, large }: { post: Post; large?: boolean }) {
 export function PostGrid({ posts }: { posts: Post[] }) {
   return (
     <div className={t.postGrid}>
-      {posts.map((post, i) => (
-        <motion.article
-          key={post.slug}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: OUT_EASE, delay: i * 0.06 }}
-        >
+      {posts.map((post) => (
+        <article key={post.slug}>
           <a className={t.postLink} href={postHref(post.slug)}>
             <PostCover post={post} />
             <p className={t.postMeta}>
@@ -207,7 +208,7 @@ export function PostGrid({ posts }: { posts: Post[] }) {
             <h3 className={t.postTitle}>{post.title}</h3>
             <p className={t.postDesc}>{post.description}</p>
           </a>
-        </motion.article>
+        </article>
       ))}
     </div>
   );
@@ -265,16 +266,154 @@ export function ReadyCta() {
   );
 }
 
+/* ---------- Service visuals: code-built diagrams, one per service ---------- */
+
+function Callout({ n, label }: { n: number; label: string }) {
+  return (
+    <span className={t.callout}>
+      <span className={t.calloutDot}>{n}</span>
+      {label}
+    </span>
+  );
+}
+
+function PhoneVisual() {
+  return (
+    <div className={t.vRow} role="img" aria-label="A list of nine links turns into one page with the offer, price, proof and one button">
+      <div className={t.vCol}>
+        <p className={t.vTag}>Before</p>
+        <div className={t.linkList}>
+          {Array.from({ length: 7 }, (_, i) => (
+            <span key={i} />
+          ))}
+        </div>
+      </div>
+      <SketchArrow className={t.vArrow} />
+      <div className={t.vCol}>
+        <p className={t.vTag}>After</p>
+        <div className={t.phone}>
+          <span className={t.phoneAvatar} />
+          <span className={t.phoneHead}>Get strong in 12 weeks.</span>
+          <span className={t.phoneLine} />
+          <span className={t.phonePrice}>From $1,200</span>
+          <span className={t.phoneProof}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={t.phoneBtn}>Book a call</span>
+        </div>
+      </div>
+      <div className={t.callouts}>
+        <Callout n={1} label="Who it’s for" />
+        <Callout n={2} label="The offer, named" />
+        <Callout n={3} label="The price" />
+        <Callout n={4} label="Proof" />
+        <Callout n={5} label="One button" />
+      </div>
+    </div>
+  );
+}
+
+const SALES_SECTIONS = ["The problem", "Your method", "What’s inside", "Proof", "Price", "FAQ"];
+
+function SalesVisual() {
+  return (
+    <div className={t.vRow} role="img" aria-label="A sales page in six sections leads to a checkout, then a paid order">
+      <div className={t.salesPage}>
+        {SALES_SECTIONS.map((label, i) => (
+          <span key={label} className={t.salesBlock}>
+            <span className={t.calloutDot}>{i + 1}</span>
+            {label}
+          </span>
+        ))}
+      </div>
+      <SketchArrow className={t.vArrow} />
+      <div className={t.checkout}>
+        <span className={t.checkoutTitle}>Checkout</span>
+        <span className={t.checkoutLine}>
+          <span>Your program</span>
+          <span>$1,200</span>
+        </span>
+        <span className={t.checkoutLine}>
+          <span>or 3 payments</span>
+          <span>$400</span>
+        </span>
+        <span className={t.phoneBtn}>Pay</span>
+      </div>
+      <SketchArrow className={t.vArrow} />
+      <span className={t.bigCircle}>Paid</span>
+    </div>
+  );
+}
+
+const EMAIL_STEPS = [
+  { day: "Day 0", label: "Welcome" },
+  { day: "Day 2", label: "Your story" },
+  { day: "Day 4", label: "The offer" },
+  { day: "Day 7", label: "Last call" },
+];
+
+function EmailsVisual() {
+  return (
+    <div className={t.vRow} role="img" aria-label="Someone downloads a freebie, then gets four emails over a week, then buys">
+      <span className={t.bigCircle}>Freebie</span>
+      <SketchArrow className={t.vArrow} />
+      <div className={t.emailTrack}>
+        {EMAIL_STEPS.map((e) => (
+          <span key={e.day} className={t.envelope}>
+            <span className={t.envelopeDay}>{e.day}</span>
+            {e.label}
+          </span>
+        ))}
+      </div>
+      <SketchArrow className={t.vArrow} />
+      <span className={t.bigCircle}>Bought</span>
+    </div>
+  );
+}
+
+const HUB_NODES = ["Your page", "Checkout", "Emails", "Members"];
+
+function HubVisual() {
+  return (
+    <div className={t.hub} role="img" aria-label="Your course or community in the middle, connected to your page, checkout, emails and members">
+      <span className={t.hubCore}>
+        Your course
+        <br />
+        or community
+      </span>
+      {HUB_NODES.map((label, i) => (
+        <span key={label} className={t.hubNode} data-pos={i}>
+          {label}
+        </span>
+      ))}
+      <svg className={t.hubLines} viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M200 130L70 50M200 130L330 50M200 130L70 210M200 130L330 210" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" />
+      </svg>
+    </div>
+  );
+}
+
+function ServiceVisual({ kind }: { kind: Service["visual"] }) {
+  if (kind === "phone") return <PhoneVisual />;
+  if (kind === "salespage") return <SalesVisual />;
+  if (kind === "emails") return <EmailsVisual />;
+  return <HubVisual />;
+}
+
 /* ---------- Services pages ---------- */
 
-function MiniWeeks() {
+function WeeksLine() {
   return (
     <>
-      <ol className={t.miniWeeks}>
-        {WEEKS.map((w) => (
+      <ol className={t.weekLine}>
+        {WEEKS.map((w, i) => (
           <li key={w.label}>
+            <span className={t.weekCircle}>{i === 0 ? "0" : i === WEEKS.length - 1 ? "Go" : i}</span>
             <p className={t.weekLabel}>{w.label}</p>
             <p className={t.miniTitle}>{w.title}</p>
+            {i < WEEKS.length - 1 && <SketchArrow className={t.weekLineArrow} />}
           </li>
         ))}
       </ol>
@@ -292,15 +431,16 @@ export function ServicesIndex() {
       >
         <div className={s.heroActions}>
           <BookCta />
+          <AskButton />
         </div>
       </PageHero>
       <Services title="All services" />
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it works</p>
+        <p className={s.listTitle}>How it runs</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           Week by week.
         </h2>
-        <MiniWeeks />
+        <WeeksLine />
       </section>
       <ReadyCta />
     </main>
@@ -310,7 +450,6 @@ export function ServicesIndex() {
 export function ServicePage({ slug }: { slug: string }) {
   const index = SERVICES.findIndex((sv) => sv.slug === slug);
   const sv = SERVICES[index];
-  const concepts = CONCEPTS.filter((c) => c.services.includes(slug));
   const others = SERVICES.filter((o) => o.slug !== slug);
 
   return (
@@ -318,17 +457,65 @@ export function ServicePage({ slug }: { slug: string }) {
       <PageHero lines={sv.headline.map((text, k, all) => ({ text, pink: k === all.length - 1 }))} lede={sv.lede}>
         <div className={s.heroActions}>
           <BookCta />
-          <a className={s.ctaGhost} href="/services">
-            <Roll>All services</Roll>
-            <ArrowRight />
-          </a>
+          <AskButton />
         </div>
       </PageHero>
 
-      <section className={s.list} aria-labelledby="fit-title">
+      <section className={t.stageWrap} aria-labelledby="result-title">
+        <div className={t.stage} data-kind={sv.visual}>
+          <ServiceVisual kind={sv.visual} />
+        </div>
+        <div className={t.result}>
+          <span className={t.resultMark} aria-hidden="true">
+            <ArrowRight />
+          </span>
+          <p>
+            <span id="result-title" className={t.resultLabel}>
+              The result
+            </span>
+            {sv.result}
+          </p>
+        </div>
+      </section>
+
+      <section className={s.list} aria-labelledby="pain-title">
         <p className={s.listTitle}>
           {pad(index + 1)} · {sv.name}
         </p>
+        <h2 id="pain-title" className={t.bigTitle}>
+          Sound familiar?
+        </h2>
+        <ul className={t.pains}>
+          {sv.pain.map((x) => (
+            <li key={x} className={t.pain}>
+              {x}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={s.list} aria-labelledby="includes-title">
+        <p className={s.listTitle}>What you get</p>
+        <h2 id="includes-title" className={t.bigTitle}>
+          Here’s what I do.
+        </h2>
+        <ol className={t.incGrid}>
+          {sv.includes.map((x, k) => (
+            <li key={x.title} className={t.inc}>
+              <span className={t.incCircle}>{pad(k + 1)}</span>
+              <h3 className={t.incTitle}>{x.title}</h3>
+              <p className={t.incText}>{x.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className={t.worksWith}>
+          <span>Works with</span>
+          {sv.platforms.join("  ·  ")}
+        </p>
+      </section>
+
+      <section className={s.list} aria-labelledby="fit-title">
+        <p className={s.listTitle}>Fit</p>
         <h2 id="fit-title" className={t.bigTitle}>
           Is this for you?
         </h2>
@@ -337,7 +524,12 @@ export function ServicePage({ slug }: { slug: string }) {
             <p className={t.fitHead}>Yes, if</p>
             <ul className={t.fitList}>
               {sv.goodFit.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>
+                  <span className={t.fitIcon} aria-hidden="true">
+                    ✓
+                  </span>
+                  {x}
+                </li>
               ))}
             </ul>
           </div>
@@ -345,62 +537,39 @@ export function ServicePage({ slug }: { slug: string }) {
             <p className={t.fitHead}>Probably not, if</p>
             <ul className={t.fitList}>
               {sv.notFit.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>
+                  <span className={t.fitIcon} aria-hidden="true">
+                    ✕
+                  </span>
+                  {x}
+                </li>
               ))}
             </ul>
           </div>
         </div>
       </section>
 
-      <section className={s.list} aria-labelledby="includes-title">
-        <p className={s.listTitle}>What you get</p>
-        <h2 id="includes-title" className={t.bigTitle}>
-          Everything, handled.
-        </h2>
-        <div className={t.incGrid}>
-          {sv.includes.map((x, k) => (
-            <div key={x.title} className={t.inc}>
-              <span className={t.incNum}>{pad(k + 1)}</span>
-              <h3 className={t.incTitle}>{x.title}</h3>
-              <p className={t.incText}>{x.text}</p>
-            </div>
-          ))}
-        </div>
-        <p className={s.sectionNote}>Works with {sv.platforms.join(" · ")}. Fixed price, shown on a short plan call.</p>
-      </section>
-
-      {concepts.length > 0 && (
-        <section className={s.list} aria-labelledby="concepts-title">
-          <p className={s.listTitle}>Concepts</p>
-          <h2 id="concepts-title" className={t.bigTitle}>
-            What this could look like.
-          </h2>
-          <div className={`${t.workGrid} ${t.workGridTop}`}>
-            {concepts.map((c) => (
-              <ConceptCard key={c.name} c={c} i={CONCEPTS.indexOf(c)} />
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it works</p>
+        <p className={s.listTitle}>How it runs</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           Week by week.
         </h2>
-        <MiniWeeks />
+        <WeeksLine />
+        <p className={s.sectionNote}>The price is fixed and shown on a short plan call. 50% to start, 50% at launch.</p>
       </section>
 
       <section className={s.list} aria-labelledby="more-title">
         <h2 id="more-title" className={s.listTitle}>
-          More services
+          Other services
         </h2>
-        <div className={s.rows}>
+        <div className={t.others}>
           {others.map((o) => (
-            <a key={o.slug} className={s.rowLink} href={serviceHref(o.slug)}>
-              <span className={s.rowLabel}>{o.name}</span>
-              <span className={s.rowDetail}>{o.short}</span>
-              <Arrow />
+            <a key={o.slug} className={t.other} href={serviceHref(o.slug)}>
+              <span className={t.otherName}>{o.name}</span>
+              <span className={t.otherShort}>{o.short}</span>
+              <span className={t.otherGo} aria-hidden="true">
+                <Arrow />
+              </span>
             </a>
           ))}
         </div>

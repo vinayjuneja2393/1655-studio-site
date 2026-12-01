@@ -13,7 +13,7 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CONCEPTS, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
+import { CONCEPTS, LANES, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CAL_URL } from "./links";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
@@ -21,13 +21,6 @@ import t from "./studio.module.css";
 import { Arrow, ArrowRight, OUT_EASE, Roll } from "./ui";
 
 export const pad = (n: number) => String(n).padStart(2, "0");
-
-const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.6, ease: OUT_EASE, delay: i * 0.06 },
-});
 
 export function BookCta({ label = "Book a call" }: { label?: string }) {
   return (
@@ -37,6 +30,58 @@ export function BookCta({ label = "Book a call" }: { label?: string }) {
         <Arrow />
       </span>
     </a>
+  );
+}
+
+/** A hand-drawn-looking arrow between two steps. Points right; CSS turns it down on narrow screens. */
+export function SketchArrow({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 24" fill="none" aria-hidden="true">
+      <path d="M2 15C16 4 40 3 58 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M50 5.5L58.5 12.2 49.5 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* ---------- What changes: the moment after the bio-link tap, today and with 1655 ---------- */
+
+function Lane({ label, steps, after }: { label: string; steps: string[]; after?: boolean }) {
+  return (
+    <div className={t.lane} data-after={after || undefined}>
+      <p className={t.laneLabel}>{label}</p>
+      <ol className={t.laneSteps}>
+        {steps.map((step, i) => (
+          <li key={step} className={t.laneStep}>
+            <span className={t.laneDot} aria-hidden="true">
+              {i + 1}
+            </span>
+            <p className={t.laneText}>{step}</p>
+            {i < steps.length - 1 && <SketchArrow className={t.laneArrow} />}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function HowIHelp() {
+  return (
+    <section id="how-i-help" className={s.list} aria-labelledby="help-title">
+      <p className={s.listTitle}>What changes</p>
+      <div className={t.sectionHead}>
+        <h2 id="help-title" className={t.bigTitle}>
+          From “DM me” to paid.
+        </h2>
+        <p className={t.headNote}>
+          Your content already does the hard part. Things go wrong after someone taps your bio link. Here’s that moment
+          today, and after we work together.
+        </p>
+      </div>
+      <div className={t.lanes}>
+        <Lane label="Today" steps={LANES.today} />
+        <Lane label="With 1655" steps={LANES.after} after />
+      </div>
+    </section>
   );
 }
 
@@ -50,7 +95,7 @@ export function Services({ title = "Services" }: { title?: string }) {
       </h2>
       <div className={s.outcomes}>
         {SERVICES.map((sv, i) => (
-          <motion.article key={sv.slug} className={`${s.outcome} ${t.serviceRow}`} {...reveal(i)}>
+          <article key={sv.slug} className={`${s.outcome} ${t.serviceRow}`}>
             <span className={s.outcomeFill} aria-hidden="true" />
             <div>
               <span className={t.serviceNum}>{pad(i + 1)}</span>
@@ -72,7 +117,7 @@ export function Services({ title = "Services" }: { title?: string }) {
                 <Arrow />
               </span>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
       <p className={s.sectionNote}>Take one, or put two or three together. Every project gets a fixed price on a short call.</p>
@@ -87,7 +132,7 @@ type Concept = (typeof CONCEPTS)[number];
 export function ConceptCard({ c, i }: { c: Concept; i: number }) {
   const style = { "--m-bg": c.mock.bg, "--m-ink": c.mock.ink, "--m-accent": c.mock.accent } as CSSProperties;
   return (
-    <motion.article className={t.concept} {...reveal(i % 2)}>
+    <article className={t.concept}>
       <div className={t.mock} style={style} aria-hidden="true">
         <span className={t.mockLabel}>Concept</span>
         <div className={t.mockPage}>
@@ -133,7 +178,7 @@ export function ConceptCard({ c, i }: { c: Concept; i: number }) {
           ))}
         </p>
       </div>
-    </motion.article>
+    </article>
   );
 }
 

@@ -1,5 +1,10 @@
 /* Intro */
 
+/* A visit that already watched the intro skips it (flag set before first paint in the layout). */
+:global([data-intro-seen]) .intro {
+  display: none;
+}
+
 .intro {
   position: fixed;
   inset: 0;
@@ -1429,7 +1434,8 @@
   color: var(--muted);
 }
 
-.footCol a {
+.footCol a,
+.footCol button {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -1448,7 +1454,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .footCol a:hover {
+  .footCol a:hover,
+  .footCol button:hover {
     color: var(--fg);
     transform: translateX(6px);
   }
