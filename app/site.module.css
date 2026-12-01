@@ -288,19 +288,23 @@
 
 @media (hover: hover) and (pointer: fine) {
   .menuBtn:hover {
-    background: var(--yellow);
+    background: var(--pink);
     color: var(--ink);
   }
   .menuBtn:hover .burger {
     background: var(--ink);
   }
-  .menuBtn:hover .burger span {
-    background: var(--yellow);
+  .headerOpen .menuBtn:hover {
+    background: var(--paper);
+    color: var(--ink);
   }
   .ctaGhost:hover {
-    background: var(--yellow);
-    border-color: var(--yellow);
+    background: var(--paper);
+    border-color: var(--paper);
     color: var(--ink);
+  }
+  .ctaGhost:hover .arrowRight {
+    transform: translateX(4px);
   }
   a:hover .rollInner,
   button:hover .rollInner {
@@ -510,6 +514,7 @@
 .ctaGhost {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   height: 64px;
   padding: 0 30px;
   border-radius: 999px;
@@ -522,6 +527,11 @@
   white-space: nowrap;
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out,
     transform 150ms ease-out;
+}
+
+.arrowRight {
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out);
 }
 
 .ctaGhost:active {
@@ -557,6 +567,7 @@
   border-radius: 50%;
   background: var(--ink);
   color: var(--pink);
+  transition: background-color 150ms ease-out, color 150ms ease-out;
 }
 
 .ctaIcon .arrow {
@@ -567,7 +578,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
-    background: var(--yellow);
+    background: var(--paper);
+  }
+  .cta:hover .ctaIcon {
+    background: var(--pink);
+    color: var(--ink);
   }
   .cta:hover .arrow {
     transform: rotate(45deg);
@@ -817,7 +832,8 @@
   flex: 0 0 min(78vw, 680px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   height: min(52svh, 460px);
   padding: clamp(20px, 3vw, 36px);
   border: 2px solid var(--line-strong);
@@ -834,11 +850,8 @@
 }
 
 .pathNum {
-  position: absolute;
-  top: clamp(12px, 2vw, 24px);
-  left: clamp(16px, 2.6vw, 32px);
-  z-index: -1;
-  font-size: clamp(120px, 17vw, 240px);
+  display: block;
+  font-size: clamp(88px, 11vw, 180px);
   font-weight: 900;
   font-stretch: 62%;
   line-height: 0.8;
@@ -854,7 +867,8 @@
 }
 
 .pathTime {
-  margin-bottom: 12px;
+  display: block;
+  margin-bottom: 10px;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -906,9 +920,50 @@
   margin-top: clamp(20px, 3vh, 32px);
 }
 
-.ctaGhostInk {
-  border-color: var(--ink);
-  color: var(--ink);
+.turnActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: clamp(20px, 3vh, 32px);
+}
+
+.turnBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 28px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.turnBtn .arrow {
+  width: 26px;
+  height: 26px;
+  color: var(--pink);
+}
+
+.turnBtn:active {
+  transform: scale(0.96);
+}
+
+.turnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 /* Progress rail: clickable, so any step is one tap away, including going back. */
@@ -985,10 +1040,15 @@
   .railNode:hover .railDot {
     border-color: var(--paper);
   }
-  .ctaGhostInk:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--yellow);
+  .turnBtn:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .turnBtn:hover .arrow {
+    transform: rotate(45deg);
+  }
+  .turnLink:hover .arrowRight {
+    transform: translateX(4px);
   }
 }
 
@@ -1191,7 +1251,7 @@
 }
 
 .faqA {
-  max-width: 62ch;
+  max-width: none;
   padding: 0 0 clamp(20px, 2.6vw, 32px);
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.55;
@@ -1638,6 +1698,62 @@
   border-top: 1px solid var(--line);
 }
 
+.footTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 56px);
+}
+
+.footPitch {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.footNav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.footCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footLabel {
+  margin-bottom: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footCol a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 800;
+  font-stretch: 85%;
+  color: var(--text-soft);
+  transition: color 150ms ease-out, transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footCol a:hover {
+    color: var(--paper);
+    transform: translateX(6px);
+  }
+}
+
 .footRow {
   display: flex;
   flex-wrap: wrap;
@@ -1739,6 +1855,14 @@
   }
   .railLabel {
     font-size: 10px;
+  }
+  .footTop,
+  .footNav {
+    grid-template-columns: 1fr;
+  }
+  .turnBtn {
+    width: 100%;
+    justify-content: space-between;
   }
   .ctaGhost {
     width: 100%;

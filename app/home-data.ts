@@ -22,36 +22,12 @@ export const OUTCOMES = [
 
 /** How it works. The plan is presented live on a call (no emailed proposal), then the scope goes in writing. */
 export const PROCESS = [
-  {
-    title: "Book a call",
-    time: "2 min",
-    text: "Pick a time and answer a few quick questions about what you sell and where the sale happens today.",
-  },
-  {
-    title: "Get your free video teardown",
-    time: "Within 24 hours",
-    text: "A personal video of what’s costing you buyers right now, in your inbox before we talk. Yours to keep either way.",
-  },
-  {
-    title: "Talk it through",
-    time: "30 min call",
-    text: "We go through the teardown together, plus your offer, your audience and what you want next.",
-  },
-  {
-    title: "See your plan, live",
-    time: "Short second call",
-    text: "No 30-page proposal sitting in your inbox. You see two or three options, each with what changes for you, a fixed price and when it goes live. Pick what fits; the scope then goes in writing and 50% starts the work.",
-  },
-  {
-    title: "Build",
-    time: "Under 2 weeks to 2 months",
-    text: "1655 writes the offer and the copy, builds the page, and wires up checkout and emails. You review at each stage.",
-  },
-  {
-    title: "Launch",
-    time: "Launch day",
-    text: "Your bio link points to the new page, checkout and emails go live, and the final 50% is due. Optional care after that.",
-  },
+  { title: "Book a call", time: "2 min", text: "Pick a time and answer a few quick questions." },
+  { title: "Free teardown", time: "Within 24 hours", text: "A short video of what’s costing you buyers, sent before we talk." },
+  { title: "Talk it through", time: "30 min", text: "We go through the teardown, your offer and your goals." },
+  { title: "See your plan", time: "Short call", text: "Two or three options, each with a fixed price and a go-live date. Pick one; 50% starts the work." },
+  { title: "Build", time: "Up to 8 weeks", text: "Offer, copy, page, checkout and emails, with your review at each stage." },
+  { title: "Launch", time: "Launch day", text: "Your bio link points to the new page. The final 50% is due." },
 ];
 
 /** Tools 1655 builds in, sets up or connects. Order mixes categories so the marquee reads varied. */

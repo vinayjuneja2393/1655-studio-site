@@ -9,7 +9,7 @@ import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
-import { Arrow, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
+import { Arrow, ArrowRight, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const COLS = 6;
@@ -278,7 +278,8 @@ function HomeMain() {
               </span>
             </motion.a>
             <motion.a className={s.ctaGhost} href="/check" {...fade(base + 0.5)}>
-              <Roll>Free path check</Roll>
+              <Roll>Check my page</Roll>
+              <ArrowRight />
             </motion.a>
           </div>
         </div>
@@ -288,7 +289,7 @@ function HomeMain() {
       <Process />
       <Tools />
 
-      <section className={s.list} aria-labelledby="faq-title">
+      <section id="faq" className={s.list} aria-labelledby="faq-title">
         <h2 id="faq-title" className={s.listTitle}>
           Questions
         </h2>
@@ -299,7 +300,7 @@ function HomeMain() {
         </div>
       </section>
 
-      <section className={s.list} aria-labelledby="contact-title">
+      <section id="contact" className={s.list} aria-labelledby="contact-title">
         <h2 id="contact-title" className={s.listTitle}>
           Get in touch
         </h2>
@@ -365,6 +366,37 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
       {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : <PathCheckMain />}
 
       <footer className={s.footer}>
+        <div className={s.footTop}>
+          <p className={s.footPitch}>
+            Your content sells.
+            <br />
+            Your page should too.
+          </p>
+          <nav className={s.footNav} aria-label="Footer">
+            <div className={s.footCol}>
+              <p className={s.footLabel}>Start</p>
+              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                Book a call
+              </a>
+              <a href="/check">Check my page</a>
+            </div>
+            <div className={s.footCol}>
+              <p className={s.footLabel}>Studio</p>
+              <a href="/#what-you-get">What you get</a>
+              <a href="/#how-it-works">How it works</a>
+              <a href="/#faq">FAQs</a>
+              <a href="/labs">AI Labs</a>
+            </div>
+            <div className={s.footCol}>
+              <p className={s.footLabel}>Contact</p>
+              <a href={`mailto:${EMAIL}`}>Email me</a>
+              <a href={X_URL} target="_blank" rel="noopener noreferrer">
+                X {X_HANDLE}
+              </a>
+              <a href="/#contact">All options</a>
+            </div>
+          </nav>
+        </div>
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>
           <span>Founded by Vinay Juneja</span>

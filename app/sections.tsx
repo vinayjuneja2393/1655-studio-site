@@ -17,7 +17,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { OUTCOMES, PROCESS, TOOLS } from "./home-data";
 import { CAL_URL } from "./links";
 import s from "./site.module.css";
-import { Arrow, OUT_EASE, Roll } from "./ui";
+import { Arrow, ArrowRight, OUT_EASE, Roll } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -28,7 +28,7 @@ const reveal = (i = 0) => ({
   transition: { duration: 0.6, ease: OUT_EASE, delay: i * 0.06 },
 });
 
-function Ctas({ onDark = true }: { onDark?: boolean }) {
+function Ctas() {
   return (
     <div className={s.stepsFoot}>
       <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
@@ -37,8 +37,9 @@ function Ctas({ onDark = true }: { onDark?: boolean }) {
           <Arrow />
         </span>
       </a>
-      <a className={`${s.ctaGhost} ${onDark ? "" : s.ctaGhostInk}`} href="/check">
-        <Roll>Free path check</Roll>
+      <a className={s.ctaGhost} href="/check">
+        <Roll>Check my page</Roll>
+        <ArrowRight />
       </a>
     </div>
   );
@@ -48,7 +49,7 @@ function Ctas({ onDark = true }: { onDark?: boolean }) {
 
 export function Outcomes() {
   return (
-    <section className={s.list} aria-labelledby="offer-title">
+    <section id="what-you-get" className={s.list} aria-labelledby="offer-title">
       <h2 id="offer-title" className={s.listTitle}>
         What you get
       </h2>
@@ -122,6 +123,7 @@ function ProcessPath() {
   return (
     <section
       ref={wrap}
+      id="how-it-works"
       className={s.path}
       style={{ height: `${STAGES * 70}svh` }}
       aria-labelledby="process-title"
@@ -159,9 +161,11 @@ function ProcessPath() {
                 <span className={s.pathNum} aria-hidden="true">
                   {pad(i + 1)}
                 </span>
-                <span className={s.pathTime}>{p.time}</span>
-                <h3 className={s.pathTitle}>{p.title}</h3>
-                <p className={s.pathText}>{p.text}</p>
+                <div>
+                  <span className={s.pathTime}>{p.time}</span>
+                  <h3 className={s.pathTitle}>{p.title}</h3>
+                  <p className={s.pathText}>{p.text}</p>
+                </div>
               </article>
             ))}
             {/* Focusing a CTA here scrolls the path to this panel, so keyboard focus never lands off-screen. */}
@@ -171,8 +175,17 @@ function ProcessPath() {
               onFocusCapture={() => jump(STAGES - 1)}
             >
               <p className={s.pathTitle}>Your turn.</p>
-              <p className={s.pathText}>Book a call and your free video teardown lands within 24 hours.</p>
-              <Ctas onDark={false} />
+              <p className={s.pathText}>Book a call. Your free teardown lands within 24 hours.</p>
+              <div className={s.turnActions}>
+                <a className={s.turnBtn} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                  <Roll>Book a call</Roll>
+                  <Arrow />
+                </a>
+                <a className={s.turnLink} href="/check">
+                  Or check my page first
+                  <ArrowRight />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -209,7 +222,7 @@ function ProcessPath() {
 /** Reduced-motion version: the same steps as a plain list. */
 function ProcessList() {
   return (
-    <section className={s.list} aria-labelledby="process-title">
+    <section id="how-it-works" className={s.list} aria-labelledby="process-title">
       <h2 id="process-title" className={s.listTitle}>
         How it works
       </h2>

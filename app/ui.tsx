@@ -35,6 +35,15 @@ export function Arrow() {
   );
 }
 
+/** Straight arrow for secondary actions, so they never read as the main CTA. */
+export function ArrowRight() {
+  return (
+    <svg className={s.arrowRight} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 type Line = { text: string; pink?: boolean };
 
 /** Short page header used by inner pages: masked headline lines, then a lede row. */
