@@ -3,14 +3,22 @@
   --pink: oklch(0.646 0.248 11.226); /* #FF1D67, the primary action and the one hero accent */
   --coral: oklch(0.676 0.212 24.811); /* #FF5050, "needs work" signals; never placed next to pink */
   --yellow: oklch(0.832 0.165 81.235); /* #FEBB22, hover, highlight and "working" signals */
+  /* Fixed black and white: text on pink and yellow, the pink menu, the intro. These never flip. */
   --ink: oklch(0 0 0); /* #000000 */
   --paper: oklch(1 0 0); /* #FFFFFF */
 
+  /* Theme colours: page background, text, lines. Dark is the default; light overrides below. */
+  --bg: var(--ink);
+  --fg: var(--paper);
   --text-soft: oklch(1 0 0 / 0.84);
   --muted: oklch(1 0 0 / 0.62);
   --faint: oklch(1 0 0 / 0.4);
   --line: oklch(1 0 0 / 0.14);
   --line-strong: oklch(1 0 0 / 0.28);
+  --img-ring: oklch(1 0 0 / 0.1);
+  /* Yellow and coral when used as text or thin strokes on the page background. */
+  --hl-text: var(--yellow);
+  --coral-text: var(--coral);
 
   --gutter: clamp(16px, 2.2vw, 32px);
   --header-h: 76px;
@@ -21,6 +29,28 @@
   --z-intro: 100;
 }
 
+/* Light theme. Yellow and coral text get deeper variants: yellow on white is unreadable.
+   Amber oklch(0.56 0.13 75) is 4.75:1 on white, deep coral oklch(0.55 0.19 25) is 5.35:1. */
+:root[data-theme="light"] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --text-soft: oklch(0 0 0 / 0.8);
+  --muted: oklch(0 0 0 / 0.6);
+  --faint: oklch(0 0 0 / 0.4);
+  --line: oklch(0 0 0 / 0.12);
+  --line-strong: oklch(0 0 0 / 0.24);
+  --img-ring: oklch(0 0 0 / 0.1);
+  --hl-text: oklch(0.56 0.13 75);
+  --coral-text: oklch(0.55 0.19 25);
+  color-scheme: light;
+}
+
+/* Set for one frame while the theme flips, so every colour changes at once instead of tweening. */
+.no-transitions,
+.no-transitions * {
+  transition: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -28,15 +58,15 @@
 }
 
 html {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--bg);
+  color: var(--fg);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--ink);
+  background: var(--bg);
   font-family: var(--font-display), system-ui, sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;

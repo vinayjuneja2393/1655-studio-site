@@ -69,6 +69,59 @@ function Intro() {
   );
 }
 
+type Theme = "dark" | "light";
+
+/**
+ * The theme is set on <html> by a tiny script in the layout before first paint (so there is no flash).
+ * This button only reads it after mount and flips it; which icon shows is decided in CSS.
+ */
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme | null>(null);
+
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
+
+  const flip = () => {
+    const next: Theme = (theme ?? "dark") === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    root.classList.add("no-transitions");
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Private mode or blocked storage: the switch still works for this visit.
+    }
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((m) => m.setAttribute("content", next === "light" ? "#ffffff" : "#000000"));
+    setTheme(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-transitions")));
+  };
+
+  return (
+    <button
+      type="button"
+      className={s.themeBtn}
+      onClick={flip}
+      aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+    >
+      <svg className={s.iconSun} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path
+          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="square"
+        />
+      </svg>
+      <svg className={s.iconMoon} viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
 /** Accordion row. The answer stays in the HTML while closed (inert, not removed) so crawlers still read it. */
 function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -346,19 +399,22 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
           <span className={s.wordmark}>1655.studio</span>
         </a>
 
-        <button
-          ref={menuBtn}
-          className={s.menuBtn}
-          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-          aria-expanded={menuOpen}
-          aria-controls="site-menu"
-        >
-          <Roll>{menuOpen ? "Close" : "Menu"}</Roll>
-          <span className={`${s.burger} ${menuOpen ? s.burgerOpen : ""}`} aria-hidden="true">
-            <span />
-            <span />
-          </span>
-        </button>
+        <div className={s.headerActions}>
+          <ThemeToggle />
+          <button
+            ref={menuBtn}
+            className={s.menuBtn}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+          >
+            <Roll>{menuOpen ? "Close" : "Menu"}</Roll>
+            <span className={`${s.burger} ${menuOpen ? s.burgerOpen : ""}`} aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </header>
 
       <Menu open={menuOpen} onClose={closeMenu} />

@@ -182,7 +182,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   padding: 0 var(--gutter);
-  background: var(--ink);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
 }
@@ -202,6 +202,10 @@
   background: var(--pink);
 }
 
+.headerOpen .burger span {
+  background: var(--paper);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -213,7 +217,7 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+  box-shadow: 0 0 0 1px var(--img-ring);
 }
 
 .wordmark {
@@ -225,16 +229,60 @@
   text-transform: uppercase;
 }
 
-.menuBtn {
+.headerActions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.themeBtn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  color: var(--fg);
+  transition: border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.themeBtn:active {
+  transform: scale(0.96);
+}
+
+.themeBtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Show the icon for the theme you'd switch to. Pure CSS, so the server render never mismatches. */
+.iconMoon {
+  display: none;
+}
+
+:global([data-theme="light"]) .iconSun {
+  display: none;
+}
+
+:global([data-theme="light"]) .iconMoon {
+  display: block;
+}
+
+.headerOpen .themeBtn {
+  border-color: oklch(0 0 0 / 0.3);
+  color: var(--ink);
+}
+
+.menuBtn {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   height: 48px;
   padding: 0 9px 0 22px;
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--fg);
+  color: var(--bg);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -253,7 +301,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--bg);
   transition: background-color 200ms ease-out;
 }
 
@@ -261,7 +309,7 @@
   display: block;
   width: 13px;
   height: 2px;
-  background: var(--paper);
+  background: var(--fg);
   transition: transform 220ms var(--ease-out), background-color 200ms ease-out;
 }
 
@@ -294,14 +342,23 @@
   .menuBtn:hover .burger {
     background: var(--ink);
   }
+  .menuBtn:hover .burger span {
+    background: var(--paper);
+  }
+  .themeBtn:hover {
+    border-color: var(--fg);
+  }
+  .headerOpen .themeBtn:hover {
+    border-color: var(--ink);
+  }
   .headerOpen .menuBtn:hover {
     background: var(--paper);
     color: var(--ink);
   }
   .ctaGhost:hover {
-    background: var(--paper);
-    border-color: var(--paper);
-    color: var(--ink);
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
   }
   .ctaGhost:hover .arrowRight {
     transform: translateX(4px);
@@ -372,7 +429,7 @@
     transform: rotate(45deg);
   }
   .list .rowLink:hover .rowLabel {
-    color: var(--yellow);
+    color: var(--hl-text);
   }
 }
 
@@ -401,7 +458,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .copyBtn:hover {
-    color: var(--paper);
+    color: var(--fg);
   }
 }
 
@@ -519,7 +576,7 @@
   padding: 0 30px;
   border-radius: 999px;
   border: 2px solid var(--line-strong);
-  color: var(--paper);
+  color: var(--fg);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -578,7 +635,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
-    background: var(--paper);
+    background: var(--fg);
+    color: var(--bg);
   }
   .cta:hover .ctaIcon {
     background: var(--pink);
@@ -846,7 +904,7 @@
 .pathPanel[data-active="true"] {
   opacity: 1;
   transform: none;
-  border-color: var(--paper);
+  border-color: var(--fg);
 }
 
 .pathNum {
@@ -862,8 +920,8 @@
 }
 
 .pathPanel[data-active="true"] .pathNum {
-  color: var(--yellow);
-  -webkit-text-stroke-color: var(--yellow);
+  color: var(--hl-text);
+  -webkit-text-stroke-color: var(--hl-text);
 }
 
 .pathTime {
@@ -987,7 +1045,7 @@
 .railFill {
   display: block;
   height: 100%;
-  background: var(--yellow);
+  background: var(--hl-text);
   transform-origin: left;
 }
 
@@ -1006,14 +1064,14 @@
   height: 16px;
   border-radius: 50%;
   border: 2px solid var(--line-strong);
-  background: var(--ink);
+  background: var(--bg);
   transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 300ms var(--ease-out);
 }
 
 .railNode[data-done="true"] .railDot,
 .railNode[aria-current="step"] .railDot {
-  background: var(--yellow);
-  border-color: var(--yellow);
+  background: var(--hl-text);
+  border-color: var(--hl-text);
 }
 
 .railNode[aria-current="step"] .railDot {
@@ -1030,15 +1088,15 @@
 }
 
 .railNode[aria-current="step"] .railLabel {
-  color: var(--paper);
+  color: var(--fg);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .railNode:hover .railLabel {
-    color: var(--paper);
+    color: var(--fg);
   }
   .railNode:hover .railDot {
-    border-color: var(--paper);
+    border-color: var(--fg);
   }
   .turnBtn:hover {
     background: var(--paper);
@@ -1073,7 +1131,7 @@
   font-weight: 900;
   font-stretch: 62%;
   line-height: 0.8;
-  color: var(--yellow);
+  color: var(--hl-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1165,13 +1223,13 @@
   content: "●";
   margin: 0 clamp(18px, 2.4vw, 36px);
   font-size: 0.24em;
-  color: var(--yellow);
+  color: var(--hl-text);
   -webkit-text-stroke: 0;
 }
 
 .vOutline .marqueeList li {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--paper);
+  -webkit-text-stroke: 1.5px var(--fg);
 }
 
 .marqueeStatic {
@@ -1279,7 +1337,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .faqQ:hover {
-    color: var(--yellow);
+    color: var(--hl-text);
   }
 }
 
@@ -1383,7 +1441,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--paper);
+  background: var(--fg);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 260ms var(--ease-out);
@@ -1398,8 +1456,8 @@
 }
 
 .qAnswer[aria-pressed="true"] {
-  border-color: var(--paper);
-  color: var(--ink);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 
 .qAnswer[aria-pressed="true"]::before {
@@ -1417,11 +1475,11 @@
 }
 
 .qFixLabel {
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 .qGood {
-  color: var(--yellow);
+  color: var(--hl-text);
 }
 
 /* Ruler */
@@ -1464,12 +1522,12 @@
 }
 
 .tickDone .tickBar {
-  background: var(--yellow);
+  background: var(--hl-text);
 }
 
 .tickActive .tickBar {
   height: 4px;
-  background: var(--paper);
+  background: var(--fg);
 }
 
 .tickLabel {
@@ -1478,7 +1536,7 @@
   top: 50%;
   translate: 0 -50%;
   padding: 6px 10px;
-  background: var(--ink);
+  background: var(--bg);
   border: 1px solid var(--line-strong);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
@@ -1548,7 +1606,7 @@
 .ghostBtn {
   height: 64px;
   padding: 0 28px;
-  border: 2px solid var(--paper);
+  border: 2px solid var(--fg);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1593,7 +1651,7 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 .fixTitle {
@@ -1645,7 +1703,7 @@
 }
 
 .working .fixLabel {
-  color: var(--yellow);
+  color: var(--hl-text);
 }
 
 .workingList {
@@ -1676,14 +1734,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .qAnswer:hover {
-    border-color: var(--paper);
+    border-color: var(--fg);
   }
   .textBtn:hover {
-    color: var(--paper);
+    color: var(--fg);
   }
   .ghostBtn:hover {
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--fg);
+    color: var(--bg);
   }
   .cta:hover .ctaIconDown .arrow {
     transform: rotate(135deg) translateX(2px);
@@ -1749,7 +1807,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .footCol a:hover {
-    color: var(--paper);
+    color: var(--fg);
     transform: translateX(6px);
   }
 }
@@ -1782,7 +1840,7 @@
 
 .giantDot {
   font-size: 0.5em;
-  color: var(--paper);
+  color: var(--fg);
 }
 
 /* Responsive */
