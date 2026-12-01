@@ -1,4 +1,5 @@
 import { FAQ } from "./faq";
+import { OUTCOMES, PROCESS, TOOLS } from "./home-data";
 import { CAL_URL, LABS, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 
@@ -46,6 +47,19 @@ export function llmsFull() {
     `> ${SUMMARY}`,
     "",
     pages(),
+    "",
+    "## What you get",
+    "",
+    "Shown as outcomes; each plan is quoted at a fixed price on a short call.",
+    "",
+    ...OUTCOMES.flatMap((o) => [`### ${o.name}`, "", o.outcome, "", ...o.includes.map((x) => `- ${x}`), ""]),
+    "## How it works",
+    "",
+    ...PROCESS.flatMap((p, i) => [`${i + 1}. **${p.title}** (${p.time}). ${p.text}`]),
+    "",
+    "## Works with",
+    "",
+    TOOLS.join(", ") + ".",
     "",
     "## Frequently asked questions",
     "",

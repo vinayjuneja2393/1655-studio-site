@@ -11,7 +11,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: "It depends on what’s broken. A full project covers your offer and page copy, a home base designed and built for you, checkout, an automatic email sequence, and connections to the platform you sell on. Smaller projects cover just the emails, or just the home base and its copy. Every project starts with a written scope, so you know what’s included before you pay.",
+    a: "Most projects take one of three shapes. Front Door: your offer written and a home base that sells for you. Full Path: everything in Front Door plus checkout, email follow-up and your course or community platform connected. Rebuild: a new site in place of the old one, your offer rewritten, and a move to Kajabi, Skool or custom code if needed. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
   },
   {
     q: "Do you write the copy, or do I?",
@@ -19,7 +19,7 @@ export const FAQ = [
   },
   {
     q: "Which platforms do you build on? Do I have to switch?",
-    a: "Whatever fits your business. Home bases are often built in Framer because it’s fast, looks premium and is easy for you to edit, but 1655 also works inside Kajabi, Skool and the email tool you already use, like Kit, Beehiiv or Substack. You don’t have to move platforms unless the one you’re on is the problem. The only thing that usually goes is the Linktree or Stan link in your bio.",
+    a: "Whatever fits your business. Home bases are built in Framer, inside Kajabi, or in custom code (like Astro on Vercel) when you need more control. Courses and communities stay where they work best: Kajabi, Skool, Teachable, Thinkific, Podia or Circle. Emails go in Kit, Beehiiv or Substack. You don’t have to move platforms unless the one you’re on is the problem; the only thing that usually goes is the Linktree or Stan link in your bio.",
   },
   {
     q: "How long does a project take?",
@@ -27,7 +27,7 @@ export const FAQ = [
   },
   {
     q: "How much does it cost, and how do I pay?",
-    a: "Each project is quoted at a fixed price after a short call, once the scope is clear. You pay 50% to start and 50% at launch, or in milestones on bigger projects. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.",
+    a: "Each project gets a fixed price, shown on a short plan call along with what changes for you and when it goes live. No proposal sitting in your inbox. You pay 50% to start and 50% at launch, or in milestones on bigger projects. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.",
   },
   {
     q: "What do you need from me to start?",
@@ -55,6 +55,6 @@ export const FAQ = [
   },
   {
     q: "I’m not sure what I need. Where do I start?",
-    a: "Take the free 60-second Sales Path Check. It walks the path from your post to your checkout and gives you a step-by-step plan you can download, no email needed. Or book a call at cal.com/1655studio and we’ll look at it together.",
+    a: "Book a call at cal.com/1655studio and you’ll get a free video teardown of what’s costing you buyers within 24 hours, before we even talk. Or start with the free 60-second Sales Path Check: it walks the path from your post to your checkout and gives you a step-by-step plan you can download, no email needed.",
   },
 ];

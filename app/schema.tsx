@@ -1,4 +1,5 @@
 import { FAQ } from "./faq";
+import { OUTCOMES } from "./home-data";
 import { CAL_URL, EMAIL, SITE_URL, X_URL } from "./links";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
@@ -36,6 +37,14 @@ export const siteGraph = {
         "Coaching businesses",
       ],
       potentialAction: { "@type": "ReserveAction", name: "Book a call", target: CAL_URL },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "What you get",
+        itemListElement: OUTCOMES.map((o) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: o.name, description: `${o.outcome} Includes: ${o.includes.join(", ")}.` },
+        })),
+      },
       sameAs: [X_URL],
     },
     {

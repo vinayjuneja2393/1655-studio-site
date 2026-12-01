@@ -608,6 +608,204 @@
   color: var(--faint);
 }
 
+/* What you get: three outcomes as big rows */
+
+.outcomes {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.outcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-top: 2px solid var(--line-strong);
+}
+
+.outcomeName {
+  font-size: clamp(40px, 6.4vw, 96px);
+  font-weight: 900;
+  font-stretch: 70%;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.outcomeText {
+  max-width: 34ch;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.outcomeIncludes {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.outcomeIncludes li::before {
+  content: "+ ";
+  color: var(--paper);
+}
+
+.sectionNote {
+  margin-top: 20px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* How it works: numbered steps */
+
+.steps {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: clamp(56px, 8vw, 120px) minmax(0, 1fr) minmax(0, 220px);
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(20px, 2.6vw, 32px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.stepNum {
+  font-size: clamp(36px, 4.6vw, 72px);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.8;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle {
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
+}
+
+.stepText {
+  max-width: 56ch;
+  margin-top: 10px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.stepTime {
+  justify-self: end;
+  text-align: end;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stepsFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+/* Works with: a slow, endless marquee of tool names */
+
+.toolsSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.toolsSection .listTitle {
+  padding: 0 var(--gutter);
+}
+
+.marquee {
+  overflow: hidden;
+  padding: clamp(12px, 2vw, 24px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+
+.marqueeList {
+  display: flex;
+  flex-shrink: 0;
+  list-style: none;
+}
+
+.marqueeList li {
+  display: flex;
+  align-items: center;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 900;
+  font-stretch: 70%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marqueeList li::after {
+  content: "●";
+  margin: 0 clamp(18px, 2.4vw, 36px);
+  font-size: 0.3em;
+  color: var(--muted);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    width: auto;
+    animation: none;
+  }
+  .marqueeList {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    padding: 0 var(--gutter);
+    row-gap: 12px;
+  }
+  .marqueeList[aria-hidden="true"] {
+    display: none;
+  }
+  .marquee {
+    mask-image: none;
+  }
+}
+
 /* FAQ accordion. Height opens through grid rows (0fr -> 1fr), so no measuring and it can reverse mid-way.
    Opening takes 320ms, closing is quicker at 220ms. */
 
@@ -1196,6 +1394,22 @@
   }
   .heroActions {
     align-self: stretch;
+  }
+  .outcome {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .stepTime {
+    grid-column: 2;
+    justify-self: start;
+    text-align: start;
+  }
+  .stepsFoot > a {
+    width: 100%;
   }
   .ctaGhost {
     width: 100%;
