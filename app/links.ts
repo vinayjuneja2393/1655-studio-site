@@ -1,3 +1,5 @@
+// The bare domain 308-redirects here, so canonicals and the sitemap use www.
+export const SITE_URL = "https://www.1655.studio";
 export const CAL_URL = "https://cal.com/1655studio";
 export const X_URL = "https://x.com/vinayjunejaa";
 export const X_HANDLE = "@vinayjunejaa";

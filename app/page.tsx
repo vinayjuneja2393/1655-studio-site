@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
+import { JsonLd, faqGraph } from "./schema";
 import Site from "./site";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
-  return <Site />;
+  return (
+    <>
+      <JsonLd data={faqGraph} />
+      <Site />
+    </>
+  );
 }

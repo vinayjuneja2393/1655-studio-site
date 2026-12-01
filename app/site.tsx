@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { FAQ } from "./faq";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
 import { PathCheckMain } from "./path-check";
@@ -251,6 +252,23 @@ function HomeMain() {
               Not ready to talk? Take the free 60-second Sales Path Check
             </motion.a>
           </div>
+        </div>
+      </section>
+
+      <section className={s.list} aria-labelledby="faq-title">
+        <h2 id="faq-title" className={s.listTitle}>
+          Questions
+        </h2>
+        <div className={s.faq}>
+          {FAQ.map((f) => (
+            <details key={f.q} className={s.faqItem}>
+              <summary className={s.faqQ}>
+                <span>{f.q}</span>
+                <span className={s.faqIcon} aria-hidden="true" />
+              </summary>
+              <p className={s.faqA}>{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

@@ -1,0 +1,34 @@
+# 1655 Studio
+
+> 1655 Studio is a system studio for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds a one-page home base (usually in Framer), and sets up checkout and email follow-up, so buyers can go from content to payment without getting stuck in DMs. Founded and run by Vinay Juneja, a Verified Framer Expert based in India, working remotely with clients mostly in the US.
+
+## Pages
+
+- [Home](https://www.1655.studio/): what 1655 does, who it is for, FAQs and contact.
+- [Sales Path Check](https://www.1655.studio/check): a free 8-question self-audit that follows a buyer from a social post to checkout and produces a downloadable fix plan (PDF). No email required.
+- [AI Labs](https://www.1655.studio/labs): browser tools built at 1655.
+  - [Shadra](https://www.1655.studio/labs/shadra): WebGL effects editor for designers.
+  - [Strands](https://www.1655.studio/labs/strands): line-motion playground.
+  - [Reelsmith](https://www.1655.studio/labs/reelsmith): effects editor for vertical reels.
+
+## Who it is for
+
+- Creators, coaches and consultants with a named offer, usually priced between $1,000 and $5,000.
+- Audiences under 50,000, English-speaking.
+- Fitness, money, business, career and life coaches; podcasters who sell coaching, courses, newsletters or communities; independent consultants with a method.
+
+## What a project includes
+
+- Offer and page copy.
+- A home base designed and built in Framer.
+- Stripe checkout, or links to Kajabi, Skool or a newsletter.
+- An email sequence in the client's existing tool (Kit, Beehiiv or Substack).
+- The bio link pointed at the new page instead of a Linktree or Stan.
+
+Projects are fixed-scope, take from under two weeks up to two months, and the client owns the assets and the domain. Pricing is set on the first call.
+
+## Contact
+
+- Book a call: https://cal.com/1655studio
+- X: https://x.com/vinayjunejaa
+- Email: uxvinayj@gmail.com
