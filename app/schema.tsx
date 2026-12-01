@@ -1,6 +1,7 @@
+import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
-import { OUTCOMES } from "./home-data";
-import { CAL_URL, EMAIL, SITE_URL, X_URL } from "./links";
+import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
+import { SERVICES, type Service } from "./services-data";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
 const PERSON_ID = `${SITE_URL}/#vinay`;
@@ -39,13 +40,18 @@ export const siteGraph = {
       potentialAction: { "@type": "ReserveAction", name: "Book a call", target: CAL_URL },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "What you get",
-        itemListElement: OUTCOMES.map((o) => ({
+        name: "Services",
+        itemListElement: SERVICES.map((sv) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: o.name, description: `${o.outcome} Includes: ${o.includes.join(", ")}.` },
+          itemOffered: {
+            "@type": "Service",
+            name: sv.name,
+            url: `${SITE_URL}/services/${sv.slug}`,
+            description: `${sv.lede} Includes: ${sv.includes.map((x) => x.title).join(", ")}.`,
+          },
         })),
       },
-      sameAs: [X_URL],
+      sameAs: [X_URL, INSTAGRAM_URL],
     },
     {
       "@type": "Person",
@@ -55,7 +61,7 @@ export const siteGraph = {
       description: "Founder of 1655 Studio.",
       worksFor: { "@id": STUDIO_ID },
       knowsAbout: ["Framer", "Web design", "Offer copywriting", "Conversion"],
-      sameAs: [X_URL],
+      sameAs: [X_URL, INSTAGRAM_URL],
     },
     {
       "@type": "WebSite",
@@ -67,6 +73,36 @@ export const siteGraph = {
     },
   ],
 };
+
+export function serviceGraph(sv: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: sv.name,
+    description: sv.lede,
+    url: `${SITE_URL}/services/${sv.slug}`,
+    provider: { "@id": STUDIO_ID },
+    areaServed: "Worldwide",
+    audience: { "@type": "Audience", audienceType: "Creators, coaches and consultants who sell a named offer" },
+  };
+}
+
+export function postGraph(post: Post) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    url: `${SITE_URL}/blog/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    image: `${SITE_URL}/opengraph-image`,
+    author: { "@id": PERSON_ID, "@type": "Person", name: "Vinay Juneja", url: SITE_URL },
+    publisher: { "@id": STUDIO_ID },
+    inLanguage: "en",
+  };
+}
 
 export const faqGraph = {
   "@context": "https://schema.org",

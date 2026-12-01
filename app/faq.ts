@@ -11,7 +11,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: "Most projects take one of three shapes. Front Door: your offer written and a home base that sells for you. Full Path: everything in Front Door plus checkout, email follow-up and your course or community platform connected. Rebuild: a new site in place of the old one, your offer rewritten, and a move to Kajabi, Skool or custom code if needed. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
+    a: "Four services, alone or together: a home base with your offer written for you, sales and launch pages with checkout, emails and funnels (a freebie, welcome series and follow-ups), and platform setup on Kajabi, Skool or Circle. Most projects combine two or three. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
   },
   {
     q: "Do you write the copy, or do I?",

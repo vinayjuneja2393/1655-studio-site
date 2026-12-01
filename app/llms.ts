@@ -1,7 +1,9 @@
+import { POSTS } from "./blog-data";
 import { FAQ } from "./faq";
-import { OUTCOMES, PROCESS, TOOLS } from "./home-data";
-import { CAL_URL, LABS, SITE_URL, X_URL } from "./links";
+import { CONCEPTS, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
+import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
+import { SERVICES } from "./services-data";
 
 // Plain-text views of the site for AI crawlers, built from the same data the pages render,
 // so the answers an engine reads here always match what a visitor sees.
@@ -13,7 +15,11 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, who it is for, FAQ and contact.`,
+    `- [Home](${SITE_URL}/): what 1655 does, concept work, how a project runs week by week, FAQ and contact.`,
+    `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
+    ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
+    `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
+    ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),
     `- [Sales Path Check](${SITE_URL}/check): a free 8-question self-audit of the path from a social post to checkout, with a downloadable step-by-step fix plan (PDF). No email required.`,
     `- [AI Labs](${SITE_URL}/labs): browser tools built at 1655.`,
     ...LABS.map((l) => `  - [${l.name}](${SITE_URL}/labs/${l.slug}): ${l.blurb}.`),
@@ -21,7 +27,7 @@ const pages = () =>
   ].join("\n");
 
 const contact = () =>
-  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- X: ${X_URL}`, "- Email: uxvinayj@gmail.com"].join("\n");
+  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- X: ${X_URL}`, `- Instagram: ${INSTAGRAM_URL}`, "- Email: uxvinayj@gmail.com"].join("\n");
 
 export function llmsSummary() {
   return [
@@ -48,14 +54,38 @@ export function llmsFull() {
     "",
     pages(),
     "",
-    "## What you get",
+    "## Services",
     "",
-    "Shown as outcomes; each plan is quoted at a fixed price on a short call.",
+    "Take one, or combine two or three. Every project gets a fixed price on a short plan call.",
     "",
-    ...OUTCOMES.flatMap((o) => [`### ${o.name}`, "", o.outcome, "", ...o.includes.map((x) => `- ${x}`), ""]),
-    "## How it works",
+    ...SERVICES.flatMap((sv) => [
+      `### ${sv.name}`,
+      "",
+      sv.lede,
+      "",
+      "Good fit if:",
+      ...sv.goodFit.map((x) => `- ${x}`),
+      "",
+      "Not a fit if:",
+      ...sv.notFit.map((x) => `- ${x}`),
+      "",
+      "Includes:",
+      ...sv.includes.map((x) => `- **${x.title}.** ${x.text}`),
+      "",
+      `Works with: ${sv.platforms.join(", ")}.`,
+      "",
+    ]),
+    "## How a project runs, week by week",
     "",
-    ...PROCESS.flatMap((p, i) => [`${i + 1}. **${p.title}** (${p.time}). ${p.text}`]),
+    ...WEEKS.map((w) => `- **${w.label}: ${w.title}** ${w.text} Your part: ${w.you}`),
+    "",
+    WEEKS_NOTE,
+    "",
+    "## Concept work",
+    "",
+    "Clearly labelled concepts, not client projects: the kinds of businesses 1655 builds for.",
+    "",
+    ...CONCEPTS.map((c) => `- **${c.name}** (${c.who}, ${c.offer}): ${c.brief}`),
     "",
     "## Works with",
     "",
@@ -64,6 +94,17 @@ export function llmsFull() {
     "## Frequently asked questions",
     "",
     ...FAQ.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Blog posts",
+    "",
+    ...POSTS.flatMap((post) => [
+      `### ${post.title}`,
+      "",
+      `${SITE_URL}/blog/${post.slug}`,
+      "",
+      ...post.body.flatMap((b) =>
+        b.type === "h2" ? [`#### ${b.text}`, ""] : b.type === "p" ? [b.text, ""] : [...b.items.map((x) => `- ${x}`), ""],
+      ),
+    ]),
     "## Sales Path Check: the eight questions and their fixes",
     "",
     "The check follows a buyer from a social post to checkout. Each “No” or “Not sure” answer adds the matching fix to the visitor’s plan.",

@@ -1,33 +1,105 @@
 // Home page content. Rendered on the page and reused by the schema and llms files,
 // so every place a person or an engine reads says the same thing.
 
-/** What you get: shown as outcomes. Prices and exact scope come on the plan call. */
-export const OUTCOMES = [
+/** How a typical project runs, week by week. "you" is the client's part that week. */
+export const WEEKS = [
   {
-    name: "Front Door",
-    outcome: "People who tap your bio link land on a page that sells for you, not a list of links.",
-    includes: ["Your offer, written", "A home base built for you", "Proof up front", "One clear next step"],
+    label: "Before we start",
+    title: "Book a call. Get a free teardown.",
+    text: "Pick a time and answer a few questions. Within 24 hours you get a short video of what’s costing you buyers. Then a 30-minute call, a plan with fixed prices, and 50% to start.",
+    you: "Two minutes to book.",
   },
   {
-    name: "Full Path",
-    outcome: "Buyers go from your post to paid without waiting on your DMs, and the “not yet” ones get followed up automatically.",
-    includes: ["Everything in Front Door", "Checkout", "Email follow-up", "Your course or community platform, connected"],
+    label: "Week 1",
+    title: "Words first.",
+    text: "A kickoff call, then I write your offer and page copy from your posts, your clients’ wins and the way you talk. You get a doc to comment on, not a blank form to fill in.",
+    you: "About an hour: send your offer, price, photos and proof.",
   },
   {
-    name: "Rebuild",
-    outcome: "A site that finally looks like what you charge, on a platform that fits how you sell.",
-    includes: ["A new site in place of the old one", "Your offer, rewritten", "A move to Kajabi, Skool or custom code"],
+    label: "Week 2",
+    title: "I build. You keep posting.",
+    text: "Design and build happen together. Every couple of days a live preview link lands in your inbox, so you can react from your phone between clients.",
+    you: "Ten minutes every few days to leave comments.",
+  },
+  {
+    label: "Week 3",
+    title: "Wire it all up.",
+    text: "Checkout, emails and your course or community platform get connected, then tested with real test purchases on a phone, the way your buyers will do it.",
+    you: "Logins for your tools. That’s it.",
+  },
+  {
+    label: "Launch",
+    title: "Swap the link.",
+    text: "You approve it, your bio link points to the new page, and the final 50% is due. You get a short video on editing it yourself, so you never have to wait on me.",
+    you: "Hit approve. Tell your audience.",
   },
 ];
 
-/** How it works. The plan is presented live on a call (no emailed proposal), then the scope goes in writing. */
-export const PROCESS = [
-  { title: "Book a call", time: "2 min", text: "Pick a time and answer a few quick questions." },
-  { title: "Free teardown", time: "Within 24 hours", text: "A short video of what’s costing you buyers, sent before we talk." },
-  { title: "Talk it through", time: "30 min", text: "We go through the teardown, your offer and your goals." },
-  { title: "See your plan", time: "Short call", text: "Two or three options, each with a fixed price and a go-live date. Pick one; 50% starts the work." },
-  { title: "Build", time: "Up to 8 weeks", text: "Offer, copy, page, checkout and emails, with your review at each stage." },
-  { title: "Launch", time: "Launch day", text: "Your bio link points to the new page. The final 50% is due." },
+export const WEEKS_NOTE =
+  "Smaller projects fit all of this into under two weeks. A full rebuild can stretch it to eight. Your exact dates go in your scope before you pay.";
+
+/** Concept builds: the kinds of pages 1655 makes, shown as clearly labelled concepts, not client work. */
+export const CONCEPTS = [
+  {
+    name: "Lift Lab",
+    who: "Fitness coach",
+    offer: "12-week strength program",
+    brief: "From nine links and “DM me for price” to one page: the program, the price, client wins up top, and booking right there.",
+    services: ["home-base", "sales-pages"],
+    mock: {
+      bg: "#0d0d0d",
+      ink: "#f4f4f0",
+      accent: "#d4ff3a",
+      headline: "Get strong in 12 weeks.",
+      cta: "Book a free call",
+      price: "From $1,200 · payment plans",
+    },
+  },
+  {
+    name: "Quiet Money",
+    who: "Personal finance creator",
+    offer: "Paid newsletter + 1:1 coaching",
+    brief: "A home base that sends readers to the paid newsletter first, then to coaching when they’re ready, with a welcome series doing the selling in between.",
+    services: ["home-base", "emails"],
+    mock: {
+      bg: "#f3ede2",
+      ink: "#1f3d2b",
+      accent: "#1f3d2b",
+      headline: "Money, minus the panic.",
+      cta: "Read the newsletter",
+      price: "Coaching from $900",
+    },
+  },
+  {
+    name: "Off Air",
+    who: "Podcaster",
+    offer: "Paid community on Skool",
+    brief: "A sales page for the community behind the show, checkout on Skool, and an email sequence for listeners who aren’t ready to join yet.",
+    services: ["sales-pages", "platforms", "emails"],
+    mock: {
+      bg: "#1b1b1f",
+      ink: "#f7f3ec",
+      accent: "#ff6b2c",
+      headline: "The episode ends. This doesn’t.",
+      cta: "Join the community",
+      price: "$49 a month",
+    },
+  },
+  {
+    name: "Method Room",
+    who: "Independent consultant",
+    offer: "6-week advisory sprint",
+    brief: "A quiet, expensive-looking page that names the method, shows the price range and books qualified calls without a single “let’s hop on a call?” DM.",
+    services: ["home-base"],
+    mock: {
+      bg: "#fafaf7",
+      ink: "#14213d",
+      accent: "#e63946",
+      headline: "Fix the bottleneck in six weeks.",
+      cta: "Book a 20-minute fit call",
+      price: "Sprints from $3,000",
+    },
+  },
 ];
 
 /** Tools 1655 builds in, sets up or connects. Order mixes categories so the marquee reads varied. */

@@ -1,15 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FAQ } from "./faq";
-import { Outcomes, Process, Tools } from "./sections";
+import { Services, Tools, Weeks, Work } from "./sections";
+import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
-import { CAL_URL, EMAIL, LABS, X_HANDLE, X_URL } from "./links";
+import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
 import { Arrow, ArrowRight, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
+import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const COLS = 6;
@@ -164,6 +165,27 @@ function CopyEmail() {
   );
 }
 
+function XIcon() {
+  return (
+    <svg className={s.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.18h1.7L7.4 4.72H5.57l11.1 14.46Z"
+      />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg className={s.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
 type Row = { label: string; detail: string; href?: string; copy?: boolean; newTab?: boolean };
 
 const CONTACT: Row[] = [
@@ -181,7 +203,9 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
 
 const MENU: Row[] = [
   CONTACT[0],
+  { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
   { label: "Path check", detail: "Free · 8 questions · PDF plan", href: "/check" },
+  { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
 ];
@@ -313,8 +337,8 @@ function HomeMain() {
 
         <div className={s.heroFoot}>
           <motion.p className={s.lede} {...fade(base + 0.35)}>
-            1655 writes the offer, builds the home base and wires up checkout and emails for creators, coaches and
-            consultants who already sell a named offer. The full site is on its way. You don&rsquo;t have to wait for it.
+            A one-person studio for creators, coaches and consultants who already sell a named offer. I write the offer,
+            build the page your bio link points to, and wire up checkout and emails.
           </motion.p>
 
           <div className={s.heroActions}>
@@ -338,9 +362,12 @@ function HomeMain() {
         </div>
       </section>
 
-      <Outcomes />
-      <Process />
+      <Work />
+      <Services />
+      <Weeks />
+      <MeetVinay />
       <Tools />
+      <BlogPreview />
 
       <section id="faq" className={s.list} aria-labelledby="faq-title">
         <h2 id="faq-title" className={s.listTitle}>
@@ -352,6 +379,8 @@ function HomeMain() {
           ))}
         </div>
       </section>
+
+      <ReadyCta />
 
       <section id="contact" className={s.list} aria-labelledby="contact-title">
         <h2 id="contact-title" className={s.listTitle}>
@@ -379,7 +408,13 @@ function LabsMain() {
   );
 }
 
-export default function Site({ page = "home" }: { page?: "home" | "labs" | "check" }) {
+export default function Site({
+  page = "home",
+  children,
+}: {
+  page?: "home" | "labs" | "check" | "inner";
+  children?: ReactNode;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const home = page === "home";
@@ -395,9 +430,10 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
 
       <header className={`${s.header} ${menuOpen ? s.headerOpen : ""}`}>
         <a href="/" className={s.brand} aria-label="1655 Studio home">
-          <Image src="/logo.svg" alt="" width={44} height={44} priority unoptimized className={s.fox} />
-          <span className={s.wordmark}>1655.studio</span>
+          <Wordmark className={s.brandMark} />
         </a>
+
+        {!menuOpen && <HeaderNav />}
 
         <div className={s.headerActions}>
           <ThemeToggle />
@@ -419,7 +455,7 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
 
       <Menu open={menuOpen} onClose={closeMenu} />
 
-      {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : <PathCheckMain />}
+      {home ? <HomeMain /> : page === "labs" ? <LabsMain /> : page === "check" ? <PathCheckMain /> : children}
 
       <footer className={s.footer}>
         <div className={s.footTop}>
@@ -438,24 +474,33 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Studio</p>
-              <a href="/#what-you-get">What you get</a>
+              <a href="/services">Services</a>
+              <a href="/#work">Work</a>
               <a href="/#how-it-works">How it works</a>
+              <a href="/blog">Blog</a>
               <a href="/#faq">FAQs</a>
               <a href="/labs">AI Labs</a>
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Contact</p>
               <a href={`mailto:${EMAIL}`}>Email me</a>
-              <a href={X_URL} target="_blank" rel="noopener noreferrer">
-                X {X_HANDLE}
-              </a>
               <a href="/#contact">All options</a>
+            </div>
+            <div className={s.footCol}>
+              <p className={s.footLabel}>Follow</p>
+              <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`X, ${X_HANDLE}`}>
+                <XIcon />X
+              </a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
+                <InstagramIcon />
+                Instagram
+              </a>
             </div>
           </nav>
         </div>
         <div className={s.footRow}>
-          <span>© 2026 1655 Studio</span>
-          <span>Founded by Vinay Juneja</span>
+          <span>© 2026 1655 Studio · Founded by Vinay Juneja</span>
+          <span>You made it to the bottom. Most bio links never get this much attention.</span>
         </div>
         <div className={s.giant} aria-hidden="true">
           1655<span className={s.giantDot}>●</span>studio

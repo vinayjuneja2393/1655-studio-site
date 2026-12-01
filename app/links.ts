@@ -3,6 +3,8 @@ export const SITE_URL = "https://www.1655.studio";
 export const CAL_URL = "https://cal.com/1655studio";
 export const X_URL = "https://x.com/vinayjunejaa";
 export const X_HANDLE = "@vinayjunejaa";
+export const INSTAGRAM_URL = "https://www.instagram.com/vinayjunejaa";
+export const INSTAGRAM_HANDLE = "@vinayjunejaa";
 export const EMAIL = "uxvinayj@gmail.com";
 
 // Each lab is its own Vercel project, served at /labs/<slug> through a rewrite in next.config.ts.
