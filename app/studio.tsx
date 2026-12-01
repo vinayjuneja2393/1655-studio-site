@@ -116,7 +116,7 @@ const BELIEFS = [
   "You should be able to edit your own site.",
 ];
 
-export function AskButton({ label = "Ask 1655 AI" }: { label?: string }) {
+export function AskButton({ label = "Ask 1655" }: { label?: string }) {
   return (
     <button type="button" className={t.askBtn} onClick={openChat}>
       <Image src="/vinay-avatar.png" alt="" width={36} height={36} className={t.askAvatar} />
@@ -164,7 +164,7 @@ export function MeetVinay() {
             </ul>
           </div>
           <div className={t.meetActions}>
-            <AskButton label="Ask my AI a question" />
+            <AskButton label="Ask me a question" />
             <a className={t.headLink} href={X_URL} target="_blank" rel="noopener noreferrer">
               X
               <Arrow />

@@ -10,7 +10,7 @@ import c from "./chat.module.css";
 const OPEN_EVENT = "1655:open-chat";
 const STORE_KEY = "1655-ai-chat";
 
-/** Opens the 1655 AI chat from anywhere on the page. */
+/** Opens the 1655 chat from anywhere on the page. */
 export function openChat() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
@@ -47,6 +47,8 @@ function Avatar({ size }: { size: number }) {
 
 export function Chat() {
   const [open, setOpen] = useState(false);
+  // "ai" once a free Gemini key is set on the server, "faq" until then. Decides what the window calls itself.
+  const [mode, setMode] = useState<"ai" | "faq">("faq");
   const [input, setInput] = useState("");
   const { messages, sendMessage, setMessages, status, error, regenerate, stop } = useChat();
   const launcher = useRef<HTMLButtonElement>(null);
@@ -92,6 +94,14 @@ export function Chat() {
     window.addEventListener(OPEN_EVENT, show);
     return () => window.removeEventListener(OPEN_EVENT, show);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    fetch("/api/chat")
+      .then((r) => r.json())
+      .then((d: { mode?: string }) => setMode(d.mode === "ai" ? "ai" : "faq"))
+      .catch(() => {});
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -151,17 +161,21 @@ export function Chat() {
           <span className={c.live} aria-hidden="true" />
         </span>
         <span className={c.launcherText}>
-          Ask 1655 AI
+          Ask 1655
           <small>Answers in seconds</small>
         </span>
       </button>
 
-      <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="1655 AI chat" inert={!open}>
+      <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
         <header className={c.head}>
           <Avatar size={44} />
           <div className={c.headText}>
-            <p className={c.name}>1655 AI</p>
-            <p className={c.note}>An AI trained on how Vinay works. It can get things wrong.</p>
+            <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
+            <p className={c.note}>
+              {mode === "ai"
+                ? "An AI trained on how Vinay works. It can get things wrong."
+                : "Instant answers from how Vinay works. For anything else, book a call."}
+            </p>
           </div>
           <button type="button" className={c.close} onClick={close} aria-label="Close chat">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -174,8 +188,7 @@ export function Chat() {
           <div className={c.row}>
             <Avatar size={28} />
             <p className={c.bot}>
-              Hi, I’m 1655 AI. Ask me anything about how Vinay builds pages, emails and checkouts for creators, coaches and
-              consultants.
+              Hi! Ask me anything about how Vinay builds pages, emails and checkouts for creators, coaches and consultants.
             </p>
           </div>
 
@@ -211,7 +224,7 @@ export function Chat() {
           {status === "submitted" && (
             <div className={c.row}>
               <Avatar size={28} />
-              <p className={`${c.bot} ${c.typing}`} aria-label="1655 AI is typing">
+              <p className={`${c.bot} ${c.typing}`} aria-label="Typing">
                 <span />
                 <span />
                 <span />
@@ -228,7 +241,7 @@ export function Chat() {
                   error.message
                 ) : (
                   <>
-                    1655 AI can’t answer right now. Vinay can:{" "}
+                    I can’t answer right now. Vinay can:{" "}
                     <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
                       book a call
                     </a>{" "}
@@ -255,7 +268,7 @@ export function Chat() {
 
         <form className={c.form} onSubmit={onSubmit}>
           <label htmlFor="ai-chat-input" className={c.srOnly}>
-            Ask 1655 AI a question
+            Ask 1655 a question
           </label>
           <textarea
             ref={field}

@@ -499,7 +499,7 @@ export default function Site({
               <p className={s.footLabel}>Contact</p>
               <a href={`mailto:${EMAIL}`}>Email me</a>
               <button type="button" onClick={openChat}>
-                Ask 1655 AI
+                Chat with 1655
               </button>
             </div>
             <div className={s.footCol}>

@@ -1,10 +1,16 @@
-import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, generateText, type UIMessage } from "ai";
+import { answerFromFaq } from "../../chat-faq";
 import { CHAT_LIMITS } from "../../chat-limits";
 import { CHAT_INSTRUCTIONS } from "../../chat-prompt";
 
 export const maxDuration = 30;
 
-const MODEL = "anthropic/claude-haiku-5.5";
+// Free AI: Google Gemini's free tier (no card). Set GOOGLE_GENERATIVE_AI_API_KEY in Vercel to switch it on.
+// Without the key, or whenever Gemini errors or hits its free daily limit, the chat answers from the FAQ.
+const KEY = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+const MODEL = "gemini-3.8-flash";
+
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_WINDOW = 40;
 
@@ -24,6 +30,31 @@ function limited(ip: string) {
 
 const plain = (status: number, text: string) =>
   new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+
+/** Tells the chat window whether it's talking to the AI or the FAQ, so its label stays honest. */
+export function GET() {
+  return Response.json({ mode: KEY ? "ai" : "faq" });
+}
+
+async function reply(messages: UIMessage[]) {
+  const last = messages.filter((m) => m.role === "user").at(-1);
+  const question = last?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
+  if (!KEY) return answerFromFaq(question);
+  try {
+    const google = createGoogleGenerativeAI({ apiKey: KEY });
+    const { text } = await generateText({
+      model: google(MODEL),
+      instructions: CHAT_INSTRUCTIONS,
+      messages: await convertToModelMessages(messages),
+      maxOutputTokens: 400,
+      temperature: 0.4,
+    });
+    return text.trim() || answerFromFaq(question);
+  } catch (error) {
+    console.error("1655 AI: Gemini failed, answering from the FAQ", error);
+    return answerFromFaq(question);
+  }
+}
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -54,13 +85,15 @@ export async function POST(req: Request) {
     }))
     .filter((m) => m.parts.length > 0);
 
-  const result = streamText({
-    model: MODEL,
-    instructions: CHAT_INSTRUCTIONS,
-    messages: await convertToModelMessages(messages),
-    maxOutputTokens: 350,
-    temperature: 0.4,
-  });
+  const text = await reply(messages);
 
-  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
+  const stream = createUIMessageStream({
+    execute: ({ writer }) => {
+      const id = crypto.randomUUID();
+      writer.write({ type: "text-start", id });
+      writer.write({ type: "text-delta", id, delta: text });
+      writer.write({ type: "text-end", id });
+    },
+  });
+  return createUIMessageStreamResponse({ stream });
 }
