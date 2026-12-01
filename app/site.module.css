@@ -262,7 +262,7 @@
   width: 13px;
   height: 2px;
   background: var(--paper);
-  transition: transform 220ms var(--ease-out);
+  transition: transform 220ms var(--ease-out), background-color 200ms ease-out;
 }
 
 .burgerOpen span:first-child {
@@ -289,6 +289,17 @@
 @media (hover: hover) and (pointer: fine) {
   .menuBtn:hover {
     background: var(--yellow);
+    color: var(--ink);
+  }
+  .menuBtn:hover .burger {
+    background: var(--ink);
+  }
+  .menuBtn:hover .burger span {
+    background: var(--yellow);
+  }
+  .ctaGhost:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
     color: var(--ink);
   }
   a:hover .rollInner,
@@ -398,8 +409,11 @@
   z-index: var(--z-menu);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(var(--header-h) + 24px) var(--gutter) var(--gutter);
+  justify-content: flex-start;
+  padding: calc(var(--header-h) + clamp(16px, 4vh, 40px)) var(--gutter) var(--gutter);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: var(--ink);
 }
 
@@ -418,6 +432,7 @@
 .menuCurtains > div {
   margin-right: -1px;
   background: var(--pink);
+  box-shadow: 2px 0 0 var(--pink); /* covers the hairline seam between scaled columns */
   transform-origin: top;
   will-change: transform;
 }
@@ -486,14 +501,31 @@
 
 .heroActions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 }
 
-.heroActions .textBtn {
+.ctaGhost {
   display: inline-flex;
   align-items: center;
+  height: 64px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  color: var(--paper);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.ctaGhost:active {
+  transform: scale(0.96);
 }
 
 .cta {
@@ -576,7 +608,8 @@
   color: var(--faint);
 }
 
-/* FAQ: answers stay in the HTML when closed, so search and answer engines can read them */
+/* FAQ accordion. Height opens through grid rows (0fr -> 1fr), so no measuring and it can reverse mid-way.
+   Opening takes 320ms, closing is quicker at 220ms. */
 
 .faq {
   border-bottom: 2px solid var(--line-strong);
@@ -586,26 +619,28 @@
   border-top: 2px solid var(--line-strong);
 }
 
+.faqH {
+  font: inherit;
+}
+
 .faqQ {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
   align-items: center;
   gap: 16px;
+  width: 100%;
   min-height: 44px;
   padding: clamp(18px, 2.4vw, 28px) 0;
+  text-align: start;
   font-size: clamp(22px, 2.6vw, 40px);
   font-weight: 800;
   font-stretch: 80%;
   line-height: 1.08;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  cursor: pointer;
-  list-style: none;
+  user-select: text;
+  -webkit-user-select: text;
   transition: color 150ms ease-out;
-}
-
-.faqQ::-webkit-details-marker {
-  display: none;
 }
 
 .faqIcon {
@@ -632,8 +667,15 @@
   rotate: 90deg;
 }
 
-.faqItem[open] .faqIcon {
-  transform: rotate(45deg);
+.faqPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faqPanelInner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .faqA {
@@ -643,6 +685,24 @@
   line-height: 1.55;
   color: var(--text-soft);
   text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 140ms ease-out, transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faqItem[data-open="true"] .faqPanel {
+  grid-template-rows: 1fr;
+  transition-duration: 320ms;
+}
+
+.faqItem[data-open="true"] .faqA {
+  opacity: 1;
+  transform: none;
+  transition: opacity 240ms ease-out 60ms, transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faqItem[data-open="true"] .faqIcon {
+  transform: rotate(45deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1094,7 +1154,7 @@
 
 .giantDot {
   font-size: 0.5em;
-  color: var(--yellow);
+  color: var(--paper);
 }
 
 /* Responsive */
@@ -1105,7 +1165,7 @@
     justify-items: start;
   }
   .heroActions {
-    align-items: flex-start;
+    justify-content: flex-start;
   }
 }
 
@@ -1136,6 +1196,12 @@
   }
   .heroActions {
     align-self: stretch;
+  }
+  .ctaGhost {
+    width: 100%;
+    justify-content: center;
+    height: 60px;
+    font-size: 18px;
   }
   .cta {
     width: 100%;

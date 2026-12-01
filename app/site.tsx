@@ -68,6 +68,34 @@ function Intro() {
   );
 }
 
+/** Accordion row. The answer stays in the HTML while closed (inert, not removed) so crawlers still read it. */
+function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  const id = `faq-${index}`;
+  return (
+    <div className={s.faqItem} data-open={open}>
+      <h3 className={s.faqH}>
+        <button
+          id={`${id}-q`}
+          type="button"
+          className={s.faqQ}
+          aria-expanded={open}
+          aria-controls={`${id}-a`}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span>{q}</span>
+          <span className={s.faqIcon} aria-hidden="true" />
+        </button>
+      </h3>
+      <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} className={s.faqPanel} inert={!open}>
+        <div className={s.faqPanelInner}>
+          <p className={s.faqA}>{a}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -248,8 +276,8 @@ function HomeMain() {
                 <Arrow />
               </span>
             </motion.a>
-            <motion.a className={s.textBtn} href="/check" {...fade(base + 0.55)}>
-              Not ready to talk? Take the free 60-second Sales Path Check
+            <motion.a className={s.ctaGhost} href="/check" {...fade(base + 0.5)}>
+              <Roll>Free path check</Roll>
             </motion.a>
           </div>
         </div>
@@ -260,14 +288,8 @@ function HomeMain() {
           Questions
         </h2>
         <div className={s.faq}>
-          {FAQ.map((f) => (
-            <details key={f.q} className={s.faqItem}>
-              <summary className={s.faqQ}>
-                <span>{f.q}</span>
-                <span className={s.faqIcon} aria-hidden="true" />
-              </summary>
-              <p className={s.faqA}>{f.a}</p>
-            </details>
+          {FAQ.map((f, i) => (
+            <FaqItem key={f.q} index={i} q={f.q} a={f.a} />
           ))}
         </div>
       </section>
@@ -340,7 +362,7 @@ export default function Site({ page = "home" }: { page?: "home" | "labs" | "chec
       <footer className={s.footer}>
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>
-          <span>Vinay Juneja, Verified Framer Expert</span>
+          <span>Founded by Vinay Juneja</span>
         </div>
         <div className={s.giant} aria-hidden="true">
           1655<span className={s.giantDot}>●</span>studio

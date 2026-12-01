@@ -43,7 +43,7 @@ export const siteGraph = {
       "@id": PERSON_ID,
       name: "Vinay Juneja",
       jobTitle: "Founder",
-      description: "Founder of 1655 Studio and a Verified Framer Expert.",
+      description: "Founder of 1655 Studio.",
       worksFor: { "@id": STUDIO_ID },
       knowsAbout: ["Framer", "Web design", "Offer copywriting", "Conversion"],
       sameAs: [X_URL],

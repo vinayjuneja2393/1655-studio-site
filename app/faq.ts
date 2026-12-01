@@ -47,7 +47,7 @@ export const FAQ = [
   },
   {
     q: "Who will I actually work with?",
-    a: "Vinay Juneja, the founder and a Verified Framer Expert, directly. 1655 is a solo studio; trusted contractors join only when a job needs them. Work is remote from India, with clients mostly in the US, through async updates and calls booked in your time zone.",
+    a: "Vinay Juneja, the founder, directly. 1655 is a solo studio; trusted contractors join only when a job needs them. Work is remote from India, with clients mostly in the US, through async updates and calls booked in your time zone.",
   },
   {
     q: "Is there a contract?",

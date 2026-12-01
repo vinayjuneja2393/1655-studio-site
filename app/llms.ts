@@ -6,7 +6,7 @@ import { STEPS } from "./path-check-data";
 // so the answers an engine reads here always match what a visitor sees.
 
 const SUMMARY =
-  "1655 Studio is a system studio for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up, so buyers can go from content to payment without waiting on DMs. Founded and run by Vinay Juneja, a Verified Framer Expert based in India, working remotely with clients mostly in the US.";
+  "1655 Studio is a system studio for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up, so buyers can go from content to payment without waiting on DMs. Founded and run by Vinay Juneja, based in India, working remotely with clients mostly in the US.";
 
 const pages = () =>
   [
