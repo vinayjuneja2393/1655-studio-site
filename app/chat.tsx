@@ -1,10 +1,10 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { ThinkingOrb } from "thinking-orbs";
+import { ThinkingOrb, type OrbTheme } from "thinking-orbs";
 import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { CHAT_LIMITS } from "./chat-limits";
-import { CAL_URL, EMAIL } from "./links";
+import { CHAT_ERRORS, CHAT_LIMITS } from "./chat-limits";
+import { CAL_URL } from "./links";
 import c from "./chat.module.css";
 
 const OPEN_EVENT = "1655:open-chat";
@@ -15,12 +15,9 @@ export function openChat() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-const STARTERS = [
-  "What exactly do you build?",
-  "How does a project run, week by week?",
-  "What does it cost?",
-  "Is this right for a fitness coach?",
-];
+const STARTERS = ["What do you build?", "How long does it take?", "What does it cost?", "Is this right for a coach?"];
+
+const OWN_ERRORS: string[] = Object.values(CHAT_ERRORS);
 
 /** Turns URLs and bare cal.com / 1655.studio links in a reply into real links. */
 function linkify(text: string): ReactNode[] {
@@ -41,13 +38,27 @@ function linkify(text: string): ReactNode[] {
   });
 }
 
-/** The chat's face: the 64px "composing" orb, drawn at 56px like the original avatar pill. Follows the site theme. */
-function Orb() {
+/** The chat's face: the 64px "composing" orb, drawn at 56px like the original avatar pill. */
+function Orb({ theme = "auto" }: { theme?: OrbTheme }) {
   return (
     <span className={c.orb} aria-hidden="true">
-      <ThinkingOrb state="composing" size={64} />
+      <ThinkingOrb state="composing" size={64} theme={theme} />
     </span>
   );
+}
+
+/** The launcher is filled with the text colour, so its orb needs the opposite palette to the page. */
+export function useInvertedTheme() {
+  const [theme, setTheme] = useState<OrbTheme>("light");
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setTheme(root.dataset.theme === "light" ? "dark" : "light");
+    read();
+    const watcher = new MutationObserver(read);
+    watcher.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => watcher.disconnect();
+  }, []);
+  return theme;
 }
 
 export function Chat() {
@@ -60,6 +71,7 @@ export function Chat() {
   const field = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const restored = useRef(false);
+  const launcherTheme = useInvertedTheme();
 
   const busy = status === "submitted" || status === "streaming";
   const full = messages.length >= CHAT_LIMITS.messages;
@@ -159,10 +171,13 @@ export function Chat() {
         aria-expanded={open}
         aria-controls="ai-chat"
         aria-hidden={open || !scrolled || undefined}
+        aria-label="Ask 1655"
         tabIndex={open || !scrolled ? -1 : 0}
       >
-        <Orb />
-        <span className={c.launcherText}>Ask 1655</span>
+        <Orb theme={launcherTheme} />
+        <span className={c.launcherText} aria-hidden="true">
+          Ask 1655
+        </span>
       </button>
 
       <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
@@ -172,8 +187,8 @@ export function Chat() {
             <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
             <p className={c.note}>
               {mode === "ai"
-                ? "An AI trained on how Vinay works. It can get things wrong."
-                : "Instant answers from how Vinay works. For anything else, book a call."}
+                ? "An AI that knows how Vinay works. It can get things wrong."
+                : "Quick answers about the studio. Vinay answers the rest on a call."}
             </p>
           </div>
           <button type="button" className={c.close} onClick={close} aria-label="Close chat">
@@ -185,9 +200,7 @@ export function Chat() {
 
         <div ref={log} className={c.log} aria-live="polite">
           <div className={c.row}>
-            <p className={c.bot}>
-              Hi! Ask me anything about how Vinay builds pages, emails and checkouts for creators, coaches and consultants.
-            </p>
+            <p className={c.bot}>Hey! Ask me what Vinay builds, how long it takes or what it costs.</p>
           </div>
 
           {messages.length === 0 && (
@@ -229,17 +242,15 @@ export function Chat() {
           {error && (
             <div className={c.error} role="alert">
               <p>
-                {/* The route's own limits send a readable sentence; anything else (the AI service is down,
-                    out of credit) gets a fallback that still leads somewhere useful. */}
-                {error.message.length < 160 && error.message !== "An error occurred." ? (
-                  error.message
+                {OWN_ERRORS.includes(error.message) ? (
+                  linkify(error.message)
                 ) : (
                   <>
-                    I can’t answer right now. Vinay can:{" "}
+                    Sorry, I lost my train of thought. Try again, or{" "}
                     <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                      book a call
-                    </a>{" "}
-                    or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                      ask Vinay on a call
+                    </a>
+                    .
                   </>
                 )}
               </p>
@@ -251,7 +262,7 @@ export function Chat() {
 
           {full && (
             <p className={c.full}>
-              That’s a long chat. A call will be faster:{" "}
+              This chat’s got long. A call would be quicker:{" "}
               <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
                 book one here
               </a>

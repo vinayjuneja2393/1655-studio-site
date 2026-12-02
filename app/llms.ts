@@ -20,10 +20,10 @@ const pages = () =>
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
     ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),
-    `- [Sales Path Check](${SITE_URL}/check): a free 8-question self-audit of the path from a social post to checkout, with a downloadable step-by-step fix plan (PDF). No email required.`,
+    `- [Bio link audit](${SITE_URL}/check): a free 8-question self-audit for coaches, creators and consultants, following the path from a social post to checkout, with a downloadable step-by-step fix plan (PDF). No email required.`,
     `- [AI Labs](${SITE_URL}/labs): browser tools built at 1655.`,
     ...LABS.map((l) => `  - [${l.name}](${SITE_URL}/labs/${l.slug}): ${l.blurb}.`),
-    `- [Full text for AI tools](${SITE_URL}/llms-full.txt): every FAQ answer and every Sales Path Check fix plan.`,
+    `- [Full text for AI tools](${SITE_URL}/llms-full.txt): every FAQ answer and every bio link audit fix plan.`,
   ].join("\n");
 
 const contact = () =>
@@ -105,7 +105,7 @@ export function llmsFull() {
         b.type === "h2" ? [`#### ${b.text}`, ""] : b.type === "p" ? [b.text, ""] : [...b.items.map((x) => `- ${x}`), ""],
       ),
     ]),
-    "## Sales Path Check: the eight questions and their fixes",
+    "## Bio link audit: the eight questions and their fixes",
     "",
     "The check follows a buyer from a social post to checkout. Each “No” or “Not sure” answer adds the matching fix to the visitor’s plan.",
     "",

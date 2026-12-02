@@ -4,14 +4,14 @@ import Image from "next/image";
 import { ThinkingOrb } from "thinking-orbs";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { openChat } from "./chat";
+import { openChat, useInvertedTheme } from "./chat";
 import { WEEKS, WEEKS_NOTE } from "./home-data";
 import { INSTAGRAM_URL, X_URL } from "./links";
-import { BookCta, Services, SketchArrow, pad } from "./sections";
+import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, PageHero, Roll } from "./ui";
+import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon } from "./ui";
 
 /* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
    The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
@@ -117,10 +117,12 @@ const BELIEFS = [
   "You should be able to edit your own site.",
 ];
 
-export function AskButton({ label = "Ask 1655" }: { label?: string }) {
+/** Opens the chat. Outlined next to a pink Book button; solid where it's the section's main action. */
+export function AskButton({ label = "Ask 1655", solid }: { label?: string; solid?: boolean }) {
+  const inverted = useInvertedTheme();
   return (
-    <button type="button" className={t.askBtn} onClick={openChat}>
-      <ThinkingOrb state="composing" size={20} aria-hidden="true" />
+    <button type="button" className={t.askBtn} data-solid={solid || undefined} onClick={openChat}>
+      <ThinkingOrb state="composing" size={20} theme={solid ? inverted : "auto"} aria-hidden="true" />
       {label}
       <ArrowRight />
     </button>
@@ -165,14 +167,26 @@ export function MeetVinay() {
             </ul>
           </div>
           <div className={t.meetActions}>
-            <AskButton label="Ask me a question" />
-            <a className={t.headLink} href={X_URL} target="_blank" rel="noopener noreferrer">
-              X
-              <Arrow />
+            <AskButton label="Ask me a question" solid />
+            <a
+              className={t.social}
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vinay on X"
+              title="Vinay on X"
+            >
+              <XIcon />
             </a>
-            <a className={t.headLink} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              Instagram
-              <Arrow />
+            <a
+              className={t.social}
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vinay on Instagram"
+              title="Vinay on Instagram"
+            >
+              <InstagramIcon />
             </a>
           </div>
         </div>
@@ -233,35 +247,21 @@ export function BlogPreview() {
   );
 }
 
-/* ---------- Closing CTA: "Not yet" is a fine answer too ---------- */
+/* ---------- Closing CTA: a yes for people ready to talk, a free first step for everyone else ---------- */
 
 export function ReadyCta() {
-  const [notYet, setNotYet] = useState(false);
-  const alt = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    if (notYet) alt.current?.focus();
-  }, [notYet]);
-
   return (
     <section className={t.ready} aria-labelledby="ready-title">
       <h2 id="ready-title" className={t.readyTitle}>
-        Ready when
-        <br />
-        you are.
+        Ready when you are.
       </h2>
+      <p className={t.readyText}>
+        Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
+        way.
+      </p>
       <div className={t.readyActions}>
         <BookCta label="Yes, book a call" />
-        {notYet ? (
-          <a ref={alt} className={t.readyNo} href="/check">
-            Fair. Start with the free Path Check
-            <ArrowRight />
-          </a>
-        ) : (
-          <button type="button" className={s.ctaGhost} onClick={() => setNotYet(true)}>
-            <Roll>Not yet</Roll>
-          </button>
-        )}
+        <AuditCta label="Not yet? Audit my bio link" />
       </div>
     </section>
   );
@@ -648,7 +648,7 @@ export function PostPage({ slug }: { slug: string }) {
           <div className={t.articleCtaActions}>
             <BookCta />
             <a className={t.articleCtaLink} href="/check">
-              Or check my page first
+              Or audit my bio link first
               <ArrowRight />
             </a>
           </div>

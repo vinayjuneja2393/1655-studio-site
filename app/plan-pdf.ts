@@ -55,7 +55,7 @@ export async function downloadPlan(opts: {
   doc.text("1655 STUDIO", M, 50);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.text(`Sales Path Check  |  ${new Date().toLocaleDateString("en-US", { dateStyle: "long" })}`, M, 70);
+  doc.text(`Bio link audit  |  ${new Date().toLocaleDateString("en-US", { dateStyle: "long" })}`, M, 70);
   y = 132;
 
   write(`Your score: ${opts.score} / ${opts.total}`, 26, "bold", 4);

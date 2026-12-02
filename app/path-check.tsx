@@ -347,18 +347,18 @@ export function PathCheckMain() {
   return (
     <main>
       <PageHero
-        lines={[{ text: "Sales path" }, { text: "check." }]}
-        lede="Eight quick questions that follow a buyer from your post to your checkout. It takes a minute, and you get a step-by-step plan you can download. No email needed."
+        lines={[{ text: "Bio link" }, { text: "audit.", pink: true }]}
+        lede="For coaches, creators and consultants who sell from their bio link. Eight yes-or-no questions follow a buyer from your post to your checkout. One minute, a fix plan you can download, no email."
       >
         <motion.a className={s.cta} href="#q1" {...fade(0.45)}>
-          <Roll>Start the check</Roll>
+          <Roll>Start the audit</Roll>
           <span className={`${s.ctaIcon} ${s.ctaIconDown}`}>
             <Arrow />
           </span>
         </motion.a>
       </PageHero>
 
-      <section className={s.check} aria-label="Sales path check questions">
+      <section className={s.check} aria-label="Bio link audit questions">
         <div className={s.checkList}>
           {STEPS.map((_, i) => (
             <Question

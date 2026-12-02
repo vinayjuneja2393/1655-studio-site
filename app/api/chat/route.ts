@@ -1,7 +1,7 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, generateText, type UIMessage } from "ai";
 import { answerFromFaq } from "../../chat-faq";
-import { CHAT_LIMITS } from "../../chat-limits";
+import { CHAT_ERRORS, CHAT_LIMITS } from "../../chat-limits";
 import { CHAT_INSTRUCTIONS } from "../../chat-prompt";
 
 export const maxDuration = 30;
@@ -11,7 +11,13 @@ export const maxDuration = 30;
 // or the key is missing, or the free daily limit is used up, the chat answers from the FAQ instead.
 const KEY = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
 const MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
-const PER_MODEL_MS = 8000;
+const PER_MODEL_MS = 6000;
+// Stop trying models after this, so the reply (plus its typing) always lands well inside maxDuration.
+const AI_BUDGET_MS = 14000;
+
+// Pacing, so a reply reads like someone typing instead of a wall of text landing at once.
+const THINK_MS = 900; // the "Gathering answers…" pill shows for at least this long
+const WORD_MS = 28;
 
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_WINDOW = 40;
@@ -33,6 +39,8 @@ function limited(ip: string) {
 const plain = (status: number, text: string) =>
   new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** Tells the chat window whether it's talking to the AI or the FAQ, so its label stays honest. */
 export function GET() {
   return Response.json({ mode: KEY ? "ai" : "faq" });
@@ -45,16 +53,19 @@ async function reply(messages: UIMessage[]) {
 
   const google = createGoogleGenerativeAI({ apiKey: KEY });
   const modelMessages = await convertToModelMessages(messages);
+  const deadline = Date.now() + AI_BUDGET_MS;
   for (const model of MODELS) {
+    const timeLeft = Math.min(PER_MODEL_MS, deadline - Date.now());
+    if (timeLeft < 1500) break;
     try {
       const { text } = await generateText({
         model: google(model),
         instructions: CHAT_INSTRUCTIONS,
         messages: modelMessages,
         maxOutputTokens: 400,
-        temperature: 0.4,
+        temperature: 0.5,
         maxRetries: 0,
-        abortSignal: AbortSignal.timeout(PER_MODEL_MS),
+        abortSignal: AbortSignal.timeout(timeLeft),
       });
       if (text.trim()) return text.trim();
     } catch (error) {
@@ -65,8 +76,9 @@ async function reply(messages: UIMessage[]) {
 }
 
 export async function POST(req: Request) {
+  const started = Date.now();
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (limited(ip)) return plain(429, "Too many messages for now. Try again in a few minutes, or book a call.");
+  if (limited(ip)) return plain(429, CHAT_ERRORS.tooFast);
 
   let body: { messages?: UIMessage[] };
   try {
@@ -77,9 +89,7 @@ export async function POST(req: Request) {
 
   const incoming = Array.isArray(body.messages) ? body.messages : [];
   if (incoming.length === 0) return plain(400, "No message.");
-  if (incoming.length > CHAT_LIMITS.messages) {
-    return plain(413, "This chat is long enough that a call would be faster. Book one at cal.com/1655studio.");
-  }
+  if (incoming.length > CHAT_LIMITS.messages) return plain(413, CHAT_ERRORS.tooLong);
 
   // Keep only text from users and the assistant, trimmed, and only the recent part of the conversation.
   const messages = incoming
@@ -96,10 +106,14 @@ export async function POST(req: Request) {
   const text = await reply(messages);
 
   const stream = createUIMessageStream({
-    execute: ({ writer }) => {
+    execute: async ({ writer }) => {
+      await sleep(THINK_MS - (Date.now() - started));
       const id = crypto.randomUUID();
       writer.write({ type: "text-start", id });
-      writer.write({ type: "text-delta", id, delta: text });
+      for (const word of text.match(/\S+\s*/g) ?? [text]) {
+        writer.write({ type: "text-delta", id, delta: word });
+        await sleep(WORD_MS);
+      }
       writer.write({ type: "text-end", id });
     },
   });

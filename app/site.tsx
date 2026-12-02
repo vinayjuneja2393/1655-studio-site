@@ -10,7 +10,7 @@ import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
-import { Arrow, ArrowRight, OUT_EASE, PageHero, Roll, fade, rise } from "./ui";
+import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
 import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
@@ -178,27 +178,6 @@ function CopyEmail() {
   );
 }
 
-function XIcon() {
-  return (
-    <svg className={s.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.18h1.7L7.4 4.72H5.57l11.1 14.46Z"
-      />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg className={s.socialIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
-
 type Row = { label: string; detail: string; href?: string; copy?: boolean; newTab?: boolean };
 
 const CONTACT: Row[] = [
@@ -217,7 +196,7 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
 const MENU: Row[] = [
   CONTACT[0],
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Path check", detail: "Free · 8 questions · PDF plan", href: "/check" },
+  { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
@@ -368,9 +347,12 @@ function HomeMain() {
               </span>
             </motion.a>
             <motion.a className={s.ctaGhost} href="/check" {...fade(base + 0.5)}>
-              <Roll>Check my page</Roll>
+              <Roll>Audit my bio link</Roll>
               <ArrowRight />
             </motion.a>
+            <motion.p className={s.ctaNote} {...fade(base + 0.55)}>
+              Free for coaches and creators. One minute, no email.
+            </motion.p>
           </div>
         </div>
       </section>
@@ -484,7 +466,7 @@ export default function Site({
               <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
                 Book a call
               </a>
-              <a href="/check">Check my page</a>
+              <a href="/check">Audit my bio link</a>
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Studio</p>
@@ -505,10 +487,10 @@ export default function Site({
             <div className={s.footCol}>
               <p className={s.footLabel}>Follow</p>
               <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`X, ${X_HANDLE}`}>
-                <XIcon />X
+                <XIcon className={s.socialIcon} />X
               </a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
-                <InstagramIcon />
+                <InstagramIcon className={s.socialIcon} />
                 Instagram
               </a>
             </div>

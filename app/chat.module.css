@@ -13,22 +13,10 @@
   height: 56px !important;
 }
 
-/* Glass pill from the orb's original design: translucent fill, hairline inner ring, faint inner glow. */
-.launcher,
-.thinking {
-  background: rgba(29, 29, 29, 0.42);
-  box-shadow: inset 0 0 0 1px rgba(44, 47, 54, 0.31), inset 0 0 50px 0 rgba(255, 255, 255, 0.012);
-}
-
-:global([data-theme="light"]) .launcher,
-:global([data-theme="light"]) .thinking {
-  background: rgba(244, 244, 244, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 0 50px 0 rgba(0, 0, 0, 0.012);
-}
-
 /* Launcher */
 
-/* Same size as the original "Thinking" pill: 74px tall, 9px left inset, 32px right, 56px orb, 18px text. */
+/* Same size as the original "Thinking" pill: 74px tall, 9px left inset, 32px right, 56px orb, 18px text.
+   Solid and inverted, like the Menu button, so it reads as a button over any section it floats above. */
 .launcher {
   position: fixed;
   right: var(--gutter);
@@ -40,9 +28,9 @@
   height: 74px;
   padding: 0 32px 0 9px;
   border-radius: 999px;
-  color: var(--fg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 12px 32px -12px oklch(0 0 0 / 0.45);
   transition: transform 200ms var(--ease-out), opacity 150ms ease-out;
 }
 
@@ -52,11 +40,9 @@
 
 .launcher[data-hidden="true"] {
   opacity: 0;
-  transform: scale(0.9);
+  transform: scale(0.95);
   pointer-events: none;
 }
-
-
 
 .launcherText {
   white-space: nowrap;
@@ -204,13 +190,10 @@
   padding: 0 14px 0 8px;
   border-radius: 999px;
   white-space: nowrap;
+  background: var(--line);
   font-size: 12px;
   line-height: 14px;
-  color: rgba(251, 251, 251, 0.5);
-}
-
-:global([data-theme="light"]) .thinking {
-  color: rgba(0, 0, 0, 0.55);
+  color: var(--muted);
 }
 
 .starters {
@@ -379,7 +362,14 @@
   white-space: nowrap;
 }
 
+/* On a phone the label would cover half the screen's width, so the launcher shrinks to the orb alone. */
 @media (max-width: 560px) {
+  .launcher {
+    padding: 0 9px;
+  }
+  .launcherText {
+    display: none;
+  }
   .panel {
     inset: 8px;
     right: 8px;

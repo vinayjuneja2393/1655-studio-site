@@ -55,6 +55,6 @@ export const FAQ = [
   },
   {
     q: "I’m not sure what I need. Where do I start?",
-    a: "Book a call at cal.com/1655studio and you’ll get a free video teardown of what’s costing you buyers within 24 hours, before we even talk. Or start with the free 60-second Sales Path Check: it walks the path from your post to your checkout and gives you a step-by-step plan you can download, no email needed.",
+    a: "Book a call at cal.com/1655studio and you’ll get a free video teardown of what’s costing you buyers within 24 hours, before we even talk. Or start with the free bio link audit at 1655.studio/check: 8 yes-or-no questions, one minute, and a fix plan you can download. No email needed.",
   },
 ];

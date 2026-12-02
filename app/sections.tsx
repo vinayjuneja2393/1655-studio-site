@@ -33,6 +33,16 @@ export function BookCta({ label = "Book a call" }: { label?: string }) {
   );
 }
 
+/** The free self-audit at /check, for visitors who aren't ready to book. Always the secondary button. */
+export function AuditCta({ label = "Audit my bio link" }: { label?: string }) {
+  return (
+    <a className={s.ctaGhost} href="/check">
+      <Roll>{label}</Roll>
+      <ArrowRight />
+    </a>
+  );
+}
+
 /** A hand-drawn-looking arrow between two steps. Points right; CSS turns it down on narrow screens. */
 export function SketchArrow({ className }: { className?: string }) {
   return (
@@ -243,13 +253,14 @@ export function Weeks() {
             Week by week.
           </h2>
           <p className={t.weeksNow} aria-hidden="true">
-            <AnimatePresence mode="popLayout" initial={false}>
+            {/* "wait": the old step leaves before the new one arrives, so two labels never overlap. */}
+            <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={active}
-                initial={{ y: "100%" }}
-                animate={{ y: "0%" }}
-                exit={{ y: "-100%" }}
-                transition={{ duration: 0.35, ease: OUT_EASE }}
+                initial={{ opacity: 0, y: "30%", filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: "-20%", filter: "blur(4px)", transition: { duration: 0.14, ease: OUT_EASE } }}
+                transition={{ duration: 0.24, ease: OUT_EASE }}
               >
                 {WEEKS[active].label}
               </motion.span>
@@ -258,10 +269,7 @@ export function Weeks() {
           <p className={t.headNote}>{WEEKS_NOTE}</p>
           <div className={t.weeksCtas}>
             <BookCta />
-            <a className={s.ctaGhost} href="/check">
-              <Roll>Check my page</Roll>
-              <ArrowRight />
-            </a>
+            <AuditCta />
           </div>
         </div>
 

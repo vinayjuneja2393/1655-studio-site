@@ -164,10 +164,8 @@
 .builtWord {
   grid-area: 1 / 1;
   display: inline-flex;
-  font-weight: 900;
-  font-stretch: 70%;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   color: var(--yellow);
 }
 
@@ -287,10 +285,8 @@
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   transition: transform 150ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
 }
 
@@ -519,19 +515,18 @@
 
 .headline {
   display: grid;
-  font-size: clamp(64px, min(12vw, 17.5vh), 240px);
-  font-weight: 900;
-  font-stretch: 70%;
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  word-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: clamp(56px, min(11vw, 16vh), 220px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
+/* Extra bottom room so descenders (y, p, g) aren't clipped by the reveal mask; the negative margin keeps the leading. */
 .lineMask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.1em;
 }
 
 .lineMask:nth-child(even) {
@@ -572,6 +567,16 @@
   gap: 12px;
 }
 
+/* Says who the audit is for. contain keeps this line from widening the buttons' column. */
+.ctaNote {
+  flex-basis: 100%;
+  contain: inline-size;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: end;
+  color: var(--muted);
+}
+
 .ctaGhost {
   display: inline-flex;
   align-items: center;
@@ -581,10 +586,8 @@
   border-radius: 999px;
   border: 1.5px solid var(--line-strong);
   color: var(--fg);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
   white-space: nowrap;
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out,
     transform 150ms ease-out;
@@ -608,10 +611,8 @@
   border-radius: 999px;
   background: var(--pink);
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
   white-space: nowrap;
   transition: transform 150ms ease-out, background-color 200ms ease-out;
 }
@@ -1069,10 +1070,8 @@
   padding: 0 22px;
   white-space: nowrap;
   border: 1.5px solid var(--line-strong);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
   transition: border-color 150ms ease-out, color 200ms ease-out, transform 150ms ease-out;
 }
 
@@ -1247,10 +1246,8 @@
   height: 56px;
   padding: 0 28px;
   border: 2px solid var(--fg);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
   transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
 }
 
@@ -1505,6 +1502,9 @@
   .heroActions {
     justify-content: flex-start;
   }
+  .ctaNote {
+    text-align: start;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1519,7 +1519,7 @@
     padding-left: 18px;
   }
   .headline {
-    font-size: clamp(52px, 17vw, 120px);
+    font-size: clamp(44px, 12.5vw, 96px);
   }
   .lineMask:nth-child(even) {
     text-align: start;
