@@ -1,7 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import Image from "next/image";
+import { ThinkingOrb } from "thinking-orbs";
 import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CHAT_LIMITS } from "./chat-limits";
 import { CAL_URL, EMAIL } from "./links";
@@ -41,8 +41,13 @@ function linkify(text: string): ReactNode[] {
   });
 }
 
-function Avatar({ size }: { size: number }) {
-  return <Image src="/vinay-avatar.png" alt="" width={size} height={size} className={c.avatar} />;
+/** The chat's face: the 64px "composing" orb, drawn at 56px like the original avatar pill. Follows the site theme. */
+function Orb() {
+  return (
+    <span className={c.orb} aria-hidden="true">
+      <ThinkingOrb state="composing" size={64} />
+    </span>
+  );
 }
 
 export function Chat() {
@@ -156,19 +161,13 @@ export function Chat() {
         aria-hidden={open || !scrolled || undefined}
         tabIndex={open || !scrolled ? -1 : 0}
       >
-        <span className={c.launcherFace}>
-          <Avatar size={40} />
-          <span className={c.live} aria-hidden="true" />
-        </span>
-        <span className={c.launcherText}>
-          Ask 1655
-          <small>Answers in seconds</small>
-        </span>
+        <Orb />
+        <span className={c.launcherText}>Ask 1655</span>
       </button>
 
       <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
         <header className={c.head}>
-          <Avatar size={44} />
+          <Orb />
           <div className={c.headText}>
             <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
             <p className={c.note}>
@@ -186,7 +185,6 @@ export function Chat() {
 
         <div ref={log} className={c.log} aria-live="polite">
           <div className={c.row}>
-            <Avatar size={28} />
             <p className={c.bot}>
               Hi! Ask me anything about how Vinay builds pages, emails and checkouts for creators, coaches and consultants.
             </p>
@@ -215,21 +213,17 @@ export function Chat() {
               </p>
             ) : (
               <div key={m.id} className={c.row}>
-                <Avatar size={28} />
                 <p className={c.bot}>{linkify(text)}</p>
               </div>
             );
           })}
 
           {status === "submitted" && (
-            <div className={c.row}>
-              <Avatar size={28} />
-              <p className={`${c.bot} ${c.typing}`} aria-label="Typing">
-                <span />
-                <span />
-                <span />
-              </p>
-            </div>
+            // The 20px "shaping" orb in its inline pill, shown while the answer is being put together.
+            <p className={c.thinking} role="status">
+              <ThinkingOrb state="shaping" size={20} aria-hidden="true" />
+              Gathering answers…
+            </p>
           )}
 
           {error && (

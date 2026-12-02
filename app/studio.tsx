@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ThinkingOrb } from "thinking-orbs";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { openChat } from "./chat";
@@ -119,7 +120,7 @@ const BELIEFS = [
 export function AskButton({ label = "Ask 1655" }: { label?: string }) {
   return (
     <button type="button" className={t.askBtn} onClick={openChat}>
-      <Image src="/vinay-avatar.png" alt="" width={36} height={36} className={t.askAvatar} />
+      <ThinkingOrb state="composing" size={20} aria-hidden="true" />
       {label}
       <ArrowRight />
     </button>

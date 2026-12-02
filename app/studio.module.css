@@ -1155,7 +1155,7 @@
   align-items: center;
   gap: 12px;
   height: 56px;
-  padding: 0 22px 0 8px;
+  padding: 0 22px 0 18px;
   border-radius: 999px;
   border: 1.5px solid var(--line-strong);
   color: var(--fg);
@@ -1169,10 +1169,6 @@
   transform: scale(0.96);
 }
 
-.askAvatar {
-  border-radius: 50%;
-  object-fit: cover;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .askBtn:hover {
