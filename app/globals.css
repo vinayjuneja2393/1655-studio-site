@@ -65,6 +65,12 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Mona Sans width axis: headlines go wide, everything else stays at 100%. */
+:root {
+  --wide-xl: 115%;
+  --wide-l: 110%;
+}
+
 body {
   background: var(--bg);
   font-family: var(--font-display), system-ui, sans-serif;

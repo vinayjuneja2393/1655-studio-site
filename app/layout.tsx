@@ -1,11 +1,12 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
-const display = Archivo({
+// One family for everything: wide and heavy for headlines, normal width for text.
+const display = Mona_Sans({
   variable: "--font-display",
   subsets: ["latin"],
   axes: ["wdth"],
