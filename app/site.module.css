@@ -472,15 +472,21 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: calc(var(--header-h) + clamp(16px, 4vh, 40px)) var(--gutter) var(--gutter);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  padding: calc(var(--header-h) + clamp(16px, 4vh, 40px)) var(--gutter)
+    calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
   color: var(--ink);
 }
 
+/* The rows scroll inside their own box, so on a short screen they never slide under the see-through header. */
+.menu > nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .menu .rowLabel {
-  font-size: clamp(36px, min(7.4vw, 10vh), 112px);
+  font-size: clamp(36px, min(7.4vw, 8.5vh), 112px);
 }
 
 .menuCurtains {
@@ -569,13 +575,14 @@
   gap: 12px;
 }
 
-/* Says who the audit is for. contain keeps this line from widening the buttons' column. */
+/* Says what booking gets you. contain keeps this line from widening the buttons' column. */
 .ctaNote {
   flex-basis: 100%;
   contain: inline-size;
   font-size: 14px;
   line-height: 1.45;
   text-align: end;
+  text-wrap: balance;
   color: var(--muted);
 }
 
@@ -1568,6 +1575,24 @@
   .copyBtn {
     top: 14px;
     translate: none;
+  }
+  /* Phone menu: labels only, sized so all seven rows fit on a small phone with the browser bar showing. */
+  .menu {
+    padding-top: calc(var(--header-h) + 12px);
+  }
+  .menu .rowLink {
+    padding: 12px 0 10px;
+    row-gap: 0;
+  }
+  .menu .rowLabel {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+  .menu .rowDetail {
+    display: none;
+  }
+  .menu .arrow {
+    width: 24px;
+    height: 24px;
   }
   .check {
     grid-template-columns: minmax(0, 1fr) 36px;

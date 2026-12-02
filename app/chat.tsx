@@ -38,11 +38,11 @@ function linkify(text: string): ReactNode[] {
   });
 }
 
-/** The chat's face: the 64px "composing" orb, drawn at 56px like the original avatar pill. */
+/** The chat's face: the "composing" orb at its 32px compact preset. */
 function Orb({ theme = "auto" }: { theme?: OrbTheme }) {
   return (
     <span className={c.orb} aria-hidden="true">
-      <ThinkingOrb state="composing" size={64} theme={theme} />
+      <ThinkingOrb state="composing" size={32} theme={theme} />
     </span>
   );
 }

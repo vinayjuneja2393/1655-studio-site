@@ -1,22 +1,16 @@
 /* 1655 AI: a launcher pinned bottom-right and a chat panel that grows out of it. */
 
-/* The orb renders its 64px preset; the canvas is drawn at 56px, as in the original avatar pill. */
+/* The orb's 32px compact preset, for the launcher and the panel header. */
 .orb {
   display: grid;
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-}
-
-.orb canvas {
-  width: 56px !important;
-  height: 56px !important;
+  width: 32px;
+  height: 32px;
 }
 
 /* Launcher */
 
-/* Same size as the original "Thinking" pill: 74px tall, 9px left inset, 32px right, 56px orb, 18px text.
-   Solid and inverted, like the Menu button, so it reads as a button over any section it floats above. */
+/* Same height, text and fill as the Menu button, so the two read as one set of controls. */
 .launcher {
   position: fixed;
   right: var(--gutter);
@@ -24,9 +18,9 @@
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  height: 74px;
-  padding: 0 32px 0 9px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px 0 8px;
   border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
@@ -46,9 +40,9 @@
 
 .launcherText {
   white-space: nowrap;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -365,7 +359,7 @@
 /* On a phone the label would cover half the screen's width, so the launcher shrinks to the orb alone. */
 @media (max-width: 560px) {
   .launcher {
-    padding: 0 9px;
+    padding: 0 8px;
   }
   .launcherText {
     display: none;

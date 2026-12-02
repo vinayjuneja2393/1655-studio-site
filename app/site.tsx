@@ -341,7 +341,7 @@ function HomeMain() {
               rel="noopener noreferrer"
               {...fade(base + 0.45)}
             >
-              <Roll>Book a call</Roll>
+              <Roll>Get my page plan</Roll>
               <span className={s.ctaIcon}>
                 <Arrow />
               </span>
@@ -351,7 +351,7 @@ function HomeMain() {
               <ArrowRight />
             </motion.a>
             <motion.p className={s.ctaNote} {...fade(base + 0.55)}>
-              Free for coaches and creators. One minute, no email.
+              Free 30-minute call. Within 24 hours, a video of what’s costing you buyers.
             </motion.p>
           </div>
         </div>
@@ -498,7 +498,6 @@ export default function Site({
         </div>
         <div className={s.footRow}>
           <span>© 2026 1655 Studio · Founded by Vinay Juneja</span>
-          <span>You made it to the bottom. Most bio links never get this much attention.</span>
         </div>
         <div className={s.giant} aria-hidden="true">
           1655<span className={s.giantDot}>●</span>studio
