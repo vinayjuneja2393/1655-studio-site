@@ -17,44 +17,34 @@ export const LANES = {
   ],
 };
 
-/** How a typical project runs, week by week. "you" is the client's part that week; "short" and "icon" label the step strip. */
+/** How a typical project runs, week by week. "you" is the client's part that week. */
 export const WEEKS = [
   {
     label: "Before we start",
-    short: "Call",
-    icon: "video",
     title: "Book a call. Get a free teardown.",
     text: "Pick a time and answer a few questions. Within 24 hours you get a short video of what’s costing you buyers. Then a 30-minute call, a plan with fixed prices, and 50% to start.",
     you: "Two minutes to book.",
   },
   {
     label: "Week 1",
-    short: "Words",
-    icon: "pen",
     title: "Words first.",
     text: "A kickoff call, then I write your offer and page copy from your posts, your clients’ wins and the way you talk. You get a doc to comment on, not a blank form to fill in.",
     you: "About an hour: send your offer, price, photos and proof.",
   },
   {
     label: "Week 2",
-    short: "Build",
-    icon: "layout",
     title: "I build. You keep posting.",
     text: "Design and build happen together. Every couple of days a live preview link lands in your inbox, so you can react from your phone between clients.",
     you: "Ten minutes every few days to leave comments.",
   },
   {
     label: "Week 3",
-    short: "Wire up",
-    icon: "plug",
     title: "Wire it all up.",
     text: "Checkout, emails and your course or community platform get connected, then tested with real test purchases on a phone, the way your buyers will do it.",
     you: "Logins for your tools. That’s it.",
   },
   {
     label: "Launch",
-    short: "Launch",
-    icon: "link",
     title: "Swap the link.",
     text: "You approve it, your bio link points to the new page, and the final 50% is due. You get a short video on editing it yourself, so you never have to wait on me.",
     you: "Hit approve. Tell your audience.",

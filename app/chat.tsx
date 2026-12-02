@@ -282,7 +282,7 @@ export function Chat() {
             rows={1}
             value={input}
             maxLength={CHAT_LIMITS.chars}
-            placeholder={full ? "Book a call to keep going" : "Ask about pages, emails, pricing…"}
+            placeholder={full ? "Book a call to keep going" : "Ask a question…"}
             disabled={full}
             enterKeyHint="send"
             onChange={(e) => setInput(e.target.value)}

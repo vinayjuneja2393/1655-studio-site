@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Mona_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
@@ -10,11 +10,6 @@ const display = Mona_Sans({
   variable: "--font-display",
   subsets: ["latin"],
   axes: ["wdth"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -57,7 +52,7 @@ const themeScript = `(function(){var d=document.documentElement;try{var t=localS
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={display.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -125,7 +125,7 @@ export function AskButton({ label = "Ask 1655", solid }: { label?: string; solid
   return (
     <button type="button" className={t.askBtn} data-solid={solid || undefined} onClick={openChat}>
       <ThinkingOrb state="composing" size={20} theme={solid ? inverted : "auto"} aria-hidden="true" />
-      {label}
+      <span className={t.askLabel}>{label}</span>
       <ArrowRight />
     </button>
   );

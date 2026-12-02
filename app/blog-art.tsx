@@ -87,13 +87,13 @@ function FirstScreenArt() {
         </g>
       </g>
       <path d="M16 202h368" stroke="currentColor" strokeWidth="2" strokeDasharray="7 6" />
-      <text x="18" y="194" fontSize="11" fontWeight="700" fontFamily="var(--font-mono), monospace">
+      <text x="18" y="194" fontSize="11" fontWeight="700">
         600px
       </text>
-      <text x="382" y="194" textAnchor="end" fontSize="11" fontWeight="700" fontFamily="var(--font-mono), monospace">
+      <text x="382" y="194" textAnchor="end" fontSize="11" fontWeight="700">
         the fold
       </text>
-      <text x="382" y="220" textAnchor="end" fontSize="9" fontFamily="var(--font-mono), monospace" opacity="0.7">
+      <text x="382" y="220" textAnchor="end" fontSize="9" opacity="0.7">
         most never scroll
       </text>
     </>
@@ -122,7 +122,7 @@ function DmArt() {
         <text x="84" y="136" fontSize="9.5">
           is it still open?
         </text>
-        <text x="72" y="156" fontSize="7.5" opacity="0.6" fontFamily="var(--font-mono), monospace">
+        <text x="72" y="156" fontSize="7.5" opacity="0.6">
           2:14 AM
         </text>
       </g>

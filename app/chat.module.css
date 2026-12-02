@@ -198,7 +198,6 @@
 
 .startersLabel {
   margin-bottom: 4px;
-  font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -289,6 +288,8 @@
 .input {
   flex: 1;
   min-width: 0;
+  /* One line is exactly the 40px of the send and stop buttons: 22px line + 9px above and below. */
+  min-height: 40px;
   max-height: 120px;
   padding: 9px 0;
   border: 0;
@@ -297,7 +298,7 @@
   color: var(--fg);
   font: inherit;
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 22px;
   field-sizing: content;
 }
 
@@ -307,6 +308,9 @@
 
 .input::placeholder {
   color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .send {

@@ -8,6 +8,7 @@ import { HowIHelp, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
+import { FooterMark } from "./footer-mark";
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
@@ -571,10 +572,10 @@ export default function Site({
           </nav>
         </div>
         <div className={s.footRow}>
-          <span>© 2026 1655 Studio · Founded by Vinay Juneja</span>
+          <span>© 2026 1655 Studio</span>
         </div>
-        <div className={s.giant} aria-hidden="true">
-          1655<span className={s.giantDot}>●</span>studio
+        <div className={s.giant}>
+          <FooterMark />
         </div>
       </footer>
 

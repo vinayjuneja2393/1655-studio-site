@@ -35,7 +35,6 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font-family: var(--font-mono), monospace;
   font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -143,7 +142,6 @@
 
 .dropNum {
   padding-top: 3px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   color: var(--muted);
 }
@@ -171,7 +169,6 @@
   padding: 14px 12px;
   border-top: 1px solid var(--line);
   border-radius: 0 0 10px 10px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -200,7 +197,6 @@
 .serviceNum {
   display: block;
   margin-bottom: 10px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -270,7 +266,6 @@
   top: 14px;
   right: 16px;
   z-index: 1;
-  font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -412,7 +407,6 @@
 }
 
 .conceptNum {
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -446,7 +440,6 @@
   display: flex;
   flex-wrap: wrap;
   margin-top: 10px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -518,116 +511,16 @@
   gap: 12px;
 }
 
-/* Step strip: the five steps at a glance, pinned under the header while the weeks scroll past. */
-.strip {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 2;
-  margin-bottom: clamp(32px, 4vw, 56px);
-  padding: 16px 0 14px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-.stripTrack {
-  position: absolute;
-  top: 36px; /* centre of the 40px nodes */
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: var(--line-strong);
-}
-
-.stripFill {
-  position: absolute;
-  inset: 0;
-  background: var(--yellow);
-  transform-origin: left;
-  transition: transform 450ms var(--ease-out);
-}
-
-.stripList {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  list-style: none;
-}
-
-.stripStep {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  min-height: 44px;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.stripName {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--muted);
-  transition: color 200ms ease-out;
-}
-
-.stripStep[data-state="active"] .stripName {
-  color: var(--fg);
-}
-
-/* A step's node: hollow ahead of you, filled once you reach it. Shared by the strip and the timeline. */
-.stepNode {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--muted);
-  transition: background-color 250ms ease-out, border-color 250ms ease-out, color 250ms ease-out,
-    transform 250ms var(--ease-out);
-}
-
-.stepNode svg {
-  width: 20px;
-  height: 20px;
-}
-
-[data-state="done"] > .stepNode,
-[data-state="active"] > .stepNode {
-  border-color: var(--yellow);
-  background: var(--yellow);
-  color: var(--ink);
-}
-
-[data-state="active"] > .stepNode {
-  transform: scale(1.1);
-  box-shadow: 0 0 0 6px color-mix(in oklch, var(--yellow) 30%, transparent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .stripStep[data-state="next"]:hover .stepNode {
-    border-color: var(--fg);
-    color: var(--fg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stripFill,
-  .stepNode {
-    transition: none;
-  }
-}
-
 .weeksWrap {
   position: relative;
-  padding-left: 76px;
+  padding-left: 48px;
 }
 
 .weeksRail {
   position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 23px;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
   width: 2px;
   background: var(--line-strong);
 }
@@ -646,28 +539,43 @@
 .week {
   position: relative;
   padding-bottom: clamp(48px, 7vw, 96px);
-  scroll-margin-top: calc(var(--header-h) + 140px); /* clears the header and the step strip */
+  scroll-margin-top: calc(var(--header-h) + 32px);
 }
 
 .week:last-child {
   padding-bottom: 0;
 }
 
+/* A plain dot on the rail: hollow ahead of you, yellow once you reach it. */
 .weekNode {
   position: absolute;
-  top: -12px;
-  left: -76px;
-  width: 48px;
-  height: 48px;
+  top: 0;
+  left: -48px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  transition: background-color 250ms ease-out, border-color 250ms ease-out, box-shadow 250ms ease-out;
 }
 
-.weekNode svg {
-  width: 22px;
-  height: 22px;
+.week[data-state="done"] .weekNode,
+.week[data-state="active"] .weekNode {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.week[data-state="active"] .weekNode {
+  box-shadow: 0 0 0 6px color-mix(in oklch, var(--yellow) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weekNode {
+    transition: none;
+  }
 }
 
 .weekLabel {
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -709,7 +617,6 @@
 
 .weekYou span {
   padding-top: 2px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -726,24 +633,11 @@
   .weeksNow {
     display: none;
   }
-  .stripName {
-    font-size: 12px;
-  }
   .weeksWrap {
-    padding-left: 60px;
-  }
-  .weeksRail {
-    left: 19px;
+    padding-left: 36px;
   }
   .weekNode {
-    left: -60px;
-    top: -8px;
-    width: 40px;
-    height: 40px;
-  }
-  .weekNode svg {
-    width: 20px;
-    height: 20px;
+    left: -36px;
   }
 }
 
@@ -773,7 +667,6 @@
 }
 
 .meetCaption {
-  font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -935,7 +828,6 @@
 }
 
 .postMeta {
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1100,7 +992,6 @@
   height: 46px;
   border-radius: 50%;
   border: 1.5px solid var(--line-strong);
-  font-family: var(--font-mono), monospace;
   font-size: 13px;
   transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
 }
@@ -1166,7 +1057,6 @@
   gap: 8px;
   justify-self: start;
   min-height: 44px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1319,6 +1209,25 @@
   transform: scale(0.96);
 }
 
+@media (max-width: 720px) {
+  .weeksCtas,
+  .readyActions,
+  .articleCtaActions {
+    flex-direction: column;
+    align-items: stretch;
+    justify-self: stretch;
+    align-self: stretch;
+    width: 100%;
+  }
+  .askBtn {
+    width: 100%;
+  }
+  .askLabel {
+    flex: 1;
+    text-align: start;
+  }
+}
+
 .askBtn svg:last-child {
   transition: transform 200ms var(--ease-out);
 }
@@ -1355,7 +1264,6 @@
 
 .laneLabel {
   margin-bottom: 22px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1388,7 +1296,6 @@
   height: 52px;
   border-radius: 50%;
   border: 1.5px solid var(--line-strong);
-  font-family: var(--font-mono), monospace;
   font-size: 15px;
   color: var(--muted);
 }
@@ -1503,7 +1410,6 @@
 .resultLabel {
   display: block;
   margin-bottom: 6px;
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1525,7 +1431,6 @@
 }
 
 .vTag {
-  font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1640,7 +1545,6 @@
   border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   font-weight: 400;
 }
@@ -1721,7 +1625,6 @@
 }
 
 .envelopeDay {
-  font-family: var(--font-mono), monospace;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -1847,7 +1750,6 @@
 }
 
 .worksWith span {
-  font-family: var(--font-mono), monospace;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -1882,7 +1784,6 @@
   border-radius: 50%;
   background: var(--yellow);
   color: var(--ink);
-  font-family: var(--font-mono), monospace;
   font-size: 14px;
 }
 
