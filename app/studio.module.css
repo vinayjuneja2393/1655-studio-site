@@ -605,24 +605,6 @@
   text-wrap: pretty;
 }
 
-.weekYou {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 18px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-soft);
-}
-
-.weekYou span {
-  padding-top: 2px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hl-text);
-}
-
 @media (max-width: 900px) {
   .weeksLayout {
     grid-template-columns: minmax(0, 1fr);
@@ -707,8 +689,11 @@
   }
 }
 
-/* Phones: the Ask button gets its own row, both icons sit together under it */
+/* Phones: the Ask button gets its own row, both icons sit together, centred, under it */
 @media (max-width: 560px) {
+  .meetActions {
+    justify-content: center;
+  }
   .meetActions > :first-child {
     flex-basis: 100%;
     justify-content: center;

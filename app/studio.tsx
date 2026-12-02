@@ -257,7 +257,7 @@ export function ReadyCta() {
         way.
       </p>
       <div className={t.readyActions}>
-        <BookCta label="Yes, book a call" />
+        <BookCta label="Yes, book my free call" />
         <AuditCta label="Not yet? Audit my bio link" />
       </div>
     </section>

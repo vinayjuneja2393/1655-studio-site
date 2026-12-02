@@ -428,24 +428,14 @@
   }
 }
 
-/* Page rows (not the menu): a #FEBB22 highlighter sweeps under the label, text turns ink. Reads in both themes. */
-.list .rowLabel {
-  justify-self: start;
-  margin-inline: -0.06em;
-  padding-inline: 0.06em;
-  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 0% 100%;
-  transition: color 150ms ease-out, background-size 260ms var(--ease-out), transform 220ms var(--ease-out);
-}
-
+/* Page rows (not the menu): the label's words turn yellow. */
 .list .rowLink:focus-visible .rowLabel {
-  color: var(--ink);
-  background-size: 100% 100%;
+  color: var(--hover-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .list .rowLink:hover .rowLabel {
-    color: var(--ink);
-    background-size: 100% 100%;
+    color: var(--hover-text);
   }
 }
 
@@ -501,6 +491,47 @@
 
 .menu .rowLabel {
   font-size: clamp(36px, min(7.4vw, 8.5vh), 112px);
+}
+
+/* The menu's one booking button, under the links. The menu is pink, so this one is ink with a pink arrow. */
+.menuCta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: clamp(56px, 8vh, 72px);
+  margin-top: clamp(28px, 5vh, 56px);
+  padding: 0 8px 0 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.menuCta:active {
+  transform: scale(0.98);
+}
+
+.menuCta .ctaIcon {
+  width: clamp(42px, 6vh, 56px);
+  height: clamp(42px, 6vh, 56px);
+  background: var(--pink);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menuCta:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .menuCta:hover .arrow {
+    transform: rotate(45deg);
+  }
 }
 
 .menuCurtains {
@@ -941,35 +972,45 @@
     transform 420ms var(--ease-out) calc(var(--i) * 40ms + 80ms);
 }
 
+/* "11 more questions": an outlined button, centred under the list. On hover its words turn yellow. */
 .faqToggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
-  min-height: 44px;
-  margin-top: clamp(20px, 2.6vw, 32px);
-  font-size: clamp(18px, 1.6vw, 22px);
+  width: fit-content;
+  height: 56px;
+  margin: clamp(28px, 3.6vw, 48px) auto 0;
+  padding: 0 26px 0 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition: color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.faqToggle:active {
+  transform: scale(0.96);
 }
 
 .faqToggle .faqIcon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .faqToggle .faqIcon[data-open="true"] {
   transform: rotate(45deg);
 }
 
-.faqToggle:focus-visible .faqText {
-  color: var(--ink);
-  background-size: 100% 100%;
+.faqToggle:focus-visible {
+  color: var(--hover-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .faqToggle:hover .faqText {
-    color: var(--ink);
-    background-size: 100% 100%;
+  .faqToggle:hover {
+    color: var(--hover-text);
+    border-color: var(--fg);
   }
 }
 
@@ -1066,25 +1107,14 @@
   transform: rotate(45deg);
 }
 
-/* Same highlighter as the contact rows. */
-.faqText {
-  margin-inline: -0.12em;
-  padding-inline: 0.12em;
-  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 0% 100%;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: color 150ms ease-out, background-size 260ms var(--ease-out);
-}
-
-.faqQ:focus-visible .faqText {
-  color: var(--ink);
-  background-size: 100% 100%;
+/* Same as the contact rows: the question's words (and its plus) turn yellow. */
+.faqQ:focus-visible {
+  color: var(--hover-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .faqQ:hover .faqText {
-    color: var(--ink);
-    background-size: 100% 100%;
+  .faqQ:hover {
+    color: var(--hover-text);
   }
 }
 
@@ -1672,6 +1702,10 @@
   .cta {
     width: 100%;
     justify-content: space-between;
+  }
+  /* Full width like the other buttons, but its words stay centred so it doesn't read as a fourth question. */
+  .faqToggle {
+    width: 100%;
   }
   .rowLink,
   .rowStatic {

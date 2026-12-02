@@ -7,7 +7,7 @@ import { Chat, openChat } from "./chat";
 import { HowIHelp, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
-import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
+import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
 import { FooterMark } from "./footer-mark";
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
@@ -154,9 +154,7 @@ function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
           aria-controls={`${id}-a`}
           onClick={() => setOpen((o) => !o)}
         >
-          <span>
-            <span className={s.faqText}>{q}</span>
-          </span>
+          <span>{q}</span>
           <span className={s.faqIcon} aria-hidden="true" />
         </button>
       </h3>
@@ -205,7 +203,7 @@ function FaqList() {
           setAll((v) => !v);
         }}
       >
-        <span className={s.faqText}>{all ? "Show fewer" : `${rest} more questions`}</span>
+        {all ? "Show fewer" : `${rest} more questions`}
         <span className={s.faqIcon} data-open={all} aria-hidden="true" />
       </button>
     </>
@@ -241,8 +239,8 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
   newTab: true,
 }));
 
+/* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
-  CONTACT[0],
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
@@ -327,6 +325,23 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
               </div>
             ))}
           </nav>
+
+          <motion.a
+            className={s.menuCta}
+            href={CAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            variants={{
+              closed: { opacity: 0, y: 16, transition: { duration: 0.15 } },
+              open: { opacity: 1, y: 0, transition: { duration: 0.5, ease: OUT_EASE, delay: 0.22 + MENU.length * 0.045 } },
+            }}
+          >
+            <Roll>{BOOK_LABEL}</Roll>
+            <span className={s.ctaIcon}>
+              <Arrow />
+            </span>
+          </motion.a>
         </motion.div>
       )}
     </AnimatePresence>
@@ -417,7 +432,7 @@ function HomeMain() {
               rel="noopener noreferrer"
               {...fade(base + 0.45)}
             >
-              <Roll>Get my page plan</Roll>
+              <Roll>{BOOK_LABEL}</Roll>
               <span className={s.ctaIcon}>
                 <Arrow />
               </span>
@@ -427,7 +442,7 @@ function HomeMain() {
               <ArrowRight />
             </motion.a>
             <motion.p className={s.ctaNote} {...fade(base + 0.55)}>
-              Free 30-minute call. Within 24 hours, a video of what’s costing you buyers.
+              30 minutes. Within 24 hours of booking, a video of what’s costing you buyers.
             </motion.p>
           </div>
         </div>

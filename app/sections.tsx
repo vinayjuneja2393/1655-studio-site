@@ -14,7 +14,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CONCEPTS, LANES, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
-import { CAL_URL } from "./links";
+import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
@@ -23,7 +23,7 @@ import { Arrow, ArrowRight, OUT_EASE, Roll } from "./ui";
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
-export function BookCta({ label = "Book a call" }: { label?: string }) {
+export function BookCta({ label = BOOK_LABEL }: { label?: string }) {
   return (
     <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
       <Roll>{label}</Roll>
@@ -236,10 +236,6 @@ function WeekItem({ w, i, active, onActive }: { w: Week; i: number; active: numb
       </p>
       <h3 className={t.weekTitle}>{w.title}</h3>
       <p className={t.weekText}>{w.text}</p>
-      <p className={t.weekYou}>
-        <span>Your part</span>
-        {w.you}
-      </p>
     </li>
   );
 }

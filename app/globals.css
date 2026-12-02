@@ -18,6 +18,8 @@
   --img-ring: oklch(1 0 0 / 0.1);
   /* Yellow and coral when used as text or thin strokes on the page background. */
   --hl-text: var(--yellow);
+  /* Hovered words (FAQ questions, list rows) turn this colour. */
+  --hover-text: var(--yellow);
   --coral-text: var(--coral);
 
   --gutter: clamp(16px, 2.2vw, 32px);
@@ -41,6 +43,8 @@
   --line-strong: oklch(0 0 0 / 0.24);
   --img-ring: oklch(0 0 0 / 0.1);
   --hl-text: var(--fg);
+  /* #FEBB22 is 1.7:1 on white; this deeper shade of the same yellow is 4.4:1. */
+  --hover-text: oklch(0.58 0.125 70);
   --coral-text: oklch(0.55 0.19 25);
   color-scheme: light;
 }
