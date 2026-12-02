@@ -518,16 +518,116 @@
   gap: 12px;
 }
 
+/* Step strip: the five steps at a glance, pinned under the header while the weeks scroll past. */
+.strip {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 2;
+  margin-bottom: clamp(32px, 4vw, 56px);
+  padding: 16px 0 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.stripTrack {
+  position: absolute;
+  top: 36px; /* centre of the 40px nodes */
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.stripFill {
+  position: absolute;
+  inset: 0;
+  background: var(--hl-text);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+.stripList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+}
+
+.stripStep {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stripName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color 200ms ease-out;
+}
+
+.stripStep[data-state="active"] .stripName {
+  color: var(--fg);
+}
+
+/* A step's node: hollow ahead of you, filled once you reach it. Shared by the strip and the timeline. */
+.stepNode {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  transition: background-color 250ms ease-out, border-color 250ms ease-out, color 250ms ease-out,
+    transform 250ms var(--ease-out);
+}
+
+.stepNode svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-state="done"] > .stepNode,
+[data-state="active"] > .stepNode {
+  border-color: var(--hl-text);
+  background: var(--hl-text);
+  color: var(--bg);
+}
+
+[data-state="active"] > .stepNode {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px color-mix(in oklch, var(--hl-text) 22%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stripStep[data-state="next"]:hover .stepNode {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripFill,
+  .stepNode {
+    transition: none;
+  }
+}
+
 .weeksWrap {
   position: relative;
-  padding-left: 44px;
+  padding-left: 76px;
 }
 
 .weeksRail {
   position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 7px;
+  top: 24px;
+  bottom: 24px;
+  left: 23px;
   width: 2px;
   background: var(--line-strong);
 }
@@ -546,28 +646,24 @@
 .week {
   position: relative;
   padding-bottom: clamp(48px, 7vw, 96px);
+  scroll-margin-top: calc(var(--header-h) + 140px); /* clears the header and the step strip */
 }
 
 .week:last-child {
   padding-bottom: 0;
 }
 
-.weekDot {
+.weekNode {
   position: absolute;
-  top: 2px;
-  left: -44px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid var(--line-strong);
-  background: var(--bg);
-  transition: background-color 250ms ease-out, border-color 250ms ease-out;
+  top: -12px;
+  left: -76px;
+  width: 48px;
+  height: 48px;
 }
 
-.week[data-active="true"] .weekDot,
-.week[data-done="true"] .weekDot {
-  background: var(--hl-text);
-  border-color: var(--hl-text);
+.weekNode svg {
+  width: 22px;
+  height: 22px;
 }
 
 .weekLabel {
@@ -588,7 +684,7 @@
   transition: color 250ms ease-out;
 }
 
-.week[data-active="true"] .weekTitle {
+.week[data-state="active"] .weekTitle {
   color: var(--fg);
 }
 
@@ -629,6 +725,25 @@
   }
   .weeksNow {
     display: none;
+  }
+  .stripName {
+    font-size: 12px;
+  }
+  .weeksWrap {
+    padding-left: 60px;
+  }
+  .weeksRail {
+    left: 19px;
+  }
+  .weekNode {
+    left: -60px;
+    top: -8px;
+    width: 40px;
+    height: 40px;
+  }
+  .weekNode svg {
+    width: 20px;
+    height: 20px;
   }
 }
 

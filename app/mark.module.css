@@ -1,0 +1,35 @@
+/* Hand-drawn marks on headline words. Sized in em, so one rule fits the hero and the section titles. */
+
+.mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.svg {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--pink);
+}
+
+.mark[data-kind="circle"] .svg {
+  top: -0.14em;
+  left: -0.12em;
+  width: calc(100% + 0.22em);
+  height: calc(100% + 0.26em);
+}
+
+.mark[data-kind="underline"] .svg {
+  top: calc(100% - 0.02em);
+  left: -0.02em;
+  width: calc(100% + 0.04em);
+  height: 0.2em;
+}
+
+.mark[data-kind="strike"] .svg {
+  top: 0.38em;
+  left: -0.06em;
+  width: calc(100% + 0.12em);
+  height: 0.22em;
+}

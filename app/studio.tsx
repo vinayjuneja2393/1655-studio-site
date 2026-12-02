@@ -10,6 +10,7 @@ import { INSTAGRAM_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
+import { Mark } from "./mark";
 import t from "./studio.module.css";
 import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon } from "./ui";
 
@@ -147,7 +148,7 @@ export function MeetVinay() {
         </figure>
         <div className={t.meetBody}>
           <h2 id="about-title" className={t.bigTitle}>
-            Hey, I’m Vinay.
+            Hey, I’m <Mark kind="circle">Vinay.</Mark>
           </h2>
           <p className={t.meetLead}>
             1655 is me. One person from the first call to launch day, so the person who hears your goals is the person who
@@ -235,7 +236,7 @@ export function BlogPreview() {
       <p className={s.listTitle}>From the blog</p>
       <div className={t.sectionHead}>
         <h2 id="blog-title" className={t.bigTitle}>
-          Notes on selling without DMs.
+          Notes on selling <Mark kind="underline">without DMs.</Mark>
         </h2>
         <a className={t.headLink} href="/blog">
           All posts
@@ -253,7 +254,7 @@ export function ReadyCta() {
   return (
     <section className={t.ready} aria-labelledby="ready-title">
       <h2 id="ready-title" className={t.readyTitle}>
-        Ready when you are.
+        Ready when <Mark kind="circle">you are.</Mark>
       </h2>
       <p className={t.readyText}>
         Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either

@@ -8,6 +8,7 @@ import { HowIHelp, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
+import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
 import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
@@ -287,10 +288,29 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 const HEADLINE = [
   { text: "Your content", pink: false },
-  { text: "sells.", pink: false },
-  { text: "Your page", pink: false },
+  { text: "sells.", pink: false, mark: "circle" },
+  { text: "Your page", pink: false, mark: "underline" },
   { text: "should too.", pink: true },
-];
+] as const;
+
+/** The hero's marked words. They draw once the lines have risen, since the rise mask would clip them. */
+function HeadlineLine({ line, risen }: { line: (typeof HEADLINE)[number]; risen: boolean }) {
+  if (!("mark" in line)) return line.text;
+  if (line.mark === "circle")
+    return (
+      <Mark kind="circle" play={risen} delay={0.1}>
+        {line.text}
+      </Mark>
+    );
+  return (
+    <>
+      Your{" "}
+      <Mark kind="underline" play={risen} delay={0.55}>
+        page
+      </Mark>
+    </>
+  );
+}
 
 const LABS_HEADLINE = [
   { text: "AI", pink: false },
@@ -314,14 +334,23 @@ function LabsList({ title }: { title: string }) {
 
 function HomeMain() {
   const base = introSeen() ? 0.1 : INTRO_DONE - 0.45;
+  const [risen, setRisen] = useState(false);
   return (
     <main>
       <section className={s.hero}>
-        <h1 className={s.headline} aria-label={HEADLINE.map((l) => l.text).join(" ")}>
+        <h1
+          className={s.headline}
+          data-risen={risen || undefined}
+          aria-label={HEADLINE.map((l) => l.text).join(" ")}
+        >
           {HEADLINE.map((l, i) => (
             <span key={l.text} className={s.lineMask}>
-              <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
-                {l.text}
+              <motion.span
+                className={`${s.line} ${l.pink ? s.pinkText : ""}`}
+                {...rise(base + i * 0.07)}
+                onAnimationComplete={i === HEADLINE.length - 1 ? () => setRisen(true) : undefined}
+              >
+                <HeadlineLine line={l} risen={risen} />
               </motion.span>
             </span>
           ))}

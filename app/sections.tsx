@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CONCEPTS, LANES, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CAL_URL } from "./links";
+import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import t from "./studio.module.css";
@@ -80,7 +81,7 @@ export function HowIHelp() {
       <p className={s.listTitle}>What changes</p>
       <div className={t.sectionHead}>
         <h2 id="help-title" className={t.bigTitle}>
-          From “DM me” to paid.
+          From <Mark kind="strike">“DM me”</Mark> to <Mark kind="circle" delay={0.35}>paid.</Mark>
         </h2>
         <p className={t.headNote}>
           Your content already does the hard part. Things go wrong after someone taps your bio link. Here’s that moment
@@ -198,7 +199,7 @@ export function Work() {
       <p className={s.listTitle}>Work</p>
       <div className={t.sectionHead}>
         <h2 id="work-title" className={t.bigTitle}>
-          Four pages I’d build for you.
+          Four pages I’d build <Mark kind="underline">for you.</Mark>
         </h2>
         <p className={t.headNote}>
           Concepts, not clients (yet). Each one is a real kind of business I build for, and the problem I’d fix first.
@@ -215,7 +216,57 @@ export function Work() {
 
 /* ---------- How it works: week by week. The rail fills as you scroll; the week in the middle of the screen lights up. ---------- */
 
-function WeekItem({ w, i, active, onActive }: { w: (typeof WEEKS)[number]; i: number; active: number; onActive: (i: number) => void }) {
+type Week = (typeof WEEKS)[number];
+
+/** One line icon per step, on a 24px grid in the same 1.8px stroke. */
+function StepIcon({ name }: { name: Week["icon"] }) {
+  const paths = {
+    video: ["M3 8.5A2.5 2.5 0 0 1 5.5 6h8A2.5 2.5 0 0 1 16 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 15.5z", "M16 10.5l5-3v9l-5-3"],
+    pen: ["M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5z", "M14 6.5l3 3"],
+    layout: ["M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z", "M3 9h18", "M9 9v11"],
+    plug: ["M9 3v4", "M15 3v4", "M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0z", "M12 16v5"],
+    link: ["M10 13.5a4 4 0 0 0 5.66.34l3-3a4 4 0 0 0-5.66-5.66L11.5 6.5", "M14 10.5a4 4 0 0 0-5.66-.34l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.32"],
+  }[name];
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}
+
+const stepState = (i: number, active: number) => (i < active ? "done" : i === active ? "active" : "next");
+
+/** The whole process at a glance. Sticks under the header while you read the weeks, and fills as you go. */
+function StepStrip({ active }: { active: number }) {
+  return (
+    <nav className={t.strip} aria-label="Project steps">
+      <span className={t.stripTrack} aria-hidden="true">
+        <span className={t.stripFill} style={{ transform: `scaleX(${active / (WEEKS.length - 1)})` }} />
+      </span>
+      <ol className={t.stripList}>
+        {WEEKS.map((w, i) => (
+          <li key={w.label}>
+            <a
+              className={t.stripStep}
+              href={`#step-${i + 1}`}
+              data-state={stepState(i, active)}
+              aria-current={i === active ? "step" : undefined}
+            >
+              <span className={t.stepNode}>
+                <StepIcon name={w.icon} />
+              </span>
+              <span className={t.stripName}>{w.short}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function WeekItem({ w, i, active, onActive }: { w: Week; i: number; active: number; onActive: (i: number) => void }) {
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
 
@@ -224,9 +275,13 @@ function WeekItem({ w, i, active, onActive }: { w: (typeof WEEKS)[number]; i: nu
   }, [inView, i, onActive]);
 
   return (
-    <li ref={ref} className={t.week} data-active={i === active} data-done={i < active}>
-      <span className={t.weekDot} aria-hidden="true" />
-      <p className={t.weekLabel}>{w.label}</p>
+    <li ref={ref} id={`step-${i + 1}`} className={t.week} data-state={stepState(i, active)}>
+      <span className={`${t.stepNode} ${t.weekNode}`} aria-hidden="true">
+        <StepIcon name={w.icon} />
+      </span>
+      <p className={t.weekLabel}>
+        {pad(i + 1)} · {w.label}
+      </p>
       <h3 className={t.weekTitle}>{w.title}</h3>
       <p className={t.weekText}>{w.text}</p>
       <p className={t.weekYou}>
@@ -250,7 +305,7 @@ export function Weeks() {
       <div className={t.weeksLayout}>
         <div className={t.weeksAside}>
           <h2 id="process-title" className={t.bigTitle}>
-            Week by week.
+            Week by <Mark kind="underline">week.</Mark>
           </h2>
           <p className={t.weeksNow} aria-hidden="true">
             {/* "wait": the old step leaves before the new one arrives, so two labels never overlap. */}
@@ -273,15 +328,18 @@ export function Weeks() {
           </div>
         </div>
 
-        <div ref={wrap} className={t.weeksWrap}>
-          <span className={t.weeksRail} aria-hidden="true">
-            <motion.span className={t.weeksFill} style={{ scaleY: reduce ? 1 : fill }} />
-          </span>
-          <ol className={t.weeks}>
-            {WEEKS.map((w, i) => (
-              <WeekItem key={w.label} w={w} i={i} active={active} onActive={setActive} />
-            ))}
-          </ol>
+        <div>
+          <StepStrip active={active} />
+          <div ref={wrap} className={t.weeksWrap}>
+            <span className={t.weeksRail} aria-hidden="true">
+              <motion.span className={t.weeksFill} style={{ scaleY: reduce ? 1 : fill }} />
+            </span>
+            <ol className={t.weeks}>
+              {WEEKS.map((w, i) => (
+                <WeekItem key={w.label} w={w} i={i} active={active} onActive={setActive} />
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

@@ -541,6 +541,11 @@
   text-align: end;
 }
 
+/* Once the lines are up, the mask lets go so the hand-drawn marks can spill past the letters. */
+.headline[data-risen] .lineMask {
+  overflow: visible;
+}
+
 .line {
   display: inline-block;
 }
