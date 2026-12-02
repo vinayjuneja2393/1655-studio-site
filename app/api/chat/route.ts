@@ -7,9 +7,11 @@ import { CHAT_INSTRUCTIONS } from "../../chat-prompt";
 export const maxDuration = 30;
 
 // Free AI: Google Gemini's free tier (no card). Set GOOGLE_GENERATIVE_AI_API_KEY in Vercel to switch it on.
-// Without the key, or whenever Gemini errors or hits its free daily limit, the chat answers from the FAQ.
+// Free-tier models get busy ("high demand"), so each request tries these in turn. If all of them fail,
+// or the key is missing, or the free daily limit is used up, the chat answers from the FAQ instead.
 const KEY = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-const MODEL = "gemini-3.8-flash";
+const MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const PER_MODEL_MS = 8000;
 
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_WINDOW = 40;
@@ -40,20 +42,26 @@ async function reply(messages: UIMessage[]) {
   const last = messages.filter((m) => m.role === "user").at(-1);
   const question = last?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
   if (!KEY) return answerFromFaq(question);
-  try {
-    const google = createGoogleGenerativeAI({ apiKey: KEY });
-    const { text } = await generateText({
-      model: google(MODEL),
-      instructions: CHAT_INSTRUCTIONS,
-      messages: await convertToModelMessages(messages),
-      maxOutputTokens: 400,
-      temperature: 0.4,
-    });
-    return text.trim() || answerFromFaq(question);
-  } catch (error) {
-    console.error("1655 AI: Gemini failed, answering from the FAQ", error);
-    return answerFromFaq(question);
+
+  const google = createGoogleGenerativeAI({ apiKey: KEY });
+  const modelMessages = await convertToModelMessages(messages);
+  for (const model of MODELS) {
+    try {
+      const { text } = await generateText({
+        model: google(model),
+        instructions: CHAT_INSTRUCTIONS,
+        messages: modelMessages,
+        maxOutputTokens: 400,
+        temperature: 0.4,
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(PER_MODEL_MS),
+      });
+      if (text.trim()) return text.trim();
+    } catch (error) {
+      console.error(`1655 AI: ${model} failed`, error instanceof Error ? error.message : error);
+    }
   }
+  return answerFromFaq(question);
 }
 
 export async function POST(req: Request) {
