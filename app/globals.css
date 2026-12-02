@@ -29,8 +29,8 @@
   --z-intro: 100;
 }
 
-/* Light theme. Yellow and coral text get deeper variants: yellow on white is unreadable.
-   Amber oklch(0.56 0.13 75) is 4.75:1 on white, deep coral oklch(0.55 0.19 25) is 5.35:1. */
+/* Light theme. Yellow on white is unreadable as text, so highlighted text turns ink here and the
+   yellow moves behind it as a fill. Deep coral oklch(0.55 0.19 25) is 5.35:1 on white. */
 :root[data-theme="light"] {
   --bg: var(--paper);
   --fg: var(--ink);
@@ -40,7 +40,7 @@
   --line: oklch(0 0 0 / 0.12);
   --line-strong: oklch(0 0 0 / 0.24);
   --img-ring: oklch(0 0 0 / 0.1);
-  --hl-text: oklch(0.56 0.13 75);
+  --hl-text: var(--fg);
   --coral-text: oklch(0.55 0.19 25);
   color-scheme: light;
 }

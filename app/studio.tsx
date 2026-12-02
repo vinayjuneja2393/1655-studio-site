@@ -10,6 +10,7 @@ import { INSTAGRAM_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
+import { BlogArt } from "./blog-art";
 import { Mark } from "./mark";
 import t from "./studio.module.css";
 import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon } from "./ui";
@@ -201,12 +202,7 @@ export function MeetVinay() {
 function PostCover({ post, large }: { post: Post; large?: boolean }) {
   return (
     <div className={`${t.postCover} ${large ? t.postCoverLarge : ""}`} data-tone={post.tone} aria-hidden="true">
-      <span className={t.coverText}>
-        {post.cover[0]}
-        <br />
-        {post.cover[1]}
-      </span>
-      <span className={t.coverMark}>1655 / Blog</span>
+      <BlogArt slug={post.slug} />
     </div>
   );
 }

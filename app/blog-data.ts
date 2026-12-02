@@ -27,11 +27,11 @@ const ol = (...items: string[]): Block => ({ type: "ol", items });
 export const POSTS: Post[] = [
   {
     slug: "linktree-vs-home-base",
-    title: "Linktree vs a home base: where your bio link should send buyers",
+    title: "Your bio link has nine buttons. Buyers need one.",
     description:
-      "A list of links makes buyers do the work. A home base does it for them. What the difference looks like, and when a Linktree is still fine.",
+      "A list of links makes the buyer choose. A home base chooses for them. What that looks like, and when a Linktree is still fine.",
     date: "2026-12-01",
-    cover: ["9 links.", "0 sales."],
+    cover: ["9 buttons.", "1 buyer."],
     tone: "pink",
     body: [
       p("Somebody watches your reel, nods, and taps your bio link. That tap is the most valuable moment you have. They chose to leave the app to find out more about you. What they find next decides whether that interest turns into a sale or a closed tab."),
@@ -66,9 +66,9 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sales-page-first-screen",
-    title: "The first screen of a coaching sales page: what it needs before anyone scrolls",
+    title: "Your sales page gets 600 pixels to make the sale",
     description:
-      "Most visitors decide on the first screen whether to keep reading. Six things that screen needs, and four it can do without.",
+      "On a phone, people decide on the first screen. Six things it needs before anyone scrolls, and four it can drop.",
     date: "2026-12-01",
     cover: ["600px", "to say yes."],
     tone: "yellow",
@@ -100,9 +100,9 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sell-without-dms",
-    title: "How to sell without living in your DMs",
+    title: "Stop closing sales in your DMs",
     description:
-      "DMs are a great place to start a sale and a bad place to finish one. How to move the selling onto a page without losing the people who like to talk first.",
+      "DMs are a good place to start a sale and a bad place to finish one. Five steps to move the selling onto a page, and keep the people who like to chat first.",
     date: "2026-12-01",
     cover: ["Seen", "at 2:14am."],
     tone: "coral",

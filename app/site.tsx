@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FAQ } from "./faq";
 import { Chat, openChat } from "./chat";
 import { HowIHelp, Services, Tools, Weeks, Work } from "./sections";
@@ -11,6 +11,7 @@ import { CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL 
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
+import t from "./studio.module.css";
 import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
 import { Wordmark } from "./wordmark";
 
@@ -152,7 +153,9 @@ function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
           aria-controls={`${id}-a`}
           onClick={() => setOpen((o) => !o)}
         >
-          <span>{q}</span>
+          <span>
+            <span className={s.faqText}>{q}</span>
+          </span>
           <span className={s.faqIcon} aria-hidden="true" />
         </button>
       </h3>
@@ -162,6 +165,49 @@ function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** The first three questions show; the rest stay in the HTML (inert) until "More questions" opens them. */
+const FAQ_SHOWN = 3;
+
+function FaqList() {
+  const [all, setAll] = useState(false);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (all && opened.current) document.getElementById(`faq-${FAQ_SHOWN}-q`)?.focus({ preventScroll: true });
+  }, [all]);
+  const rest = FAQ.length - FAQ_SHOWN;
+  return (
+    <>
+      <div className={s.faq}>
+        {FAQ.slice(0, FAQ_SHOWN).map((f, i) => (
+          <FaqItem key={f.q} index={i} q={f.q} a={f.a} />
+        ))}
+        <div id="faq-more" className={s.faqMore} data-open={all} inert={!all}>
+          <div className={s.faqMoreInner}>
+            {FAQ.slice(FAQ_SHOWN).map((f, i) => (
+              <div key={f.q} className={s.faqMoreItem} style={{ "--i": i } as CSSProperties}>
+                <FaqItem index={i + FAQ_SHOWN} q={f.q} a={f.a} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        className={s.faqToggle}
+        aria-expanded={all}
+        aria-controls="faq-more"
+        onClick={() => {
+          opened.current = true;
+          setAll((v) => !v);
+        }}
+      >
+        <span className={s.faqText}>{all ? "Show fewer" : `${rest} more questions`}</span>
+        <span className={s.faqIcon} data-open={all} aria-hidden="true" />
+      </button>
+    </>
   );
 }
 
@@ -395,14 +441,13 @@ function HomeMain() {
       <BlogPreview />
 
       <section id="faq" className={s.list} aria-labelledby="faq-title">
-        <h2 id="faq-title" className={s.listTitle}>
-          Questions
-        </h2>
-        <div className={s.faq}>
-          {FAQ.map((f, i) => (
-            <FaqItem key={f.q} index={i} q={f.q} a={f.a} />
-          ))}
+        <p className={s.listTitle}>FAQs</p>
+        <div className={t.sectionHead}>
+          <h2 id="faq-title" className={t.bigTitle}>
+            Frequently asked <Mark kind="underline">questions.</Mark>
+          </h2>
         </div>
+        <FaqList />
       </section>
 
       <ReadyCta />

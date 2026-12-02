@@ -4,12 +4,12 @@
 /* Shared section heads */
 
 .bigTitle {
-  max-width: 18ch;
-  font-size: clamp(34px, 5vw, 76px);
-  font-weight: 600;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  max-width: 16ch;
+  font-size: clamp(40px, 6.4vw, 108px);
+  font-weight: 700;
+  font-stretch: var(--wide-xl);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -541,7 +541,7 @@
 .stripFill {
   position: absolute;
   inset: 0;
-  background: var(--hl-text);
+  background: var(--yellow);
   transform-origin: left;
   transition: transform 450ms var(--ease-out);
 }
@@ -594,14 +594,14 @@
 
 [data-state="done"] > .stepNode,
 [data-state="active"] > .stepNode {
-  border-color: var(--hl-text);
-  background: var(--hl-text);
-  color: var(--bg);
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 [data-state="active"] > .stepNode {
   transform: scale(1.1);
-  box-shadow: 0 0 0 6px color-mix(in oklch, var(--hl-text) 22%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in oklch, var(--yellow) 30%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -635,7 +635,7 @@
 .weeksFill {
   position: absolute;
   inset: 0;
-  background: var(--hl-text);
+  background: var(--yellow);
   transform-origin: top;
 }
 
@@ -889,14 +889,12 @@
 
 .postCover {
   position: relative;
-  display: flex;
-  align-items: flex-end;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  padding: clamp(16px, 2vw, 24px);
   border-radius: 16px;
   color: var(--ink);
-  container-type: inline-size;
+  user-select: none;
+  pointer-events: none;
 }
 
 .postCover[data-tone="pink"] {
@@ -915,32 +913,25 @@
   max-width: 1200px;
   aspect-ratio: 21 / 9;
   margin: clamp(32px, 5vw, 64px) auto 0;
-  padding: clamp(20px, 3vw, 40px);
   border-radius: 20px;
 }
 
-.coverText {
-  font-size: 11cqi;
-  font-weight: 800;
-  font-stretch: var(--wide-xl);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+/* Drawn covers (blog-art.tsx). Ink is currentColor; phone screens are paper in both themes. */
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  fill: currentColor;
+}
+
+.artPaper {
+  fill: var(--paper);
+}
+
+.artFront,
+.artBack {
   transition: transform 500ms var(--ease-out);
-}
-
-.postCoverLarge .coverText {
-  font-size: 8.5cqi;
-}
-
-.coverMark {
-  position: absolute;
-  top: clamp(14px, 1.6vw, 20px);
-  right: clamp(16px, 2vw, 24px);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.7;
 }
 
 .postMeta {
@@ -967,8 +958,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .postLink:hover .coverText {
-    transform: translateY(-6px);
+  .postLink:hover .artFront {
+    transform: translateY(-8px);
+  }
+  .postLink:hover .artBack {
+    transform: translateY(4px);
   }
   .postLink:hover .postTitle {
     text-decoration: underline;
@@ -1113,8 +1107,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .inc:hover .incCircle {
-    border-color: var(--hl-text);
-    background: var(--hl-text);
+    border-color: var(--yellow);
+    background: var(--yellow);
     color: var(--ink);
   }
 }
@@ -1242,7 +1236,7 @@
 }
 
 .prose li::marker {
-  color: var(--hl-text);
+  color: var(--yellow);
 }
 
 .articleCta {
@@ -1886,7 +1880,7 @@
   height: 56px;
   margin-bottom: 6px;
   border-radius: 50%;
-  background: var(--hl-text);
+  background: var(--yellow);
   color: var(--ink);
   font-family: var(--font-mono), monospace;
   font-size: 14px;
