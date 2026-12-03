@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { SMALL_OFFERS, money } from "./home-data";
-import { EMAIL, LOOPS_FORM_URL } from "./links";
+import { EMAIL } from "./links";
 import t from "./studio.module.css";
 import { ArrowRight, Roll } from "./ui";
 
@@ -29,12 +29,12 @@ function check(field: Field, value: string) {
   }
 }
 
-/** Website, offer and problem in one block: it lands in the contact's Notes in Loops, or in the email body. */
+/** Website, offer and problem in one block, for the prefilled email used until Resend is switched on. */
 const summary = (v: Values) => `Website: ${v.site.trim()}\nSells: ${v.sells.trim()}\nNot working: ${v.issue.trim()}`;
 
 type Status = "idle" | "sending" | "sent" | "mailed" | "error";
 
-/** The smaller ways in, under the plans. The button opens a short form; answers go to Loops as a new contact. */
+/** The smaller ways in, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -88,34 +88,25 @@ export function StartSmall() {
       return;
     }
 
-    const name = values.name.trim();
-    if (!LOOPS_FORM_URL) {
-      const subject = `Start smaller: ${name}`;
-      const body = `Name: ${name}\nEmail: ${values.email.trim()}\n${summary(values)}`;
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus("mailed");
-      return;
-    }
-
     setStatus("sending");
     setFailure("");
-    const [firstName, ...rest] = name.split(/\s+/);
+    const answers = Object.fromEntries(FIELDS.map((f) => [f, values[f].trim()])) as Values;
     try {
-      const res = await fetch(LOOPS_FORM_URL, {
+      const res = await fetch("/api/start-smaller", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          email: values.email.trim(),
-          firstName,
-          lastName: rest.join(" "),
-          userGroup: "Start smaller",
-          source: "1655.studio pricing",
-          notes: summary(values),
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(answers),
       });
-      if (res.status === 429) throw new Error("Too many tries in a row. Wait a minute, then send again.");
-      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
-      if (!res.ok || !data.success) throw new Error(data.message || "That didn’t send.");
+      // The Resend key isn't set yet: hand the answers to their email app instead.
+      if (res.status === 503) {
+        const subject = `Start smaller: ${answers.name}`;
+        const body = `Name: ${answers.name}\nEmail: ${answers.email}\n${summary(values)}`;
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus("mailed");
+        return;
+      }
+      if (res.status === 429) throw new Error("Too many tries in a row. Give it a few minutes.");
+      if (!res.ok) throw new Error("That didn’t send.");
       setStatus("sent");
     } catch (err) {
       setFailure(err instanceof Error ? err.message : "That didn’t send.");
