@@ -1,6 +1,6 @@
 import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
-import { PLANS } from "./home-data";
+import { PLANS, planDeliverables } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES, type Service } from "./services-data";
 
@@ -48,8 +48,8 @@ export const siteGraph = {
             name: `${p.name} plan`,
             price: p.price,
             priceCurrency: "USD",
-            url: `${SITE_URL}/#plans`,
-            description: `${p.line} ${p.includes}`,
+            url: `${SITE_URL}/#pricing`,
+            description: `${p.line} ${planDeliverables(p)}.`,
           })),
           ...SERVICES.map((sv) => ({
           "@type": "Offer",

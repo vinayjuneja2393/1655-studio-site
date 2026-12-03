@@ -1886,49 +1886,79 @@
   }
 }
 
-/* Plans: three columns on the home page. Run, the main one, is wider and carries a heavy top rule instead of a badge. */
+/* Pricing: three panels in one ruled box. Each panel spans five rows of the parent grid (subgrid), so the
+   names, prices, timelines, lists and buttons line up across all three. Run is inverted instead of wearing a badge. */
+
+.plans,
+.pricingNotes {
+  --plan-pad: clamp(24px, 2.6vw, 40px);
+}
 
 .plans {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 0 clamp(24px, 3vw, 48px);
-  border-bottom: 1px solid var(--line-strong);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
 }
 
 .plan {
-  --plan-pad: clamp(24px, 2.6vw, 36px);
-  display: flex;
-  flex-direction: column;
-  padding: var(--plan-pad) 0 clamp(32px, 3.4vw, 48px);
-  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: var(--plan-pad);
+  background: var(--bg);
+  color: var(--fg);
 }
 
+.plan + .plan {
+  border-left: 1px solid var(--line-strong);
+}
+
+/* Run takes the opposite theme. Swapping the tokens here flips every child with it, the pink button's hover included. */
 .plan[data-main] {
-  padding-top: calc(var(--plan-pad) - 3px);
-  border-top: 4px solid var(--fg);
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --text-soft: oklch(0 0 0 / 0.8);
+  --muted: oklch(0 0 0 / 0.6);
+  --line: oklch(0 0 0 / 0.12);
+  --line-strong: oklch(0 0 0 / 0.24);
 }
 
-.planNum {
-  margin-bottom: 10px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+:global([data-theme="light"]) .plan[data-main] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --text-soft: oklch(1 0 0 / 0.84);
+  --muted: oklch(1 0 0 / 0.62);
+  --line: oklch(1 0 0 / 0.14);
+  --line-strong: oklch(1 0 0 / 0.28);
 }
 
 .planName {
-  font-size: clamp(30px, 3.4vw, 52px);
+  font-size: clamp(26px, 2.4vw, 36px);
   font-weight: 600;
   font-stretch: var(--wide-l);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
+}
+
+.planLine {
+  max-width: 28ch;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.planPriceBlock {
+  padding-top: clamp(28px, 3vw, 44px);
 }
 
 .planPrice {
-  margin-top: clamp(20px, 2.4vw, 32px);
-  font-size: clamp(44px, 5vw, 80px);
+  font-size: clamp(44px, 4.6vw, 72px);
   font-weight: 700;
   font-stretch: var(--wide-xl);
-  line-height: 0.96;
+  line-height: 0.95;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -1940,80 +1970,74 @@
   font-variant-numeric: tabular-nums;
 }
 
-.planLine {
-  max-width: 26ch;
-  margin-top: clamp(20px, 2.2vw, 28px);
-  font-size: clamp(18px, 1.5vw, 22px);
+.planTime {
+  margin-top: 20px;
+  margin-bottom: 28px;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 1.3;
-  text-wrap: balance;
 }
 
-.planChanges {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
+.planBase {
+  padding-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.planGroup {
+  margin-top: 24px;
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.planList {
   list-style: none;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--text-soft);
 }
 
-.planChanges li {
-  position: relative;
-  padding-left: 18px;
+.planList li {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
   text-wrap: pretty;
 }
 
-.planChanges li::before {
-  content: "+";
-  position: absolute;
-  left: 0;
-  color: var(--muted);
+.planCta {
+  align-self: end;
+  padding-top: 32px;
 }
 
-/* Pushed to the bottom so the timelines line up across the three columns. */
-.planSmall {
-  margin-top: auto;
-  padding-top: 24px;
-  font-size: 14px;
+.planCta > a {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.pricingNotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(24px, 2.6vw, 36px);
+}
+
+.pricingNotes p {
+  padding-inline: var(--plan-pad);
+  font-size: 15px;
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
 }
 
-.planTime {
+.pricingNotes b {
   display: block;
   margin-bottom: 4px;
   font-weight: 600;
   color: var(--fg);
 }
 
-.plansFoot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 28px 48px;
-  margin-top: clamp(28px, 3.4vw, 48px);
-}
-
-.plansNotes {
-  display: grid;
-  gap: 10px;
-  max-width: 64ch;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.plansNotes b {
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.plansNotes a {
+.pricingNotes a {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -2022,27 +2046,24 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .plansNotes a:hover {
+  .pricingNotes a:hover {
     color: var(--hover-text);
   }
 }
 
 @media (max-width: 900px) {
-  .plans {
+  .plans,
+  .pricingNotes {
     grid-template-columns: minmax(0, 1fr);
   }
-  .planSmall {
-    margin-top: 0;
-    padding-top: 20px;
+  .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
   }
-}
-
-@media (max-width: 720px) {
-  .plansCta,
-  .plansCta > a {
-    width: 100%;
+  .pricingNotes {
+    gap: 18px;
   }
-  .plansCta > a {
-    justify-content: space-between;
+  .pricingNotes p {
+    padding-inline: 0;
   }
 }

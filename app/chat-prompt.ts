@@ -1,5 +1,16 @@
 import { FAQ } from "./faq";
-import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, PLANS_SUMMARY, SMALL_OFFERS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import {
+  CARE,
+  CONCEPTS,
+  FOUNDER_NOTE,
+  PLANS,
+  PLANS_SUMMARY,
+  SMALL_OFFERS,
+  WEEKS,
+  WEEKS_NOTE,
+  money,
+  planDeliverables,
+} from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
 
@@ -26,12 +37,11 @@ const plans = [
     [
       `## ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
       p.line,
-      `What changes: ${p.changes.join(" ")}`,
-      `Includes: ${p.includes}`,
-      `Time: ${p.time}`,
+      `Includes: ${planDeliverables(p)}.`,
+      `${p.time}.`,
     ].join("\n"),
   ),
-  `## Care: ${money(CARE.price)} a month\n${CARE.text} Up to 10 hours of site edits a month.`,
+  `## Care: ${money(CARE.price)} a month\n${CARE.text}`,
   `## Smaller ways in (not plans)\nA ${money(SMALL_OFFERS.teardown)} teardown of their current page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Start either by email (${EMAIL}).`,
   `## Founder rate\n${FOUNDER_NOTE}`,
 ].join("\n\n");
@@ -78,7 +88,7 @@ Contact: book ${CAL_URL} | email ${EMAIL} | X ${X_URL} | Instagram ${INSTAGRAM_U
 
 # Plans
 ${PLANS_SUMMARY}
-See them at ${SITE_URL}/#plans.
+See them at ${SITE_URL}/#pricing.
 
 ${plans}
 

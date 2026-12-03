@@ -132,62 +132,83 @@ export function Services({ title = "Services" }: { title?: string }) {
         ))}
       </div>
       <p className={s.sectionNote}>
-        Every plan is built from these. <a href="/#plans">See plans and prices</a>
+        Every plan is built from these. <a href="/#pricing">See pricing</a>
       </p>
     </section>
   );
 }
 
-/* ---------- Plans: three columns on wide screens, stacked on phones. Run is the main one: wider, with a heavy rule. ---------- */
+/* ---------- Pricing: three panels whose rows line up across them. Run is inverted and carries the pink button. ---------- */
 
-export function Plans() {
+export function Pricing() {
   return (
-    <section id="plans" className={s.list} aria-labelledby="plans-title">
-      <p className={s.listTitle}>Plans</p>
+    <section id="pricing" className={s.list} aria-labelledby="pricing-title">
+      <p className={s.listTitle}>Pricing</p>
       <div className={t.sectionHead}>
-        <h2 id="plans-title" className={t.bigTitle}>
+        <h2 id="pricing-title" className={t.bigTitle}>
           Pick how far you want <Mark kind="underline">to go.</Mark>
         </h2>
-        <p className={t.headNote}>Every plan is shaped on our call around what you sell. Prices in US dollars.</p>
+        <p className={t.headNote}>Fixed prices in US dollars. We shape the details on a free call around what you sell.</p>
       </div>
       <div className={t.plans}>
-        {PLANS.map((p, i) => (
+        {PLANS.map((p) => (
           <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name}`}>
-            <p className={t.planNum}>{pad(i + 1)} · Plan</p>
-            <h3 id={`plan-${p.name}`} className={t.planName}>
-              {p.name}
-            </h3>
-            <p className={t.planPrice}>{money(p.price)}</p>
-            <p className={t.planFounder}>Founder rate {money(p.founder)}</p>
-            <p className={t.planLine}>{p.line}</p>
-            <ul className={t.planChanges}>
-              {p.changes.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-            <p className={t.planSmall}>
-              <span className={t.planTime}>{p.time}</span>
-              {p.includes}
-            </p>
+            <div>
+              <h3 id={`plan-${p.name}`} className={t.planName}>
+                {p.name}
+              </h3>
+              <p className={t.planLine}>{p.line}</p>
+            </div>
+            <div className={t.planPriceBlock}>
+              <p className={t.planPrice}>{money(p.price)}</p>
+              <p className={t.planFounder}>Founder rate {money(p.founder)}</p>
+            </div>
+            <p className={t.planTime}>{p.time}</p>
+            <div>
+              {p.base && <p className={t.planBase}>Everything in {p.base}, plus:</p>}
+              <ul className={t.planList}>
+                {p.get.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              {p.ai && (
+                <>
+                  <p className={t.planGroup}>AI tools, set up free</p>
+                  <ul className={t.planList}>
+                    {p.ai.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+            <div className={t.planCta}>
+              {p.main ? (
+                <BookCta />
+              ) : (
+                <a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                  <Roll>{BOOK_LABEL}</Roll>
+                  <ArrowRight />
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
-      <div className={t.plansFoot}>
-        <div className={t.plansNotes}>
-          <p>
-            <b>Care, {money(CARE.price)} a month.</b> {CARE.text}
-          </p>
-          <p>
-            <b>Not ready for a plan?</b> A {money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days
-            for {money(SMALL_OFFERS.sprint)}. <a href={`mailto:${EMAIL}?subject=Teardown%20or%20one-page%20sprint`}>Email me</a>
-          </p>
-          <p>
-            <b>Founder rate.</b> {FOUNDER_NOTE}
-          </p>
-        </div>
-        <div className={t.plansCta}>
-          <BookCta />
-        </div>
+      <div className={t.pricingNotes}>
+        <p>
+          <b>Care · {money(CARE.price)} a month</b>
+          {CARE.text}
+        </p>
+        <p>
+          <b>Want to start smaller?</b>A {money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days
+          for {money(SMALL_OFFERS.sprint)}.{" "}
+          <a href={`mailto:${EMAIL}?subject=Teardown%20or%20one-page%20sprint`}>Email me</a>
+        </p>
+        <p>
+          <b>Founder rate</b>
+          {FOUNDER_NOTE}
+        </p>
       </div>
     </section>
   );

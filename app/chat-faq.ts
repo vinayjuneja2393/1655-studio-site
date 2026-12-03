@@ -20,7 +20,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Open gets you online, Run adds a blog, your course platform and AI tools, Grow adds email and two months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#plans`,
+    answer: `Open gets you online, Run adds a blog, your course platform and AI tools, Grow adds email and two months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
   },
   {
     keys: ["small", "cheaper", "one page", "sprint", "starter", "smaller"],

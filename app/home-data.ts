@@ -142,23 +142,39 @@ export const TOOLS = [
 /** Whole US dollars: 1497 becomes "$1,497". */
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/**
- * The three plans. "changes" is what's different for the client; "includes" is the build behind it.
- * Every price ends in 7. "founder" is at least 25% off, for the first 3 clients.
- */
-export const PLANS = [
+type Plan = {
+  name: string;
+  price: number;
+  /** At least 25% off, ending in 7. For the first 3 clients. */
+  founder: number;
+  /** The outcome, in the client's words. */
+  line: string;
+  time: string;
+  /** The plan this one builds on: "Everything in Open, plus". */
+  base?: string;
+  /** What gets delivered. Concrete enough to check off at handover. */
+  get: string[];
+  /** AI tools, set up free. Only Run lists them; Grow inherits them through Run. */
+  ai?: string[];
+  main: boolean;
+};
+
+/** Every price ends in 7. */
+export const PLANS: Plan[] = [
   {
     name: "Open",
     price: 1497,
     founder: 1117,
     line: "Your business online, ready to sell.",
-    changes: [
-      "People see who you help, your proof and your price.",
-      "They can buy or book without messaging you.",
-      "Set up to be found on Google and in AI answers.",
+    time: "Live in 2–3 weeks",
+    get: [
+      "A website of up to 4 pages",
+      "A sales page with checkout or an application",
+      "Every word written for you",
+      "Search setup so Google and AI answers can find you (SEO and AEO)",
+      "A short video on editing it yourself",
+      "30 days of fixes after launch",
     ],
-    time: "2–3 weeks",
-    includes: "Website, sales page and search setup (SEO and AEO), every word written for you.",
     main: false,
   },
   {
@@ -166,14 +182,19 @@ export const PLANS = [
     price: 2497,
     founder: 1867,
     line: "Your whole business online, and you in control of it.",
-    changes: [
-      "Your site, sales page, blog and course work as one.",
-      "You know what to post next, with AI that plans in your voice.",
-      "Your site answers buyers and collects leads while you’re busy.",
+    time: "Live in 3–4 weeks",
+    base: "Open",
+    get: [
+      "A blog, with 3 posts written",
+      "One of Skool, Kajabi or Teachable, connected and styled to match",
+      "A 30-day content plan: themes, post ideas and hooks",
     ],
-    time: "3–4 weeks",
-    includes:
-      "Everything in Open, plus a blog with 3 posts, one of Skool, Kajabi or Teachable connected, a 30-day content plan, and every AI tool free.",
+    ai: [
+      "An AI that plans posts in your voice",
+      "A site chat that answers buyers and sends them to checkout",
+      "A quiz that collects leads",
+      "A proof wall built from your clients’ wins",
+    ],
     main: true,
   },
   {
@@ -181,27 +202,37 @@ export const PLANS = [
     price: 4497,
     founder: 3367,
     line: "Everything connected, and two months of content run with you.",
-    changes: [
-      "Every platform you sell on, working together.",
-      "Emails and a newsletter from day one.",
-      "For 2 months I plan, schedule and test your content with you.",
+    time: "Live in 4–6 weeks, then 2 months together",
+    base: "Run",
+    get: [
+      "Every platform you sell on, connected",
+      "Your email tool set up, with a welcome sequence",
+      "A newsletter and its signup page",
+      "2 more sales pages, 3 in all",
+      "6 blog posts instead of 3",
+      "Research into what’s working for 3 to 5 competitors",
+      "2 months of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
+      "A handover: the plan, the test results and how to keep going",
     ],
-    time: "4–6 weeks, then 2 months together",
-    includes:
-      "Everything in Run, plus every platform you sell on, email and newsletter setup, 2 more sales pages, competitor research, and Instagram and LinkedIn content planned, scheduled and A/B tested for 2 months.",
     main: false,
   },
 ];
 
 export const CARE = {
   price: 297,
-  text: "Blogs written or updated, a monthly search check and site edits, every month after launch.",
+  text: "Blog posts written or updated, a monthly check on how you show up in Google and AI answers, and up to 10 hours of site edits.",
 };
 
 /** Smaller ways in. Not plans. */
 export const SMALL_OFFERS = { teardown: 97, sprint: 597 };
 
-export const FOUNDER_NOTE = "The first 3 clients get 25% off any plan, in return for a case study.";
+export const FOUNDER_NOTE = "The first 3 clients get 25% off, in return for a case study.";
+
+/** A plan's full delivery list as plain text, for the chat, llms files and schema. */
+export const planDeliverables = (p: Plan) =>
+  [p.base && `Everything in ${p.base}`, ...p.get, p.ai && `AI tools, set up free: ${p.ai.join("; ")}`]
+    .filter(Boolean)
+    .join(". ");
 
 /** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
 export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Care is ${money(CARE.price)} a month after launch. ${FOUNDER_NOTE} Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}.`;

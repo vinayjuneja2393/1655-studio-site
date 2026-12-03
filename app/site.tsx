@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { FAQ } from "./faq";
 import { Chat, openChat } from "./chat";
 import { PLANS, money } from "./home-data";
-import { HowIHelp, Plans, Services, Tools, Weeks, Work } from "./sections";
+import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
 import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
@@ -243,7 +243,7 @@ const LAB_ROWS: Row[] = LABS.map((lab) => ({
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Plans", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#plans" },
+  { label: "Pricing", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#pricing" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
@@ -453,7 +453,7 @@ function HomeMain() {
       <HowIHelp />
       <Services />
       <Work />
-      <Plans />
+      <Pricing />
       <Weeks />
       <MeetVinay />
       <Tools />
@@ -565,7 +565,7 @@ export default function Site({
               <p className={s.footLabel}>Studio</p>
               <a href="/services">Services</a>
               <a href="/#work">Work</a>
-              <a href="/#plans">Plans</a>
+              <a href="/#pricing">Pricing</a>
               <a href="/#how-it-works">How it works</a>
               <a href="/blog">Blog</a>
               <a href="/#faq">FAQs</a>

@@ -100,8 +100,8 @@ export function HeaderNav() {
       <a className={t.navLink} href="/#work">
         Work
       </a>
-      <a className={t.navLink} href="/#plans">
-        Plans
+      <a className={t.navLink} href="/#pricing">
+        Pricing
       </a>
       <a className={t.navLink} href="/#how-it-works">
         Process
@@ -557,7 +557,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </h2>
         <WeeksLine />
         <p className={s.sectionNote}>
-          Part of every plan, from {money(PLANS[0].price)}. <a href="/#plans">See plans and prices</a>
+          From {money(PLANS[0].price)}, with every word written for you. <a href="/#pricing">See pricing</a>
         </p>
       </section>
 
