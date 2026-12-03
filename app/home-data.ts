@@ -145,17 +145,19 @@ export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 type Plan = {
   name: string;
   price: number;
-  /** At least 25% off, ending in 7. For the first 3 clients. */
+  /** At least 25% off, ending in 7. For the first 5 clients. */
   founder: number;
   /** The outcome, in the client's words. */
   line: string;
   time: string;
   /** The plan this one builds on: "Everything in Debut, plus". */
   base?: string;
-  /** What gets delivered. Concrete enough to check off at handover. */
+  /** What gets delivered. Concrete enough to check off at handover. **Double asterisks** mark the part to bold on the page. */
   get: string[];
   /** AI tools, set up free. Only Main Stage lists them; Headliner inherits them through Main Stage. */
   ai?: string[];
+  /** Months of Care included free after launch. After that, Care is an add-on. */
+  care: number;
   main: boolean;
 };
 
@@ -168,13 +170,13 @@ export const PLANS: Plan[] = [
     line: "Your business online, ready to sell.",
     time: "Live in 2–3 weeks",
     get: [
-      "A website of up to 5 pages",
-      "A sales page with checkout or an application",
-      "Sales copy written from your content, and your site’s words rewritten",
-      "SEO and AEO done for you, so Google and AI answers can find you",
-      "How-to videos made for you, so you can run your content and search yourself",
-      "30 days of free help with edits, changes and copy",
+      "A website of **up to 5 pages**",
+      "A **sales page** with checkout or an application",
+      "**Sales copy** written from your content, and your **site’s words rewritten**",
+      "**SEO and AEO** done for you, so Google and AI answers can find you",
+      "**How-to videos** made for you, so you can run your content and search yourself",
     ],
+    care: 1,
     main: false,
   },
   {
@@ -185,17 +187,18 @@ export const PLANS: Plan[] = [
     time: "Live in 3–4 weeks",
     base: "Debut",
     get: [
-      "A website of up to 8 pages",
-      "A blog, with 5 to 7 posts written",
-      "One of Skool, Kajabi or Teachable, connected and styled to match",
-      "A 30-day content plan: themes, post ideas and hooks",
+      "A website of **up to 8 pages**",
+      "A blog, with **5 to 7 posts** written",
+      "One of **Skool, Kajabi or Teachable**, connected and styled to match",
+      "A **30-day content plan**: themes, post ideas and hooks",
     ],
     ai: [
-      "An AI that plans posts in your voice",
-      "A site chat that answers buyers and sends them to checkout",
-      "A quiz that collects leads",
-      "A proof wall built from your clients’ wins",
+      "An **AI that plans posts** in your voice",
+      "A **site chat** that answers buyers and sends them to checkout",
+      "A **quiz** that collects leads",
+      "A **proof wall** built from your clients’ wins",
     ],
+    care: 1,
     main: true,
   },
   {
@@ -206,33 +209,46 @@ export const PLANS: Plan[] = [
     time: "Live in 4–6 weeks, then 6 months together",
     base: "Main Stage",
     get: [
-      "Every platform you sell on, connected",
-      "Your email tool set up, with a welcome sequence",
-      "A newsletter and its signup page",
-      "2 more sales pages, if you need them",
-      "Up to 8 blog posts a month, for 6 months",
-      "Research on 3 to 5 competitors, to aim your blog posts and AEO",
-      "3 months of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
+      "**Every platform** you sell on, connected",
+      "Your email tool set up, with a **welcome sequence**",
+      "A **newsletter** and its signup page",
+      "**2 more sales pages**, if you need them",
+      "Up to **8 blog posts a month**, for **6 months**",
+      "Research on **3 to 5 competitors**, to aim your blog posts and AEO",
+      "**3 months** of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
     ],
+    care: 3,
     main: false,
   },
 ];
 
 export const CARE = {
   price: 297,
-  text: "Blog posts written or updated, a monthly check on how you show up in Google and AI answers, and up to 10 hours of site edits.",
+  text: "Blog posts written or updated, a monthly check on how you show up in Google and AI answers, and up to 10 hours of site edits and copy changes.",
 };
 
 /** Smaller ways in. Not plans. */
 export const SMALL_OFFERS = { teardown: 97, sprint: 597 };
 
-export const FOUNDER_NOTE = "The first 3 clients get 25% off, in return for a case study.";
+export const FOUNDER_NOTE = "The first 5 clients get 25% off, in return for a video testimonial.";
+
+/** "1 month" or "3 months". */
+export const months = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
+
+/** The bold markers in plan copy are for the page only. Text for the chat, llms files and schema drops them. */
+export const plain = (text: string) => text.replaceAll("**", "");
 
 /** A plan's full delivery list as plain text, for the chat, llms files and schema. */
 export const planDeliverables = (p: Plan) =>
-  [p.base && `Everything in ${p.base}`, ...p.get, p.ai && `AI tools, set up free: ${p.ai.join("; ")}`]
-    .filter(Boolean)
+  [
+    p.base && `Everything in ${p.base}`,
+    ...p.get,
+    p.ai && `AI tools, set up free: ${p.ai.join("; ")}`,
+    `${months(p.care)} of Care free after launch, then ${money(CARE.price)} a month if you want to keep it`,
+  ]
+    .filter((x): x is string => Boolean(x))
+    .map(plain)
     .join(". ");
 
 /** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
-export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Care is ${money(CARE.price)} a month after launch. ${FOUNDER_NOTE} Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}.`;
+export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}.`;

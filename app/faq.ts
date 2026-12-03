@@ -13,7 +13,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: "One of three plans. Debut gets your business online: a website of up to 5 pages, a sales page, your copy written, SEO and AEO done for you, how-to videos, and 30 days of free help after launch. Main Stage adds up to 8 pages, a blog with 5 to 7 posts, your course or community platform, a content plan and AI tools. Headliner adds every platform you sell on, email and a newsletter, more sales pages, up to 8 blog posts a month for 6 months, and 3 months of social posts planned and tested with you. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
+    a: "One of three plans. Debut gets your business online: a website of up to 5 pages, a sales page, your copy written, SEO and AEO done for you, and how-to videos. Main Stage adds up to 8 pages, a blog with 5 to 7 posts, your course or community platform, a content plan and AI tools. Headliner adds every platform you sell on, email and a newsletter, more sales pages, up to 8 blog posts a month for 6 months, and 3 months of social posts planned and tested with you. Every plan includes Care free after launch: 1 month with Debut and Main Stage, 3 months with Headliner. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
   },
   {
     q: "Do you write the copy, or do I?",
@@ -37,11 +37,11 @@ export const FAQ = [
   },
   {
     q: "Do I own the site? Can I edit it myself?",
-    a: `Yes. You own the content, the design and the domain. You can update text and images yourself, or add Care (${money(CARE.price)} a month) for blogs, search checks and edits. 1655 keeps a copy of the work for its portfolio.`,
+    a: `Yes. You own the content, the design and the domain. You can update text and images yourself, and your plan includes Care free for the first month (three with Headliner) for blogs, search checks and edits. After that, Care is ${money(CARE.price)} a month if you want to keep it. 1655 keeps a copy of the work for its portfolio.`,
   },
   {
     q: "What happens after launch?",
-    a: `Your bio links point to the new home base, checkout and emails are live, and you can run it yourself. If you want help after that, Care is ${money(CARE.price)} a month: blogs written or updated, a monthly search check, and up to 10 hours of site edits.`,
+    a: `Your bio links point to the new home base, checkout and emails are live, and you can run it yourself. Care starts free at launch, for 1 month with Debut and Main Stage or 3 with Headliner: blogs written or updated, a monthly search check, and up to 10 hours of site edits and copy changes. After that, Care is ${money(CARE.price)} a month if you want to keep it.`,
   },
   {
     q: "Can you guarantee results?",

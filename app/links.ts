@@ -8,6 +8,9 @@ export const X_HANDLE = "@vinayjunejaa";
 export const INSTAGRAM_URL = "https://www.instagram.com/vinayjunejaa";
 export const INSTAGRAM_HANDLE = "@vinayjunejaa";
 export const EMAIL = "uxvinayj@gmail.com";
+/** Loops form endpoint (Loops → Forms → Settings → Form Endpoint). Public by design. While it's empty, the
+ *  start-smaller form opens a prefilled email instead. */
+export const LOOPS_FORM_URL: string = "";
 
 // Each lab is its own Vercel project, served at /labs/<slug> through a rewrite in next.config.ts.
 export const LABS = [

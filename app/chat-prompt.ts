@@ -42,7 +42,7 @@ const plans = [
     ].join("\n"),
   ),
   `## Care: ${money(CARE.price)} a month\n${CARE.text}`,
-  `## Smaller ways in (not plans)\nA ${money(SMALL_OFFERS.teardown)} teardown of their current page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Start either by email (${EMAIL}).`,
+  `## Smaller ways in (not plans)\nA ${money(SMALL_OFFERS.teardown)} teardown of their current page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Start either with the short form under the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}).`,
   `## Founder rate\n${FOUNDER_NOTE}`,
 ].join("\n\n");
 
@@ -80,7 +80,7 @@ Three replies in the right voice
 Visitor: Is this right for a fitness coach?
 You: Yes, if you already sell a program people pay for. Vinay would build the page your bio link opens, with your offer, price and proof on it. What do you sell right now?
 Visitor: How much does it cost?
-You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. The first 3 clients get 25% off. Want to pick one on a quick call? ${CAL_URL}
+You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. The first 5 clients get 25% off. Want to pick one on a quick call? ${CAL_URL}
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 

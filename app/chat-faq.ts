@@ -2,7 +2,6 @@
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
 import { CARE, PLANS, SMALL_OFFERS, money } from "./home-data";
-import { EMAIL } from "./links";
 
 const PLAN_PRICES = PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ");
 
@@ -16,7 +15,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["cost", "price", "pricing", "much", "budget", "charge", "fee", "fees", "rate", "rates", "expensive", "cheap", "pay", "payment", "upi", "invoice", "usd"],
-    answer: `Three plans: ${PLAN_PRICES}. The first 3 clients get 25% off. Pick one on a quick call: cal.com/1655studio`,
+    answer: `Three plans: ${PLAN_PRICES}. The first 5 clients get 25% off. Pick one on a quick call: cal.com/1655studio`,
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
@@ -24,7 +23,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["small", "cheaper", "one page", "sprint", "starter", "smaller"],
-    answer: `Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Email ${EMAIL} to start.`,
+    answer: `Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Tell Vinay about your page here: 1655.studio/#start-smaller`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
@@ -65,7 +64,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: `Your bio link points at the new page and checkout and emails run on their own. Want help after that? Care is ${money(CARE.price)} a month: blogs, a search check and site edits.`,
+    answer: `Your bio link points at the new page and checkout and emails run on their own. Every plan includes Care free after launch (1 month, or 3 with Headliner): blogs, a search check and site edits. After that it’s ${money(CARE.price)} a month if you want it.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],

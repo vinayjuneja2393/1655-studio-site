@@ -13,19 +13,21 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CARE, CONCEPTS, FOUNDER_NOTE, LANES, PLANS, SMALL_OFFERS, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
-import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
+import { CARE, CONCEPTS, FOUNDER_NOTE, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
+import { InfoTip } from "./info-tip";
+import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
+import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
 import { Arrow, ArrowRight, OUT_EASE, Roll } from "./ui";
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
-export function BookCta({ label = BOOK_LABEL }: { label?: string }) {
+export function BookCta({ label = BOOK_LABEL, className }: { label?: string; className?: string }) {
   return (
-    <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+    <a className={className ? `${s.cta} ${className}` : s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
       <Roll>{label}</Roll>
       <span className={s.ctaIcon}>
         <Arrow />
@@ -138,7 +140,10 @@ export function Services({ title = "Services" }: { title?: string }) {
   );
 }
 
-/* ---------- Pricing: three panels whose rows line up across them. Main Stage is inverted and carries the pink button. ---------- */
+/* ---------- Pricing: three panels whose rows line up across them. Main Stage is the pink one. ---------- */
+
+/** Plan copy marks the words that matter with **double asterisks**; on the page they turn bold. */
+const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export function Pricing() {
   return (
@@ -160,15 +165,24 @@ export function Pricing() {
               <p className={t.planLine}>{p.line}</p>
             </div>
             <div className={t.planPriceBlock}>
-              <p className={t.planPrice}>{money(p.price)}</p>
-              <p className={t.planFounder}>Founder rate {money(p.founder)}</p>
+              <p className={t.planPrice}>
+                <span className={s.visuallyHidden}>Founder price </span>
+                {money(p.founder)}
+                <s className={t.planWas}>
+                  <span className={s.visuallyHidden}>, usual price </span>
+                  {money(p.price)}
+                </s>
+              </p>
+              <div className={t.planFounder}>
+                <InfoTip label="Founder rate, 25% off">{FOUNDER_NOTE}</InfoTip>
+              </div>
             </div>
             <p className={t.planTime}>{p.time}</p>
             <div>
               {p.base && <p className={t.planBase}>Everything in {p.base}, plus:</p>}
               <ul className={t.planList}>
                 {p.get.map((x) => (
-                  <li key={x}>{x}</li>
+                  <li key={x}>{bold(x)}</li>
                 ))}
               </ul>
               {p.ai && (
@@ -176,15 +190,27 @@ export function Pricing() {
                   <p className={t.planGroup}>AI tools, set up free</p>
                   <ul className={t.planList}>
                     {p.ai.map((x) => (
-                      <li key={x}>{x}</li>
+                      <li key={x}>{bold(x)}</li>
                     ))}
                   </ul>
                 </>
               )}
             </div>
+            <div className={t.planCare}>
+              <InfoTip
+                label={
+                  <span>
+                    <b>{months(p.care)} of Care</b> free after launch
+                  </span>
+                }
+              >
+                {CARE.text}
+              </InfoTip>
+              <p className={t.planCareThen}>Then {money(CARE.price)} a month, only if you want to keep it.</p>
+            </div>
             <div className={t.planCta}>
               {p.main ? (
-                <BookCta />
+                <BookCta className={t.mainCta} />
               ) : (
                 <a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer">
                   <Roll>{BOOK_LABEL}</Roll>
@@ -195,21 +221,7 @@ export function Pricing() {
           </article>
         ))}
       </div>
-      <div className={t.pricingNotes}>
-        <p>
-          <b>Care · {money(CARE.price)} a month</b>
-          {CARE.text}
-        </p>
-        <p>
-          <b>Want to start smaller?</b>A {money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days
-          for {money(SMALL_OFFERS.sprint)}.{" "}
-          <a href={`mailto:${EMAIL}?subject=Teardown%20or%20one-page%20sprint`}>Email me</a>
-        </p>
-        <p>
-          <b>Founder rate</b>
-          {FOUNDER_NOTE}
-        </p>
-      </div>
+      <StartSmall />
     </section>
   );
 }
