@@ -513,6 +513,16 @@ export default function Site({
     menuBtn.current?.focus({ preventScroll: true });
   };
 
+  // The Menu button only exists below 1080px. Widening the window past it would strand the menu open with no way to close it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(width >= 1080px)");
+    const onChange = () => desktop.matches && setMenuOpen(false);
+    onChange();
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [menuOpen]);
+
   return (
     <MotionConfig reducedMotion="user">
       {home && <Intro />}
@@ -526,6 +536,9 @@ export default function Site({
 
         <div className={s.headerActions}>
           <ThemeToggle />
+          <a className={s.headerBook} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+            <Roll>Book a call</Roll>
+          </a>
           <button
             ref={menuBtn}
             className={s.menuBtn}

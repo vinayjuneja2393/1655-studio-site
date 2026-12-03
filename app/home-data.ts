@@ -150,11 +150,11 @@ type Plan = {
   /** The outcome, in the client's words. */
   line: string;
   time: string;
-  /** The plan this one builds on: "Everything in Open, plus". */
+  /** The plan this one builds on: "Everything in Debut, plus". */
   base?: string;
   /** What gets delivered. Concrete enough to check off at handover. */
   get: string[];
-  /** AI tools, set up free. Only Run lists them; Grow inherits them through Run. */
+  /** AI tools, set up free. Only Main Stage lists them; Headliner inherits them through Main Stage. */
   ai?: string[];
   main: boolean;
 };
@@ -162,30 +162,31 @@ type Plan = {
 /** Every price ends in 7. */
 export const PLANS: Plan[] = [
   {
-    name: "Open",
+    name: "Debut",
     price: 1497,
     founder: 1117,
     line: "Your business online, ready to sell.",
     time: "Live in 2–3 weeks",
     get: [
-      "A website of up to 4 pages",
+      "A website of up to 5 pages",
       "A sales page with checkout or an application",
-      "Every word written for you",
-      "Search setup so Google and AI answers can find you (SEO and AEO)",
-      "A short video on editing it yourself",
-      "30 days of fixes after launch",
+      "Sales copy written from your content, and your site’s words rewritten",
+      "SEO and AEO done for you, so Google and AI answers can find you",
+      "How-to videos made for you, so you can run your content and search yourself",
+      "30 days of free help with edits, changes and copy",
     ],
     main: false,
   },
   {
-    name: "Run",
+    name: "Main Stage",
     price: 2497,
     founder: 1867,
     line: "Your whole business online, and you in control of it.",
     time: "Live in 3–4 weeks",
-    base: "Open",
+    base: "Debut",
     get: [
-      "A blog, with 3 posts written",
+      "A website of up to 8 pages",
+      "A blog, with 5 to 7 posts written",
       "One of Skool, Kajabi or Teachable, connected and styled to match",
       "A 30-day content plan: themes, post ideas and hooks",
     ],
@@ -198,21 +199,20 @@ export const PLANS: Plan[] = [
     main: true,
   },
   {
-    name: "Grow",
+    name: "Headliner",
     price: 4497,
     founder: 3367,
-    line: "Everything connected, and two months of content run with you.",
-    time: "Live in 4–6 weeks, then 2 months together",
-    base: "Run",
+    line: "Everything connected, and six months of content run with you.",
+    time: "Live in 4–6 weeks, then 6 months together",
+    base: "Main Stage",
     get: [
       "Every platform you sell on, connected",
       "Your email tool set up, with a welcome sequence",
       "A newsletter and its signup page",
-      "2 more sales pages, 3 in all",
-      "6 blog posts instead of 3",
-      "Research into what’s working for 3 to 5 competitors",
-      "2 months of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
-      "A handover: the plan, the test results and how to keep going",
+      "2 more sales pages, if you need them",
+      "Up to 8 blog posts a month, for 6 months",
+      "Research on 3 to 5 competitors, to aim your blog posts and AEO",
+      "3 months of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
     ],
     main: false,
   },

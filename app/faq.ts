@@ -13,11 +13,11 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: "One of three plans. Open gets your business online: a website, a sales page and search setup, every word written for you. Run adds a blog, your course or community platform, a content plan and AI tools. Grow adds every platform you sell on, email and a newsletter, more sales pages, and two months of content planned and tested with you. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
+    a: "One of three plans. Debut gets your business online: a website of up to 5 pages, a sales page, your copy written, SEO and AEO done for you, how-to videos, and 30 days of free help after launch. Main Stage adds up to 8 pages, a blog with 5 to 7 posts, your course or community platform, a content plan and AI tools. Headliner adds every platform you sell on, email and a newsletter, more sales pages, up to 8 blog posts a month for 6 months, and 3 months of social posts planned and tested with you. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
   },
   {
     q: "Do you write the copy, or do I?",
-    a: "1655 writes it. Most pages don’t lose buyers because of the design; they lose them because the offer is unclear, the price is hidden or the proof is buried. Writing the offer is part of the job, using your own words, posts and client results as the raw material.",
+    a: "1655 writes it. Your sales copy is written from the content you already have, and your site’s words are rewritten from top to bottom. Most pages don’t lose buyers because of the design; they lose them because the offer is unclear, the price is hidden or the proof is buried. Your own words, posts and client results are the raw material.",
   },
   {
     q: "Which platforms do you build on? Do I have to switch?",
@@ -25,11 +25,11 @@ export const FAQ = [
   },
   {
     q: "How long does a project take?",
-    a: "Open takes 2–3 weeks, Run 3–4 weeks, and Grow 4–6 weeks plus two months of content work together. A single page can go live in 7 days for ${money(SMALL_OFFERS.sprint)}. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.",
+    a: `Debut takes 2–3 weeks, Main Stage 3–4 weeks, and Headliner 4–6 weeks, then 6 months of content work together. A single page can go live in 7 days for ${money(SMALL_OFFERS.sprint)}. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.`,
   },
   {
     q: "How much does it cost, and how do I pay?",
-    a: `${PLANS_SUMMARY} Every plan is shaped on a short call around what you sell, and the price is fixed before you pay. Open and Run: 50% to start, 50% at launch. Grow: 50% to start, 25% at launch, 25% a month later. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
+    a: `${PLANS_SUMMARY} Every plan is shaped on a short call around what you sell, and the price is fixed before you pay. Debut and Main Stage: 50% to start, 50% at launch. Headliner: 50% to start, 25% at launch, 25% a month later. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
   },
   {
     q: "What do you need from me to start?",

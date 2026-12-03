@@ -20,7 +20,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Open gets you online, Run adds a blog, your course platform and AI tools, Grow adds email and two months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
+    answer: `Debut gets you online, Main Stage adds a blog, your course platform and AI tools, Headliner adds email and six months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
   },
   {
     keys: ["small", "cheaper", "one page", "sprint", "starter", "smaller"],
@@ -39,7 +39,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
     answer:
-      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Open takes 2–3 weeks, Run 3–4, Grow 4–6.",
+      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4, Headliner 4–6.",
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],

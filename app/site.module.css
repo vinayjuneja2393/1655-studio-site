@@ -294,6 +294,37 @@
   transform: scale(0.96);
 }
 
+/* Desktop puts every menu link in the header nav, so the Menu pill gives its place to booking. */
+.headerBook {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 150ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+
+.headerBook:active {
+  transform: scale(0.96);
+}
+
+@media (width >= 1080px) {
+  .menuBtn {
+    display: none;
+  }
+}
+
+@media (width < 1080px) {
+  .headerBook {
+    display: none;
+  }
+}
+
 .burger {
   display: grid;
   place-content: center;
@@ -335,7 +366,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .menuBtn:hover {
+  .menuBtn:hover,
+  .headerBook:hover {
     background: var(--pink);
     color: var(--ink);
   }
@@ -397,7 +429,7 @@
 }
 
 .rowLabel {
-  font-size: clamp(36px, 6.4vw, 96px);
+  font-size: clamp(36px, 6.4vw, 92px);
   font-weight: 600;
   font-stretch: var(--wide-l);
   line-height: 1;
@@ -490,7 +522,7 @@
 }
 
 .menu .rowLabel {
-  font-size: clamp(36px, min(7.4vw, 8.5vh), 112px);
+  font-size: clamp(36px, min(7.4vw, 8.5vh), 107px);
 }
 
 /* The menu's one booking button, under the links. The menu is pink, so this one is ink with a pink arrow. */
@@ -567,7 +599,7 @@
 
 .headline {
   display: grid;
-  font-size: clamp(56px, min(10.5vw, 15.5vh), 210px);
+  font-size: clamp(56px, min(10.5vw, 15.5vh), 151px);
   font-weight: 800;
   font-stretch: var(--wide-xl);
   line-height: 0.95;
@@ -773,7 +805,7 @@
 }
 
 .outcomeName {
-  font-size: clamp(40px, 6.4vw, 96px);
+  font-size: clamp(40px, 6.4vw, 92px);
   font-weight: 600;
   font-stretch: var(--wide-l);
   line-height: 1;
@@ -917,7 +949,7 @@
 .marqueeList li {
   display: flex;
   align-items: center;
-  font-size: clamp(40px, 6vw, 96px);
+  font-size: clamp(40px, 6vw, 86px);
   font-weight: 600;
   font-stretch: var(--wide-l);
   line-height: 1;
@@ -1177,7 +1209,7 @@
 
 .qNumber {
   display: block;
-  font-size: clamp(64px, 12vw, 180px);
+  font-size: clamp(64px, 12vw, 173px);
   font-weight: 800;
   font-stretch: 100%;
   line-height: 0.8;
@@ -1349,7 +1381,7 @@
 }
 
 .resultScore {
-  font-size: clamp(120px, 22vw, 340px);
+  font-size: clamp(120px, 22vw, 317px);
   font-weight: 800;
   font-stretch: 100%;
   line-height: 0.8;
@@ -1636,7 +1668,7 @@
 
 /* Responsive */
 
-@media (max-width: 1100px) {
+@media (width < 1080px) {
   .footTop {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1653,7 +1685,7 @@
 }
 
 /* Tablets: service rows go to two columns, the includes list sits under the description. */
-@media (min-width: 721px) and (max-width: 1000px) {
+@media (min-width: 721px) and (width < 1080px) {
   .outcome {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     row-gap: 20px;

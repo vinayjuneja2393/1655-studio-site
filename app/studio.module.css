@@ -5,7 +5,7 @@
 
 .bigTitle {
   max-width: 16ch;
-  font-size: clamp(40px, 6.4vw, 108px);
+  font-size: clamp(40px, 6.4vw, 92px);
   font-weight: 700;
   font-stretch: var(--wide-xl);
   line-height: 0.96;
@@ -65,6 +65,9 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  /* Centred from left: 50%, the nav only gets half the header to lay out in, so two-word links would wrap without this. */
+  width: max-content;
+  white-space: nowrap;
 }
 
 .navItem {
@@ -186,7 +189,7 @@
   }
 }
 
-@media (max-width: 1000px) {
+@media (width < 1080px) {
   .nav {
     display: none;
   }
@@ -605,7 +608,7 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 900px) {
+@media (width < 1080px) {
   .weeksLayout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -848,7 +851,7 @@
   }
 }
 
-@media (max-width: 1000px) {
+@media (width < 1080px) {
   .postGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -872,7 +875,7 @@
 
 .readyTitle {
   max-width: 12ch;
-  font-size: clamp(48px, 7.5vw, 136px);
+  font-size: clamp(48px, 7.5vw, 108px);
   font-weight: 800;
   font-stretch: var(--wide-xl);
   line-height: 0.95;
@@ -1016,7 +1019,7 @@
   letter-spacing: -0.02em;
 }
 
-@media (max-width: 900px) {
+@media (width < 1080px) {
   .fit,
   .incGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -1062,7 +1065,7 @@
 }
 
 .articleTitle {
-  font-size: clamp(36px, 5vw, 76px);
+  font-size: clamp(36px, 5vw, 72px);
   font-weight: 600;
   font-stretch: var(--wide-l);
   line-height: 1.02;
@@ -1683,7 +1686,7 @@
   left: 82.5%;
 }
 
-@media (max-width: 960px) {
+@media (width < 1080px) {
   .vRow {
     flex-direction: column;
   }
@@ -1788,7 +1791,7 @@
   letter-spacing: -0.02em;
 }
 
-@media (max-width: 900px) {
+@media (width < 1080px) {
   .weekLine {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1876,7 +1879,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (width < 1080px) {
   .pains,
   .others {
     grid-template-columns: minmax(0, 1fr);
@@ -1955,7 +1958,7 @@
 }
 
 .planPrice {
-  font-size: clamp(44px, 4.6vw, 72px);
+  font-size: clamp(44px, 4.6vw, 66px);
   font-weight: 700;
   font-stretch: var(--wide-xl);
   line-height: 0.95;
@@ -2051,7 +2054,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (width < 1080px) {
   .plans,
   .pricingNotes {
     grid-template-columns: minmax(0, 1fr);

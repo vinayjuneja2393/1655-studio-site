@@ -109,6 +109,12 @@ export function HeaderNav() {
       <a className={t.navLink} href="/blog">
         Blog
       </a>
+      <a className={t.navLink} href="/labs">
+        AI Labs
+      </a>
+      <a className={t.navLink} href="/check">
+        Free audit
+      </a>
     </nav>
   );
 }

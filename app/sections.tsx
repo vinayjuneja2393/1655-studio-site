@@ -138,7 +138,7 @@ export function Services({ title = "Services" }: { title?: string }) {
   );
 }
 
-/* ---------- Pricing: three panels whose rows line up across them. Run is inverted and carries the pink button. ---------- */
+/* ---------- Pricing: three panels whose rows line up across them. Main Stage is inverted and carries the pink button. ---------- */
 
 export function Pricing() {
   return (

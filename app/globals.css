@@ -22,7 +22,8 @@
   --hover-text: var(--yellow);
   --coral-text: var(--coral);
 
-  --gutter: clamp(16px, 2.2vw, 32px);
+  /* Past 1440px the layout stops growing: the gutters take the extra width, so every wide screen looks like 1440. */
+  --gutter: max(clamp(16px, 2.2vw, 32px), 50vw - 688px);
   --header-h: 76px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
