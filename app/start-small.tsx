@@ -1,46 +1,102 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { SMALL_OFFERS, money } from "./home-data";
 import { EMAIL } from "./links";
+import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
 import { ArrowRight, Roll } from "./ui";
 
-const FIELDS = ["name", "email", "site", "sells", "issue"] as const;
-type Field = (typeof FIELDS)[number];
-type Values = Record<Field, string>;
+type Answers = {
+  name: string;
+  email: string;
+  site: string;
+  sells: string[];
+  sellsOther: string;
+  issue: string[];
+  issueOther: string;
+  note: string;
+};
+type Field = keyof Answers;
+type Group = "sells" | "issue";
+type TextField = Exclude<Field, Group>;
+type Errors = Partial<Record<Field, string>>;
 
-const EMPTY: Values = { name: "", email: "", site: "", sells: "", issue: "" };
+const EMPTY: Answers = { name: "", email: "", site: "", sells: [], sellsOther: "", issue: [], issueOther: "", note: "" };
 
-function check(field: Field, value: string) {
-  const v = value.trim();
+const OPTIONS = { sells: SELLS, issue: ISSUES };
+const OTHER_OF = { sells: "sellsOther", issue: "issueOther" } as const;
+
+/** Checked in page order, so a failed send lands on the first answer that needs fixing. The note is optional. */
+const REQUIRED: Field[] = ["name", "email", "site", "sells", "sellsOther", "issue", "issueOther"];
+
+function check(field: Field, a: Answers) {
   switch (field) {
     case "name":
-      return v ? "" : "Add your name.";
-    case "email":
+      return a.name.trim() ? "" : "Add your name.";
+    case "email": {
+      const v = a.email.trim();
       if (!v) return "Add your email, so I can reply.";
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "That email looks off. Check for a typo.";
+    }
     case "site":
-      return v ? "" : "Add your website or the link in your bio.";
+      return a.site.trim() ? "" : "Add your website or the link in your bio.";
     case "sells":
-      return v ? "" : "Tell me what you sell.";
+      return a.sells.length ? "" : "Pick at least one.";
+    case "sellsOther":
+      return !a.sells.includes(OTHER) || a.sellsOther.trim() ? "" : "Tell me what else you sell.";
     case "issue":
-      return v ? "" : "Tell me what isn’t working, even in a few words.";
+      return a.issue.length ? "" : "Pick at least one.";
+    case "issueOther":
+      return !a.issue.includes(OTHER) || a.issueOther.trim() ? "" : "Tell me what else isn’t working, even in a few words.";
+    default:
+      return "";
   }
 }
 
-/** Website, offer and problem in one block, for the prefilled email used until Resend is switched on. */
-const summary = (v: Values) => `Website: ${v.site.trim()}\nSells: ${v.sells.trim()}\nNot working: ${v.issue.trim()}`;
+/** The answers as they're sent: trimmed, and a "Something else" box only counts while it's ticked. */
+const clean = (a: Answers) => ({
+  name: a.name.trim(),
+  email: a.email.trim(),
+  site: a.site.trim(),
+  sells: a.sells,
+  sellsOther: a.sells.includes(OTHER) ? a.sellsOther.trim() : "",
+  issue: a.issue,
+  issueOther: a.issue.includes(OTHER) ? a.issueOther.trim() : "",
+  note: a.note.trim(),
+});
+
+/** Every answer in one block, for the prefilled email used if Resend is ever switched off. */
+const summary = (a: ReturnType<typeof clean>) =>
+  [
+    `Name: ${a.name}`,
+    `Email: ${a.email}`,
+    `Website: ${a.site}`,
+    `Sells: ${describe(a.sells, a.sellsOther).join(", ")}`,
+    `Not working: ${describe(a.issue, a.issueOther).join("; ")}`,
+    ...(a.note ? [`Notes: ${a.note}`] : []),
+  ].join("\n");
 
 type Status = "idle" | "sending" | "sent" | "mailed" | "error";
+
+type InputOptions = {
+  type?: string;
+  inputMode?: "email" | "url";
+  autoComplete?: string;
+  placeholder?: string;
+  maxLength: number;
+  ariaLabel?: string;
+  multiline?: boolean;
+  autoFocus?: boolean;
+};
 
 /** The smaller ways in, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const downOnBackdrop = useRef(false);
-  const [values, setValues] = useState<Values>(EMPTY);
-  const [errors, setErrors] = useState<Partial<Values>>({});
+  const [values, setValues] = useState<Answers>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [failure, setFailure] = useState("");
 
@@ -61,25 +117,50 @@ export function StartSmall() {
     if (status !== "sending") setStatus("idle");
   };
 
-  const update = (field: Field, value: string) => {
-    setValues((v) => ({ ...v, [field]: value }));
+  const update = (field: TextField, value: string) => {
+    const next = { ...values, [field]: value };
+    setValues(next);
     // Once a field has shown an error, it clears the moment the answer is fixed.
-    if (errors[field]) setErrors((e) => ({ ...e, [field]: check(field, value) }));
+    if (errors[field]) setErrors((e) => ({ ...e, [field]: check(field, next) }));
   };
 
   // Empty fields wait for submit; a filled one that's wrong (a broken email) is flagged when you leave it.
-  const blur = (field: Field) => {
-    if (values[field].trim()) setErrors((e) => ({ ...e, [field]: check(field, values[field]) }));
+  const blur = (field: TextField) => {
+    if (values[field].trim()) setErrors((e) => ({ ...e, [field]: check(field, values) }));
+  };
+
+  const toggle = (group: Group, option: string) => {
+    const on = !values[group].includes(option);
+    // Kept in list order, so the email reads the same way the options do.
+    const picked = OPTIONS[group].filter((o) => (o === option ? on : values[group].includes(o)));
+    const next = { ...values, [group]: picked };
+    setValues(next);
+    const other = OTHER_OF[group];
+    setErrors((e) => ({
+      ...e,
+      ...(e[group] ? { [group]: check(group, next) } : {}),
+      ...(e[other] ? { [other]: check(other, next) } : {}),
+    }));
+  };
+
+  const focusField = (f: Field) => {
+    const target = document.getElementById(`ss-${f}`);
+    if (f === "sells" || f === "issue") {
+      target?.querySelector("input")?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "nearest" });
+    } else {
+      target?.focus();
+    }
   };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
-    const found = Object.fromEntries(FIELDS.map((f) => [f, check(f, values[f])])) as Values;
+    const found = Object.fromEntries(REQUIRED.map((f) => [f, check(f, values)])) as Errors;
     setErrors(found);
-    const firstBad = FIELDS.find((f) => found[f]);
+    const firstBad = REQUIRED.find((f) => found[f]);
     if (firstBad) {
-      form.current?.querySelector<HTMLElement>(`[name="${firstBad}"]`)?.focus();
+      focusField(firstBad);
       return;
     }
     // Bots fill every field, people never see this one.
@@ -90,18 +171,17 @@ export function StartSmall() {
 
     setStatus("sending");
     setFailure("");
-    const answers = Object.fromEntries(FIELDS.map((f) => [f, values[f].trim()])) as Values;
+    const answers = clean(values);
     try {
       const res = await fetch("/api/start-smaller", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(answers),
       });
-      // The Resend key isn't set yet: hand the answers to their email app instead.
+      // The Resend key is missing: hand the answers to their email app instead.
       if (res.status === 503) {
         const subject = `Start smaller: ${answers.name}`;
-        const body = `Name: ${answers.name}\nEmail: ${answers.email}\n${summary(values)}`;
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(answers))}`;
         setStatus("mailed");
         return;
       }
@@ -114,32 +194,27 @@ export function StartSmall() {
     }
   };
 
-  const field = (
-    name: Field,
-    label: string,
-    input: { type?: string; inputMode?: "email" | "url"; autoComplete?: string; placeholder?: string },
-    multiline = false,
-  ) => {
+  const input = (name: TextField, o: InputOptions) => {
     const err = errors[name];
     const props = {
       id: `ss-${name}`,
       name,
       className: t.input,
       value: values[name],
-      placeholder: input.placeholder,
+      placeholder: o.placeholder,
+      maxLength: o.maxLength,
+      autoFocus: o.autoFocus,
+      "aria-label": o.ariaLabel,
       "aria-invalid": err ? true : undefined,
       "aria-describedby": err ? `ss-${name}-error` : undefined,
       onBlur: () => blur(name),
     };
     return (
-      <div className={t.field}>
-        <label className={t.label} htmlFor={props.id}>
-          {label}
-        </label>
-        {multiline ? (
+      <>
+        {o.multiline ? (
           <textarea
             {...props}
-            rows={4}
+            rows={3}
             onChange={(e) => update(name, e.target.value)}
             onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
               if ((e.metaKey || e.ctrlKey) && e.key === "Enter") form.current?.requestSubmit();
@@ -148,11 +223,11 @@ export function StartSmall() {
         ) : (
           <input
             {...props}
-            type={input.type ?? "text"}
-            inputMode={input.inputMode}
-            autoComplete={input.autoComplete}
-            autoCapitalize={input.inputMode ? "none" : undefined}
-            spellCheck={input.inputMode ? false : undefined}
+            type={o.type ?? "text"}
+            inputMode={o.inputMode}
+            autoComplete={o.autoComplete}
+            autoCapitalize={o.inputMode ? "none" : undefined}
+            spellCheck={o.inputMode ? false : undefined}
             onChange={(e) => update(name, e.target.value)}
           />
         )}
@@ -161,6 +236,65 @@ export function StartSmall() {
             {err}
           </p>
         )}
+      </>
+    );
+  };
+
+  const field = (name: TextField, label: ReactNode, o: InputOptions) => (
+    <div className={t.field}>
+      <label className={t.label} htmlFor={`ss-${name}`}>
+        {label}
+      </label>
+      {input(name, o)}
+    </div>
+  );
+
+  const choices = (group: Group, label: string, otherLabel: string) => {
+    const err = errors[group];
+    return (
+      <div
+        id={`ss-${group}`}
+        className={t.field}
+        role="group"
+        aria-labelledby={`ss-${group}-label`}
+        aria-describedby={err ? `ss-${group}-error` : undefined}
+      >
+        <p id={`ss-${group}-label`} className={t.label}>
+          {label} <span className={t.labelHint}>Pick any</span>
+        </p>
+        <div className={group === "sells" ? t.choicesGrid : t.choices}>
+          {OPTIONS[group].map((o) => (
+            <label key={o} className={t.choice}>
+              <input
+                type="checkbox"
+                className={t.choiceInput}
+                checked={values[group].includes(o)}
+                onChange={() => toggle(group, o)}
+              />
+              <span className={t.choiceBox} aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                  <path
+                    d="M2.5 6.2 4.8 8.5 9.5 3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              {o}
+            </label>
+          ))}
+        </div>
+        {err && (
+          <p id={`ss-${group}-error`} className={t.fieldError}>
+            {err}
+          </p>
+        )}
+        {/* Ticking "Something else" opens a box for it, with the cursor already there. */}
+        {values[group].includes(OTHER) &&
+          input(OTHER_OF[group], { placeholder: otherLabel, ariaLabel: otherLabel, maxLength: 200, autoFocus: true })}
       </div>
     );
   };
@@ -233,23 +367,28 @@ export function StartSmall() {
           ) : (
             <>
               <p className={t.dialogNote}>
-                Five quick answers. I’ll suggest the {money(SMALL_OFFERS.teardown)} teardown, the{" "}
+                Five quick answers, two of them taps. I’ll suggest the {money(SMALL_OFFERS.teardown)} teardown, the{" "}
                 {money(SMALL_OFFERS.sprint)} one-page sprint, or neither.
               </p>
               <form ref={form} className={t.form} noValidate onSubmit={submit}>
-                {field("name", "Your name", { autoComplete: "name" })}
-                {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email" })}
+                <div className={t.pair}>
+                  {field("name", "Your name", { autoComplete: "name", maxLength: 120 })}
+                  {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", maxLength: 200 })}
+                </div>
                 {field("site", "Your website or bio link", {
                   inputMode: "url",
                   autoComplete: "url",
                   placeholder: "yoursite.com or instagram.com/you",
+                  maxLength: 300,
                 })}
-                {field("sells", "What do you sell?", { placeholder: "A 12-week coaching program, $1,500" })}
+                {choices("sells", "What do you sell?", "What else do you sell?")}
+                {choices("issue", "What isn’t working?", "What else isn’t working?")}
                 {field(
-                  "issue",
-                  "What isn’t working?",
-                  { placeholder: "People ask for the price in my DMs, then go quiet." },
-                  true,
+                  "note",
+                  <>
+                    Anything else I should know? <span className={t.labelHint}>Optional</span>
+                  </>,
+                  { placeholder: "Your price, who it’s for, what you’ve tried.", maxLength: 3000, multiline: true },
                 )}
                 <div className={t.honey} aria-hidden="true">
                   <label htmlFor="ss-company">Company</label>

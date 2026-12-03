@@ -1,17 +1,13 @@
 import { EMAIL } from "../../links";
+import { ISSUES, OTHER, SELLS, describe } from "../../start-small-options";
 
 export const maxDuration = 15;
 
 // The start-smaller form on the pricing section posts here, and Resend emails the answers to Vinay.
-// Set RESEND_API_KEY in Vercel to switch it on. Until then this answers 503 and the form opens a
-// prefilled email instead. The sender must be on a domain verified in Resend (1655.studio is).
+// Needs RESEND_API_KEY in Vercel. Without it this answers 503 and the form opens a prefilled email
+// instead. The sender must be on a domain verified in Resend (1655.studio is).
 const KEY = process.env.RESEND_API_KEY;
 const FROM = "1655 Studio <forms@1655.studio>";
-
-// Longest answer each field accepts. The form never gets near these; they stop junk posts.
-const MAX = { name: 120, email: 200, site: 300, sells: 500, issue: 3000 } as const;
-type Field = keyof typeof MAX;
-const FIELDS = Object.keys(MAX) as Field[];
 
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_WINDOW = 5;
@@ -32,6 +28,22 @@ function limited(ip: string) {
 
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
+/** A trimmed answer, "" when missing, null when it's longer than the form allows. Only the note keeps line breaks. */
+function text(value: unknown, max: number, keepLines = false) {
+  if (typeof value !== "string") return "";
+  const v = value.trim();
+  if (v.length > max) return null;
+  return keepLines ? v : v.replace(/\s+/g, " ");
+}
+
+/** Ticked options, in list order. null unless there's at least one and every one is on the list. */
+function picks(value: unknown, allowed: readonly string[]) {
+  if (!Array.isArray(value) || value.length === 0) return null;
+  const set = new Set(value);
+  if (set.size !== value.length || ![...set].every((p) => typeof p === "string" && allowed.includes(p))) return null;
+  return allowed.filter((o) => set.has(o));
+}
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -44,31 +56,37 @@ export async function POST(req: Request) {
   // Bots fill every field, people never see this one. Pretend it worked.
   if (typeof body.company === "string" && body.company.trim()) return Response.json({ ok: true });
 
-  const v = {} as Record<Field, string>;
-  for (const f of FIELDS) {
-    const raw = typeof body[f] === "string" ? (body[f] as string).trim() : "";
-    if (!raw || raw.length > MAX[f]) return fail(400, "invalid");
-    // Only "what isn't working" keeps its line breaks.
-    v[f] = f === "issue" ? raw : raw.replace(/\s+/g, " ");
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return fail(400, "invalid");
+  const name = text(body.name, 120);
+  const email = text(body.email, 200);
+  const site = text(body.site, 300);
+  const sells = picks(body.sells, SELLS);
+  const sellsOther = text(body.sellsOther, 200);
+  const issue = picks(body.issue, ISSUES);
+  const issueOther = text(body.issueOther, 200);
+  const note = text(body.note, 3000, true);
+
+  if (!name || !email || !site || !sells || !issue) return fail(400, "invalid");
+  if (sellsOther === null || issueOther === null || note === null) return fail(400, "invalid");
+  if ((sells.includes(OTHER) && !sellsOther) || (issue.includes(OTHER) && !issueOther)) return fail(400, "invalid");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "invalid");
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip)) return fail(429, "too_many");
 
   if (!KEY) return fail(503, "not_configured");
 
-  const text = [
-    `Name: ${v.name}`,
-    `Email: ${v.email}`,
-    `Website: ${v.site}`,
-    `Sells: ${v.sells}`,
+  const lines = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Website: ${site}`,
+    "",
+    `Sells: ${describe(sells, sellsOther).join(", ")}`,
     "",
     "Not working:",
-    v.issue,
-    "",
-    "Sent from the start-smaller form on 1655.studio. Reply to this email to answer them.",
-  ].join("\n");
+    ...describe(issue, issueOther).map((i) => `- ${i}`),
+  ];
+  if (note) lines.push("", "Notes:", note);
+  lines.push("", "Sent from the start-smaller form on 1655.studio. Reply to this email to answer them.");
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -77,9 +95,9 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from: FROM,
         to: [EMAIL],
-        reply_to: v.email,
-        subject: `Start smaller: ${v.name}`,
-        text,
+        reply_to: email,
+        subject: `Start smaller: ${name}`,
+        text: lines.join("\n"),
       }),
       signal: AbortSignal.timeout(10000),
     });
