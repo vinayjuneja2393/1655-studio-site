@@ -138,3 +138,70 @@ export const TOOLS = [
   "Calendly",
   "Razorpay",
 ];
+
+/** Whole US dollars: 1497 becomes "$1,497". */
+export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/**
+ * The three plans. "changes" is what's different for the client; "includes" is the build behind it.
+ * Every price ends in 7. "founder" is at least 25% off, for the first 3 clients.
+ */
+export const PLANS = [
+  {
+    name: "Open",
+    price: 1497,
+    founder: 1117,
+    line: "Your business online, ready to sell.",
+    changes: [
+      "People see who you help, your proof and your price.",
+      "They can buy or book without messaging you.",
+      "Set up to be found on Google and in AI answers.",
+    ],
+    time: "2–3 weeks",
+    includes: "Website, sales page and search setup (SEO and AEO), every word written for you.",
+    main: false,
+  },
+  {
+    name: "Run",
+    price: 2497,
+    founder: 1867,
+    line: "Your whole business online, and you in control of it.",
+    changes: [
+      "Your site, sales page, blog and course work as one.",
+      "You know what to post next, with AI that plans in your voice.",
+      "Your site answers buyers and collects leads while you’re busy.",
+    ],
+    time: "3–4 weeks",
+    includes:
+      "Everything in Open, plus a blog with 3 posts, one of Skool, Kajabi or Teachable connected, a 30-day content plan, and every AI tool free.",
+    main: true,
+  },
+  {
+    name: "Grow",
+    price: 4497,
+    founder: 3367,
+    line: "Everything connected, and two months of content run with you.",
+    changes: [
+      "Every platform you sell on, working together.",
+      "Emails and a newsletter from day one.",
+      "For 2 months I plan, schedule and test your content with you.",
+    ],
+    time: "4–6 weeks, then 2 months together",
+    includes:
+      "Everything in Run, plus every platform you sell on, email and newsletter setup, 2 more sales pages, competitor research, and Instagram and LinkedIn content planned, scheduled and A/B tested for 2 months.",
+    main: false,
+  },
+];
+
+export const CARE = {
+  price: 297,
+  text: "Blogs written or updated, a monthly search check and site edits, every month after launch.",
+};
+
+/** Smaller ways in. Not plans. */
+export const SMALL_OFFERS = { teardown: 97, sprint: 597 };
+
+export const FOUNDER_NOTE = "The first 3 clients get 25% off any plan, in return for a case study.";
+
+/** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
+export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Care is ${money(CARE.price)} a month after launch. ${FOUNDER_NOTE} Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}.`;

@@ -863,6 +863,20 @@
   color: var(--muted);
 }
 
+.sectionNote a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sectionNote a:hover {
+    color: var(--hover-text);
+  }
+}
+
 /* Works with: two marquee rows driven by scroll velocity (motion values, no re-renders) */
 
 .toolsSection {

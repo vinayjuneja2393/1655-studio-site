@@ -1,5 +1,7 @@
 // Shown on the home page, mirrored into FAQPage schema and written into llms.txt / llms-full.txt,
 // so every place an engine reads says the same thing. Ordered the way a buyer thinks it through.
+import { CARE, PLANS_SUMMARY, SMALL_OFFERS, money } from "./home-data";
+
 export const FAQ = [
   {
     q: "What does 1655 Studio do?",
@@ -7,11 +9,11 @@ export const FAQ = [
   },
   {
     q: "Who is 1655 for, and who isn’t it for?",
-    a: "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000, with an audience under 50,000. Think fitness, money, business, career and life coaches, podcasters who sell coaching or a course, and consultants with a method. It isn’t a fit if you need a logo on its own, ads, an SEO retainer, or someone to post for you.",
+    a: "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000, with an audience under 50,000. Think fitness, money, business, career and life coaches, podcasters who sell coaching or a course, and consultants with a method. It isn’t a fit if you need a logo on its own, ads, or a long-term social media manager.",
   },
   {
     q: "What exactly do I get?",
-    a: "Four services, alone or together: a home base with your offer written for you, sales and launch pages with checkout, emails and funnels (a freebie, welcome series and follow-ups), and platform setup on Kajabi, Skool or Circle. Most projects combine two or three. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
+    a: "One of three plans. Open gets your business online: a website, a sales page and search setup, every word written for you. Run adds a blog, your course or community platform, a content plan and AI tools. Grow adds every platform you sell on, email and a newsletter, more sales pages, and two months of content planned and tested with you. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
   },
   {
     q: "Do you write the copy, or do I?",
@@ -23,11 +25,11 @@ export const FAQ = [
   },
   {
     q: "How long does a project take?",
-    a: "Smaller projects take under two weeks. A full rebuild can take up to two months. The timeline is agreed in the scope before work starts, and it holds as long as feedback and materials arrive on time.",
+    a: "Open takes 2–3 weeks, Run 3–4 weeks, and Grow 4–6 weeks plus two months of content work together. A single page can go live in 7 days for ${money(SMALL_OFFERS.sprint)}. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.",
   },
   {
     q: "How much does it cost, and how do I pay?",
-    a: "Each project gets a fixed price, shown on a short plan call along with what changes for you and when it goes live. No proposal sitting in your inbox. You pay 50% to start and 50% at launch, or in milestones on bigger projects. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.",
+    a: `${PLANS_SUMMARY} Every plan is shaped on a short call around what you sell, and the price is fixed before you pay. Open and Run: 50% to start, 50% at launch. Grow: 50% to start, 25% at launch, 25% a month later. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
   },
   {
     q: "What do you need from me to start?",
@@ -35,11 +37,11 @@ export const FAQ = [
   },
   {
     q: "Do I own the site? Can I edit it myself?",
-    a: "Yes. You own the content, the design and the domain. You can update text and images yourself, or add an optional care plan for monthly updates. 1655 keeps a copy of the work for its portfolio.",
+    a: `Yes. You own the content, the design and the domain. You can update text and images yourself, or add Care (${money(CARE.price)} a month) for blogs, search checks and edits. 1655 keeps a copy of the work for its portfolio.`,
   },
   {
     q: "What happens after launch?",
-    a: "Your bio links point to the new home base, checkout and emails are live, and you can run it yourself. If you want help after that, there’s optional post-launch care and monthly updates.",
+    a: `Your bio links point to the new home base, checkout and emails are live, and you can run it yourself. If you want help after that, Care is ${money(CARE.price)} a month: blogs written or updated, a monthly search check, and up to 10 hours of site edits.`,
   },
   {
     q: "Can you guarantee results?",

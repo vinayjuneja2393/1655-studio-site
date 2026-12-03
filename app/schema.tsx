@@ -1,5 +1,6 @@
 import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
+import { PLANS } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES, type Service } from "./services-data";
 
@@ -40,8 +41,17 @@ export const siteGraph = {
       potentialAction: { "@type": "ReserveAction", name: "Book a call", target: CAL_URL },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Services",
-        itemListElement: SERVICES.map((sv) => ({
+        name: "Plans and services",
+        itemListElement: [
+          ...PLANS.map((p) => ({
+            "@type": "Offer",
+            name: `${p.name} plan`,
+            price: p.price,
+            priceCurrency: "USD",
+            url: `${SITE_URL}/#plans`,
+            description: `${p.line} ${p.includes}`,
+          })),
+          ...SERVICES.map((sv) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
@@ -49,7 +59,8 @@ export const siteGraph = {
             url: `${SITE_URL}/services/${sv.slug}`,
             description: `${sv.lede} Includes: ${sv.includes.map((x) => x.title).join(", ")}.`,
           },
-        })),
+          })),
+        ],
       },
       sameAs: [X_URL, INSTAGRAM_URL],
     },

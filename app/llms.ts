@@ -1,6 +1,6 @@
 import { POSTS } from "./blog-data";
 import { FAQ } from "./faq";
-import { CONCEPTS, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
+import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -15,7 +15,8 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, concept work, how a project runs week by week, FAQ and contact.`,
+    `- [Home](${SITE_URL}/): what 1655 does, concept work, plans and prices, how a project runs week by week, FAQ and contact.`,
+    `  - [Plans](${SITE_URL}/#plans): ${PLANS_SUMMARY}`,
     `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
@@ -54,9 +55,29 @@ export function llmsFull() {
     "",
     pages(),
     "",
+    "## Plans and prices",
+    "",
+    `${PLANS_SUMMARY} Prices in US dollars. Every plan is shaped on a short call around what the client sells.`,
+    "",
+    ...PLANS.flatMap((p) => [
+      `### ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
+      "",
+      p.line,
+      "",
+      ...p.changes.map((x) => `- ${x}`),
+      "",
+      `Includes: ${p.includes}`,
+      "",
+      `Time: ${p.time}.`,
+      "",
+    ]),
+    `### Care: ${money(CARE.price)} a month`,
+    "",
+    `${CARE.text} Up to 10 hours of site edits a month.`,
+    "",
     "## Services",
     "",
-    "Take one, or combine two or three. Every project gets a fixed price on a short plan call.",
+    "Every plan is built from these.",
     "",
     ...SERVICES.flatMap((sv) => [
       `### ${sv.name}`,

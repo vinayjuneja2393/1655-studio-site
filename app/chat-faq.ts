@@ -1,6 +1,10 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
+import { CARE, PLANS, SMALL_OFFERS, money } from "./home-data";
+import { EMAIL } from "./links";
+
+const PLAN_PRICES = PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ");
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -12,8 +16,15 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["cost", "price", "pricing", "much", "budget", "charge", "fee", "fees", "rate", "rates", "expensive", "cheap", "pay", "payment", "upi", "invoice", "usd"],
-    answer:
-      "It depends on what you need. Vinay gives you one fixed price on a short call, so there are no surprise bills. Half to start, half at launch. Book it here: cal.com/1655studio",
+    answer: `Three plans: ${PLAN_PRICES}. The first 3 clients get 25% off. Pick one on a quick call: cal.com/1655studio`,
+  },
+  {
+    keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
+    answer: `Open gets you online, Run adds a blog, your course platform and AI tools, Grow adds email and two months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#plans`,
+  },
+  {
+    keys: ["small", "cheaper", "one page", "sprint", "starter", "smaller"],
+    answer: `Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Email ${EMAIL} to start.`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
@@ -28,7 +39,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
     answer:
-      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Small projects take under two weeks; a full rebuild up to two months.",
+      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Open takes 2–3 weeks, Run 3–4, Grow 4–6.",
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],
@@ -54,7 +65,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: "Your bio link points at the new page and checkout and emails run on their own. If you want monthly help after that, it’s there.",
+    answer: `Your bio link points at the new page and checkout and emails run on their own. Want help after that? Care is ${money(CARE.price)} a month: blogs, a search check and site edits.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],

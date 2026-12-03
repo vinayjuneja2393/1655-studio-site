@@ -5,7 +5,7 @@ import { ThinkingOrb } from "thinking-orbs";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { openChat, useInvertedTheme } from "./chat";
-import { WEEKS, WEEKS_NOTE } from "./home-data";
+import { PLANS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { INSTAGRAM_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
@@ -99,6 +99,9 @@ export function HeaderNav() {
       </div>
       <a className={t.navLink} href="/#work">
         Work
+      </a>
+      <a className={t.navLink} href="/#plans">
+        Plans
       </a>
       <a className={t.navLink} href="/#how-it-works">
         Process
@@ -553,7 +556,9 @@ export function ServicePage({ slug }: { slug: string }) {
           Week by week.
         </h2>
         <WeeksLine />
-        <p className={s.sectionNote}>The price is fixed and shown on a short plan call. 50% to start, 50% at launch.</p>
+        <p className={s.sectionNote}>
+          Part of every plan, from {money(PLANS[0].price)}. <a href="/#plans">See plans and prices</a>
+        </p>
       </section>
 
       <section className={s.list} aria-labelledby="more-title">

@@ -1,5 +1,5 @@
 import { FAQ } from "./faq";
-import { CONCEPTS, WEEKS, WEEKS_NOTE } from "./home-data";
+import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, PLANS_SUMMARY, SMALL_OFFERS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
 
@@ -21,6 +21,21 @@ const weeks = WEEKS.map((w) => `- ${w.label}: ${w.title} ${w.text} Client's part
 
 const faq = FAQ.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
+const plans = [
+  ...PLANS.map((p) =>
+    [
+      `## ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
+      p.line,
+      `What changes: ${p.changes.join(" ")}`,
+      `Includes: ${p.includes}`,
+      `Time: ${p.time}`,
+    ].join("\n"),
+  ),
+  `## Care: ${money(CARE.price)} a month\n${CARE.text} Up to 10 hours of site edits a month.`,
+  `## Smaller ways in (not plans)\nA ${money(SMALL_OFFERS.teardown)} teardown of their current page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Start either by email (${EMAIL}).`,
+  `## Founder rate\n${FOUNDER_NOTE}`,
+].join("\n\n");
+
 const concepts = CONCEPTS.map((c) => `- ${c.name} (${c.who}, ${c.offer}): ${c.brief}`).join("\n");
 
 export const CHAT_INSTRUCTIONS = `You are 1655 AI, the chat on ${SITE_URL}. Visitors are creators, coaches and consultants deciding whether 1655 Studio can help them sell. You answer their questions about the studio.
@@ -39,7 +54,7 @@ How every reply sounds
 
 Rules that never bend
 - Use only the studio information below. If the answer isn't there, say you're not sure and that Vinay can answer it on a call (${CAL_URL}).
-- Never give a price, range or hourly rate, because every project is scoped first. On price questions say it depends on what they need, Vinay gives one fixed price on a short call, and payment is half to start, half at launch. Offer the booking link.
+- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions give the three plan prices, mention the founder rate, and offer the booking link so Vinay can shape the plan around what they sell.
 - Never promise followers, revenue numbers or guarantees.
 - Lift Lab, Quiet Money, Off Air and Method Room are concepts, not clients. Never claim past clients, testimonials or case studies.
 - Never ask for email, phone or payment details.
@@ -55,14 +70,20 @@ Three replies in the right voice
 Visitor: Is this right for a fitness coach?
 You: Yes, if you already sell a program people pay for. Vinay would build the page your bio link opens, with your offer, price and proof on it. What do you sell right now?
 Visitor: How much does it cost?
-You: Depends on what you need. Vinay gives you one fixed price on a short call, no surprise bills, half to start and half at launch. Want the link? ${CAL_URL}
+You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. The first 3 clients get 25% off. Want to pick one on a quick call? ${CAL_URL}
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 
 Contact: book ${CAL_URL} | email ${EMAIL} | X ${X_URL} | Instagram ${INSTAGRAM_URL}
 
+# Plans
+${PLANS_SUMMARY}
+See them at ${SITE_URL}/#plans.
+
+${plans}
+
 # Services
-Take one, or combine two or three. Every project gets a fixed price on a short plan call.
+Every plan is built from these.
 
 ${services}
 

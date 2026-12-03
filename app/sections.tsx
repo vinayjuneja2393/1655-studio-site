@@ -13,8 +13,8 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CONCEPTS, LANES, TOOLS, WEEKS, WEEKS_NOTE } from "./home-data";
-import { BOOK_LABEL, CAL_URL } from "./links";
+import { CARE, CONCEPTS, FOUNDER_NOTE, LANES, PLANS, SMALL_OFFERS, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
@@ -131,7 +131,64 @@ export function Services({ title = "Services" }: { title?: string }) {
           </article>
         ))}
       </div>
-      <p className={s.sectionNote}>Take one, or put two or three together. Every project gets a fixed price on a short call.</p>
+      <p className={s.sectionNote}>
+        Every plan is built from these. <a href="/#plans">See plans and prices</a>
+      </p>
+    </section>
+  );
+}
+
+/* ---------- Plans: three columns on wide screens, stacked on phones. Run is the main one: wider, with a heavy rule. ---------- */
+
+export function Plans() {
+  return (
+    <section id="plans" className={s.list} aria-labelledby="plans-title">
+      <p className={s.listTitle}>Plans</p>
+      <div className={t.sectionHead}>
+        <h2 id="plans-title" className={t.bigTitle}>
+          Pick how far you want <Mark kind="underline">to go.</Mark>
+        </h2>
+        <p className={t.headNote}>Every plan is shaped on our call around what you sell. Prices in US dollars.</p>
+      </div>
+      <div className={t.plans}>
+        {PLANS.map((p, i) => (
+          <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name}`}>
+            <p className={t.planNum}>{pad(i + 1)} · Plan</p>
+            <h3 id={`plan-${p.name}`} className={t.planName}>
+              {p.name}
+            </h3>
+            <p className={t.planPrice}>{money(p.price)}</p>
+            <p className={t.planFounder}>Founder rate {money(p.founder)}</p>
+            <p className={t.planLine}>{p.line}</p>
+            <ul className={t.planChanges}>
+              {p.changes.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p className={t.planSmall}>
+              <span className={t.planTime}>{p.time}</span>
+              {p.includes}
+            </p>
+          </article>
+        ))}
+      </div>
+      <div className={t.plansFoot}>
+        <div className={t.plansNotes}>
+          <p>
+            <b>Care, {money(CARE.price)} a month.</b> {CARE.text}
+          </p>
+          <p>
+            <b>Not ready for a plan?</b> A {money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days
+            for {money(SMALL_OFFERS.sprint)}. <a href={`mailto:${EMAIL}?subject=Teardown%20or%20one-page%20sprint`}>Email me</a>
+          </p>
+          <p>
+            <b>Founder rate.</b> {FOUNDER_NOTE}
+          </p>
+        </div>
+        <div className={t.plansCta}>
+          <BookCta />
+        </div>
+      </div>
     </section>
   );
 }
