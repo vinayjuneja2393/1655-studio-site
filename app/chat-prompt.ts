@@ -5,7 +5,7 @@ import {
   FOUNDER_NOTE,
   PLANS,
   PLANS_SUMMARY,
-  SMALL_OFFERS,
+  TEARDOWN,
   WEEKS,
   WEEKS_NOTE,
   money,
@@ -42,7 +42,7 @@ const plans = [
     ].join("\n"),
   ),
   `## Care: ${money(CARE.price)} a month\n${CARE.text}`,
-  `## Smaller ways in (not plans)\nA ${money(SMALL_OFFERS.teardown)} teardown of their current page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Start either with the short form under the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}).`,
+  `## ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)\n${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start with the short form under the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}). There is no one-page build on its own: the smallest build is Debut.`,
   `## Founder rate\n${FOUNDER_NOTE}`,
 ].join("\n\n");
 

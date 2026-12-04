@@ -227,8 +227,15 @@ export const CARE = {
   text: "Blog posts written or updated, a monthly check on how you show up in Google and AI answers, and up to 10 hours of site edits and copy changes.",
 };
 
-/** Smaller ways in. Not plans. */
-export const SMALL_OFFERS = { teardown: 97, sprint: 597 };
+/** The one smaller way in. Not a plan, and not discounted by the founder rate. */
+export const TEARDOWN = {
+  name: "Page Teardown",
+  price: 97,
+  text: "A 15–20 minute video of your path from bio link to payment, plus the 5 fixes that matter most and a new first-screen headline. Ready in 3 working days.",
+  credit: "The $97 comes off any plan you book within 30 days.",
+  /** How it differs from the free video sent after a booked call. */
+  vsFree: "The free video you get after booking a call covers your single biggest problem. The teardown covers the whole path.",
+};
 
 export const FOUNDER_NOTE = "The first 5 clients get 25% off, in return for a video testimonial.";
 
@@ -251,4 +258,4 @@ export const planDeliverables = (p: Plan) =>
     .join(". ");
 
 /** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
-export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}.`;
+export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. ${TEARDOWN.credit}`;

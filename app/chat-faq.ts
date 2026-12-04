@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { CARE, PLANS, SMALL_OFFERS, money } from "./home-data";
+import { CARE, PLANS, TEARDOWN, money } from "./home-data";
 
 const PLAN_PRICES = PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ");
 
@@ -22,8 +22,8 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
     answer: `Debut gets you online, Main Stage adds a blog, your course platform and AI tools, Headliner adds email and six months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
   },
   {
-    keys: ["small", "cheaper", "one page", "sprint", "starter", "smaller"],
-    answer: `Not ready for a plan? A ${money(SMALL_OFFERS.teardown)} teardown of your page, or one page live in 7 days for ${money(SMALL_OFFERS.sprint)}. Tell Vinay about your page here: 1655.studio/#start-smaller`,
+    keys: ["small", "cheaper", "starter", "smaller", "teardown", "paid teardown", "$97", "page teardown"],
+    answer: `Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. Start here: 1655.studio/#start-smaller`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],

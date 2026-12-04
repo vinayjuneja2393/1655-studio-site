@@ -2140,8 +2140,8 @@
   color: var(--paper);
 }
 
-/* Start smaller: one row under the plans, on its own warm tint, with the two small prices lined up under
-   the plan columns. */
+/* Start smaller: one row under the plans, on its own warm tint, with the $97 teardown lined up under the
+   middle plan. */
 
 .small {
   display: grid;
@@ -2173,11 +2173,6 @@
   text-wrap: pretty;
 }
 
-.smallOffers {
-  display: flex;
-  gap: clamp(24px, 3vw, 48px);
-}
-
 .smallPrice {
   font-size: clamp(30px, 2.6vw, 40px);
   font-weight: 700;
@@ -2187,11 +2182,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+.smallName {
+  margin-left: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  font-stretch: normal;
+  letter-spacing: -0.01em;
+}
+
 .smallWhat {
-  margin-top: 8px;
+  max-width: 40ch;
+  margin-top: 10px;
   font-size: 15px;
-  line-height: 1.35;
+  line-height: 1.45;
   color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.smallWhat b {
+  font-weight: 600;
+  color: var(--fg);
 }
 
 .smallBtn {

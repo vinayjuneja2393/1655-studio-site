@@ -1,6 +1,6 @@
 import { POSTS } from "./blog-data";
 import { FAQ } from "./faq";
-import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
+import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
 import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -73,6 +73,10 @@ export function llmsFull() {
     `### Care: ${money(CARE.price)} a month, after the free months in each plan`,
     "",
     CARE.text,
+    "",
+    `### ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)`,
+    "",
+    `${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start at ${SITE_URL}/#start-smaller.`,
     "",
     "## Services",
     "",

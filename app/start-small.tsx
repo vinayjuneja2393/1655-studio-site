@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { SMALL_OFFERS, money } from "./home-data";
+import { TEARDOWN, money } from "./home-data";
 import { EMAIL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
@@ -90,7 +90,7 @@ type InputOptions = {
   autoFocus?: boolean;
 };
 
-/** The smaller ways in, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
+/** The $97 teardown, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -307,17 +307,16 @@ export function StartSmall() {
       <div id="start-smaller" className={t.small}>
         <div>
           <h3 className={t.smallTitle}>Want to start smaller?</h3>
-          <p className={t.smallLine}>Tell me what you sell and what isn’t working. I’ll reply with the right first step.</p>
+          <p className={t.smallLine}>See exactly what’s costing you buyers before you spend on a plan.</p>
         </div>
-        <div className={t.smallOffers}>
-          <div>
-            <p className={t.smallPrice}>{money(SMALL_OFFERS.teardown)}</p>
-            <p className={t.smallWhat}>A teardown of your page</p>
-          </div>
-          <div>
-            <p className={t.smallPrice}>{money(SMALL_OFFERS.sprint)}</p>
-            <p className={t.smallWhat}>One page, live in 7 days</p>
-          </div>
+        <div>
+          <p className={t.smallPrice}>
+            {money(TEARDOWN.price)} <span className={t.smallName}>{TEARDOWN.name}</span>
+          </p>
+          <p className={t.smallWhat}>
+            A <b>15–20 minute video</b> of your path from bio link to payment, plus the <b>5 fixes</b> that matter
+            most. Ready in <b>3 working days</b>. {TEARDOWN.credit}
+          </p>
         </div>
         <div>
           <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
@@ -354,7 +353,7 @@ export function StartSmall() {
             <>
               <p className={t.dialogNote}>
                 {status === "sent"
-                  ? `I’ll read it myself and reply to ${values.email.trim()} with the right first step.`
+                  ? `I’ll read it myself and reply to ${values.email.trim()}, with a link to pay if the teardown will help.`
                   : "Your email app should open with your answers filled in. Press send there and I’ll reply."}
               </p>
               <div className={t.form}>
@@ -367,8 +366,8 @@ export function StartSmall() {
           ) : (
             <>
               <p className={t.dialogNote}>
-                Five quick answers, two of them taps. I’ll suggest the {money(SMALL_OFFERS.teardown)} teardown, the{" "}
-                {money(SMALL_OFFERS.sprint)} one-page sprint, or neither.
+                Five quick answers, two of them taps. If the {money(TEARDOWN.price)} teardown will help, I’ll reply
+                with a link to pay. If it won’t, I’ll tell you.
               </p>
               <form ref={form} className={t.form} noValidate onSubmit={submit}>
                 <div className={t.pair}>

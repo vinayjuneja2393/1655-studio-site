@@ -1,6 +1,6 @@
 import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
-import { PLANS, planDeliverables } from "./home-data";
+import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES, type Service } from "./services-data";
 
@@ -20,7 +20,7 @@ export const siteGraph = {
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image`,
       description:
-        "System studio for creators, coaches and consultants who already sell a named offer. 1655 writes the offer, builds the home base in Framer, and sets up checkout and email follow-up.",
+        "System studio for creators, coaches and consultants who already sell a named offer. 1655 writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up.",
       slogan: "Your content sells. Your page should too.",
       email: EMAIL,
       founder: { "@id": PERSON_ID },
@@ -49,8 +49,16 @@ export const siteGraph = {
             price: p.price,
             priceCurrency: "USD",
             url: `${SITE_URL}/#pricing`,
-            description: `${p.line} ${planDeliverables(p)}.`,
+            description: `${p.line} Founder rate ${money(p.founder)}: ${FOUNDER_NOTE} ${planDeliverables(p)}.`,
           })),
+          {
+            "@type": "Offer",
+            name: TEARDOWN.name,
+            price: TEARDOWN.price,
+            priceCurrency: "USD",
+            url: `${SITE_URL}/#start-smaller`,
+            description: `${TEARDOWN.text} ${TEARDOWN.credit}`,
+          },
           ...SERVICES.map((sv) => ({
           "@type": "Offer",
           itemOffered: {

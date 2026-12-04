@@ -1,6 +1,6 @@
 // Shown on the home page, mirrored into FAQPage schema and written into llms.txt / llms-full.txt,
 // so every place an engine reads says the same thing. Ordered the way a buyer thinks it through.
-import { CARE, PLANS_SUMMARY, SMALL_OFFERS, money } from "./home-data";
+import { CARE, PLANS_SUMMARY, TEARDOWN, money } from "./home-data";
 
 export const FAQ = [
   {
@@ -25,11 +25,15 @@ export const FAQ = [
   },
   {
     q: "How long does a project take?",
-    a: `Debut takes 2–3 weeks, Main Stage 3–4 weeks, and Headliner 4–6 weeks, then 6 months of content work together. A single page can go live in 7 days for ${money(SMALL_OFFERS.sprint)}. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.`,
+    a: "Debut takes 2–3 weeks, Main Stage 3–4 weeks, and Headliner 4–6 weeks, then 6 months of content work together. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.",
   },
   {
     q: "How much does it cost, and how do I pay?",
     a: `${PLANS_SUMMARY} Every plan is shaped on a short call around what you sell, and the price is fixed before you pay. Debut and Main Stage: 50% to start, 50% at launch. Headliner: 50% to start, 25% at launch, 25% a month later. Prices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
+  },
+  {
+    q: "Can I start with something smaller than a plan?",
+    a: `Yes: the ${money(TEARDOWN.price)} ${TEARDOWN.name}. ${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start by telling Vinay about your page at 1655.studio/#start-smaller.`,
   },
   {
     q: "What do you need from me to start?",
