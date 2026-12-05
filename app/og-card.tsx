@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/** Shared share-card layout: black ground, the fox mark, one white line and one pink line. */
+/** Shared share-card layout: black ground, the fox mark on its pink tile, one white line and one pink line. */
 export async function ogCard({ white, pink, label }: { white: string; pink: string; label: string }) {
   const logo = await readFile(join(process.cwd(), "public/logo.svg"), "utf8");
   const logoSrc = `data:image/svg+xml;base64,${Buffer.from(logo).toString("base64")}`;
