@@ -2,6 +2,9 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import s from "./site.module.css";
 
+/** The colour band a home page section sits on. Each one sets its own background and text colours in globals.css. */
+export type Surface = "base" | "warm" | "rose" | "sun" | "invert";
+
 export const OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const rise = (delay: number) => ({

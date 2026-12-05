@@ -7,7 +7,20 @@
   --ink: oklch(0 0 0); /* #000000 */
   --paper: oklch(1 0 0); /* #FFFFFF */
 
-  /* Theme colours: page background, text, lines. Dark is the default; light overrides below. */
+  /* Past 1440px the layout stops growing: the gutters take the extra width, so every wide screen looks like 1440. */
+  --gutter: max(clamp(16px, 2.2vw, 32px), 50vw - 688px);
+  --header-h: 76px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-menu: 70;
+  --z-header: 90;
+  --z-intro: 100;
+}
+
+/* Theme colours: page background, text, lines. Dark is the default; light overrides below.
+   The same set is restated on the "invert" band when the light theme is on, so it runs dark. */
+:root,
+:root[data-theme="light"] [data-surface="invert"] {
   --bg: var(--ink);
   --fg: var(--paper);
   --text-soft: oklch(1 0 0 / 0.84);
@@ -21,20 +34,15 @@
   /* Hovered words (FAQ questions, list rows) turn this colour. */
   --hover-text: var(--yellow);
   --coral-text: var(--coral);
-
-  /* Past 1440px the layout stops growing: the gutters take the extra width, so every wide screen looks like 1440. */
-  --gutter: max(clamp(16px, 2.2vw, 32px), 50vw - 688px);
-  --header-h: 76px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --z-menu: 70;
-  --z-header: 90;
-  --z-intro: 100;
+  color-scheme: dark;
 }
 
 /* Light theme. Yellow on white is unreadable as text, so highlighted text turns ink here and the
-   yellow moves behind it as a fill. Deep coral oklch(0.55 0.19 25) is 5.35:1 on white. */
-:root[data-theme="light"] {
+   yellow moves behind it as a fill. Deep coral oklch(0.55 0.19 25) is 5.35:1 on white.
+   Also restated on the bands that run light inside the dark theme: "sun" and "invert". */
+:root[data-theme="light"],
+:root:not([data-theme="light"]) [data-surface="invert"],
+[data-surface="sun"] {
   --bg: var(--paper);
   --fg: var(--ink);
   --text-soft: oklch(0 0 0 / 0.8);
@@ -48,6 +56,39 @@
   --hover-text: oklch(0.58 0.125 70);
   --coral-text: oklch(0.55 0.19 25);
   color-scheme: light;
+}
+
+/* Home page colour bands, one per section, so no two neighbours look alike.
+   warm and rose are tints of the brand yellow and pink hues: dark in the dark theme, pale in the light one.
+   sun is the brand yellow in both themes. invert is the opposite of the theme, for the closing call to action.
+   Contrast, checked: body text 17.5:1 or more on every band; muted text (60% ink, 62% white) 4.8:1 or more;
+   pink headline words 3.2:1 or more, enough at their size. */
+[data-surface] {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+[data-surface="warm"] {
+  --bg: oklch(0.215 0.022 75); /* #1F180E, warm umber */
+}
+
+[data-surface="rose"] {
+  --bg: oklch(0.215 0.05 11); /* #2C0E14, deep wine */
+}
+
+:root[data-theme="light"] [data-surface="warm"] {
+  --bg: oklch(0.962 0.022 84); /* #FAF2E2, cream */
+}
+
+:root[data-theme="light"] [data-surface="rose"] {
+  --bg: oklch(0.95 0.022 11); /* #FDE9EB, blush */
+}
+
+/* Yellow fills and yellow hover text would vanish here, so hover text goes ink and the marquee dots go pink. */
+[data-surface="sun"] {
+  --bg: var(--yellow);
+  --hover-text: var(--ink);
+  --marquee-dot: var(--pink);
 }
 
 /* Set for one frame while the theme flips, so every colour changes at once instead of tweening. */

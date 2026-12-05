@@ -875,6 +875,10 @@
   padding: clamp(96px, 14vw, 200px) var(--gutter) clamp(24px, 4vw, 48px);
 }
 
+.ready[data-surface] {
+  padding-block: clamp(72px, 10vw, 144px);
+}
+
 .readyTitle {
   max-width: 12ch;
   font-size: clamp(48px, 7.5vw, 108px);

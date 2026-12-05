@@ -13,7 +13,7 @@ import s from "./site.module.css";
 import { BlogArt } from "./blog-art";
 import { Mark } from "./mark";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon } from "./ui";
+import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon, type Surface } from "./ui";
 
 /* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
    The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
@@ -140,9 +140,9 @@ export function AskButton({ label = "Ask 1655", solid }: { label?: string; solid
   );
 }
 
-export function MeetVinay() {
+export function MeetVinay({ surface }: { surface?: Surface } = {}) {
   return (
-    <section id="about" className={s.list} aria-labelledby="about-title">
+    <section id="about" className={s.list} data-surface={surface} aria-labelledby="about-title">
       <p className={s.listTitle}>Meet the studio</p>
       <div className={t.meet}>
         <figure className={t.meetPhoto}>
@@ -235,9 +235,9 @@ export function PostGrid({ posts }: { posts: Post[] }) {
   );
 }
 
-export function BlogPreview() {
+export function BlogPreview({ surface }: { surface?: Surface } = {}) {
   return (
-    <section id="blog" className={s.list} aria-labelledby="blog-title">
+    <section id="blog" className={s.list} data-surface={surface} aria-labelledby="blog-title">
       <p className={s.listTitle}>From the blog</p>
       <div className={t.sectionHead}>
         <h2 id="blog-title" className={t.bigTitle}>
@@ -255,9 +255,9 @@ export function BlogPreview() {
 
 /* ---------- Closing CTA: a yes for people ready to talk, a free first step for everyone else ---------- */
 
-export function ReadyCta() {
+export function ReadyCta({ surface }: { surface?: Surface } = {}) {
   return (
-    <section className={t.ready} aria-labelledby="ready-title">
+    <section className={t.ready} data-surface={surface} aria-labelledby="ready-title">
       <h2 id="ready-title" className={t.readyTitle}>
         Ready when <Mark kind="circle">you are.</Mark>
       </h2>

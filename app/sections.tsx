@@ -21,7 +21,7 @@ import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, OUT_EASE, Roll } from "./ui";
+import { Arrow, ArrowRight, OUT_EASE, Roll, type Surface } from "./ui";
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -77,9 +77,9 @@ function Lane({ label, steps, after }: { label: string; steps: string[]; after?:
   );
 }
 
-export function HowIHelp() {
+export function HowIHelp({ surface }: { surface?: Surface } = {}) {
   return (
-    <section id="how-i-help" className={s.list} aria-labelledby="help-title">
+    <section id="how-i-help" className={s.list} data-surface={surface} aria-labelledby="help-title">
       <p className={s.listTitle}>What changes</p>
       <div className={t.sectionHead}>
         <h2 id="help-title" className={t.bigTitle}>
@@ -100,9 +100,9 @@ export function HowIHelp() {
 
 /* ---------- Services: rows that flood yellow on hover or focus; the whole row opens the service page ---------- */
 
-export function Services({ title = "Services" }: { title?: string }) {
+export function Services({ title = "Services", surface }: { title?: string; surface?: Surface }) {
   return (
-    <section id="services" className={s.list} aria-labelledby="services-title">
+    <section id="services" className={s.list} data-surface={surface} aria-labelledby="services-title">
       <h2 id="services-title" className={s.listTitle}>
         {title}
       </h2>
@@ -145,9 +145,9 @@ export function Services({ title = "Services" }: { title?: string }) {
 /** Plan copy marks the words that matter with **double asterisks**; on the page they turn bold. */
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
-export function Pricing() {
+export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
-    <section id="pricing" className={s.list} aria-labelledby="pricing-title">
+    <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
       <p className={s.listTitle}>Pricing</p>
       <div className={t.sectionHead}>
         <h2 id="pricing-title" className={t.bigTitle}>
@@ -283,9 +283,9 @@ export function ConceptCard({ c, i }: { c: Concept; i: number }) {
   );
 }
 
-export function Work() {
+export function Work({ surface }: { surface?: Surface } = {}) {
   return (
-    <section id="work" className={s.list} aria-labelledby="work-title">
+    <section id="work" className={s.list} data-surface={surface} aria-labelledby="work-title">
       <p className={s.listTitle}>Work</p>
       <div className={t.sectionHead}>
         <h2 id="work-title" className={t.bigTitle}>
@@ -330,7 +330,7 @@ function WeekItem({ w, i, active, onActive }: { w: Week; i: number; active: numb
   );
 }
 
-export function Weeks() {
+export function Weeks({ surface }: { surface?: Surface } = {}) {
   const reduce = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start 55%", "end 55%"] });
@@ -338,7 +338,7 @@ export function Weeks() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="how-it-works" className={s.list} aria-labelledby="process-title">
+    <section id="how-it-works" className={s.list} data-surface={surface} aria-labelledby="process-title">
       <p className={s.listTitle}>How it works</p>
       <div className={t.weeksLayout}>
         <div className={t.weeksAside}>
@@ -428,10 +428,10 @@ function MarqueeRow({ items, speed, outline }: { items: string[]; speed: number;
   );
 }
 
-export function Tools() {
+export function Tools({ surface }: { surface?: Surface } = {}) {
   const reduce = useReducedMotion();
   return (
-    <section className={`${s.list} ${s.toolsSection}`} aria-labelledby="tools-title">
+    <section className={`${s.list} ${s.toolsSection}`} data-surface={surface} aria-labelledby="tools-title">
       <h2 id="tools-title" className={s.listTitle}>
         Works with
       </h2>

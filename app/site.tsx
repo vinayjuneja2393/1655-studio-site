@@ -450,16 +450,17 @@ function HomeMain() {
         </div>
       </section>
 
-      <HowIHelp />
-      <Services />
-      <Work />
-      <Pricing />
-      <Weeks />
-      <MeetVinay />
-      <Tools />
-      <BlogPreview />
+      {/* Each section sits on its own colour band (see globals.css). No two neighbours share one. */}
+      <HowIHelp surface="warm" />
+      <Services surface="rose" />
+      <Work surface="base" />
+      <Pricing surface="warm" />
+      <Weeks surface="base" />
+      <MeetVinay surface="rose" />
+      <Tools surface="sun" />
+      <BlogPreview surface="base" />
 
-      <section id="faq" className={s.list} aria-labelledby="faq-title">
+      <section id="faq" className={s.list} data-surface="warm" aria-labelledby="faq-title">
         <p className={s.listTitle}>FAQs</p>
         <div className={t.sectionHead}>
           <h2 id="faq-title" className={t.bigTitle}>
@@ -469,9 +470,9 @@ function HomeMain() {
         <FaqList />
       </section>
 
-      <ReadyCta />
+      <ReadyCta surface="invert" />
 
-      <section id="contact" className={s.list} aria-labelledby="contact-title">
+      <section id="contact" className={s.list} data-surface="base" aria-labelledby="contact-title">
         <h2 id="contact-title" className={s.listTitle}>
           Get in touch
         </h2>

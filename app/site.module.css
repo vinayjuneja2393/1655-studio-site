@@ -753,6 +753,11 @@
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 
+/* On the home page every section is a colour band, so it pads its own bottom edge too. */
+.list[data-surface] {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+
 .listTitle {
   margin-bottom: 24px;
   font-size: clamp(13px, 1.1vw, 15px);
@@ -962,7 +967,7 @@
   content: "●";
   margin: 0 clamp(18px, 2.4vw, 36px);
   font-size: 0.24em;
-  color: var(--yellow);
+  color: var(--marquee-dot, var(--yellow));
   -webkit-text-stroke: 0;
 }
 
