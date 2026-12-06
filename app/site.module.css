@@ -460,14 +460,14 @@
   }
 }
 
-/* Page rows (not the menu): the label's words turn yellow. */
+/* Page rows (not the menu): the label's words turn the brand yellow, in both themes. */
 .list .rowLink:focus-visible .rowLabel {
-  color: var(--hover-text);
+  color: var(--yellow);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .list .rowLink:hover .rowLabel {
-    color: var(--hover-text);
+    color: var(--yellow);
   }
 }
 
@@ -1038,7 +1038,7 @@
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
 }
 
 .faqToggle:active {
@@ -1054,13 +1054,10 @@
   transform: rotate(45deg);
 }
 
-.faqToggle:focus-visible {
-  color: var(--hover-text);
-}
-
+/* A button: the fill changes on hover, never its words or icon. */
 @media (hover: hover) and (pointer: fine) {
   .faqToggle:hover {
-    color: var(--hover-text);
+    background-color: color-mix(in oklch, var(--fg) 9%, transparent);
     border-color: var(--fg);
   }
 }
@@ -1091,8 +1088,6 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  user-select: text;
-  -webkit-user-select: text;
   transition: color 150ms ease-out;
 }
 
@@ -1608,6 +1603,7 @@
 
 .footCol a,
 .footCol button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -1625,11 +1621,39 @@
   flex-shrink: 0;
 }
 
+/* A pink dot slides in beside the hovered link. Positioned outside the text, so nothing reflows. */
+.footCol a::before,
+.footCol button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--pink);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 150ms ease-out, transform 200ms var(--ease-out);
+}
+
+.footCol a:focus-visible::before,
+.footCol button:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .footCol a:hover,
   .footCol button:hover {
     color: var(--fg);
     transform: translateX(6px);
+  }
+  .footCol a:hover::before,
+  .footCol button:hover::before {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1648,7 +1672,6 @@
   display: flex;
   justify-content: center;
   margin-top: clamp(24px, 4vw, 56px);
-  padding-bottom: 88px; /* room for the chat button, so it never sits on the wordmark */
   color: var(--pink);
   user-select: none;
   pointer-events: none;

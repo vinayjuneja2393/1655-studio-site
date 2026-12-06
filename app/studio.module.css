@@ -503,7 +503,7 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   white-space: nowrap;
-  color: var(--hl-text);
+  color: var(--pink);
 }
 
 .weeksNow > span {

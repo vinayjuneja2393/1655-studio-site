@@ -59,10 +59,10 @@
 }
 
 /* Home page colour bands, one per section, so no two neighbours look alike.
-   warm and rose are tints of the brand yellow and pink hues: dark in the dark theme, pale in the light one.
+   warm is a tint of the brand yellow hue; soft is a near-neutral off-white (off-black in the dark theme).
    sun is the brand yellow in both themes. invert is the opposite of the theme, for the closing call to action.
    Contrast, checked: body text 17.5:1 or more on every band; muted text (60% ink, 62% white) 4.8:1 or more;
-   pink headline words 3.2:1 or more, enough at their size. */
+   pink headline words 3.3:1 or more, enough at their size. */
 [data-surface] {
   background: var(--bg);
   color: var(--fg);
@@ -72,23 +72,29 @@
   --bg: oklch(0.215 0.022 75); /* #1F180E, warm umber */
 }
 
-[data-surface="rose"] {
-  --bg: oklch(0.215 0.05 11); /* #2C0E14, deep wine */
+[data-surface="soft"] {
+  --bg: oklch(0.18 0.004 90); /* #141412, off-black */
 }
 
 :root[data-theme="light"] [data-surface="warm"] {
   --bg: oklch(0.962 0.022 84); /* #FAF2E2, cream */
 }
 
-:root[data-theme="light"] [data-surface="rose"] {
-  --bg: oklch(0.95 0.022 11); /* #FDE9EB, blush */
+:root[data-theme="light"] [data-surface="soft"] {
+  --bg: oklch(0.975 0.004 90); /* #F8F7F4, off-white */
 }
 
-/* Yellow fills and yellow hover text would vanish here, so hover text goes ink and the marquee dots go pink. */
+/* Yellow fills and yellow hover text would vanish here, so hover text goes ink and the marquee dots go pink.
+   A faint ink grid gives the band some structure behind the marquee. */
 [data-surface="sun"] {
   --bg: var(--yellow);
   --hover-text: var(--ink);
   --marquee-dot: var(--pink);
+  background-image:
+    linear-gradient(oklch(0 0 0 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0 0 0 / 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center;
 }
 
 /* Set for one frame while the theme flips, so every colour changes at once instead of tweening. */
@@ -124,6 +130,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* Nothing on the site can be selected or long-pressed into a copy menu. Fields stay editable. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 h1,

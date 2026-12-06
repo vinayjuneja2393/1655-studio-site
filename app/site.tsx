@@ -452,11 +452,11 @@ function HomeMain() {
 
       {/* Each section sits on its own colour band (see globals.css). No two neighbours share one. */}
       <HowIHelp surface="warm" />
-      <Services surface="rose" />
+      <Services surface="soft" />
       <Work surface="base" />
       <Pricing surface="warm" />
       <Weeks surface="base" />
-      <MeetVinay surface="rose" />
+      <MeetVinay surface="soft" />
       <Tools surface="sun" />
       <BlogPreview surface="base" />
 
@@ -607,7 +607,7 @@ export default function Site({
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>
         </div>
-        <div className={s.giant}>
+        <div className={s.giant} data-footer-mark>
           <FooterMark />
         </div>
       </footer>

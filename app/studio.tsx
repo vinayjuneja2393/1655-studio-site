@@ -178,7 +178,6 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
             </ul>
           </div>
           <div className={t.meetActions}>
-            <AskButton label="Ask me a question" solid />
             <a
               className={t.social}
               href={X_URL}

@@ -106,6 +106,17 @@ export function Chat() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The footer wordmark runs to the bottom edge, so the launcher steps aside while it's on screen.
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const mark = document.querySelector("[data-footer-mark]");
+    if (!mark) return;
+    const watcher = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting), { threshold: 0.3 });
+    watcher.observe(mark);
+    return () => watcher.disconnect();
+  }, []);
+  const launcherHidden = open || !scrolled || atEnd;
+
   useEffect(() => {
     const show = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, show);
@@ -165,14 +176,14 @@ export function Chat() {
         ref={launcher}
         type="button"
         className={c.launcher}
-        data-hidden={open || !scrolled}
+        data-hidden={launcherHidden}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="ai-chat"
-        aria-hidden={open || !scrolled || undefined}
+        aria-hidden={launcherHidden || undefined}
         aria-label="Ask 1655"
-        tabIndex={open || !scrolled ? -1 : 0}
+        tabIndex={launcherHidden ? -1 : 0}
       >
         <Orb theme={launcherTheme} />
         <span className={c.launcherText} aria-hidden="true">
