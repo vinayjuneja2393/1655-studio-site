@@ -781,6 +781,96 @@
   color: var(--faint);
 }
 
+/* Labs: under each tool's row, what it does on the left and how it works on the right. */
+
+.labGuide {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(16px, 2vw, 28px) 0 clamp(48px, 6vw, 88px);
+}
+
+.labIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.labLede {
+  max-width: 24ch;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.labLede strong {
+  font-weight: 700;
+}
+
+.labFor {
+  margin: 14px 0 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.labFor b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.labStepsTitle {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.labSteps {
+  list-style: none;
+  counter-reset: step;
+}
+
+.labSteps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.labSteps li:last-child {
+  border-bottom: 0;
+}
+
+.labSteps li::before {
+  content: counter(step, decimal-leading-zero);
+  padding-top: 0.2em;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pink);
+}
+
+.labSteps strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+@media (max-width: 720px) {
+  .labGuide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* What you get: rows that flood yellow on hover or keyboard focus */
 
 .outcomes {

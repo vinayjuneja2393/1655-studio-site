@@ -233,12 +233,81 @@ const CONTACT: Row[] = [
   { label: "Email", detail: EMAIL, href: `mailto:${EMAIL}`, copy: true },
 ];
 
+/* The detail matches the logo the visitor sees once the tool opens. */
 const LAB_ROWS: Row[] = LABS.map((lab) => ({
   label: lab.name,
-  detail: lab.blurb,
+  detail: `1655/Lab-${lab.num}`,
   href: `/labs/${lab.slug}`,
   newTab: true,
 }));
+
+type LabGuide = { lede: ReactNode; steps: ReactNode[]; useFor: string };
+
+/* What each tool is for and how it works, in three steps. Facts come from the tools themselves. */
+const LAB_GUIDES: Record<string, LabGuide> = {
+  shadra: {
+    lede: (
+      <>
+        Turns a still image into <strong>moving artwork</strong> you can post or put on your site.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Add your image</strong>, or start from one of 10 ready-made scenes.
+      </>,
+      <>
+        <strong>Stack effects</strong> such as glass, halftone, dither, bloom and film grain, from more than 80 layers. Drag
+        the handles on the canvas to place each one.
+      </>,
+      <>
+        <strong>Export</strong> a PNG, an MP4 up to 1080p, or an interactive HTML page you can embed.
+      </>,
+    ],
+    useFor: "Hero images, launch posts and course covers.",
+  },
+  strands: {
+    lede: (
+      <>
+        Draws your <strong>name or logo</strong> in thousands of moving lines.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Type a word</strong> in one of four typefaces, or upload your logo.
+      </>,
+      <>
+        <strong>Pick a preset</strong>, then shuffle the colours and shape. Drag to turn it in 3D, and your cursor bends the
+        lines.
+      </>,
+      <>
+        <strong>Export</strong> a photo (PNG, JPG or WebP) or a video (MP4, WebM or GIF) at up to 60 fps.
+      </>,
+    ],
+    useFor: "Reel intros, profile banners and title cards.",
+  },
+  reelsmith: {
+    lede: (
+      <>
+        Edits a <strong>talking-head reel</strong> in your browser, captions included.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Add your vertical video.</strong> It transcribes your voice in the browser, so every caption lands on the
+        word you say.
+      </>,
+      <>
+        <strong>Style it</strong> with dozens of caption looks (some sit behind you), effects, stickers, colour grades,
+        transitions and Studio Sound to clean up your voice.
+      </>,
+      <>
+        <strong>Render</strong> a 1080×1920 MP4 and download the captions as SRT or VTT. Stories mode builds Instagram Story
+        sets the same way.
+      </>,
+    ],
+    useFor: "Reels, Shorts and Story sets.",
+  },
+};
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
@@ -388,9 +457,38 @@ function LabsList({ title }: { title: string }) {
         {title}
       </h2>
       <div className={s.rows}>
-        {LAB_ROWS.map((row) => (
-          <RowLink key={row.label} row={row} />
-        ))}
+        {LABS.map((lab, i) => {
+          const guide = LAB_GUIDES[lab.slug];
+          return (
+            <div key={lab.slug}>
+              <RowLink row={LAB_ROWS[i]} />
+              {guide && (
+                <div className={s.labGuide}>
+                  <div className={s.labIntro}>
+                    <p className={s.labLede}>{guide.lede}</p>
+                    <p className={s.labFor}>
+                      <b>Use it for:</b> {guide.useFor}
+                    </p>
+                    <a className={s.ctaGhost} href={`/labs/${lab.slug}`} target="_blank" rel="noopener noreferrer">
+                      <Roll>{`Open ${lab.name}`}</Roll>
+                      <ArrowRight />
+                    </a>
+                  </div>
+                  <div>
+                    <p className={s.labStepsTitle}>How it works</p>
+                    <ol className={s.labSteps} role="list">
+                      {guide.steps.map((step, n) => (
+                        <li key={n}>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -492,7 +590,10 @@ function HomeMain() {
 function LabsMain() {
   return (
     <main>
-      <PageHero lines={LABS_HEADLINE} lede="Tools built at 1655. Each one runs in your browser and opens in its own tab." />
+      <PageHero
+        lines={LABS_HEADLINE}
+        lede="Free tools from the studio. Each one runs in your browser, with no sign-up and nothing to install, and opens in its own tab."
+      />
       <LabsList title="Tools" />
     </main>
   );

@@ -4,7 +4,8 @@ import Site from "../site";
 export const metadata: Metadata = {
   title: "AI Labs",
   alternates: { canonical: "/labs" },
-  description: "Tools built at 1655 Studio: Shadra, Strands and Reelsmith.",
+  description:
+    "Free browser tools from 1655 Studio: Shadra turns images into moving artwork, Strands draws your name in moving lines, and Reelsmith edits talking-head reels with captions.",
 };
 
 export default function LabsPage() {

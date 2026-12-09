@@ -11,8 +11,27 @@ export const INSTAGRAM_HANDLE = "@vinayjunejaa";
 export const EMAIL = "uxvinayj@gmail.com";
 
 // Each lab is its own Vercel project, served at /labs/<slug> through a rewrite in next.config.ts.
+// Inside each tool the logo reads "1655/Lab-<num>", not the tool's name, so keep num in step with those builds.
 export const LABS = [
-  { slug: "shadra", name: "Shadra", blurb: "WebGL effects editor", origin: "https://shadra.vercel.app" },
-  { slug: "strands", name: "Strands", blurb: "Line-motion playground", origin: "https://strands-jade.vercel.app" },
-  { slug: "reelsmith", name: "Reelsmith", blurb: "Effects engine for reels", origin: "https://reelsmith-tau.vercel.app" },
+  {
+    slug: "shadra",
+    num: "01",
+    name: "Shadra",
+    blurb: "turns a still image into moving artwork: stack effects on it, then export a PNG, an MP4 or an interactive HTML page",
+    origin: "https://shadra.vercel.app",
+  },
+  {
+    slug: "strands",
+    num: "02",
+    name: "Strands",
+    blurb: "draws a name or logo in thousands of moving lines, exported as a photo, MP4, WebM or GIF",
+    origin: "https://strands-jade.vercel.app",
+  },
+  {
+    slug: "reelsmith",
+    num: "03",
+    name: "Reelsmith",
+    blurb: "edits a talking-head reel in the browser, with captions transcribed from your voice and a 1080x1920 MP4 export",
+    origin: "https://reelsmith-tau.vercel.app",
+  },
 ];
