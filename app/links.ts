@@ -34,4 +34,11 @@ export const LABS = [
     blurb: "edits a talking-head reel in the browser, with captions transcribed from your voice and a 1080x1920 MP4 export",
     origin: "https://reelsmith-tau.vercel.app",
   },
+  {
+    slug: "moviq",
+    num: "04",
+    name: "Moviq",
+    blurb: "turns screenshots and images into a looping motion showcase from 100 templates, exported as an MP4 up to 4K",
+    origin: "https://moviq-site.vercel.app",
+  },
 ];

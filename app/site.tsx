@@ -307,6 +307,26 @@ const LAB_GUIDES: Record<string, LabGuide> = {
     ],
     useFor: "Reels, Shorts and Story sets.",
   },
+  moviq: {
+    lede: (
+      <>
+        Turns your screenshots into a <strong>motion showcase</strong> that loops.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Pick a template</strong> from 100: showreels, phone and browser mockups, 3D rings, carousels and more.
+      </>,
+      <>
+        <strong>Drop in 3 to 16 images</strong> or clips, then set the frame (9:16 to 16:9), loop length, background, text
+        and your logo.
+      </>,
+      <>
+        <strong>Export</strong> an MP4 or WebM from 720p up to 4K at 30 or 60 fps, or save one frame as a PNG or JPEG.
+      </>,
+    ],
+    useFor: "Portfolio reels, product launches and case study covers.",
+  },
 };
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
