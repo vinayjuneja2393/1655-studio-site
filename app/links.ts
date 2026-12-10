@@ -41,4 +41,11 @@ export const LABS = [
     blurb: "turns screenshots and images into a looping motion showcase from 100 templates, exported as an MP4 up to 4K",
     origin: "https://moviq-site.vercel.app",
   },
+  {
+    slug: "diora",
+    num: "05",
+    name: "Diora",
+    blurb: "puts a screenshot or video on a real 3D phone, tablet, laptop or watch, exported as an image up to 5K or a WebM video up to 4K",
+    origin: "https://diora-zeta.vercel.app",
+  },
 ];

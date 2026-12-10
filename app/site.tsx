@@ -327,6 +327,28 @@ const LAB_GUIDES: Record<string, LabGuide> = {
     ],
     useFor: "Portfolio reels, product launches and case study covers.",
   },
+  diora: {
+    lede: (
+      <>
+        Puts your screens on <strong>real 3D devices</strong>, as a still or a moving shot.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Pick a device</strong> such as iPhone 17 or 18 Pro, Galaxy S26 Ultra, Pixel 10 Pro, iPad, MacBook, Watch
+        Ultra or a browser window, then drop in a screenshot or a video.
+      </>,
+      <>
+        <strong>Set the shot:</strong> turn the device, frame the camera, pick the light and a background, or start from one
+        of 12 templates. Camera moves and a keyframe timeline animate it.
+      </>,
+      <>
+        <strong>Export</strong> a PNG, JPG or WebP up to 5K, with a transparent background if you want one, or a WebM video up
+        to 4K at 24, 30 or 60 fps.
+      </>,
+    ],
+    useFor: "App launches, case study covers and portfolio shots.",
+  },
 };
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
