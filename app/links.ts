@@ -48,4 +48,11 @@ export const LABS = [
     blurb: "puts a screenshot or video on a real 3D phone, tablet, laptop or watch, exported as an image up to 5K or a WebM video up to 4K",
     origin: "https://diora-zeta.vercel.app",
   },
+  {
+    slug: "stipple",
+    num: "06",
+    name: "Stipple",
+    blurb: "puts real-time effects on a photo or video, from dither, halftone and ASCII to glitch, blur and light, with up to five stacked and exported as an image up to 4K or an MP4",
+    origin: "https://stipple-zeta.vercel.app",
+  },
 ];

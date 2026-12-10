@@ -349,6 +349,26 @@ const LAB_GUIDES: Record<string, LabGuide> = {
     ],
     useFor: "App launches, case study covers and portfolio shots.",
   },
+  stipple: {
+    lede: (
+      <>
+        Puts <strong>real-time effects</strong> on a photo or a video.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Add a photo or video</strong>, or start from one of 10 sample photos or a generated background.
+      </>,
+      <>
+        <strong>Stack up to five effects</strong> from 204, such as dither, halftone, ASCII, glitch, blur and light. Turn
+        on Breathe, Pulse or Flow to animate them, or wire them together in the graph view.
+      </>,
+      <>
+        <strong>Export</strong> a PNG, JPG or WebP up to 4K, or an MP4 or WebM video up to 60 fps that loops cleanly.
+      </>,
+    ],
+    useFor: "Post graphics, reel covers and textured hero images.",
+  },
 };
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
