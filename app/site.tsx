@@ -369,6 +369,28 @@ const LAB_GUIDES: Record<string, LabGuide> = {
     ],
     useFor: "Post graphics, reel covers and textured hero images.",
   },
+  foilpop: {
+    lede: (
+      <>
+        Designs a <strong>3D foil card pack</strong> you tear open, with cards that burst out.
+      </>
+    ),
+    steps: [
+      <>
+        <strong>Design the pack:</strong> its name, labels, mascot and colours, and 1 to 8 cards, each with its own name,
+        type, character and rarity.
+      </>,
+      <>
+        <strong>Tear it open</strong> by dragging across the top. A rainbow pours out, the cards burst up and settle into a
+        row, and the foil shifts as you move over them.
+      </>,
+      <>
+        <strong>Export</strong> a PNG or JPG up to 4K, with a transparent background if you want one, or an MP4 or WebM of the
+        whole reveal at 30 or 60 fps, in landscape, Reels, square or 4:5.
+      </>,
+    ],
+    useFor: "Launch teasers, giveaway reveals and product drop posts.",
+  },
 };
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */

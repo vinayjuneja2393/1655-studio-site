@@ -55,4 +55,11 @@ export const LABS = [
     blurb: "puts real-time effects on a photo or video, from dither, halftone and ASCII to glitch, blur and light, with up to five stacked and exported as an image up to 4K or an MP4",
     origin: "https://stipple-zeta.vercel.app",
   },
+  {
+    slug: "foilpop",
+    num: "07",
+    name: "Foilpop",
+    blurb: "designs a 3D foil card pack you tear open in the browser, with the reveal exported as an image up to 4K or an MP4 or WebM video",
+    origin: "https://foilpop1index.vercel.app",
+  },
 ];
