@@ -13,13 +13,12 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CARE, CONCEPTS, FOUNDER_NOTE, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
+import { CARE, CONCEPTS, CREDIT, DRAFT, TERMS, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { InfoTip } from "./info-tip";
 import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
-import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
 import { Arrow, ArrowRight, OUT_EASE, Roll, type Surface } from "./ui";
 
@@ -134,73 +133,65 @@ export function Services({ title = "Services", surface }: { title?: string; surf
         ))}
       </div>
       <p className={s.sectionNote}>
-        Every plan is built from these. <a href="/#pricing">See pricing</a>
+        Choose what fits your offer. <a href="/#pricing">See pricing</a>
       </p>
     </section>
   );
 }
 
-/* ---------- Pricing: three panels whose rows line up across them. Main Stage is the pink one. ---------- */
+/* ---------- Pricing: the optional draft credit reduces both instalments equally. ---------- */
 
 /** Plan copy marks the words that matter with **double asterisks**; on the page they turn bold. */
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
+  const [credit, setCredit] = useState(false);
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
       <p className={s.listTitle}>Pricing</p>
       <div className={t.sectionHead}>
         <h2 id="pricing-title" className={t.bigTitle}>
-          Pick how far you want <Mark kind="underline">to go.</Mark>
+          See it work. Then pay <Mark kind="underline">the rest.</Mark>
         </h2>
-        <p className={t.headNote}>Fixed prices in US dollars. We shape the details on a free call around what you sell.</p>
+        <p className={t.headNote}>{TERMS}</p>
+      </div>
+      <div className={t.paymentRow}>
+        <p>Fixed prices in USD</p>
+        <button type="button" role="switch" aria-checked={credit} onClick={() => setCredit(!credit)}>
+          <span aria-hidden="true" />
+          Show prices with {money(DRAFT.price)} credit
+        </button>
       </div>
       <div className={t.plans}>
         {PLANS.map((p) => (
-          <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name}`}>
+          <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name.replaceAll(" ", "-")}`}>
             <div>
-              <h3 id={`plan-${p.name}`} className={t.planName}>
+              <h3 id={`plan-${p.name.replaceAll(" ", "-")}`} className={t.planName}>
                 {p.name}
               </h3>
               <p className={t.planLine}>{p.line}</p>
             </div>
             <div className={t.planPriceBlock}>
-              <p className={t.planPrice}>
-                <span className={s.visuallyHidden}>Founder price </span>
-                {money(p.founder)}
-                <s className={t.planWas}>
-                  <span className={s.visuallyHidden}>, usual price </span>
-                  {money(p.price)}
-                </s>
+              <p className={t.planPrice}>{money(p.price)}</p>
+              <p className={t.split} aria-live="polite">
+                {credit && <>{money(DRAFT.price)} draft paid · </>}
+                {money((p.price - (credit ? DRAFT.price : 0)) / 2)} to start and the same after approval
               </p>
-              <div className={t.planFounder}>
-                <InfoTip label="Founder rate, 25% off">{FOUNDER_NOTE}</InfoTip>
-              </div>
             </div>
             <p className={t.planTime}>{p.time}</p>
             <div>
-              {p.base && <p className={t.planBase}>Everything in {p.base}, plus:</p>}
+              {p.base && <p className={t.planBase}>Everything in {p.base}, plus these extras</p>}
               <ul className={t.planList}>
                 {p.get.map((x) => (
                   <li key={x}>{bold(x)}</li>
                 ))}
               </ul>
-              {p.ai && (
-                <>
-                  <p className={t.planGroup}>AI tools, set up free</p>
-                  <ul className={t.planList}>
-                    {p.ai.map((x) => (
-                      <li key={x}>{bold(x)}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
             </div>
             <div className={t.planCare}>
               <InfoTip
                 label={
                   <span>
-                    <b>{months(p.care)} of Care</b> free after launch
+                    <b>One month of Care</b> free after launch
                   </span>
                 }
               >
@@ -221,7 +212,9 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
           </article>
         ))}
       </div>
-      <StartSmall />
+      <p className={t.pricingNote}>
+        <a href="#start-smaller">{money(DRAFT.price)} {DRAFT.name}</a> is optional. {CREDIT} Software subscriptions are separate.
+      </p>
     </section>
   );
 }
@@ -289,10 +282,10 @@ export function Work({ surface }: { surface?: Surface } = {}) {
       <p className={s.listTitle}>Work</p>
       <div className={t.sectionHead}>
         <h2 id="work-title" className={t.bigTitle}>
-          Four pages I’d build <Mark kind="underline">for you.</Mark>
+          Four offers. Four ways <Mark kind="underline">to sell.</Mark>
         </h2>
         <p className={t.headNote}>
-          Concepts, not clients (yet). Each one is a real kind of business I build for, and the problem I’d fix first.
+          These are concept pages. Each shows how I’d help a different buyer decide what to do next.
         </p>
       </div>
       <div className={t.workGrid}>

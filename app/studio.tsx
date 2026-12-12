@@ -161,8 +161,8 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
             Hey, I’m <Mark kind="circle">Vinay.</Mark>
           </h2>
           <p className={t.meetLead}>
-            1655 is me. One person from the first call to launch day, so the person who hears your goals is the person who
-            builds your page.
+            I take one build at a time. I start with the questions people ask in your DMs before they buy. Those
+            questions tell me what your page needs to answer.
           </p>
           <p className={t.meetText}>
             I work from India with clients mostly in the US, through async updates and calls booked in your time zone. When a
@@ -258,15 +258,14 @@ export function ReadyCta({ surface }: { surface?: Surface } = {}) {
   return (
     <section className={t.ready} data-surface={surface} aria-labelledby="ready-title">
       <h2 id="ready-title" className={t.readyTitle}>
-        Ready when <Mark kind="circle">you are.</Mark>
+        Show me <Mark kind="circle">your offer.</Mark>
       </h2>
       <p className={t.readyText}>
-        Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
-        way.
+        Bring the link you send buyers today. Within 24 hours of booking, I’ll send a video showing one thing I’d change and why.
       </p>
       <div className={t.readyActions}>
-        <BookCta label="Yes, book my free call" />
-        <AuditCta label="Not yet? Audit my bio link" />
+        <BookCta label="Book my free call" />
+        <AuditCta label="Audit my bio link" />
       </div>
     </section>
   );
@@ -355,14 +354,13 @@ function SalesVisual() {
 
 const EMAIL_STEPS = [
   { day: "Day 0", label: "Welcome" },
-  { day: "Day 2", label: "Your story" },
   { day: "Day 4", label: "The offer" },
   { day: "Day 7", label: "Last call" },
 ];
 
 function EmailsVisual() {
   return (
-    <div className={t.vRow} role="img" aria-label="Someone downloads a freebie, then gets four emails over a week, then buys">
+    <div className={t.vRow} role="img" aria-label="Someone downloads a freebie, then gets three emails over a week, then buys">
       <span className={t.bigCircle}>Freebie</span>
       <SketchArrow className={t.vArrow} />
       <div className={t.emailTrack}>
@@ -457,6 +455,7 @@ export function ServicePage({ slug }: { slug: string }) {
   const index = SERVICES.findIndex((sv) => sv.slug === slug);
   const sv = SERVICES[index];
   const others = SERVICES.filter((o) => o.slug !== slug);
+  const plan = PLANS[slug === "emails" || slug === "platforms" ? 1 : 0];
 
   return (
     <main>
@@ -562,7 +561,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </h2>
         <WeeksLine />
         <p className={s.sectionNote}>
-          From {money(PLANS[0].price)}, with every word written for you. <a href="/#pricing">See pricing</a>
+          {plan.name} starts at {money(plan.price)}. We agree on the exact scope before you pay. <a href="/#pricing">See pricing</a>
         </p>
       </section>
 

@@ -4,16 +4,16 @@
 /** The moment after someone taps the bio link: today, and after a 1655 build. */
 export const LANES = {
   today: [
-    "A post does well.",
-    "Your bio link opens nine buttons.",
+    "A reader taps your bio link.",
+    "Nine buttons. Which one is coaching?",
     "“How much is it?” lands in your DMs.",
     "You reply at midnight. Maybe they buy.",
   ],
   after: [
-    "A post does well.",
-    "Your bio link opens one page that sells.",
-    "They see the offer, the price and the proof.",
-    "They book or pay. You were asleep.",
+    "A reader taps your bio link.",
+    "Your program opens on their phone.",
+    "They see the price, the fit and the next step.",
+    "They book or pay and get confirmation.",
   ],
 };
 
@@ -21,14 +21,14 @@ export const LANES = {
 export const WEEKS = [
   {
     label: "Before we start",
-    title: "Book a call. Get a free teardown.",
-    text: "Pick a time and answer a few questions. Within 24 hours you get a short video of what’s costing you buyers. Then a 30-minute call, a plan with fixed prices, and 50% to start.",
+    title: "See what’s in the way.",
+    text: "Book a free call. Within 24 hours I’ll send a video of one obstacle I spotted. We agree on the scope, price and launch test in writing. I apply any draft credit, then you pay half to start.",
     you: "Two minutes to book.",
   },
   {
     label: "Week 1",
     title: "Words first.",
-    text: "A kickoff call, then I write your offer and page copy from your posts, your clients’ wins and the way you talk. You get a doc to comment on, not a blank form to fill in.",
+    text: "A kickoff call, then I write your offer and page copy from your posts, the questions buyers ask and the way you talk. You get a doc to comment on, not a blank form to fill in.",
     you: "About an hour: send your offer, price, photos and proof.",
   },
   {
@@ -40,19 +40,19 @@ export const WEEKS = [
   {
     label: "Week 3",
     title: "Wire it all up.",
-    text: "Checkout, emails and your course or community platform get connected, then tested with real test purchases on a phone, the way your buyers will do it.",
-    you: "Logins for your tools. That’s it.",
+    text: "I record a test purchase or application on a phone. You see the confirmation arrive. If a step fails, I fix it at no extra cost and test again.",
+    you: "Invite me to the tools we agreed to use.",
   },
   {
     label: "Launch",
     title: "Swap the link.",
-    text: "You approve it, your bio link points to the new page, and the final 50% is due. You get a short video on editing it yourself, so you never have to wait on me.",
+    text: "Once you approve the working flow, the second payment is due and your new link goes live. You get a short video on editing it yourself, so you never have to wait on me.",
     you: "Hit approve. Tell your audience.",
   },
 ] as const;
 
 export const WEEKS_NOTE =
-  "Smaller projects fit all of this into under two weeks. A full rebuild can stretch it to eight. Your exact dates go in your scope before you pay.";
+  "Debut takes 2–3 weeks. Main Stage takes 3–4. We agree on dates before you pay.";
 
 /** Concept builds: the kinds of pages 1655 makes, shown as clearly labelled concepts, not client work. */
 export const CONCEPTS = [
@@ -139,123 +139,70 @@ export const TOOLS = [
   "Razorpay",
 ];
 
-/** Whole US dollars: 1497 becomes "$1,497". */
-export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+/** Show cents on split payments, keep whole-dollar prices compact. */
+export const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
 
 type Plan = {
   name: string;
   price: number;
-  /** At least 25% off, ending in 7. For the first 5 clients. */
-  founder: number;
-  /** The outcome, in the client's words. */
   line: string;
   time: string;
-  /** The plan this one builds on: "Everything in Debut, plus". */
   base?: string;
-  /** What gets delivered. Concrete enough to check off at handover. **Double asterisks** mark the part to bold on the page. */
   get: string[];
-  /** AI tools, set up free. Only Main Stage lists them; Headliner inherits them through Main Stage. */
-  ai?: string[];
-  /** Months of Care included free after launch. After that, Care is an add-on. */
-  care: number;
   main: boolean;
 };
 
-/** Every price ends in 7. */
 export const PLANS: Plan[] = [
   {
     name: "Debut",
-    price: 1497,
-    founder: 1117,
-    line: "Your business online, ready to sell.",
+    price: 1117,
+    line: "Let buyers book or pay straight from your bio.",
     time: "Live in 2–3 weeks",
     get: [
-      "A website of **up to 5 pages**",
-      "A **sales page** with checkout or an application",
-      "**Sales copy** written from your content, and your **site’s words rewritten**",
-      "**SEO and AEO** done for you, so Google and AI answers can find you",
-      "**How-to videos** made for you, so you can run your content and search yourself",
+      "**One offer, up to five pages** including the sales page. I write and design them all.",
+      "**Checkout or application** connected to your existing account.",
+      "**Confirmation email** with the next step, written and automated.",
+      "**A recorded mobile test** from your bio link to the confirmation.",
+      "**Handoff video** so you can update your offer yourself.",
     ],
-    care: 1,
-    main: false,
-  },
-  {
-    name: "Main Stage",
-    price: 2497,
-    founder: 1867,
-    line: "Your whole business online, and you in control of it.",
-    time: "Live in 3–4 weeks",
-    base: "Debut",
-    get: [
-      "A website of **up to 8 pages**",
-      "A blog, with **5 to 7 posts** written",
-      "One of **Skool, Kajabi or Teachable**, connected and styled to match",
-      "A **30-day content plan**: themes, post ideas and hooks",
-    ],
-    ai: [
-      "An **AI that plans posts** in your voice",
-      "A **site chat** that answers buyers and sends them to checkout",
-      "A **quiz** that collects leads",
-      "A **proof wall** built from your clients’ wins",
-    ],
-    care: 1,
     main: true,
   },
   {
-    name: "Headliner",
-    price: 4497,
-    founder: 3367,
-    line: "Everything connected, and six months of content run with you.",
-    time: "Live in 4–6 weeks, then 6 months together",
-    base: "Main Stage",
+    name: "Main Stage",
+    price: 1867,
+    line: "Follow up with interested buyers and welcome new members automatically.",
+    time: "Live in 3–4 weeks",
+    base: "Debut",
     get: [
-      "**Every platform** you sell on, connected",
-      "Your email tool set up, with a **welcome sequence**",
-      "A **newsletter** and its signup page",
-      "**2 more sales pages**, if you need them",
-      "Up to **8 blog posts a month**, for **6 months**",
-      "Research on **3 to 5 competitors**, to aim your blog posts and AEO",
-      "**3 months** of Instagram and LinkedIn posts planned, scheduled and A/B tested with you",
+      "**Up to eight pages total**, including a signup page for people still deciding.",
+      "**Three follow-up emails** written and scheduled for subscribers.",
+      "**One course or community connection** for Kajabi, Skool or Teachable.",
+      "**Two launch articles** adapted from your best posts.",
+      "**A 30-day review** of visits, clicks and completed bookings or purchases where tracking is available.",
     ],
-    care: 3,
     main: false,
   },
 ];
 
 export const CARE = {
   price: 297,
-  text: "Blog posts written or updated, a monthly check on how you show up in Google and AI answers, and up to 10 hours of site edits and copy changes.",
+  text: "A monthly check of the buying process and up to two hours of copy or site edits. I quote new pages and articles separately.",
 };
 
-/** The one smaller way in. Not a plan, and not discounted by the founder rate. */
-export const TEARDOWN = {
-  name: "Page Teardown",
+export const DRAFT = {
+  name: "First Draft",
   price: 97,
-  text: "A 15–20 minute video of your path from bio link to payment, plus the 5 fixes that matter most and a new first-screen headline. Ready in 3 working days.",
-  credit: "The $97 comes off any plan you book within 30 days.",
-  /** How it differs from the free video sent after a booked call. */
-  vsFree: "The free video you get after booking a call covers your single biggest problem. The teardown covers the whole path.",
+  text: "I rewrite the first screen of your sales page and record a walkthrough of five fixes from bio to checkout. You get editable copy within three working days of payment and receipt of your offer details.",
+  vsFree: "The free call includes a short video about one obstacle. First Draft gives you finished copy you can publish yourself.",
 };
 
-export const FOUNDER_NOTE = "The first 5 clients get 25% off, in return for a video testimonial.";
-
-/** "1 month" or "3 months". */
-export const months = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
-
-/** The bold markers in plan copy are for the page only. Text for the chat, llms files and schema drops them. */
+export const CREDIT = `Book either build within 30 days of receiving your draft and I’ll credit the full ${money(DRAFT.price)}.`;
+export const TERMS = "Pay half to start, after any draft credit. I’ll record a test purchase or application on a phone, right through to the confirmation email. If a step fails, I fix it at no extra cost before you pay the rest.";
 export const plain = (text: string) => text.replaceAll("**", "");
-
-/** A plan's full delivery list as plain text, for the chat, llms files and schema. */
 export const planDeliverables = (p: Plan) =>
-  [
-    p.base && `Everything in ${p.base}`,
-    ...p.get,
-    p.ai && `AI tools, set up free: ${p.ai.join("; ")}`,
-    `${months(p.care)} of Care free after launch, then ${money(CARE.price)} a month if you want to keep it`,
-  ]
+  [p.base && `Everything in ${p.base}`, ...p.get, `One month of Care included, then an optional ${money(CARE.price)} per month`]
     .filter((x): x is string => Boolean(x))
     .map(plain)
-    .join(". ");
+    .join(" ");
 
-/** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
-export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. ${TEARDOWN.credit}`;
+export const PLANS_SUMMARY = `${DRAFT.name} costs ${money(DRAFT.price)}. ${CREDIT} Full builds are ${PLANS.map(p => `${money(p.price)} for ${p.name}`).join(" or ")}. Each includes a month of Care. ${TERMS}`;

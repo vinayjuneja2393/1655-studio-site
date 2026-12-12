@@ -1,6 +1,6 @@
 import { POSTS } from "./blog-data";
 import { FAQ } from "./faq";
-import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
+import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, DRAFT, CREDIT, TOOLS, WEEKS, WEEKS_NOTE, money, plain } from "./home-data";
 import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -60,23 +60,22 @@ export function llmsFull() {
     `${PLANS_SUMMARY} Prices in US dollars. Every plan is shaped on a short call around what the client sells.`,
     "",
     ...PLANS.flatMap((p) => [
-      `### ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
+      `### ${p.name}: ${money(p.price)}`,
       "",
       `${p.line} ${p.time}.`,
       "",
       ...(p.base ? [`- Everything in ${p.base}`] : []),
       ...p.get.map((x) => `- ${plain(x)}`),
-      ...(p.ai ? [`- AI tools, set up free: ${plain(p.ai.join("; "))}`] : []),
-      `- ${months(p.care)} of Care free after launch, then ${money(CARE.price)} a month if you want to keep it`,
+      `- One month of Care free after launch, then ${money(CARE.price)} a month if you want to keep it`,
       "",
     ]),
-    `### Care: ${money(CARE.price)} a month, after the free months in each plan`,
+    `### Care: ${money(CARE.price)} a month, after the included month`,
     "",
     CARE.text,
     "",
-    `### ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)`,
+    `### ${DRAFT.name}: ${money(DRAFT.price)} (the one smaller way in, not a plan)`,
     "",
-    `${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start at ${SITE_URL}/#start-smaller.`,
+    `${DRAFT.text} ${CREDIT} ${DRAFT.vsFree} Paid in full by payment link, no call needed. Start at ${SITE_URL}/#start-smaller.`,
     "",
     "## Services",
     "",

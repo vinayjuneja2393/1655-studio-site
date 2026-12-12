@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { TEARDOWN, money } from "./home-data";
+import { DRAFT, CREDIT, money } from "./home-data";
 import { EMAIL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
+import s from "./site.module.css";
+import { Mark } from "./mark";
 import { ArrowRight, Roll } from "./ui";
 
 type Answers = {
@@ -90,8 +92,35 @@ type InputOptions = {
   autoFocus?: boolean;
 };
 
-/** The $97 teardown, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
+const examples = [
+  {
+    role: "Coach",
+    before: "Unlock your full potential.",
+    headline: "Get stronger in three lunch breaks a week.",
+    detail: "12 weeks of coaching for busy parents. Three 30-minute workouts a week, with a form check every Friday.",
+    price: "$1,200",
+    action: "Apply for coaching",
+  },
+  {
+    role: "Creator",
+    before: "Level up your content.",
+    headline: "Publish your first four podcast episodes.",
+    detail: "A four-week live course for first-time hosts. Bring your idea. We’ll script, record and edit one episode each week.",
+    price: "$1,000",
+    action: "Join the course",
+  },
+  {
+    role: "Consultant",
+    before: "Scale your agency with confidence.",
+    headline: "Hand off new clients without a kickoff scramble.",
+    detail: "In two weeks, I’ll turn your agency’s onboarding calls and scattered notes into one checklist your team can run.",
+    price: "$3,000",
+    action: "Book a fit call",
+  },
+];
+
 export function StartSmall() {
+  const [example, setExample] = useState(examples[0]);
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const downOnBackdrop = useRef(false);
@@ -180,7 +209,7 @@ export function StartSmall() {
       });
       // The Resend key is missing: hand the answers to their email app instead.
       if (res.status === 503) {
-        const subject = `Start smaller: ${answers.name}`;
+        const subject = `First Draft request: ${answers.name}`;
         window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(answers))}`;
         setStatus("mailed");
         return;
@@ -304,27 +333,49 @@ export function StartSmall() {
 
   return (
     <>
-      <div id="start-smaller" className={t.small}>
-        <div>
-          <h3 className={t.smallTitle}>Want to start smaller?</h3>
-          <p className={t.smallLine}>See exactly what’s costing you buyers before you spend on a plan.</p>
+      <section id="start-smaller" className={s.list} data-surface="warm" aria-labelledby="draft-title">
+        <p className={s.listTitle}>{DRAFT.name} · {money(DRAFT.price)} USD</p>
+        <div className={t.draftLayout}>
+          <div className={t.draftPitch}>
+            <h2 className={t.bigTitle} id="draft-title">
+              Try me on <Mark kind="underline">your offer.</Mark>
+            </h2>
+            <p className={t.headNote}>
+              Send me your link. I’ll rewrite the headline, offer and button your buyers see first.
+              You’ll also get a video walking through five fixes, from your bio to checkout.
+            </p>
+            <p className={t.headNote}>
+              <strong>Use the copy yourself or have me build the page.</strong> {CREDIT}
+            </p>
+            <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
+              <Roll>{`Get my ${money(DRAFT.price)} draft`}</Roll>
+              <ArrowRight />
+            </button>
+            <p className={t.draftTime}>Three working days from payment and intake. No call needed.</p>
+            <a href="#pricing" className={t.toBuilds}>See full build prices <ArrowRight /></a>
+          </div>
+
+          <div className={t.example}>
+            <p className={t.exampleLabel}>Sample rewrite</p>
+            <div className={t.roles} role="group" aria-label="Choose a sample offer">
+              {examples.map(item => (
+                <button key={item.role} type="button" aria-pressed={item === example} onClick={() => setExample(item)}>
+                  {item.role}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p className={t.before}><span className={s.visuallyHidden}>Original headline </span><s>{example.before}</s></p>
+              <h3 className={t.rewrite}>{example.headline}</h3>
+              <p className={t.sampleText}>{example.detail}</p>
+              <div className={t.sampleAction}>
+                <span>{example.price}</span>
+                <span>{example.action} <ArrowRight /></span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <p className={t.smallPrice}>
-            {money(TEARDOWN.price)} <span className={t.smallName}>{TEARDOWN.name}</span>
-          </p>
-          <p className={t.smallWhat}>
-            A <b>15–20 minute video</b> of your path from bio link to payment, plus the <b>5 fixes</b> that matter
-            most. Ready in <b>3 working days</b>. {TEARDOWN.credit}
-          </p>
-        </div>
-        <div>
-          <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
-            <Roll>Tell me about your page</Roll>
-            <ArrowRight />
-          </button>
-        </div>
-      </div>
+      </section>
 
       <dialog
         ref={dialog}
@@ -353,7 +404,7 @@ export function StartSmall() {
             <>
               <p className={t.dialogNote}>
                 {status === "sent"
-                  ? `I’ll read it myself and reply to ${values.email.trim()}, with a link to pay if the teardown will help.`
+                  ? `I’ll read it myself and reply to ${values.email.trim()}, with a link to pay if First Draft is a fit.`
                   : "Your email app should open with your answers filled in. Press send there and I’ll reply."}
               </p>
               <div className={t.form}>
@@ -366,8 +417,7 @@ export function StartSmall() {
           ) : (
             <>
               <p className={t.dialogNote}>
-                Five quick answers, two of them taps. If the {money(TEARDOWN.price)} teardown will help, I’ll reply
-                with a link to pay. If it won’t, I’ll tell you.
+                I’ll check your link and reply with a payment link if the {money(DRAFT.price)} First Draft is a fit. You won’t be charged here.
               </p>
               <form ref={form} className={t.form} noValidate onSubmit={submit}>
                 <div className={t.pair}>

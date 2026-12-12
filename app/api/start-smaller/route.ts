@@ -96,7 +96,7 @@ export async function POST(req: Request) {
         from: FROM,
         to: [EMAIL],
         reply_to: email,
-        subject: `Start smaller: ${name}`,
+        subject: `First Draft request: ${name}`,
         text: lines.join("\n"),
       }),
       signal: AbortSignal.timeout(10000),

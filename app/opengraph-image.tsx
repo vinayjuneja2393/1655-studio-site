@@ -1,13 +1,13 @@
 import { OG_SIZE, ogCard } from "./og-card";
 
-export const alt = "1655 Studio: Your content sells. Your page should too.";
+export const alt = "1655 Studio: They’re ready to buy. Why make them wait?";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
   return ogCard({
-    white: "Your content sells.",
-    pink: "Your page should too.",
+    white: "They’re ready to buy.",
+    pink: "Why make them wait?",
     label: "Offer, home base and checkout for creators, coaches and consultants",
   });
 }

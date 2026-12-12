@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { CARE, PLANS, TEARDOWN, money } from "./home-data";
+import { CARE, PLANS, DRAFT, CREDIT, money } from "./home-data";
 
 const PLAN_PRICES = PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ");
 
@@ -15,15 +15,15 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["cost", "price", "pricing", "much", "budget", "charge", "fee", "fees", "rate", "rates", "expensive", "cheap", "pay", "payment", "upi", "invoice", "usd"],
-    answer: `Three plans: ${PLAN_PRICES}. The first 5 clients get 25% off. Pick one on a quick call: cal.com/1655studio`,
+    answer: `${PLAN_PRICES}. You can start with a ${money(DRAFT.price)} First Draft. ${CREDIT}`,
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Debut gets you online, Main Stage adds a blog, your course platform and AI tools, Headliner adds email and six months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
+    answer: `Debut gets buyers to checkout or an application. Main Stage adds three follow-ups, two articles and a platform connection. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
   },
   {
-    keys: ["small", "cheaper", "starter", "smaller", "teardown", "paid teardown", "$97", "page teardown"],
-    answer: `Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. Start here: 1655.studio/#start-smaller`,
+    keys: ["small", "cheaper", "starter", "smaller", "teardown", "first draft", "draft", "credit", "paid teardown", "$97", "page teardown"],
+    answer: `${DRAFT.name} costs ${money(DRAFT.price)}. Get a rewritten first screen and a video with five fixes in three working days after payment and intake. Start here: 1655.studio/#start-smaller`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
@@ -38,7 +38,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
     answer:
-      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4, Headliner 4–6.",
+      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4.",
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],
@@ -56,7 +56,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["need from me", "prepare", "materials", "photos", "send you", "brand", "logo"],
-    answer: "Your offer and price, a few photos of you, and any proof you have. No brand yet? 1655 makes a simple one for you.",
+    answer: "Your offer and price, a few photos of you, and any proof you have. Vinay can work with the material you already have.",
   },
   {
     keys: ["own", "ownership", "edit", "change it", "update", "domain", "hosting"],
@@ -64,12 +64,12 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: `Your bio link points at the new page and checkout and emails run on their own. Every plan includes Care free after launch (1 month, or 3 with Headliner): blogs, a search check and site edits. After that it’s ${money(CARE.price)} a month if you want it.`,
+    answer: `Both builds include a month of Care with a buying process check and two hours of edits. After that it’s ${money(CARE.price)} a month if you want it.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],
     answer:
-      "No honest person can promise a revenue number. What Vinay does is fix the spots where buyers drop off, so more of the interest you already get turns into sales.",
+      "You see the checkout or application and confirmation email work on mobile before final payment. Vinay fixes any failed step in the agreed test at no extra cost. Sales depend on your audience and offer.",
   },
   {
     keys: ["work with", "team", "who will", "vinay", "solo", "india", "timezone", "time zone"],

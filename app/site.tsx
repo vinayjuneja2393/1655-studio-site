@@ -4,7 +4,8 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FAQ } from "./faq";
 import { Chat, openChat } from "./chat";
-import { PLANS, money } from "./home-data";
+import { DRAFT, PLANS, money } from "./home-data";
+import { StartSmall } from "./start-small";
 import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
@@ -504,29 +505,14 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 const HEADLINE = [
-  { text: "Your content", pink: false },
-  { text: "sells.", pink: false, mark: "circle" },
-  { text: "Your page", pink: false, mark: "underline" },
-  { text: "should too.", pink: true },
+  { text: "They’re ready", pink: false },
+  { text: "to buy.", pink: false, mark: "circle" },
+  { text: "Why make", pink: false },
+  { text: "them wait?", pink: true },
 ] as const;
 
-/** The hero's marked words. They draw once the lines have risen, since the rise mask would clip them. */
 function HeadlineLine({ line, risen }: { line: (typeof HEADLINE)[number]; risen: boolean }) {
-  if (!("mark" in line)) return line.text;
-  if (line.mark === "circle")
-    return (
-      <Mark kind="circle" play={risen} delay={0.1}>
-        {line.text}
-      </Mark>
-    );
-  return (
-    <>
-      Your{" "}
-      <Mark kind="underline" play={risen} delay={0.55}>
-        page
-      </Mark>
-    </>
-  );
+  return "mark" in line ? <Mark kind="circle" play={risen} delay={0.1}>{line.text}</Mark> : line.text;
 }
 
 const LABS_HEADLINE = [
@@ -604,39 +590,32 @@ function HomeMain() {
 
         <div className={s.heroFoot}>
           <motion.p className={s.lede} {...fade(base + 0.35)}>
-            You already sell a program, course or community. I build the page your bio link opens, write every word on it,
-            and set up checkout and emails, so people who are ready can pay without waiting on your DMs.
+            I help creators, coaches and consultants turn a bio link into a place to buy. I write the page, connect
+            checkout or an application, and test every step through the confirmation email.
           </motion.p>
 
           <div className={s.heroActions}>
-            <motion.a
-              className={s.cta}
-              href={CAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              {...fade(base + 0.45)}
-            >
-              <Roll>{BOOK_LABEL}</Roll>
-              <span className={s.ctaIcon}>
-                <Arrow />
-              </span>
+            <motion.a className={s.cta} href="#start-smaller" {...fade(base + 0.45)}>
+              <Roll>{`See the ${money(DRAFT.price)} draft`}</Roll>
+              <span className={s.ctaIcon}><ArrowRight /></span>
             </motion.a>
-            <motion.a className={s.ctaGhost} href="/check" {...fade(base + 0.5)}>
-              <Roll>Audit my bio link</Roll>
-              <ArrowRight />
+            <motion.a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer" {...fade(base + 0.5)}>
+              <Roll>{BOOK_LABEL}</Roll>
+              <Arrow />
             </motion.a>
             <motion.p className={s.ctaNote} {...fade(base + 0.55)}>
-              30 minutes. Within 24 hours of booking, a video of what’s costing you buyers.
+              Get the first screen rewritten in three working days. Yours to keep.
             </motion.p>
           </div>
         </div>
       </section>
 
       {/* Each section sits on its own colour band (see globals.css). No two neighbours share one. */}
-      <HowIHelp surface="warm" />
+      <StartSmall />
+      <Pricing surface="soft" />
+      <HowIHelp surface="base" />
+      <Work surface="warm" />
       <Services surface="soft" />
-      <Work surface="base" />
-      <Pricing surface="warm" />
       <Weeks surface="base" />
       <MeetVinay surface="soft" />
       <Tools surface="sun" />
@@ -748,9 +727,9 @@ export default function Site({
       <footer className={s.footer}>
         <div className={s.footTop}>
           <p className={s.footPitch}>
-            Your content sells.
+            They’re ready to buy.
             <br />
-            Your page should too.
+            Why make them wait?
           </p>
           <nav className={s.footNav} aria-label="Footer">
             <div className={s.footCol}>

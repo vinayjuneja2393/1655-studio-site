@@ -1895,18 +1895,43 @@
   }
 }
 
-/* Pricing: three panels in one ruled box. Each panel spans six rows of the parent grid (subgrid), so the
-   names, prices, timelines, lists, Care and buttons line up across all three. Main Stage is pink instead of
-   wearing a badge. */
-
-.plans,
-.small {
-  --plan-pad: clamp(24px, 2.6vw, 40px);
+/* Debut and Main Stage share a row for each part of the offer. */
+.paymentRow, .paymentRow button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
 }
-
+.paymentRow {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-bottom: 18px;
+}
+.paymentRow button { min-height: 44px; }
+.paymentRow button span {
+  padding: 3px;
+  width: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+}
+.paymentRow button span::after {
+  content: "";
+  display: block;
+  background: var(--fg);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  transition: transform 180ms var(--ease-out);
+}
+.paymentRow button[aria-checked="true"] span { background: var(--yellow); }
+.paymentRow button[aria-checked="true"] span::after { transform: translateX(20px); background: var(--ink); }
+.pricingNote { margin-top: 22px; line-height: 1.55; color: var(--text-soft); }
+.pricingNote a, .toBuilds { text-decoration: underline; text-underline-offset: 4px; }
 .plans {
+  --plan-pad: clamp(24px, 2.6vw, 40px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line-strong);
 }
 
@@ -1947,7 +1972,7 @@
 }
 
 .planLine {
-  max-width: 28ch;
+  max-width: 40ch;
   margin-top: 12px;
   font-size: 17px;
   line-height: 1.4;
@@ -1972,20 +1997,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.planWas {
-  font-size: 20px;
-  font-weight: 500;
-  font-stretch: normal;
-  letter-spacing: -0.01em;
-  color: var(--muted);
-  text-decoration-thickness: 1.5px;
-}
-
-.planFounder {
+.split {
   margin-top: 14px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--hl-text);
+  line-height: 1.4;
 }
 
 .planTime {
@@ -1999,16 +2015,6 @@
   padding-bottom: 12px;
   font-size: 15px;
   font-weight: 600;
-}
-
-.planGroup {
-  margin-top: 24px;
-  padding-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .planList {
@@ -2144,68 +2150,66 @@
   color: var(--paper);
 }
 
-/* Start smaller: one row under the plans, on its own warm tint, with the $97 teardown lined up under the
-   middle plan. */
+/* First Draft and interactive examples */
 
-.small {
+.draftLayout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  margin-top: 16px;
-  border: 1px solid var(--line-strong);
-  background: color-mix(in oklch, var(--yellow) 9%, var(--bg));
+  gap: clamp(30px, 6vw, 98px);
 }
-
-.small > * {
-  padding: clamp(22px, 2.2vw, 32px) var(--plan-pad);
+.draftPitch .headNote { margin-top: 26px; }
+.draftPitch strong { color: var(--fg); }
+.draftPitch .smallBtn { margin-top: 30px; max-width: 320px; }
+.draftTime { font-size: 14px; line-height: 1.5; margin-top: 12px; color: var(--muted); }
+.toBuilds { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-weight: 600; }
+.example {
+  min-width: 0;
+  padding: clamp(24px, 3.4vw, 56px);
+  background: var(--yellow);
+  color: var(--ink);
 }
-
-.smallTitle {
-  font-size: clamp(22px, 1.9vw, 28px);
-  font-weight: 700;
+.exampleLabel { text-transform: uppercase; font-size: 13px; letter-spacing: .1em; font-weight: 600; }
+.roles {
+  display: flex;
+  gap: 4px;
+  margin-block: 18px 30px;
+  padding: 4px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+}
+.roles button { flex: 1; border-radius: 99px; height: 44px; font-weight: 600; font-size: clamp(13px,1.22vw,17px); }
+.roles button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.roles button:focus-visible { outline: 2px dashed var(--ink); }
+.before { font-size: clamp(16px,1.6vw,23px); font-weight: 500; }
+.before s { text-decoration-thickness: 2px; }
+.rewrite {
+  margin: 16px 0;
+  font-size: clamp(32px, 3.65vw, 54px);
   font-stretch: var(--wide-l);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
-
-.smallLine {
-  max-width: 34ch;
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.smallPrice {
-  font-size: clamp(30px, 2.6vw, 40px);
-  font-weight: 700;
-  font-stretch: var(--wide-xl);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.smallName {
-  margin-left: 6px;
+.sampleText { max-width: 46ch; font-size: clamp(16px,1.25vw,19px); line-height: 1.42; }
+.sampleAction, .sampleAction span { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sampleAction {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid currentColor;
+  justify-content: space-between;
   font-size: 17px;
-  font-weight: 600;
-  font-stretch: normal;
-  letter-spacing: -0.01em;
+  font-weight: 700;
 }
-
-.smallWhat {
-  max-width: 40ch;
-  margin-top: 10px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.smallWhat b {
-  font-weight: 600;
-  color: var(--fg);
+.sampleAction span:first-child { font-size: 26px; letter-spacing: -.04em; }
+@media (width < 840px) {
+  .draftLayout { grid-template-columns: minmax(0, 1fr); }
+  .draftPitch .bigTitle { font-size: clamp(42px, 9vw, 72px); }
+  .example { padding: 22px 16px; }
+  .roles button { padding: 0; font-size: clamp(11px, 3.3vw, 16px); }
+  .sampleAction { font-size: 14px; }
+  .sampleAction span:first-child { font-size: 21px; }
 }
 
 .smallBtn {
@@ -2584,12 +2588,5 @@ textarea.input {
   .plan + .plan {
     border-left: 0;
     border-top: 1px solid var(--plan-edge, var(--line-strong));
-  }
-  .small {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .small > * + * {
-    padding-top: 0;
   }
 }

@@ -2,10 +2,9 @@ import { FAQ } from "./faq";
 import {
   CARE,
   CONCEPTS,
-  FOUNDER_NOTE,
   PLANS,
   PLANS_SUMMARY,
-  TEARDOWN,
+  DRAFT, CREDIT,
   WEEKS,
   WEEKS_NOTE,
   money,
@@ -35,15 +34,14 @@ const faq = FAQ.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 const plans = [
   ...PLANS.map((p) =>
     [
-      `## ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
+      `## ${p.name}: ${money(p.price)}`,
       p.line,
       `Includes: ${planDeliverables(p)}.`,
       `${p.time}.`,
     ].join("\n"),
   ),
   `## Care: ${money(CARE.price)} a month\n${CARE.text}`,
-  `## ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)\n${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start with the short form under the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}). There is no one-page build on its own: the smallest build is Debut.`,
-  `## Founder rate\n${FOUNDER_NOTE}`,
+  `## ${DRAFT.name}: ${money(DRAFT.price)} (the one smaller way in, not a plan)\n${DRAFT.text} ${CREDIT} ${DRAFT.vsFree} Paid in full by payment link, no call needed. Start with the short form above the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}). There is no one-page build on its own: the smallest build is Debut.`,
 ].join("\n\n");
 
 const concepts = CONCEPTS.map((c) => `- ${c.name} (${c.who}, ${c.offer}): ${c.brief}`).join("\n");
@@ -64,7 +62,7 @@ How every reply sounds
 
 Rules that never bend
 - Use only the studio information below. If the answer isn't there, say you're not sure and that Vinay can answer it on a call (${CAL_URL}).
-- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions give the three plan prices, mention the founder rate, and offer the booking link so Vinay can shape the plan around what they sell.
+- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions give both build prices and the optional First Draft credit, and offer the booking link so Vinay can shape the plan around what they sell.
 - Never promise followers, revenue numbers or guarantees.
 - Lift Lab, Quiet Money, Off Air and Method Room are concepts, not clients. Never claim past clients, testimonials or case studies.
 - Never ask for email, phone or payment details.
@@ -80,7 +78,7 @@ Three replies in the right voice
 Visitor: Is this right for a fitness coach?
 You: Yes, if you already sell a program people pay for. Vinay would build the page your bio link opens, with your offer, price and proof on it. What do you sell right now?
 Visitor: How much does it cost?
-You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. The first 5 clients get 25% off. Want to pick one on a quick call? ${CAL_URL}
+You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. A ${money(DRAFT.price)} First Draft counts toward either build if you book within 30 days of delivery. ${SITE_URL}/#pricing
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 

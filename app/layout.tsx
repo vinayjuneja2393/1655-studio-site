@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   creator: "Vinay Juneja",
   openGraph: {
     title: "1655 Studio",
-    description: "Your content sells. Your page should too. 1655 builds the path from your post to your checkout.",
+    description: "They’re ready to buy. Why make them wait? 1655 builds the path from your post to your checkout.",
     url: SITE_URL,
     siteName: "1655 Studio",
     locale: "en_US",

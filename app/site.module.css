@@ -1824,6 +1824,13 @@
     height: 44px;
     padding-left: 18px;
   }
+  .hero:not(.pageHero) {
+    justify-content: center;
+  }
+  .hero:not(.pageHero) .headline {
+    font-size: 12.7vw;
+    line-height: 1.05;
+  }
   .headline {
     font-size: clamp(40px, 11.5vw, 88px);
   }
