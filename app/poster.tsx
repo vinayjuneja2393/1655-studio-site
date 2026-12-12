@@ -53,6 +53,7 @@ function ServiceStrip() {
 
 export function Poster() {
   const reduce = useReducedMotion();
+  const [palette, setPalette] = useState(0);
   const rider = useAnimationControls();
   const busy = useRef(false);
   const px = useMotionValue(0);
@@ -70,6 +71,7 @@ export function Poster() {
   async function kickflip() {
     if (busy.current) return;
     busy.current = true;
+    setPalette(n => (n + 1) % 4);
     await rider.start(reduce
       ? { opacity: [1, .55, 1], transition: { duration: .25 } }
       : { rotate: [0, -9, 13, -4, 0], y: ["0%", "3%", "-9%", "2%", "0%"], scale: [1, .91, 1.06, .98, 1],
@@ -79,7 +81,7 @@ export function Poster() {
 
   return (
     <>
-      <section className={p.poster} onPointerMove={follow} onPointerLeave={() => { px.set(0); py.set(0); }}>
+      <section className={p.poster} data-paint={palette} onPointerMove={follow} onPointerLeave={() => { px.set(0); py.set(0); }}>
         <div className={p.stage}>
           <h1 className={p.type}>
             <span>Turn clicks</span>{" "}
@@ -102,10 +104,15 @@ export function Poster() {
               <path d="M50 3 6 50 32 47 13 89 69 32 41 36 72 3Z" stroke="black" strokeWidth="4" strokeLinejoin="round" fill="var(--yellow)" />
             </svg>
             <motion.div style={{ x, y }}>
-              <motion.button type="button" onClick={kickflip} animate={rider} className={p.fox} aria-label="Make the fox jump">
-                <Image src="/fox-ride.webp" width={1254} height={1254} alt="1655’s fox surfing a giant cursor" preload unoptimized draggable={false} />
+              <motion.button type="button" onClick={kickflip} animate={rider} className={p.fox} aria-label="Make the fox jump and switch colors">
+                <Image src="/fox-leap.webp" width={1254} height={1254} alt="1655’s fox leaping through a swirl of paint to catch a star" preload unoptimized draggable={false} />
               </motion.button>
             </motion.div>
+            <button type="button" className={p.mix} onClick={kickflip}>
+              <span aria-hidden="true"><i/><i/><i/></span>
+              Mix colors
+              <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.6" fill="none" aria-hidden="true"><path d="M20 10a8.5 8.5 0 1 0-.7 7M20 3v7h-7"/></svg>
+            </button>
           </div>
         </div>
       </section>

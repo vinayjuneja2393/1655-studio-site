@@ -9,6 +9,10 @@ const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself 
 
 /** Each entry: words that point to it, and the answer. Longer phrases count double. */
 const ENTRIES: { keys: string[]; answer: string }[] = [
+  ...PLANS.slice().reverse().map(plan => ({
+    keys: [plan.name.toLowerCase()],
+    answer: `${plan.name} costs ${money(plan.price)}. ${plan.line} ${plan.base ? "Includes " + plan.base + " plus " : ""}${plan.highlights.join(", ")}. 1655.studio/#pricing`,
+  })),
   {
     keys: ["hi", "hello", "hey", "yo", "hola", "namaste", "sup"],
     answer: "Hey! I can tell you what 1655 builds, how a project runs or what it costs. What do you sell right now?",
@@ -19,11 +23,11 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Debut gets buyers to checkout or an application. Main Stage adds three follow-ups, two articles and a platform connection. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
+    answer: `Debut gets buyers to checkout or an application. Main Stage adds a blog, three follow-ups and a platform connection. Headliner adds more offers and six months of content. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "teardown", "first draft", "draft", "credit", "paid teardown", "$97", "page teardown"],
-    answer: `${DRAFT.name} costs ${money(DRAFT.price)}. Get a rewritten first screen and a video with five fixes in three working days after payment and intake. Start here: 1655.studio/#start-smaller`,
+    answer: `${DRAFT.name} costs ${money(DRAFT.price)}. Get a rewritten first screen and a 15–20 minute video with five fixes in three working days after payment and intake. Start here: 1655.studio/#start-smaller`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
@@ -38,7 +42,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
     answer:
-      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4.",
+      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4 and Headliner 4–6.",
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],
@@ -64,7 +68,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: `Both builds include a month of Care with a buying process check and two hours of edits. After that it’s ${money(CARE.price)} a month if you want it.`,
+    answer: `Debut and Main Stage include one month of Care and Headliner includes three. ${CARE.text} After that it’s ${money(CARE.price)} a month if you want it.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],

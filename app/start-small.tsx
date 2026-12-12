@@ -342,7 +342,7 @@ export function StartSmall() {
             </h2>
             <p className={t.headNote}>
               Send me your link. I’ll rewrite the headline, offer and button your buyers see first.
-              You’ll also get a video walking through five fixes, from your bio to checkout.
+              You’ll also get a 15–20 minute video walking through five fixes, from your bio to checkout.
             </p>
             <p className={t.headNote}>
               <strong>Use the copy yourself or have me build the page.</strong> {CREDIT}

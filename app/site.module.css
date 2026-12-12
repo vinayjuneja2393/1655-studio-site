@@ -2033,3 +2033,4 @@
   .header .headerBook { font-size: 12px; padding-inline: 11px; }
   .header .headerBook svg { display:none; }
 }
+.header:not(.headerOpen) { background:var(--paint, var(--pink)); transition: background-color .35s; }

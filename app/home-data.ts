@@ -52,7 +52,7 @@ export const WEEKS = [
 ] as const;
 
 export const WEEKS_NOTE =
-  "Debut takes 2–3 weeks. Main Stage takes 3–4. We agree on dates before you pay.";
+  "Debut takes 2–3 weeks, Main Stage 3–4 and Headliner 4–6. Headliner also includes six months of content after launch.";
 
 /** Concept builds: the kinds of pages 1655 makes, shown as clearly labelled concepts, not client work. */
 export const CONCEPTS = [
@@ -148,61 +148,89 @@ type Plan = {
   line: string;
   time: string;
   base?: string;
+  highlights: string[];
   get: string[];
-  main: boolean;
+  care: number;
+  cta: string;
 };
 
 export const PLANS: Plan[] = [
   {
     name: "Debut",
     price: 1117,
-    line: "Let buyers book or pay straight from your bio.",
-    time: "Live in 2–3 weeks",
+    line: "Let buyers see the price, check the fit and book or pay without waiting for a DM.",
+    time: "2–3 weeks",
+    highlights: ["Up to 5 pages for one offer", "Sales copy and search setup", "Checkout or application", "Confirmation email and mobile test"],
     get: [
-      "**One offer, up to five pages** including the sales page. I write and design them all.",
-      "**Checkout or application** connected to your existing account.",
-      "**Confirmation email** with the next step, written and automated.",
-      "**A recorded mobile test** from your bio link to the confirmation.",
-      "**Handoff video** so you can update your offer yourself.",
+      "**Up to 5 pages.** I design and build a mobile site around one offer, including a sales page that puts the price, fit and next step together.",
+      "**Copy for every page.** I turn your posts and the questions in your inbox into a clear pitch, answers to objections and a reason to act.",
+      "**Search and AI answers.** I write titles, descriptions and FAQs and add structured data so search engines can read what you sell.",
+      "**One way to buy.** I connect Stripe checkout or your booking or application form, then automate an email telling buyers what happens next.",
+      "**A recorded phone test.** Watch me start at your bio link and finish in the buyer’s inbox. I fix failed steps and test again before approval.",
+      "**How-to videos.** Learn to change a price, publish content and update your search settings without waiting for me.",
     ],
-    main: true,
+    care: 1,
+    cta: "Talk about Debut",
   },
   {
     name: "Main Stage",
     price: 1867,
-    line: "Follow up with interested buyers and welcome new members automatically.",
-    time: "Live in 3–4 weeks",
+    line: "Give people who leave without buying a reason to come back. Welcome new members automatically.",
+    time: "3–4 weeks",
     base: "Debut",
+    highlights: ["Up to 8 pages and 5–7 blog posts", "3 follow-up emails and 1 platform", "30 days of content ideas", "AI planner, chat, quiz and proof wall"],
     get: [
-      "**Up to eight pages total**, including a signup page for people still deciding.",
-      "**Three follow-up emails** written and scheduled for subscribers.",
-      "**One course or community connection** for Kajabi, Skool or Teachable.",
-      "**Two launch articles** adapted from your best posts.",
-      "**A 30-day review** of visits, clicks and completed bookings or purchases where tracking is available.",
+      "**Up to 8 pages total.** A dedicated signup page gives interested visitors a way to hear from you before they’re ready to pay.",
+      "**3 automated follow-ups.** I write and schedule emails that answer a buying question, show how the offer works and invite the reader back.",
+      "**One connected platform.** I match Kajabi, Skool or Teachable to your site and connect the welcome flow so buyers know where to start.",
+      "**A blog with 5–7 posts.** I turn your strongest material into answers to buyer questions. Two launch articles are part of that count.",
+      "**A 30-day content plan.** Get themes, hooks and post ideas that lead readers to your offer, plus an AI planner set up to draft in your voice.",
+      "**Chat, quiz and proof wall.** A site assistant answers questions and links to checkout. A quiz captures interested leads. A dedicated section collects client wins you have permission to share.",
+      "**A review after 30 days.** We look at visits, clicks and completed bookings or purchases where tracking allows, then pick what to improve first.",
     ],
-    main: false,
+    care: 1,
+    cta: "Talk about Main Stage",
+  },
+  {
+    name: "Headliner",
+    price: 3367,
+    line: "Sell several offers from one site and keep sending readers to the right one for six months.",
+    time: "4–6 weeks + 6 months of content",
+    base: "Main Stage",
+    highlights: ["Up to 2 more sales pages", "All sales platforms and newsletter", "Up to 8 articles a month for 6 months", "3 months of Instagram and LinkedIn"],
+    get: [
+      "**Up to 2 extra sales pages.** Give each additional offer its own pitch, price and next step so visitors land on the right checkout.",
+      "**All your sales platforms.** I connect the tools we list in your scope and test each agreed route from the site to purchase or application.",
+      "**Newsletter and welcome emails.** I set up your email tool, newsletter signup page and welcome sequence so new readers meet your offers in order.",
+      "**Research on 3–5 competitors.** I find questions their pages leave unanswered and use them to plan articles for search and AI answers.",
+      "**Six months of articles.** I write up to 8 blog posts a month after launch, each pointing readers to a relevant offer or signup.",
+      "**Three months of social posts.** We plan, schedule and A/B test Instagram and LinkedIn posts to see which hooks bring people to your site.",
+    ],
+    care: 3,
+    cta: "Talk about Headliner",
   },
 ];
 
 export const CARE = {
   price: 297,
-  text: "A monthly check of the buying process and up to two hours of copy or site edits. I quote new pages and articles separately.",
+  text: "Each month I test the buying process, check how you appear in search and AI answers, write or refresh blog posts and handle up to 10 hours of site and copy edits.",
 };
 
 export const DRAFT = {
   name: "First Draft",
   price: 97,
-  text: "I rewrite the first screen of your sales page and record a walkthrough of five fixes from bio to checkout. You get editable copy within three working days of payment and receipt of your offer details.",
+  text: "I rewrite the first screen of your sales page and record a 15–20 minute walkthrough of five fixes from bio to checkout. You get editable copy within three working days of payment and receipt of your offer details.",
   vsFree: "The free call includes a short video about one obstacle. First Draft gives you finished copy you can publish yourself.",
 };
 
-export const CREDIT = `Book either build within 30 days of receiving your draft and I’ll credit the full ${money(DRAFT.price)}.`;
-export const TERMS = "Pay half to start, after any draft credit. I’ll record a test purchase or application on a phone, right through to the confirmation email. If a step fails, I fix it at no extra cost before you pay the rest.";
+export const CREDIT = `Book any build within 30 days of receiving your draft and I’ll credit the full ${money(DRAFT.price)}.`;
+export const TERMS = "Pay half to start. I’ll record a purchase or application on a phone, from your bio link to the confirmation email. If a step fails, I fix it free. Pay the balance when you approve the working site.";
 export const plain = (text: string) => text.replaceAll("**", "");
+export const careLabel = (months: number) => `${months} month${months === 1 ? "" : "s"} of Care included`;
 export const planDeliverables = (p: Plan) =>
-  [p.base && `Everything in ${p.base}`, ...p.get, `One month of Care included, then an optional ${money(CARE.price)} per month`]
+  [p.base && `Everything in ${p.base}.`, ...p.get, `${careLabel(p.care)}, then an optional ${money(CARE.price)} per month`]
     .filter((x): x is string => Boolean(x))
     .map(plain)
     .join(" ");
 
-export const PLANS_SUMMARY = `${DRAFT.name} costs ${money(DRAFT.price)}. ${CREDIT} Full builds are ${PLANS.map(p => `${money(p.price)} for ${p.name}`).join(" or ")}. Each includes a month of Care. ${TERMS}`;
+export const PLANS_SUMMARY = `${DRAFT.name} costs ${money(DRAFT.price)}. ${CREDIT} ${PLANS.map(p => `${p.name} costs ${money(p.price)} with ${careLabel(p.care)}.`).join(" ")} ${TERMS}`;

@@ -257,6 +257,7 @@ export function BlogPreview({ surface }: { surface?: Surface } = {}) {
 export function ReadyCta({ surface }: { surface?: Surface } = {}) {
   return (
     <section className={t.ready} data-surface={surface} aria-labelledby="ready-title">
+      {surface === "invert" && <Image className={t.callFox} alt="The 1655 fox taking a call at a retro computer" width={1448} height={1086} src="/fox-call.webp" unoptimized/>}
       <h2 id="ready-title" className={t.readyTitle}>
         Show me <Mark kind="circle">your offer.</Mark>
       </h2>

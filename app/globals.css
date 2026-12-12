@@ -195,3 +195,8 @@ button {
   --strip-h: clamp(62px, 5.75vw, 104px);
   --header-h: clamp(78px, 6.15vw, 98px);
 }
+
+/* Keep the masthead and the fox canvas on the same palette. */
+body:has([data-paint="1"]) { --paint: #ffbe27; }
+body:has([data-paint="2"]) { --paint: #acaeff; }
+body:has([data-paint="3"]) { --paint: #ff9373; }

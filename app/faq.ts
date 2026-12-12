@@ -23,8 +23,8 @@ export const FAQ = [
     a: "Creators, coaches and consultants already selling a program, course, community or service. A typical offer costs $1,000–$5,000. If you’re still figuring out what to sell, start by selling it directly to a few people first.",
   },
   {
-    q: "What’s the difference between Debut and Main Stage?",
-    a: "Debut gives one offer a place to sell, with up to five pages including your sales page, checkout or an application, and a confirmation email. Main Stage expands that to eight pages total and adds three follow-up emails, one platform connection, two articles and a 30-day review. I quote larger projects separately.",
+    q: "Which build fits my offer?",
+    a: "Pick Debut if you need a clear page and a working checkout or application. Choose Main Stage if you also need to collect leads, follow up by email and welcome members. Choose Headliner for several offers and six months of content after launch.",
   },
   {
     q: "Who writes the copy?",
@@ -36,11 +36,11 @@ export const FAQ = [
   },
   {
     q: "How long does it take?",
-    a: "Allow 2–3 weeks for Debut and 3–4 for Main Stage, assuming you share materials and feedback on time. We agree on dates and scope in writing before you pay.",
+    a: "Allow 2–3 weeks for Debut, 3–4 for Main Stage or 4–6 for Headliner, assuming you share materials and feedback on time. We agree on dates and scope in writing before you pay.",
   },
   {
     q: "Do I own the site after launch?",
-    a: `Yes. You own the content, design and domain. I record a handoff video so you can edit the site yourself. The first month of Care is included. After that it’s optional at ${money(CARE.price)} a month. ${CARE.text}`,
+    a: `Yes. You own the content, design and domain. I record a handoff video so you can edit the site yourself. Debut and Main Stage include one month of Care. Headliner includes three. After that it’s optional at ${money(CARE.price)} a month. ${CARE.text}`,
   },
   {
     q: "Who will I work with?",

@@ -1895,7 +1895,7 @@
   }
 }
 
-/* Debut and Main Stage share a row for each part of the offer. */
+/* Pricing controls */
 .paymentRow, .paymentRow button {
   display: flex;
   align-items: center;
@@ -1926,163 +1926,7 @@
 }
 .paymentRow button[aria-checked="true"] span { background: var(--yellow); }
 .paymentRow button[aria-checked="true"] span::after { transform: translateX(20px); background: var(--ink); }
-.pricingNote { margin-top: 22px; line-height: 1.55; color: var(--text-soft); }
-.pricingNote a, .toBuilds { text-decoration: underline; text-underline-offset: 4px; }
-.plans {
-  --plan-pad: clamp(24px, 2.6vw, 40px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--line-strong);
-}
-
-.plan {
-  display: grid;
-  grid-row: span 6;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  padding: var(--plan-pad);
-  background: var(--bg);
-  color: var(--fg);
-}
-
-.plan + .plan {
-  border-left: 1px solid var(--plan-edge, var(--line-strong));
-}
-
-/* Pink in both themes. Text on pink is always solid ink: black is 5.6:1 on this pink, a faded black is not.
-   The outline paints over the box's own rules, so the panel reads as one slab of pink. */
-.plan[data-main] {
-  --bg: var(--pink);
-  --fg: var(--ink);
-  --text-soft: var(--ink);
-  --muted: var(--ink);
-  --hl-text: var(--ink);
-  --line: oklch(0 0 0 / 0.2);
-  --line-strong: oklch(0 0 0 / 0.36);
-  --plan-edge: transparent;
-  outline: 1px solid var(--pink);
-}
-
-.planName {
-  font-size: clamp(28px, 2.6vw, 38px);
-  font-weight: 700;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.planLine {
-  max-width: 40ch;
-  margin-top: 12px;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.planPriceBlock {
-  padding-top: clamp(28px, 3vw, 44px);
-}
-
-.planPrice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 14px;
-  font-size: clamp(44px, 4.6vw, 66px);
-  font-weight: 700;
-  font-stretch: var(--wide-xl);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.split {
-  margin-top: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.planTime {
-  margin-top: 20px;
-  margin-bottom: 28px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.planBase {
-  padding-bottom: 12px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.planList {
-  list-style: none;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-soft);
-}
-
-.planList li {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
-  text-wrap: pretty;
-}
-
-.planList b {
-  font-weight: 650;
-  color: var(--fg);
-}
-
-.planCare {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-strong);
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.planCare b {
-  font-weight: 700;
-}
-
-.planCareThen {
-  margin-top: 6px;
-  color: var(--muted);
-}
-
-.planCta {
-  align-self: end;
-  padding-top: 32px;
-}
-
-.planCta > a {
-  width: 100%;
-  justify-content: space-between;
-}
-
-/* Main Stage's button: black on the pink panel, white text, a pink circle holding the arrow. */
-.plan[data-main] .mainCta {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.plan[data-main] .mainCta > span:last-child {
-  background: var(--pink);
-  color: var(--ink);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plan[data-main] .mainCta:hover {
-    background: var(--paper);
-    color: var(--ink);
-  }
-  .plan[data-main] .mainCta:hover > span:last-child {
-    background: var(--ink);
-    color: var(--pink);
-  }
-}
+.toBuilds { text-decoration: underline; text-underline-offset: 4px; }
 
 /* InfoTip: a dotted underline says "there's more here". Mouse users hover, everyone else taps. */
 
@@ -2144,10 +1988,6 @@
   transform: none;
   visibility: visible;
   transition: opacity 160ms ease-out, transform 200ms var(--ease-out), visibility 0s;
-}
-
-.plan[data-main] .tipBubble {
-  color: var(--paper);
 }
 
 /* First Draft and interactive examples */
@@ -2581,21 +2421,11 @@ textarea.input {
   overflow: hidden;
 }
 
-@media (width < 1080px) {
-  .plans {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .plan + .plan {
-    border-left: 0;
-    border-top: 1px solid var(--plan-edge, var(--line-strong));
-  }
-}
-
 .navLink { font-weight: 690; font-size: clamp(15px,1.15vw,18px); letter-spacing: -.025em; }
 .navLink:hover, .navLink[aria-expanded="true"] { color: black; background: #fff5e6; }
 .dropdown { --bg: #fff5e6; --line: #0002; background: var(--bg); border: 2px solid; box-shadow: 5px 6px black; }
 @media (max-width: 1220px) { .navLink { padding-inline: 9px; } }
-.bigTitle, .readyTitle, .planName, .planPrice {
+.bigTitle, .readyTitle {
   font-family: var(--poster-font), Impact, sans-serif;
   font-weight: 400;
   letter-spacing: -.01em;
@@ -2615,37 +2445,41 @@ textarea.input {
 .draftPitch .smallBtn { border: 2px solid black; font-weight: 720; background: var(--pink); box-shadow: 4px 5px black; }
 .draftPitch .smallBtn:hover { background: var(--yellow); color:black; }
 .draftTime { margin-top: 20px; }
-.planName { font-size: clamp(36px, 3.45vw, 64px); }
-.planPrice { font-size: clamp(65px, 7vw, 126px); }
-.plans { border: 0; column-gap: 26px; row-gap: 0; }
-.plan, .plan + .plan, .plan[data-main] {
-  border: 2.5px solid black;
-  border-radius: 12px;
-  box-shadow: 6px 7px black;
-  outline: none;
-}
-.plan:not([data-main]) {
-  --bg: #fff5e6;
-  --fg: black;
-  --text-soft: #191715;
-  --muted: #393632;
-  --line: #0003;
-  --line-strong: black;
-  --hl-text: black;
-}
-.planName, .planPrice { color: var(--fg); }
-.pricingNote { margin-top: 34px; }
-.planList li { font-size: 17px; }
 .concept .mock { border-radius: 6px; box-shadow: 6px 7px black; border: 2px solid black; }
 .meetPhoto { rotate: -2deg; }
 .meetImg { border: 2px solid black; box-shadow: 7px 7px black; border-radius: 8px; }
 .postCover { border-radius: 6px; }
 .lane { border-radius: 8px; }
 .readyTitle { max-width: 15ch; font-size: clamp(56px, 9vw, 164px); }
-@media (max-width: 1079px) { .plan + .plan { margin-top: 26px; } }
+
 @media (max-width: 760px) {
   .example { transform: rotate(0); box-shadow: 4px 5px black; }
   .bigTitle { font-size: clamp(41px, 11vw, 76px); }
-  .planList li { font-size: 15px; }
+
   .meetPhoto { rotate: 0deg; }
+}
+.ready[data-surface="invert"] {
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  column-gap: 4vw;
+  background: #4040ee;
+  color: #fff5e6;
+  --fg: #fff5e6;
+  --line-strong: #fff5e6;
+  --text-soft: #fff5e6;
+  --bg: #4040ee;
+}
+.ready[data-surface="invert"] .readyTitle { font-size: clamp(60px,8.4vw,146px); }
+.callFox {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  transition: rotate 320ms var(--ease-out);
+}
+.callFox:hover { rotate: 3deg; }
+@media(max-width: 900px) {
+  .ready[data-surface="invert"] { grid-template-columns:minmax(0,1fr); }
+  .ready[data-surface="invert"] .readyTitle { font-size:clamp(48px,15vw,112px); }
+  .callFox { grid-column:1; grid-row:2; max-width:440px; justify-self:center; }
 }

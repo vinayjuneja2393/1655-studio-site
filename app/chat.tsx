@@ -38,16 +38,10 @@ function linkify(text: string): ReactNode[] {
   });
 }
 
-/** The chat's face: the "composing" orb at its 32px compact preset. */
-function Orb({ theme = "auto" }: { theme?: OrbTheme }) {
-  return (
-    <span className={c.orb} aria-hidden="true">
-      <ThinkingOrb state="composing" size={32} theme={theme} />
-    </span>
-  );
+function FoxAvatar() {
+  return <span className={c.orb} aria-hidden="true" />;
 }
 
-/** The launcher is filled with the text colour, so its orb needs the opposite palette to the page. */
 export function useInvertedTheme() {
   const [theme, setTheme] = useState<OrbTheme>("light");
   useEffect(() => {
@@ -71,7 +65,6 @@ export function Chat() {
   const field = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const restored = useRef(false);
-  const launcherTheme = useInvertedTheme();
 
   const busy = status === "submitted" || status === "streaming";
   const full = messages.length >= CHAT_LIMITS.messages;
@@ -185,7 +178,7 @@ export function Chat() {
         aria-label="Ask 1655"
         tabIndex={launcherHidden ? -1 : 0}
       >
-        <Orb theme={launcherTheme} />
+        <FoxAvatar />
         <span className={c.launcherText} aria-hidden="true">
           Ask 1655
         </span>
@@ -193,7 +186,7 @@ export function Chat() {
 
       <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
         <header className={c.head}>
-          <Orb />
+          <FoxAvatar />
           <div className={c.headText}>
             <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
             <p className={c.note}>

@@ -13,8 +13,8 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CARE, CONCEPTS, CREDIT, DRAFT, TERMS, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
-import { InfoTip } from "./info-tip";
+import { careLabel, CARE, CONCEPTS, CREDIT, DRAFT, TERMS, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import r from "./pricing.module.css";
 import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
@@ -139,9 +139,7 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* ---------- Pricing: the optional draft credit reduces both instalments equally. ---------- */
-
-/** Plan copy marks the words that matter with **double asterisks**; on the page they turn bold. */
+/* Pricing uses the same inclusions as the FAQ, chat and structured data. */
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
@@ -149,72 +147,62 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
       <p className={s.listTitle}>Pricing</p>
-      <div className={t.sectionHead}>
-        <h2 id="pricing-title" className={t.bigTitle}>
-          See it work. Then pay <Mark kind="underline">the rest.</Mark>
-        </h2>
+      <div className={r.heading}>
+        <h2 id="pricing-title" className={t.bigTitle}>See it work.<br/>Then pay <Mark kind="underline">the rest.</Mark></h2>
         <p className={t.headNote}>{TERMS}</p>
       </div>
       <div className={t.paymentRow}>
-        <p>Fixed prices in USD</p>
+        <p>Fixed project prices in USD</p>
         <button type="button" role="switch" aria-checked={credit} onClick={() => setCredit(!credit)}>
           <span aria-hidden="true" />
-          Show prices with {money(DRAFT.price)} credit
+          Apply my {money(DRAFT.price)} draft credit
         </button>
       </div>
-      <div className={t.plans}>
-        {PLANS.map((p) => (
-          <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name.replaceAll(" ", "-")}`}>
-            <div>
-              <h3 id={`plan-${p.name.replaceAll(" ", "-")}`} className={t.planName}>
-                {p.name}
-              </h3>
-              <p className={t.planLine}>{p.line}</p>
-            </div>
-            <div className={t.planPriceBlock}>
-              <p className={t.planPrice}>{money(p.price)}</p>
-              <p className={t.split} aria-live="polite">
-                {credit && <>{money(DRAFT.price)} draft paid · </>}
-                {money((p.price - (credit ? DRAFT.price : 0)) / 2)} to start and the same after approval
-              </p>
-            </div>
-            <p className={t.planTime}>{p.time}</p>
-            <div>
-              {p.base && <p className={t.planBase}>Everything in {p.base}, plus these extras</p>}
-              <ul className={t.planList}>
-                {p.get.map((x) => (
-                  <li key={x}>{bold(x)}</li>
-                ))}
-              </ul>
-            </div>
-            <div className={t.planCare}>
-              <InfoTip
-                label={
-                  <span>
-                    <b>One month of Care</b> free after launch
-                  </span>
-                }
-              >
-                {CARE.text}
-              </InfoTip>
-              <p className={t.planCareThen}>Then {money(CARE.price)} a month, only if you want to keep it.</p>
-            </div>
-            <div className={t.planCta}>
-              {p.main ? (
-                <BookCta className={t.mainCta} />
-              ) : (
-                <a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                  <Roll>{BOOK_LABEL}</Roll>
-                  <ArrowRight />
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+      <div className={r.cards}>
+        {PLANS.map((p) => {
+          const amount = p.price - (credit ? DRAFT.price : 0);
+          const half = money(amount / 2);
+          const id = `plan-${p.name.replaceAll(" ", "-")}`;
+          return (
+            <article key={id} className={r.card} aria-labelledby={id}>
+              <div className={r.cap}>
+                <h3 id={id}>{p.name}</h3>
+                <span className={r.mascot} aria-hidden="true" />
+              </div>
+              <p className={r.promise}>{p.line}</p>
+              <div className={r.quote} aria-live="polite" aria-atomic="true">
+                <p>{money(amount)} {credit && <small><s>{money(p.price)}</s> remaining</small>}</p>
+                <div>{half} to start · {half} on approval</div>
+              </div>
+              <p className={r.timing}>{p.time}</p>
+              <div className={r.includes}>
+                <b>{p.base ? `Everything in ${p.base}, plus` : "What you get"}</b>
+                <ul>{[...p.highlights, careLabel(p.care)].map(item => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <a className={r.book} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                <Roll>{p.cta}</Roll><Arrow />
+              </a>
+              <details className={r.more}>
+                <summary>Full {p.name} scope</summary>
+                {p.base && <p>Includes everything in {p.base}.</p>}
+                {p.get.map(x => <p key={x}>{bold(x)}</p>)}
+                <p><b>{careLabel(p.care)}.</b> {CARE.text}</p>
+              </details>
+            </article>
+          );
+        })}
       </div>
-      <p className={t.pricingNote}>
-        <a href="#start-smaller">{money(DRAFT.price)} {DRAFT.name}</a> is optional. {CREDIT} Software subscriptions are separate.
-      </p>
+      <div className={r.after}>
+        <div>
+          <h3>Want to try the copy first?</h3>
+          <p>Get a rewritten headline, pitch and button plus a 15–20 minute video with five fixes. {CREDIT}</p>
+          <a href="#start-smaller">See the {money(DRAFT.price)} First Draft <ArrowRight /></a>
+        </div>
+        <div>
+          <h3>What happens after launch?</h3>
+          <p>{CARE.text} After your included Care ends, you can keep it for {money(CARE.price)} a month. You pay software providers directly.</p>
+        </div>
+      </div>
     </section>
   );
 }
