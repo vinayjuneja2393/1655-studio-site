@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import Site from "../site";
 import { BlogIndex } from "../studio";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Short, practical posts on pages, offers and getting paid without living in your DMs. By Vinay Juneja of 1655 Studio.",
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-};
+export const metadata = pageMeta("/blog", "Sales page guides", "Practical guides by Vinay Juneja on choosing a bio link, writing the first screen of a sales page and moving common sales questions out of your DMs.");
 
 export default function BlogPage() {
   return (

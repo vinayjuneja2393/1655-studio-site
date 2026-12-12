@@ -1,3 +1,4 @@
+import { studioDescription } from "./page-meta";
 import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
 import { PLANS, DRAFT, CREDIT, planDeliverables } from "./home-data";
@@ -19,8 +20,7 @@ export const siteGraph = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image`,
-      description:
-        "System studio for creators, coaches and consultants who already sell a named offer. 1655 writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up.",
+      description: studioDescription,
       slogan: "Turn clicks into sales.",
       email: EMAIL,
       founder: { "@id": PERSON_ID },

@@ -24,10 +24,10 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "home-base",
-    name: "Home base + offer copy",
-    short: "One page your bio link opens: your offer, price and proof, written for you.",
-    headline: ["Ditch the", "link list."],
-    lede: "Right now your bio link opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
+    name: "Bio link and offer copy",
+    short: "Put your offer, price and booking link in one place.",
+    headline: ["One link.", "One offer."],
+    lede: "I turn your posts and buyer questions into a page that shows who the offer is for, what it costs and how to book or pay.",
     pain: [
       "“How much is it?” is the first DM you get, every single day.",
       "Your Linktree has nine buttons and your best offer is number six.",
@@ -53,10 +53,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "sales-pages",
-    name: "Sales & launch pages",
-    short: "A long page for one program or launch, with checkout built in.",
-    headline: ["The page", "that takes", "the money."],
-    lede: "One long page for one offer. It answers every question people DM you before they buy, shows the price, and ends at a checkout that works the first time someone taps it.",
+    name: "Sales and launch pages",
+    short: "Take buyers from the details of your program to checkout.",
+    headline: ["From interest", "to checkout."],
+    lede: "I write and build a sales page for one program, connect checkout and test the whole purchase on a phone before you launch.",
     pain: [
       "You launch in three weeks and the sales page is still a Google Doc.",
       "People ask the same five questions before they pay, one DM at a time.",
@@ -82,10 +82,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "emails",
-    name: "Emails & funnels",
-    short: "A freebie, welcome emails and follow-ups that sell while you’re offline.",
-    headline: ["Follow up", "while you", "sleep."],
-    lede: "Most people who see your offer won’t buy that day. A free download, a welcome series and a few well-timed follow-ups keep talking to them, so the sale can happen next week without you typing a word.",
+    name: "Email follow-ups",
+    short: "Bring interested readers back to your offer.",
+    headline: ["Give readers", "a way back."],
+    lede: "A reader signs up today. I write and schedule the emails that answer their questions and bring them back to your offer when they’re ready.",
     pain: [
       "People say “I’ll think about it” and you never hear from them again.",
       "You have an email list you haven’t written to in months.",
@@ -111,10 +111,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "platforms",
-    name: "Platform setup",
-    short: "Kajabi, Skool or Circle set up so members can pay, join and start.",
-    headline: ["Buy. Join.", "Start."],
-    lede: "Your course or community, set up so people can pay, get in and start without emailing you for help. Connected to your page and your emails, or moved over from the platform that keeps fighting you.",
+    name: "Course and community setup",
+    short: "Give members access as soon as they pay.",
+    headline: ["From payment", "to lesson one."],
+    lede: "I connect your checkout, welcome email and course or community so new members can sign in and find their first step without asking for help.",
     pain: [
       "New members email you asking where to start.",
       "Payments, access and welcome emails live in tools that don’t talk to each other.",

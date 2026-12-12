@@ -27,9 +27,8 @@ const ol = (...items: string[]): Block => ({ type: "ol", items });
 export const POSTS: Post[] = [
   {
     slug: "linktree-vs-home-base",
-    title: "Your bio link has nine buttons. Buyers need one.",
-    description:
-      "A list of links makes the buyer choose. A home base chooses for them. What that looks like, and when a Linktree is still fine.",
+    title: "Should your bio link go straight to your offer?",
+    description: "A link list can work for a mixed audience. Here’s when a single offer page makes it easier for someone to book or buy.",
     date: "2026-12-01",
     cover: ["9 buttons.", "1 buyer."],
     tone: "pink",
@@ -66,9 +65,8 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sales-page-first-screen",
-    title: "Your sales page gets 600 pixels to make the sale",
-    description:
-      "On a phone, people decide on the first screen. Six things it needs before anyone scrolls, and four it can drop.",
+    title: "What belongs at the top of a sales page?",
+    description: "Open your page on a phone. Can buyers tell who it’s for, what changes and how to start? Run these six checks before they scroll.",
     date: "2026-12-01",
     cover: ["600px", "to say yes."],
     tone: "yellow",
@@ -100,9 +98,8 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sell-without-dms",
-    title: "Stop closing sales in your DMs",
-    description:
-      "DMs are a good place to start a sale and a bad place to finish one. Five steps to move the selling onto a page, and keep the people who like to chat first.",
+    title: "How to sell without repeating yourself in DMs",
+    description: "Take the five questions you answer most often and turn them into a page where buyers can check the fit, see the price and pay.",
     date: "2026-12-01",
     cover: ["Seen", "at 2:14am."],
     tone: "coral",

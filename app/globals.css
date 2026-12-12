@@ -7,8 +7,8 @@
   --ink: oklch(0 0 0); /* #000000 */
   --paper: oklch(1 0 0); /* #FFFFFF */
 
-  /* Past 1440px the layout stops growing: the gutters take the extra width, so every wide screen looks like 1440. */
-  --gutter: max(clamp(16px, 2.2vw, 32px), 50vw - 688px);
+  /* Align the page and header with the poster. */
+  --gutter: var(--poster-edge);
   --header-h: 76px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -191,7 +191,7 @@ button {
 }
 
 :root {
-  --poster-edge: max(4.3vw, 50vw - 770px);
+  --poster-edge: max(6vw, 50vw - 680px);
   --strip-h: clamp(62px, 5.75vw, 104px);
   --header-h: clamp(78px, 6.15vw, 98px);
 }

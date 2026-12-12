@@ -509,7 +509,7 @@
   flex-direction: column;
   justify-content: flex-start;
   padding: calc(var(--header-h) + clamp(16px, 4vh, 40px)) var(--gutter)
-    calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+    calc(24px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   color: var(--ink);
 }
@@ -2004,7 +2004,7 @@
   font-family: var(--poster-font), Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(30px, min(8.8vw, 5.45svh), 94px);
+  font-size: clamp(30px, min(8.8vw, 4.6svh), 94px);
   letter-spacing: -.01em;
 }
 .menu .rowLink { padding-block: 8px 7px; }
@@ -2024,7 +2024,7 @@
 }
 
 .home { --gutter: var(--poster-edge); }
-.home .list[data-surface] { padding-block: clamp(62px, 7vw, 122px); border-bottom: 2px solid black; }
+.home .list[data-surface] { padding-block: clamp(80px, 9vw, 150px); border-bottom: 2px solid black; }
 .home .listTitle { font-weight: 790; font-size: clamp(13px,1.1vw,18px); letter-spacing: .035em; display: flex; align-items:center; gap: 10px; }
 .home .listTitle::before { content:""; width: 15px; height: 15px; background: currentColor; clip-path: polygon(38% 0,62% 0,62% 24%,78% 7%,94% 23%,76% 39%,100% 39%,100% 61%,76% 61%,94% 78%,78% 94%,62% 76%,62% 100%,38% 100%,38% 76%,22% 94%,6% 78%,24% 61%,0 61%,0 39%,24% 39%,6% 23%,22% 7%,38% 24%); }
 .home .cta,.home .ctaGhost { font-weight:720; }
@@ -2034,3 +2034,67 @@
   .header .headerBook svg { display:none; }
 }
 .header:not(.headerOpen) { background:var(--paint, var(--pink)); transition: background-color .35s; }
+
+/* Shared reading space for the main routes. */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+.pageHero {
+  padding-top: calc(var(--header-h) + clamp(64px, 8vw, 134px));
+  padding-bottom: 0;
+}
+.pageHero .headline {
+  display: block;
+  font: 400 clamp(55px, 8.5vw, 134px)/1.045 var(--poster-font), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.008em;
+  text-align: left;
+}
+.pageHero .lineMask { text-align: left; }
+.pageHero .heroFoot {
+  align-items: center;
+  margin-top: clamp(30px,3.1vw,46px);
+  border: 0;
+  padding: 0;
+  gap: 32px 6vw;
+}
+.pageHero .lede { max-width: 49ch; line-height: 1.55; font-size: clamp(18px,1.5vw,24px); }
+.pageHero + .list { padding-top: clamp(64px, 7vw, 105px); }
+.pageHero + .check { margin-top: 40px; }
+.list .outcome { padding-block: clamp(32px,3.3vw,54px); }
+.labGuide { padding-bottom: clamp(46px,5vw,85px); }
+.labInstructions { align-self: start; }
+.labStepsTitle {
+  cursor: pointer;
+  display:flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  list-style:none;
+  padding-block: 16px;
+  font-weight: 660;
+  border-bottom: 1px solid var(--line-strong);
+}
+.labStepsTitle::-webkit-details-marker { display:none; }
+.labStepsTitle::after { content:'+'; font-size:24px; line-height:1; }
+.labInstructions[open] summary::after { content:'−'; }
+.labFor b { margin-right: .4em; }
+.home .listTitle { margin-bottom:clamp(28px, 2.8vw, 44px); }
+.home .list[data-surface]:last-of-type { padding-bottom: clamp(78px, 9vw, 140px); }
+.home .marqueeList li { font-size:clamp(28px,4vw,60px); }
+.home .marquee { gap:24px; padding-block:30px; }
+@media(max-width: 1000px) {
+  .pageHero .heroFoot { grid-template-columns:1fr; }
+  .pageHero .heroActions { justify-content: flex-start; }
+}
+@media(max-width: 720px) {
+  .pageHero .headline { font-size: clamp(42px, 12.4vw, 82px); }
+  .pageHero .lede { font-size:17px; }
+  .header .brand { font-size:clamp(17px, 5vw, 23px); }
+  .header .headerBook { font-size:13px; }
+  .headerActions { gap:10px; }
+  .home .marqueeStatic { row-gap: 20px; }
+}
+@media(max-width: 370px) {
+  .header .headerBook { font-size:12px; padding-inline: 10px; }
+}

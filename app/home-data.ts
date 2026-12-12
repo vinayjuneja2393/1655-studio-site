@@ -158,9 +158,9 @@ export const PLANS: Plan[] = [
   {
     name: "Debut",
     price: 1117,
-    line: "Let buyers see the price, check the fit and book or pay without waiting for a DM.",
+    line: "Let buyers check the fit, see the price and pay without a DM.",
     time: "2–3 weeks",
-    highlights: ["Up to 5 pages for one offer", "Sales copy and search setup", "Checkout or application", "Confirmation email and mobile test"],
+    highlights: ["Up to 5 pages with sales copy", "Checkout or application", "Confirmation email and mobile test"],
     get: [
       "**Up to 5 pages.** I design and build a mobile site around one offer, including a sales page that puts the price, fit and next step together.",
       "**Copy for every page.** I turn your posts and the questions in your inbox into a clear pitch, answers to objections and a reason to act.",
@@ -175,10 +175,10 @@ export const PLANS: Plan[] = [
   {
     name: "Main Stage",
     price: 1867,
-    line: "Give people who leave without buying a reason to come back. Welcome new members automatically.",
+    line: "Follow up with interested readers and welcome new members automatically.",
     time: "3–4 weeks",
     base: "Debut",
-    highlights: ["Up to 8 pages and 5–7 blog posts", "3 follow-up emails and 1 platform", "30 days of content ideas", "AI planner, chat, quiz and proof wall"],
+    highlights: ["Debut with up to 8 pages total", "3 follow-ups and 1 platform", "5–7 posts and a 30-day plan"],
     get: [
       "**Up to 8 pages total.** A dedicated signup page gives interested visitors a way to hear from you before they’re ready to pay.",
       "**3 automated follow-ups.** I write and schedule emails that answer a buying question, show how the offer works and invite the reader back.",
@@ -194,10 +194,10 @@ export const PLANS: Plan[] = [
   {
     name: "Headliner",
     price: 3367,
-    line: "Sell several offers from one site and keep sending readers to the right one for six months.",
+    line: "Sell multiple offers from one site with six months of content.",
     time: "4–6 weeks + 6 months of content",
     base: "Main Stage",
-    highlights: ["Up to 2 more sales pages", "All sales platforms and newsletter", "Up to 8 articles a month for 6 months", "3 months of Instagram and LinkedIn"],
+    highlights: ["Main Stage and up to 2 extra sales pages", "Up to 8 articles a month", "3 months of social posts"],
     get: [
       "**Up to 2 extra sales pages.** Give each additional offer its own pitch, price and next step so visitors land on the right checkout.",
       "**All your sales platforms.** I connect the tools we list in your scope and test each agreed route from the site to purchase or application.",

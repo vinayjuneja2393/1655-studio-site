@@ -103,15 +103,6 @@ export function HeaderNav() {
       <a className={t.navLink} href="/#pricing">
         Pricing
       </a>
-      <a className={t.navLink} href="/#how-it-works">
-        Process
-      </a>
-      <a className={t.navLink} href="/blog">
-        Blog
-      </a>
-      <a className={t.navLink} href="/labs">
-        AI Labs
-      </a>
       <a className={t.navLink} href="/check">
         Free audit
       </a>
@@ -431,8 +422,8 @@ export function ServicesIndex() {
   return (
     <main>
       <PageHero
-        lines={[{ text: "Pick one." }, { text: "Or all four.", pink: true }]}
-        lede="Four things I build for creators, coaches and consultants who already sell a named offer. Take one on its own, or put them together into one path from your post to paid."
+        lines={[{ text: "What happens" }, { text: "after the click?", pink: true }]}
+        lede="Start where buyers get stuck. I can write your page, connect checkout, set up follow-ups or get new members into your course."
       >
         <div className={s.heroActions}>
           <BookCta />
@@ -501,9 +492,9 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="includes-title">
-        <p className={s.listTitle}>What you get</p>
+        <p className={s.listTitle}>Project scope</p>
         <h2 id="includes-title" className={t.bigTitle}>
-          Here’s what I do.
+          What I’ll build.
         </h2>
         <ol className={t.incGrid}>
           {sv.includes.map((x, k) => (
@@ -594,8 +585,8 @@ export function BlogIndex() {
   return (
     <main>
       <PageHero
-        lines={[{ text: "Notes on" }, { text: "selling.", pink: true }]}
-        lede="Short, practical posts on pages, offers and getting paid without living in your DMs. Written by Vinay."
+        lines={[{ text: "Notes from" }, { text: "the studio.", pink: true }]}
+        lede="I’m Vinay. Here’s how I’d fix a crowded bio link, an unclear sales page or an inbox full of the same five questions."
       />
       <section className={s.list} aria-label="Posts">
         <PostGrid posts={POSTS} />

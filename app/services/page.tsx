@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../page-meta";
 import Site from "../site";
 import { ServicesIndex } from "../studio";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Home base + offer copy, sales and launch pages, emails and funnels, and Kajabi, Skool or Circle setup for creators, coaches and consultants.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = pageMeta("/services", "Sales pages, email and course setup", "Choose what your buyers need next. Get a clear offer page, a working checkout, automated follow-up emails or a connected course platform.");
 
 export default function ServicesPage() {
   return (

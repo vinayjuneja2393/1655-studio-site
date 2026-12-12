@@ -119,11 +119,6 @@ export function Services({ title = "Services", surface }: { title?: string; surf
             </div>
             <p className={s.outcomeText}>{sv.short}</p>
             <div className={s.outcomeSide}>
-              <ul className={s.outcomeIncludes}>
-                {sv.includes.slice(0, 4).map((x) => (
-                  <li key={x.title}>{x.title}</li>
-                ))}
-              </ul>
               <span className={s.outcomeLink} aria-hidden="true">
                 See what’s included
                 <Arrow />
@@ -171,14 +166,11 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
               </div>
               <p className={r.promise}>{p.line}</p>
               <div className={r.quote} aria-live="polite" aria-atomic="true">
-                <p>{money(amount)} {credit && <small><s>{money(p.price)}</s> remaining</small>}</p>
+                <p>{money(amount)} {credit && <small>left after credit</small>}</p>
                 <div>{half} to start · {half} on approval</div>
               </div>
               <p className={r.timing}>{p.time}</p>
-              <div className={r.includes}>
-                <b>{p.base ? `Everything in ${p.base}, plus` : "What you get"}</b>
-                <ul>{[...p.highlights, careLabel(p.care)].map(item => <li key={item}>{item}</li>)}</ul>
-              </div>
+              <ul className={r.summary}>{p.highlights.map(item => <li key={item}>{item}</li>)}</ul>
               <a className={r.book} href={CAL_URL} target="_blank" rel="noopener noreferrer">
                 <Roll>{p.cta}</Roll><Arrow />
               </a>
@@ -411,13 +403,15 @@ function MarqueeRow({ items, speed, outline }: { items: string[]; speed: number;
 
 export function Tools({ surface }: { surface?: Surface } = {}) {
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   return (
     <section className={`${s.list} ${s.toolsSection}`} data-surface={surface} aria-labelledby="tools-title">
       <h2 id="tools-title" className={s.listTitle}>
         Works with
       </h2>
       <div className={s.marquee}>
-        {reduce ? (
+        {mounted && reduce ? (
           <ul className={`${s.marqueeList} ${s.marqueeStatic}`}>
             {TOOLS.map((item) => (
               <li key={item}>{item}</li>

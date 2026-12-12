@@ -34,7 +34,7 @@ function Intro() {
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    if (introSeen()) {
+    if (introSeen() || reduce) {
       setGone(true);
       return;
     }
@@ -45,9 +45,9 @@ function Intro() {
     }
     const t = setTimeout(() => setGone(true), INTRO_DONE * 1000 + 200);
     return () => clearTimeout(t);
-  }, []);
+  }, [reduce]);
 
-  if (reduce || gone) return null;
+  if (gone) return null;
 
   return (
     <div className={s.intro} aria-hidden="true">
@@ -400,6 +400,7 @@ const MENU: Row[] = [
   { label: "First Draft", detail: money(DRAFT.price), href: "/#start-smaller" },
   { label: "Pricing", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#pricing" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
+  { label: "Process", detail: "Week by week", href: "/#how-it-works" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
@@ -506,8 +507,8 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 const LABS_HEADLINE = [
-  { text: "AI", pink: false },
-  { text: "Labs.", pink: true },
+  { text: "1655", pink: false },
+  { text: "AI Labs.", pink: true },
 ];
 
 function LabsList({ title }: { title: string }) {
@@ -527,15 +528,15 @@ function LabsList({ title }: { title: string }) {
                   <div className={s.labIntro}>
                     <p className={s.labLede}>{guide.lede}</p>
                     <p className={s.labFor}>
-                      <b>Use it for:</b> {guide.useFor}
+                      <b>Good for</b> {guide.useFor}
                     </p>
                     <a className={s.ctaGhost} href={`/labs/${lab.slug}`} target="_blank" rel="noopener noreferrer">
                       <Roll>{`Open ${lab.name}`}</Roll>
                       <ArrowRight />
                     </a>
                   </div>
-                  <div>
-                    <p className={s.labStepsTitle}>How it works</p>
+                  <details className={s.labInstructions}>
+                    <summary className={s.labStepsTitle}>How to use {lab.name}</summary>
                     <ol className={s.labSteps} role="list">
                       {guide.steps.map((step, n) => (
                         <li key={n}>
@@ -543,7 +544,7 @@ function LabsList({ title }: { title: string }) {
                         </li>
                       ))}
                     </ol>
-                  </div>
+                  </details>
                 </div>
               )}
             </div>
@@ -604,7 +605,7 @@ function LabsMain() {
     <main>
       <PageHero
         lines={LABS_HEADLINE}
-        lede="Free tools from the studio. Each one runs in your browser, with no sign-up and nothing to install, and opens in its own tab."
+        lede="Seven free tools for making launch visuals, editing reels and showing your work. Pick one and start in your browser."
       />
       <LabsList title="Tools" />
     </main>

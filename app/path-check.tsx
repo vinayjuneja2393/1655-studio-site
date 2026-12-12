@@ -347,8 +347,8 @@ export function PathCheckMain() {
   return (
     <main>
       <PageHero
-        lines={[{ text: "Bio link" }, { text: "audit.", pink: true }]}
-        lede="For coaches, creators and consultants who sell from their bio link. Eight yes-or-no questions follow a buyer from your post to your checkout. One minute, a fix plan you can download, no email."
+        lines={[{ text: "Check your" }, { text: "bio link.", pink: true }]}
+        lede="Follow your buyer from a post to checkout. Answer eight yes-or-no questions and download your fixes in a minute. No email needed."
       >
         <motion.a className={s.cta} href="#q1" {...fade(0.45)}>
           <Roll>Start the audit</Roll>

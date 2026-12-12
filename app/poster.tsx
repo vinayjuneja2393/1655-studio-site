@@ -7,14 +7,6 @@ import { DRAFT, money } from "./home-data";
 import { Arrow, ArrowRight, Roll } from "./ui";
 import p from "./poster.module.css";
 
-function Glint({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 64 80" aria-hidden="true">
-      <path d="M32 1C34 30 40 36 63 40C39 44 34 50 32 79C30 50 24 44 1 40C24 36 30 30 32 1Z" />
-    </svg>
-  );
-}
-
 const STRIP = [
   ["Sales pages", "/services/sales-pages"],
   ["Checkout", "/services/sales-pages"],
@@ -90,7 +82,7 @@ export function Poster() {
             </svg></em></span>
           </h1>
           <div className={p.copy}>
-            <p>I build sales pages, checkout and email follow-ups for creators, coaches and consultants.</p>
+            <p>I help creators, coaches and consultants turn a bio link into a place to book or buy.</p>
             <div className={p.links}>
               <a className={p.buy} href="#start-smaller">
                 <Roll>{`See the ${money(DRAFT.price)} draft`}</Roll><ArrowRight />
@@ -99,10 +91,6 @@ export function Poster() {
             </div>
           </div>
           <div className={p.art}>
-            <Glint className={p.one} /><Glint className={p.two} /><Glint className={p.three} />
-            <svg className={p.bolt} viewBox="0 0 74 93" aria-hidden="true">
-              <path d="M50 3 6 50 32 47 13 89 69 32 41 36 72 3Z" stroke="black" strokeWidth="4" strokeLinejoin="round" fill="var(--yellow)" />
-            </svg>
             <motion.div style={{ x, y }}>
               <motion.button type="button" onClick={kickflip} animate={rider} className={p.fox} aria-label="Make the fox jump and switch colors">
                 <Image src="/fox-leap.webp" width={1254} height={1254} alt="1655’s fox leaping through a swirl of paint to catch a star" preload unoptimized draggable={false} />

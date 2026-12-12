@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../page-meta";
 import { JsonLd, serviceGraph } from "../../schema";
 import { SERVICES } from "../../services-data";
 import Site from "../../site";
@@ -6,11 +6,7 @@ import { ServicePage } from "../../studio";
 
 const service = SERVICES.find((s) => s.slug === "home-base")!;
 
-export const metadata: Metadata = {
-  title: service.name,
-  description: service.lede,
-  alternates: { canonical: "/services/home-base" },
-};
+export const metadata = pageMeta("/services/home-base", service.name, service.lede);
 
 export default function Page() {
   return (

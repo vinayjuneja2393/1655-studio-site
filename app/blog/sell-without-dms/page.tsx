@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../../page-meta";
 import { POSTS } from "../../blog-data";
 import { JsonLd, postGraph } from "../../schema";
 import Site from "../../site";
@@ -6,12 +6,7 @@ import { PostPage } from "../../studio";
 
 const post = POSTS.find((p) => p.slug === "sell-without-dms")!;
 
-export const metadata: Metadata = {
-  title: post.title,
-  description: post.description,
-  alternates: { canonical: "/blog/sell-without-dms" },
-  openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date },
-};
+export const metadata = pageMeta("/blog/sell-without-dms", post.title, post.description, post.date);
 
 export default function Page() {
   return (
