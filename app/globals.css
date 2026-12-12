@@ -189,3 +189,9 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+:root {
+  --poster-edge: max(4.3vw, 50vw - 770px);
+  --strip-h: clamp(62px, 5.75vw, 104px);
+  --header-h: clamp(78px, 6.15vw, 98px);
+}

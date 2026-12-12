@@ -8,23 +8,23 @@ import { DRAFT, PLANS, money } from "./home-data";
 import { StartSmall } from "./start-small";
 import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
-import { BuiltFor, GlitchMark } from "./glitch-logo";
+import { GlitchMark } from "./glitch-logo";
 import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
 import { FooterMark } from "./footer-mark";
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
-import { Wordmark } from "./wordmark";
+import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon } from "./ui";
+import { Poster } from "./poster";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const COLS = 6;
-const LOGO = 2.2;
+const LOGO = 0.66;
 const CURTAINS_START = LOGO + 0.1;
 // Three curtains lift in turn (black, pink, yellow), each row staggered across 6 columns.
-const LAYER_GAP = 0.18;
-const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * 0.09 + 0.9;
+const LAYER_GAP = 0.095;
+const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * 0.067 + 0.9;
 
 /** Set before first paint by the layout script when this visit has already watched the intro. */
 const introSeen = () => typeof document !== "undefined" && document.documentElement.dataset.introSeen === "1";
@@ -57,19 +57,19 @@ function Intro() {
             className={s.introYellow}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP * 2 + i * 0.09 }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP * 2 + i * 0.067 }}
           />
           <motion.div
             className={s.introPink}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP + i * 0.09 }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP + i * 0.067 }}
           />
           <motion.div
             className={s.introBlack}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + i * 0.09 }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + i * 0.067 }}
           />
         </div>
       ))}
@@ -81,7 +81,6 @@ function Intro() {
       >
         <div className={s.loader}>
           <GlitchMark duration={LOGO} />
-          <BuiltFor start={0.3} each={0.6} />
         </div>
       </motion.div>
     </div>
@@ -396,7 +395,9 @@ const LAB_GUIDES: Record<string, LabGuide> = {
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
+  { label: "Work", detail: "Concept pages", href: "/#work" },
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
+  { label: "First Draft", detail: money(DRAFT.price), href: "/#start-smaller" },
   { label: "Pricing", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#pricing" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
@@ -504,17 +505,6 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
   );
 }
 
-const HEADLINE = [
-  { text: "They’re ready", pink: false },
-  { text: "to buy.", pink: false, mark: "circle" },
-  { text: "Why make", pink: false },
-  { text: "them wait?", pink: true },
-] as const;
-
-function HeadlineLine({ line, risen }: { line: (typeof HEADLINE)[number]; risen: boolean }) {
-  return "mark" in line ? <Mark kind="circle" play={risen} delay={0.1}>{line.text}</Mark> : line.text;
-}
-
 const LABS_HEADLINE = [
   { text: "AI", pink: false },
   { text: "Labs.", pink: true },
@@ -565,50 +555,9 @@ function LabsList({ title }: { title: string }) {
 }
 
 function HomeMain() {
-  const base = introSeen() ? 0.1 : INTRO_DONE - 0.45;
-  const [risen, setRisen] = useState(false);
   return (
-    <main>
-      <section className={s.hero}>
-        <h1
-          className={s.headline}
-          data-risen={risen || undefined}
-          aria-label={HEADLINE.map((l) => l.text).join(" ")}
-        >
-          {HEADLINE.map((l, i) => (
-            <span key={l.text} className={s.lineMask}>
-              <motion.span
-                className={`${s.line} ${l.pink ? s.pinkText : ""}`}
-                {...rise(base + i * 0.07)}
-                onAnimationComplete={i === HEADLINE.length - 1 ? () => setRisen(true) : undefined}
-              >
-                <HeadlineLine line={l} risen={risen} />
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-
-        <div className={s.heroFoot}>
-          <motion.p className={s.lede} {...fade(base + 0.35)}>
-            I help creators, coaches and consultants turn a bio link into a place to buy. I write the page, connect
-            checkout or an application, and test every step through the confirmation email.
-          </motion.p>
-
-          <div className={s.heroActions}>
-            <motion.a className={s.cta} href="#start-smaller" {...fade(base + 0.45)}>
-              <Roll>{`See the ${money(DRAFT.price)} draft`}</Roll>
-              <span className={s.ctaIcon}><ArrowRight /></span>
-            </motion.a>
-            <motion.a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer" {...fade(base + 0.5)}>
-              <Roll>{BOOK_LABEL}</Roll>
-              <Arrow />
-            </motion.a>
-            <motion.p className={s.ctaNote} {...fade(base + 0.55)}>
-              Get the first screen rewritten in three working days. Yours to keep.
-            </motion.p>
-          </div>
-        </div>
-      </section>
+    <main className={s.home}>
+      <Poster />
 
       {/* Each section sits on its own colour band (see globals.css). No two neighbours share one. */}
       <StartSmall />
@@ -678,31 +627,24 @@ export default function Site({
     menuBtn.current?.focus({ preventScroll: true });
   };
 
-  // The Menu button only exists below 1080px. Widening the window past it would strand the menu open with no way to close it.
-  useEffect(() => {
-    if (!menuOpen) return;
-    const desktop = window.matchMedia("(width >= 1080px)");
-    const onChange = () => desktop.matches && setMenuOpen(false);
-    onChange();
-    desktop.addEventListener("change", onChange);
-    return () => desktop.removeEventListener("change", onChange);
-  }, [menuOpen]);
-
   return (
     <MotionConfig reducedMotion="user">
       {home && <Intro />}
 
       <header className={`${s.header} ${menuOpen ? s.headerOpen : ""}`}>
         <a href="/" className={s.brand} aria-label="1655 Studio home">
-          <Wordmark className={s.brandMark} />
+          <svg viewBox="0 56 284 216" aria-hidden="true" className={s.brandMark}>
+            <path fillRule="evenodd" d="M229.312 198.475C222.986 187.006 225.242 182.633 217.816 170.559C203.294 146.987 184.316 146.877 173.287 131.723C165.338 120.774 160.359 100.449 176.972 59C163.741 70.029 151.941 77.4554 143.498 82.2686C120.091 95.5802 111.345 94.8923 101.169 107.545C98.6653 110.654 97.3453 112.99 84.0069 130.979C78.3113 138.653 76.8285 140.331 74.4899 142.723C67.7247 149.682 59.6104 154.909 50.1469 156.119C36.5533 157.872 4.70822 150.37 -5.6377 144.427V237.331C1.48485 236.981 7.68608 236.864 12.7399 236.845C32.0753 236.762 64.7809 236.816 75.0952 240.666C89.3136 246.031 86.6736 250.927 97.4012 253.594C114.315 257.802 123.174 245.866 145.781 247.295C154.445 247.845 161.458 249.882 166.052 251.532L206.979 264.54C235.885 273.756 266.169 261.433 282.011 237.312C250.215 226.419 236.189 210.963 229.312 198.475ZM198.755 196.798C195.097 200.675 178.375 199.713 175.569 195.284L160.138 170.887L184.838 176.857C191.246 178.369 202.248 189.62 198.755 196.798Z" />
+          </svg>
+          1655.studio
         </a>
 
         {!menuOpen && <HeaderNav />}
 
         <div className={s.headerActions}>
-          <ThemeToggle />
+          {menuOpen && <ThemeToggle />}
           <a className={s.headerBook} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-            <Roll>Book a call</Roll>
+            <Roll>Book a call</Roll><Arrow />
           </a>
           <button
             ref={menuBtn}
@@ -711,7 +653,7 @@ export default function Site({
             aria-expanded={menuOpen}
             aria-controls="site-menu"
           >
-            <Roll>{menuOpen ? "Close" : "Menu"}</Roll>
+            <span className={s.visuallyHidden}>{menuOpen ? "Close" : "Menu"}</span>
             <span className={`${s.burger} ${menuOpen ? s.burgerOpen : ""}`} aria-hidden="true">
               <span />
               <span />

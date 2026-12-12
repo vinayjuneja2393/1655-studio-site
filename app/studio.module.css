@@ -2123,7 +2123,7 @@
   left: 0;
   z-index: 5;
   width: max-content;
-  max-width: min(290px, calc(100vw - 2 * var(--gutter)));
+  max-width: min(290px, calc(100vw - 2 * var(--gutter) - 58px));
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--fg);
@@ -2589,4 +2589,63 @@ textarea.input {
     border-left: 0;
     border-top: 1px solid var(--plan-edge, var(--line-strong));
   }
+}
+
+.navLink { font-weight: 690; font-size: clamp(15px,1.15vw,18px); letter-spacing: -.025em; }
+.navLink:hover, .navLink[aria-expanded="true"] { color: black; background: #fff5e6; }
+.dropdown { --bg: #fff5e6; --line: #0002; background: var(--bg); border: 2px solid; box-shadow: 5px 6px black; }
+@media (max-width: 1220px) { .navLink { padding-inline: 9px; } }
+.bigTitle, .readyTitle, .planName, .planPrice {
+  font-family: var(--poster-font), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.bigTitle { font-size: clamp(49px, 6.8vw, 110px); max-width: 20ch; }
+.draftPitch .bigTitle { font-size: clamp(58px, 7vw, 118px); max-width: 11ch; }
+.example {
+  transform: rotate(2deg);
+  border: 3px solid black;
+  border-radius: 8px;
+  box-shadow: 8px 9px black;
+  transition: transform .35s var(--ease-out);
+}
+.example:hover, .example:focus-within { transform: rotate(0); }
+.draftPitch .smallBtn { border: 2px solid black; font-weight: 720; background: var(--pink); box-shadow: 4px 5px black; }
+.draftPitch .smallBtn:hover { background: var(--yellow); color:black; }
+.draftTime { margin-top: 20px; }
+.planName { font-size: clamp(36px, 3.45vw, 64px); }
+.planPrice { font-size: clamp(65px, 7vw, 126px); }
+.plans { border: 0; column-gap: 26px; row-gap: 0; }
+.plan, .plan + .plan, .plan[data-main] {
+  border: 2.5px solid black;
+  border-radius: 12px;
+  box-shadow: 6px 7px black;
+  outline: none;
+}
+.plan:not([data-main]) {
+  --bg: #fff5e6;
+  --fg: black;
+  --text-soft: #191715;
+  --muted: #393632;
+  --line: #0003;
+  --line-strong: black;
+  --hl-text: black;
+}
+.planName, .planPrice { color: var(--fg); }
+.pricingNote { margin-top: 34px; }
+.planList li { font-size: 17px; }
+.concept .mock { border-radius: 6px; box-shadow: 6px 7px black; border: 2px solid black; }
+.meetPhoto { rotate: -2deg; }
+.meetImg { border: 2px solid black; box-shadow: 7px 7px black; border-radius: 8px; }
+.postCover { border-radius: 6px; }
+.lane { border-radius: 8px; }
+.readyTitle { max-width: 15ch; font-size: clamp(56px, 9vw, 164px); }
+@media (max-width: 1079px) { .plan + .plan { margin-top: 26px; } }
+@media (max-width: 760px) {
+  .example { transform: rotate(0); box-shadow: 4px 5px black; }
+  .bigTitle { font-size: clamp(41px, 11vw, 76px); }
+  .planList li { font-size: 15px; }
+  .meetPhoto { rotate: 0deg; }
 }

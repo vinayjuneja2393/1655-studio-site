@@ -21,7 +21,7 @@ export const siteGraph = {
       image: `${SITE_URL}/opengraph-image`,
       description:
         "System studio for creators, coaches and consultants who already sell a named offer. 1655 writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up.",
-      slogan: "They’re ready to buy. Why make them wait?",
+      slogan: "Turn clicks into sales.",
       email: EMAIL,
       founder: { "@id": PERSON_ID },
       address: { "@type": "PostalAddress", addressCountry: "IN" },

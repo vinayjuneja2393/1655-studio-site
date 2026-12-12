@@ -1,11 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import { Anton, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
-// One family for everything: wide and heavy for headlines, normal width for text.
+const poster = Anton({ weight: "400", variable: "--poster-font", subsets: ["latin"] });
 const display = Mona_Sans({
   variable: "--font-display",
   subsets: ["latin"],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   creator: "Vinay Juneja",
   openGraph: {
     title: "1655 Studio",
-    description: "They’re ready to buy. Why make them wait? 1655 builds the path from your post to your checkout.",
+    description: "Turn clicks into sales. 1655 builds the path from your post to your checkout.",
     url: SITE_URL,
     siteName: "1655 Studio",
     locale: "en_US",
@@ -39,10 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  themeColor: "#ff1d67",
   colorScheme: "dark light",
 };
 
@@ -52,7 +49,7 @@ const themeScript = `(function(){var d=document.documentElement;try{var t=localS
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={display.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${poster.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
