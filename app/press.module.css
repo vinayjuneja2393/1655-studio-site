@@ -1,0 +1,39 @@
+/* Translate separately from Framer's transform so the entrance still works.
+   The bottom of the shadow stays put as the face moves. */
+.press {
+  --lift: 4px;
+  --shift: 0px;
+  --depth: calc(var(--lift) - var(--shift));
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  box-shadow: var(--depth) var(--depth) 0 var(--edge);
+  translate: var(--shift) var(--shift);
+  transition: translate 120ms ease-out, box-shadow 120ms ease-out,
+    background-color 140ms, color 140ms, opacity 150ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .press:hover:not(:disabled) {
+    --shift: -2px;
+  }
+}
+
+.press:active:not(:disabled),
+.press[aria-pressed="true"] {
+  --shift: var(--lift);
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--edge);
+  outline-offset: 6px;
+}
+
+.press:disabled {
+  --shift: var(--lift);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press {
+    translate: none;
+  }
+}

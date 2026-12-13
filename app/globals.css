@@ -23,6 +23,8 @@
 
 /* The same semantic colours apply to every band and everything inside it. */
 :root {
+  --edge: #fff7e8;
+  --panel-edge: #fff7e8;
   --bg: #100e15;
   --fg: var(--cream);
   --text-soft: #e9e4ef;
@@ -30,7 +32,6 @@
   --faint: #9f94ac;
   --line: #ffffff26;
   --line-strong: #ffffff56;
-  --img-ring: #ffffff20;
   --hl-text: var(--yellow);
   --hover-text: var(--yellow);
   --coral-text: var(--peach);
@@ -38,7 +39,7 @@
   --headline-accent: #ff4286;
   --pen: var(--yellow);
   --hero-bg: #211126;
-  --hero-rule: #ff80b066;
+  --button-face: #100e15;
   --banner-bg: #48122f;
   --primary: var(--pink);
   --secondary: var(--cream);
@@ -53,6 +54,8 @@
 }
 
 :root[data-theme="light"] {
+  --edge: var(--ink);
+  --panel-edge: var(--ink);
   --bg: var(--cream);
   --fg: var(--ink);
   --text-soft: #231820;
@@ -60,7 +63,6 @@
   --faint: #756575;
   --line: #10081830;
   --line-strong: #10081870;
-  --img-ring: #0002;
   --hl-text: var(--fg);
   --hover-text: #9b003a;
   --coral-text: #aa2424;
@@ -68,7 +70,7 @@
   --headline-accent: var(--cream);
   --pen: var(--cream);
   --hero-bg: var(--pink);
-  --hero-rule: #0007;
+  --button-face: var(--cream);
   --banner-bg: var(--pink);
   --primary: var(--yellow);
   --secondary: var(--ink);
@@ -109,7 +111,7 @@
   --accent-text: var(--yellow);
 }
 
-#how-it-works { --bg: var(--process); }
+#how-it-works { --bg: var(--process); --edge: var(--cream); }
 
 [aria-labelledby="ready-title"] {
   --bg: var(--banner-bg);

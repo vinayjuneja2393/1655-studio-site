@@ -80,7 +80,7 @@
   gap: 6px;
   height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 15px;
   font-weight: 500;
   color: var(--text-soft);
@@ -247,7 +247,6 @@
   gap: clamp(40px, 5vw, 72px) clamp(16px, 2.4vw, 32px);
 }
 
-
 .concept {
   display: grid;
   align-content: start;
@@ -258,10 +257,8 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 16px;
   background: var(--m-bg);
   color: var(--m-ink);
-  box-shadow: 0 0 0 1px var(--img-ring);
   container-type: inline-size;
   user-select: none;
 }
@@ -518,7 +515,7 @@
 .weeksCtas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .weeksWrap {
@@ -653,9 +650,7 @@
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 20px;
   background: var(--yellow);
-  box-shadow: 0 0 0 1px var(--img-ring);
 }
 
 .meetCaption {
@@ -672,25 +667,19 @@
   gap: 12px;
 }
 
-/* X and Instagram: round icon links, clearly secondary to the solid Ask button */
+/* X and Instagram: compact icon links, clearly secondary to the solid Ask button */
 .social {
+  composes: press from "./press.module.css";
   display: inline-grid;
   place-items: center;
   width: 56px;
   height: 56px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line-strong);
   color: var(--fg);
-  transition: border-color 150ms ease-out, transform 150ms ease-out;
 }
 
 .social svg {
   width: 20px;
   height: 20px;
-}
-
-.social:active {
-  transform: scale(0.96);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -751,7 +740,6 @@
   letter-spacing: -0.015em;
 }
 
-
 @media (max-width: 800px) {
   .meet {
     grid-template-columns: minmax(0, 1fr);
@@ -779,7 +767,6 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 16px;
   color: var(--ink);
   user-select: none;
   pointer-events: none;
@@ -801,7 +788,6 @@
   max-width: 1200px;
   aspect-ratio: 21 / 9;
   margin: clamp(32px, 5vw, 64px) auto 0;
-  border-radius: 20px;
 }
 
 /* Drawn covers (blog-art.tsx). Ink is currentColor; phone screens are paper in both themes. */
@@ -920,12 +906,9 @@
 
 .fitCol {
   padding: clamp(24px, 3vw, 40px);
-  border-radius: 20px;
-  border: 1px solid var(--line-strong);
 }
 
 .fitCol[data-yes] {
-  border-color: transparent;
   background: var(--yellow);
   color: var(--ink);
 }
@@ -983,7 +966,6 @@
   border-top: 1px solid var(--line-strong);
 }
 
-
 .incCircle {
   display: grid;
   place-items: center;
@@ -1019,8 +1001,6 @@
   color: var(--text-soft);
   text-wrap: pretty;
 }
-
-
 
 .miniTitle {
   margin-top: 10px;
@@ -1134,7 +1114,6 @@
   max-width: 880px;
   margin: clamp(56px, 8vw, 112px) auto 0;
   padding: clamp(28px, 4vw, 48px);
-  border-radius: 24px;
   background: var(--fg);
   color: var(--bg);
 }
@@ -1184,28 +1163,22 @@
 /* "Ask 1655 AI" button: your face, a label, an arrow */
 
 .askBtn {
+  composes: press from "./press.module.css";
   display: inline-flex;
   align-items: center;
   gap: 12px;
   height: 56px;
   padding: 0 22px 0 18px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line-strong);
   color: var(--fg);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
 }
 
 .askBtn[data-solid] {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg);
-}
-
-.askBtn:active {
-  transform: scale(0.96);
 }
 
 @media (max-width: 720px) {
@@ -1251,12 +1224,9 @@
 
 .lane {
   padding: clamp(22px, 3vw, 40px);
-  border-radius: 24px;
-  border: 1px solid var(--line-strong);
 }
 
 .lane[data-after] {
-  border-color: transparent;
   background: var(--yellow);
   color: var(--ink);
 }
@@ -1367,7 +1337,6 @@
 .stage {
   overflow: hidden;
   padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px);
-  border-radius: 28px;
   color: var(--ink);
 }
 
@@ -1835,8 +1804,6 @@
   gap: 10px;
   min-height: 210px;
   padding: 26px 24px 84px;
-  border-radius: 22px;
-  border: 1px solid var(--line-strong);
   transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
 }
 
@@ -1912,7 +1879,8 @@
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--panel-edge), 6px 6px 0 2px var(--panel-edge);
 }
 
 .plan {
@@ -1926,16 +1894,18 @@
 }
 
 .plan + .plan {
-  border-left: 1px solid var(--plan-edge, var(--line-strong));
+  border-left: 2px solid var(--panel-edge);
 }
 
 /* Keep Main Stage in studio pink. The other plans use quieter related shades at night. */
 .plan:first-child {
+  border-radius: 8px 0 0 8px;
   --bg: #37270f;
   --hl-text: var(--yellow);
 }
 
 .plan:last-child {
+  border-radius: 0 8px 8px 0;
   --bg: #242055;
   --hl-text: #bdbaff;
 }
@@ -1948,21 +1918,18 @@
 :global([data-theme="light"]) .plan:last-child { --bg: #b5b3ff; }
 
 .plan:not([data-main]) .planCta > a {
-  border-color: var(--fg);
-  background-color: var(--fg);
-  color: var(--bg);
+  background-color: var(--button-face);
+  color: var(--edge);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .plan:not([data-main]) .planCta > a:hover {
     background-color: var(--pink);
-    border-color: var(--pink);
     color: var(--ink);
   }
 }
 
-/* Pink in both themes. Text on pink is always solid ink: black is 5.6:1 on this pink, a faded black is not.
-   The outline paints over the box's own rules, so the panel reads as one slab of pink. */
+/* Pink in both themes. Text on pink is always solid ink: black is 5.6:1 on this pink, a faded black is not. */
 .plan[data-main] {
   --bg: var(--pink);
   --fg: var(--ink);
@@ -1971,8 +1938,7 @@
   --hl-text: var(--ink);
   --line: oklch(0 0 0 / 0.2);
   --line-strong: oklch(0 0 0 / 0.36);
-  --plan-edge: transparent;
-  outline: 1px solid var(--pink);
+  --edge: var(--ink);
 }
 
 .planName {
@@ -2188,8 +2154,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  margin-top: 16px;
-  border: 1px solid var(--line-strong);
+  margin-top: 24px;
   background: var(--warm);
 }
 
@@ -2246,6 +2211,7 @@
 }
 
 .smallBtn {
+  composes: press from "./press.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -2253,17 +2219,11 @@
   width: 100%;
   height: 56px;
   padding: 0 24px;
-  border-radius: 999px;
   background: var(--yellow);
   color: var(--ink);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
-  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
-}
-
-.smallBtn:active {
-  transform: scale(0.96);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2276,6 +2236,14 @@
   }
 }
 
+@media (width < 380px) {
+  .smallBtn {
+    padding-inline: 12px;
+    gap: 6px;
+    font-size: 15px;
+  }
+}
+
 .smallBtn svg {
   transition: transform 200ms var(--ease-out);
 }
@@ -2283,14 +2251,13 @@
 /* The form popup: a native dialog, so focus trapping, Escape and the top layer come from the browser. */
 
 .dialog {
+  border: 0;
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   margin: auto;
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
   background: var(--bg);
   color: var(--fg);
   opacity: 1;
@@ -2568,6 +2535,7 @@ textarea.input {
 }
 
 .submit {
+  composes: press from "./press.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -2575,16 +2543,10 @@ textarea.input {
   width: 100%;
   height: 56px;
   padding: 0 24px;
-  border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
   font-size: 16px;
-  font-weight: 600;
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
-}
-
-.submit:active {
-  transform: scale(0.96);
+  font-weight: 700;
 }
 
 .submit:disabled {
@@ -2618,9 +2580,11 @@ textarea.input {
   .plans {
     grid-template-columns: minmax(0, 1fr);
   }
+  .plan:first-child { border-radius: 8px 8px 0 0; }
+  .plan:last-child { border-radius: 0 0 8px 8px; }
   .plan + .plan {
     border-left: 0;
-    border-top: 1px solid var(--plan-edge, var(--line-strong));
+    border-top: 2px solid var(--panel-edge);
   }
   .small {
     grid-template-columns: minmax(0, 1fr);
@@ -2628,5 +2592,27 @@ textarea.input {
   }
   .small > * + * {
     padding-top: 0;
+  }
+}
+
+/* Consistent edges on the existing panels. Keep pricing tips free to overflow. */
+.mock, .postCover, .meetImg, .lane, .fitCol, .other, .articleCta, .small, .stage, .dialog {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--panel-edge), 5px 5px 0 2px var(--panel-edge);
+}
+
+.lane:not([data-after]), .social {
+  background: var(--button-face);
+}
+
+.articleCta { --edge: var(--bg); }
+
+@media (hover: hover) and (pointer: fine) {
+  .postLink:hover .postCover, .other:hover {
+    box-shadow: 0 0 0 2px var(--panel-edge), 7px 7px 0 2px var(--panel-edge);
+  }
+  .social:hover {
+    background: var(--yellow);
+    color: var(--ink);
   }
 }
