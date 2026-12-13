@@ -10,7 +10,7 @@
   position: absolute;
   overflow: visible;
   pointer-events: none;
-  color: var(--pink);
+  color: var(--marker, var(--pink));
 }
 
 .mark[data-kind="circle"] .svg {

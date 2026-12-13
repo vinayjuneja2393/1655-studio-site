@@ -222,6 +222,10 @@
   height: 30px;
 }
 
+:global([data-theme="dark"]) .brand {
+  color: var(--paper);
+}
+
 /* On the pink menu the fox would vanish, so the numerals go white and the fox goes black. */
 .headerOpen .brand {
   color: var(--paper);
@@ -460,14 +464,14 @@
   }
 }
 
-/* Page rows (not the menu): the label's words turn the brand yellow, in both themes. */
+/* Page row accents adapt to their background. */
 .list .rowLink:focus-visible .rowLabel {
-  color: var(--yellow);
+  color: var(--hover-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .list .rowLink:hover .rowLabel {
-    color: var(--yellow);
+    color: var(--hover-text);
   }
 }
 
@@ -584,7 +588,18 @@
 
 /* Hero */
 
+/* A bright first screen in daylight, plum with pink type at night. */
+:global([data-theme="light"]) .hero {
+  --text-soft: var(--ink);
+  --muted: var(--ink);
+  --line-strong: var(--ink);
+}
+
 .hero {
+  --bg: var(--hero-bg);
+  --marker: var(--pen);
+  --line: var(--hero-rule);
+  background-color: var(--bg);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -628,7 +643,7 @@
 }
 
 .pinkText {
-  color: var(--pink);
+  color: var(--headline-accent);
 }
 
 .heroFoot {
@@ -857,7 +872,7 @@
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--pink);
+  color: var(--accent-text);
 }
 
 .labSteps strong {
@@ -965,6 +980,7 @@
   color: var(--ink);
 }
 
+.outcome:focus-within .outcomeText,
 .outcome:focus-within .outcomeIncludes {
   color: oklch(0 0 0 / 0.72);
 }
@@ -976,6 +992,7 @@
   .outcome:hover {
     color: var(--ink);
   }
+  .outcome:hover .outcomeText,
   .outcome:hover .outcomeIncludes {
     color: oklch(0 0 0 / 0.72);
   }
@@ -1943,5 +1960,41 @@
   .resultActions .cta,
   .ghostBtn {
     width: 100%;
+  }
+}
+
+/* Reuse the existing button shapes, hover motion and hit areas. */
+.headerBook {
+  background-color: var(--pink);
+  color: var(--ink);
+}
+
+.hero .cta, [aria-labelledby="ready-title"] .cta {
+  background-color: var(--primary);
+  color: var(--ink);
+}
+
+.hero .ctaIcon, [aria-labelledby="ready-title"] .ctaIcon {
+  background-color: var(--ink);
+  color: var(--primary);
+}
+
+.hero .ctaGhost, [aria-labelledby="ready-title"] .ctaGhost {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--secondary-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .headerBook:hover,
+  .hero .cta:hover, [aria-labelledby="ready-title"] .cta:hover {
+    background-color: var(--secondary);
+    color: var(--secondary-ink);
+  }
+  .hero .cta:hover .ctaIcon, [aria-labelledby="ready-title"] .cta:hover .ctaIcon,
+  .hero .ctaGhost:hover, [aria-labelledby="ready-title"] .ctaGhost:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--ink);
   }
 }

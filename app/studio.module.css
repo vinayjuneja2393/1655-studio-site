@@ -331,6 +331,11 @@
   font-weight: 700;
 }
 
+/* Increase contrast for the red button on the light consulting mockup. */
+.concept:last-child .mockCta {
+  background-color: color-mix(in srgb, var(--m-accent) 84%, var(--m-ink));
+}
+
 .mockPrice {
   font-size: 2.5cqi;
   opacity: 0.7;
@@ -503,7 +508,7 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   white-space: nowrap;
-  color: var(--pink);
+  color: var(--accent-text);
 }
 
 .weeksNow > span {
@@ -1120,7 +1125,7 @@
 }
 
 .prose li::marker {
-  color: var(--yellow);
+  color: var(--accent-text);
 }
 
 .articleCta {
@@ -1924,6 +1929,38 @@
   border-left: 1px solid var(--plan-edge, var(--line-strong));
 }
 
+/* Keep Main Stage in studio pink. The other plans use quieter related shades at night. */
+.plan:first-child {
+  --bg: #37270f;
+  --hl-text: var(--yellow);
+}
+
+.plan:last-child {
+  --bg: #242055;
+  --hl-text: #bdbaff;
+}
+
+:global([data-theme="light"]) .plan:not([data-main]) {
+  --muted: #312339;
+  --hl-text: var(--ink);
+}
+:global([data-theme="light"]) .plan:first-child { --bg: #ffda76; }
+:global([data-theme="light"]) .plan:last-child { --bg: #b5b3ff; }
+
+.plan:not([data-main]) .planCta > a {
+  border-color: var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plan:not([data-main]) .planCta > a:hover {
+    background-color: var(--pink);
+    border-color: var(--pink);
+    color: var(--ink);
+  }
+}
+
 /* Pink in both themes. Text on pink is always solid ink: black is 5.6:1 on this pink, a faded black is not.
    The outline paints over the box's own rules, so the panel reads as one slab of pink. */
 .plan[data-main] {
@@ -2153,7 +2190,7 @@
   align-items: center;
   margin-top: 16px;
   border: 1px solid var(--line-strong);
-  background: color-mix(in oklch, var(--yellow) 9%, var(--bg));
+  background: var(--warm);
 }
 
 .small > * {
