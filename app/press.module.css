@@ -5,7 +5,7 @@
   --shift: 0px;
   --depth: calc(var(--lift) - var(--shift));
   border: 2px solid var(--edge);
-  border-radius: 6px;
+  border-radius: 999px;
   box-shadow: var(--depth) var(--depth) 0 var(--edge);
   translate: var(--shift) var(--shift);
   transition: translate 120ms ease-out, box-shadow 120ms ease-out,
@@ -18,8 +18,7 @@
   }
 }
 
-.press:active:not(:disabled),
-.press[aria-pressed="true"] {
+.press:active:not(:disabled) {
   --shift: var(--lift);
 }
 

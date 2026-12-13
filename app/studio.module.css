@@ -669,12 +669,14 @@
 
 /* X and Instagram: compact icon links, clearly secondary to the solid Ask button */
 .social {
-  composes: press from "./press.module.css";
   display: inline-grid;
   place-items: center;
   width: 56px;
   height: 56px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
   color: var(--fg);
+  transition: border-color 150ms ease-out, transform 150ms ease-out;
 }
 
 .social svg {
@@ -1163,22 +1165,28 @@
 /* "Ask 1655 AI" button: your face, a label, an arrow */
 
 .askBtn {
-  composes: press from "./press.module.css";
   display: inline-flex;
   align-items: center;
   gap: 12px;
   height: 56px;
   padding: 0 22px 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
   color: var(--fg);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
 }
 
 .askBtn[data-solid] {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg);
+}
+
+.askBtn:active {
+  transform: scale(0.96);
 }
 
 @media (max-width: 720px) {
@@ -1918,14 +1926,16 @@
 :global([data-theme="light"]) .plan:last-child { --bg: #b5b3ff; }
 
 .plan:not([data-main]) .planCta > a {
-  background-color: var(--button-face);
-  color: var(--edge);
+  background-color: transparent;
+  border-color: currentColor;
+  color: var(--fg);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .plan:not([data-main]) .planCta > a:hover {
-    background-color: var(--pink);
-    color: var(--ink);
+    background-color: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
   }
 }
 
@@ -2535,7 +2545,6 @@ textarea.input {
 }
 
 .submit {
-  composes: press from "./press.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -2543,10 +2552,16 @@ textarea.input {
   width: 100%;
   height: 56px;
   padding: 0 24px;
+  border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.submit:active {
+  transform: scale(0.96);
 }
 
 .submit:disabled {
@@ -2601,7 +2616,7 @@ textarea.input {
   box-shadow: 0 0 0 2px var(--panel-edge), 5px 5px 0 2px var(--panel-edge);
 }
 
-.lane:not([data-after]), .social {
+.lane:not([data-after]) {
   background: var(--button-face);
 }
 

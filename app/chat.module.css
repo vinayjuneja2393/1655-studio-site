@@ -10,9 +10,8 @@
 
 /* Launcher */
 
-/* Match the header controls. */
+/* Same height, text and fill as the Menu button, so the two read as one set of controls. */
 .launcher {
-  composes: press from "./press.module.css";
   position: fixed;
   right: var(--gutter);
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -22,9 +21,19 @@
   gap: 10px;
   height: 48px;
   padding: 0 20px 0 8px;
-  background: var(--button-face);
-  color: var(--edge);
-  --lift: 3px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  /* The ring is the page colour: invisible on most bands, an edge on the home page's inverted band,
+     which is the launcher's own colour. */
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--bg) 70%, transparent),
+    0 12px 32px -12px oklch(0 0 0 / 0.45);
+  transition: transform 200ms var(--ease-out), opacity 150ms ease-out;
+}
+
+.launcher:active {
+  transform: scale(0.96);
 }
 
 .launcher[data-hidden="true"] {
@@ -58,11 +67,11 @@
   width: min(420px, calc(100vw - 2 * var(--gutter)));
   height: min(640px, calc(100dvh - 32px));
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 24px;
   background: var(--bg);
   color: var(--fg);
-  border: 2px solid var(--edge);
-  box-shadow: 5px 5px var(--edge);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 32px 64px -24px oklch(0 0 0 / 0.55);
   transform-origin: bottom right;
   opacity: 0;
   visibility: hidden;
@@ -206,7 +215,7 @@
   gap: 12px;
   min-height: 44px;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: 14px;
   border: 1px solid var(--line-strong);
   text-align: start;
   font-size: 15px;
@@ -236,7 +245,7 @@
   justify-content: space-between;
   gap: 8px 12px;
   padding: 12px 14px;
-  border-radius: 6px;
+  border-radius: 14px;
   border: 1px solid var(--coral-text);
   font-size: 14px;
   line-height: 1.4;
@@ -271,7 +280,7 @@
   gap: 8px;
   margin: 0 12px;
   padding: 6px 6px 6px 16px;
-  border-radius: 6px;
+  border-radius: 22px;
   border: 1px solid var(--line-strong);
   transition: border-color 150ms ease-out;
 }
