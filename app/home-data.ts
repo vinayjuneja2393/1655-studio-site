@@ -1,22 +1,6 @@
 // Home page content. Rendered on the page and reused by the schema and llms files,
 // so every place a person or an engine reads says the same thing.
 
-/** The moment after someone taps the bio link: today, and after a 1655 build. */
-export const LANES = {
-  today: [
-    "A post does well.",
-    "Your bio link opens nine buttons.",
-    "“How much is it?” lands in your DMs.",
-    "You reply at midnight. Maybe they buy.",
-  ],
-  after: [
-    "A post does well.",
-    "Your bio link opens one page that sells.",
-    "They see the offer, the price and the proof.",
-    "They book or pay. You were asleep.",
-  ],
-};
-
 /** How a typical project runs, week by week. "you" is the client's part that week. */
 export const WEEKS = [
   {
@@ -84,36 +68,6 @@ export const CONCEPTS = [
       headline: "Money, minus the panic.",
       cta: "Read the newsletter",
       price: "Coaching from $900",
-    },
-  },
-  {
-    name: "Off Air",
-    who: "Podcaster",
-    offer: "Paid community on Skool",
-    brief: "A sales page for the community behind the show, checkout on Skool, and an email sequence for listeners who aren’t ready to join yet.",
-    services: ["sales-pages", "platforms", "emails"],
-    mock: {
-      bg: "#1b1b1f",
-      ink: "#f7f3ec",
-      accent: "#ff6b2c",
-      headline: "The episode ends. This doesn’t.",
-      cta: "Join the community",
-      price: "$49 a month",
-    },
-  },
-  {
-    name: "Method Room",
-    who: "Independent consultant",
-    offer: "6-week advisory sprint",
-    brief: "A quiet, expensive-looking page that names the method, shows the price range and books qualified calls without a single “let’s hop on a call?” DM.",
-    services: ["home-base"],
-    mock: {
-      bg: "#fafaf7",
-      ink: "#14213d",
-      accent: "#e63946",
-      headline: "Fix the bottleneck in six weeks.",
-      cta: "Book a 20-minute fit call",
-      price: "Sprints from $3,000",
     },
   },
 ];

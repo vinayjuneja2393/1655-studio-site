@@ -13,7 +13,7 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CARE, CONCEPTS, FOUNDER_NOTE, LANES, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
+import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
 import { InfoTip } from "./info-tip";
 import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
@@ -58,22 +58,51 @@ export function SketchArrow({ className }: { className?: string }) {
 
 /* ---------- What changes: the moment after the bio-link tap, today and with 1655 ---------- */
 
-function Lane({ label, steps, after }: { label: string; steps: string[]; after?: boolean }) {
+function BuyerStory({ checkout = false }: { checkout?: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref, { once: true, amount: 0.12 });
+  const [replay, setReplay] = useState(0);
+  const title = checkout ? "With 1655" : "Today";
   return (
-    <div className={t.lane} data-after={after || undefined}>
-      <p className={t.laneLabel}>{label}</p>
-      <ol className={t.laneSteps}>
-        {steps.map((step, i) => (
-          <li key={step} className={t.laneStep}>
-            <span className={t.laneDot} aria-hidden="true">
-              {i + 1}
-            </span>
-            <p className={t.laneText}>{step}</p>
-            {i < steps.length - 1 && <SketchArrow className={t.laneArrow} />}
-          </li>
-        ))}
-      </ol>
-    </div>
+    <article ref={ref} className={t.story} data-checkout={checkout || undefined} data-play={visible || undefined}>
+      <div className={t.storyBar}>
+        <h3>{title}</h3>
+        <button type="button" onClick={() => setReplay(n => n + 1)} aria-label={`Replay animation for ${title}`}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+          </svg>
+          Replay
+        </button>
+      </div>
+      <div key={replay} className={t.scene}>
+        {checkout ? (
+          <>
+            <p>11:42 PM · Your bio link</p>
+            <h4>One tap to the offer.</h4>
+            <ul className={t.receipt}>
+              <li>Six weeks of coaching <b>$1,200</b></li>
+              <li>Weekly calls + a personal plan</li>
+            </ul>
+            <div className={t.stamp}>
+              <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="14" fill="currentColor" />
+                <path d="m7 14 5 5 9-10" stroke="var(--yellow)" strokeWidth="3" />
+              </svg>
+              Paid
+            </div>
+            <p>11:45 PM · Welcome email sent</p>
+          </>
+        ) : (
+          <>
+            <p>11:42 PM · Your inbox</p>
+            <h4>Nine links. One DM.</h4>
+            <div className={t.message}>Hey! How much is coaching?</div>
+            <div className={t.reply}>Just saw this! It’s $1,200 for six weeks.</div>
+            <p>8:16 AM · Seen</p>
+          </>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -86,19 +115,18 @@ export function HowIHelp({ surface }: { surface?: Surface } = {}) {
           From <Mark kind="strike">“DM me”</Mark> to <Mark kind="circle" delay={0.35}>paid.</Mark>
         </h2>
         <p className={t.headNote}>
-          Your content already does the hard part. Things go wrong after someone taps your bio link. Here’s that moment
-          today, and after we work together.
+          Imagine someone finds your coaching offer at 11:42 PM. Give them the price, the details and a way to pay while they’re still interested.
         </p>
       </div>
-      <div className={t.lanes}>
-        <Lane label="Today" steps={LANES.today} />
-        <Lane label="With 1655" steps={LANES.after} after />
+      <div className={t.stories}>
+        <BuyerStory />
+        <BuyerStory checkout />
       </div>
     </section>
   );
 }
 
-/* ---------- Services: rows that flood yellow on hover or focus; the whole row opens the service page ---------- */
+/* ---------- Services: rows that flood white on hover or focus; the whole row opens the service page ---------- */
 
 export function Services({ title = "Services", surface }: { title?: string; surface?: Surface }) {
   return (
@@ -289,7 +317,7 @@ export function Work({ surface }: { surface?: Surface } = {}) {
       <p className={s.listTitle}>Work</p>
       <div className={t.sectionHead}>
         <h2 id="work-title" className={t.bigTitle}>
-          Four pages I’d build <Mark kind="underline">for you.</Mark>
+          Two pages I’d build <Mark kind="underline">for you.</Mark>
         </h2>
         <p className={t.headNote}>
           Concepts, not clients (yet). Each one is a real kind of business I build for, and the problem I’d fix first.

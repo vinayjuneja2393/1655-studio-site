@@ -80,7 +80,7 @@
   gap: 6px;
   height: 44px;
   padding: 0 14px;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 500;
   color: var(--text-soft);
@@ -140,8 +140,8 @@
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
   gap: 10px;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
   transition: background-color 150ms ease-out;
 }
 
@@ -172,8 +172,8 @@
   justify-content: space-between;
   margin-top: 4px;
   padding: 14px 12px;
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -328,11 +328,6 @@
   font-weight: 700;
 }
 
-/* Increase contrast for the red button on the light consulting mockup. */
-.concept:last-child .mockCta {
-  background-color: color-mix(in srgb, var(--m-accent) 84%, var(--m-ink));
-}
-
 .mockPrice {
   font-size: 2.5cqi;
   opacity: 0.7;
@@ -444,36 +439,13 @@
 }
 
 .conceptTags {
+  gap: 8px;
   display: flex;
   flex-wrap: wrap;
   margin-top: 10px;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.conceptTags a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  color: var(--text-soft);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 150ms ease-out;
-}
-
-.conceptTags a + a::before {
-  content: "/";
-  display: inline-block;
-  margin: 0 10px;
-  color: var(--faint);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .conceptTags a:hover {
-    color: var(--fg);
-  }
 }
 
 /* How it works: week by week */
@@ -1223,115 +1195,135 @@
   }
 }
 
-/* What changes: two lanes of circles and arrows */
-
-.lanes {
+/* Two views of the same example. Play when each is in view, including on phones. */
+.stories {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 42px);
 }
-
-.lane {
-  padding: clamp(22px, 3vw, 40px);
-}
-
-.lane[data-after] {
-  background: var(--yellow);
+.story {
+  --edge: var(--ink);
   color: var(--ink);
-}
-
-.laneLabel {
-  margin-bottom: 22px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.lane[data-after] .laneLabel {
-  color: oklch(0 0 0 / 0.7);
-}
-
-.laneSteps {
-  --gap: clamp(16px, 3vw, 48px);
-  list-style: none;
+  background: var(--cream);
+  border: 2px solid;
+  border-radius: 24px;
+  box-shadow: 6px 6px var(--ink);
+  padding: clamp(18px, 3vw, 44px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap);
+  grid-template-rows: auto 1fr;
 }
-
-.laneStep {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 16px;
+.story[data-checkout] { background: var(--yellow); }
+.storyBar, .receipt li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
-
-.laneDot {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  font-size: 15px;
-  color: var(--muted);
+.storyBar {
+  border-bottom: 2px solid;
+  padding-bottom: 16px;
 }
-
-.lane[data-after] .laneDot {
-  border-color: var(--ink);
+.storyBar h3 { font-size: 20px; font-weight: 700; }
+.storyBar button, .headLink, .back, .conceptTags a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.storyBar button:focus-visible { outline-color: var(--ink); }
+.storyBar button:is(:hover, :focus-visible), .conceptTags a:is(:hover, :focus-visible),
+.headLink:is(:hover, :focus-visible), .back:is(:hover, :focus-visible) {
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--paper);
+  border-color: currentColor;
 }
-
-.laneText {
-  max-width: 17ch;
-  font-size: clamp(18px, 1.6vw, 24px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-soft);
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(24px, 3vw, 44px);
+  gap: 16px;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.3;
+}
+.scene p {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.scene h4 {
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
+  margin-bottom: 10px;
+}
+.message, .reply {
+  padding: 14px 20px;
+  max-width: 86%;
   text-wrap: pretty;
+  border: 2px solid var(--ink);
+  border-radius: 26px 26px 26px 4px;
+  background: white;
 }
-
-.lane[data-after] .laneText {
-  color: var(--ink);
+.reply {
+  background: var(--blue);
+  color: white;
+  border-radius: 26px 26px 4px;
+  align-self: flex-end;
 }
-
-/* Centred in the space between this dot and the next. */
-.laneArrow {
-  position: absolute;
-  top: 14px;
-  left: calc(52px + (100% + var(--gap) - 52px) / 2 - 32px);
-  width: 64px;
-  height: 24px;
-  color: var(--faint);
+.scene p:last-child { align-self: flex-end; margin-top: auto; }
+.receipt {
+  width: 100%;
+  padding: 16px 0;
+  border-block: 2px dashed;
 }
-
-.lane[data-after] .laneArrow {
-  color: var(--ink);
+.receipt li:first-child { font-weight: 600; }
+.receipt li + li { font-size: .84em; margin-top: 6px; }
+.stamp {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border: 3px solid;
+  border-radius: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 32px;
+  line-height: 1;
+  rotate: -7deg;
+  margin: 6px 2px;
 }
-
-@media (max-width: 760px) {
-  .laneSteps {
-    --gap: 28px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .laneStep {
-    grid-template-columns: 52px minmax(0, 1fr);
-    align-items: center;
-  }
-  .laneArrow {
-    display: none;
-  }
-  .laneStep:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 58px;
-    bottom: calc(-1 * var(--gap) + 6px);
-    left: 25px;
-    border-left: 2px dashed currentColor;
-    opacity: 0.35;
-  }
+@media (max-width: 740px) {
+  .stories { grid-template-columns: minmax(0,1fr); }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stamp {
+  from { opacity: 0; transform: scale(1.5) rotate(12deg); }
+  70% { transform: scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story[data-play] .scene > :nth-child(3) { animation: arrive .42s var(--ease-out) backwards; }
+  .story[data-play] .scene > :nth-child(4) { animation: arrive .42s .65s var(--ease-out) backwards; }
+  .story[data-play] .scene > .stamp { animation-name: stamp; }
+  .story[data-play] .scene > :last-child { animation: arrive .35s 1.1s var(--ease-out) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyBar button { display: none; }
 }
 
 /* Service pages: the stage with a code-built diagram, then the one-line result */
@@ -1905,7 +1897,10 @@
   border-left: 2px solid var(--panel-edge);
 }
 
-/* Keep Main Stage in studio pink. The other plans use quieter related shades at night. */
+/* Pricing panels carry their own ink and shadow colours. */
+.plans, .small { --panel-edge: var(--ink); }
+.plan, .small { --edge: var(--ink); }
+
 .plan:first-child {
   border-radius: 8px 0 0 8px;
   --bg: #37270f;
@@ -1914,18 +1909,19 @@
 
 .plan:last-child {
   border-radius: 0 8px 8px 0;
-  --bg: #242055;
-  --hl-text: #bdbaff;
+  --bg: #063c36;
+  --hl-text: #71ffcf;
 }
 
 :global([data-theme="light"]) .plan:not([data-main]) {
   --muted: #312339;
   --hl-text: var(--ink);
 }
-:global([data-theme="light"]) .plan:first-child { --bg: #ffda76; }
-:global([data-theme="light"]) .plan:last-child { --bg: #b5b3ff; }
+:global([data-theme="light"]) .plan:first-child { --bg: var(--yellow); }
+:global([data-theme="light"]) .plan:last-child { --bg: #68f2bd; }
 
 .plan:not([data-main]) .planCta > a {
+  --edge: var(--fg);
   background-color: transparent;
   border-color: currentColor;
   color: var(--fg);
@@ -2069,28 +2065,23 @@
   justify-content: space-between;
 }
 
-/* Main Stage's button: black on the pink panel, white text, a pink circle holding the arrow. */
 .plan[data-main] .mainCta {
+  --raised-shadow: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+.plan[data-main] .mainCta > span:last-child {
   background: var(--ink);
   color: var(--paper);
 }
-
-.plan[data-main] .mainCta > span:last-child {
-  background: var(--pink);
+.plan[data-main] .mainCta:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.plan[data-main] .mainCta:is(:hover, :focus-visible) > span:last-child {
+  background: var(--paper);
   color: var(--ink);
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .plan[data-main] .mainCta:hover {
-    background: var(--paper);
-    color: var(--ink);
-  }
-  .plan[data-main] .mainCta:hover > span:last-child {
-    background: var(--ink);
-    color: var(--pink);
-  }
-}
-
 /* InfoTip: a dotted underline says "there's more here". Mouse users hover, everyone else taps. */
 
 .tip {
@@ -2130,7 +2121,7 @@
   left: 0;
   z-index: 5;
   width: max-content;
-  max-width: min(290px, calc(100vw - 2 * var(--gutter)));
+  max-width: min(290px, calc(100vw - 2 * (var(--gutter) + var(--plan-pad, 0px))));
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--fg);
@@ -2157,7 +2148,7 @@
   color: var(--paper);
 }
 
-/* Start smaller: one row under the plans, on its own warm tint, with the $97 teardown lined up under the
+/* Start smaller: one row under the plans, with the $97 teardown lined up under the
    middle plan. */
 
 .small {
@@ -2165,7 +2156,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   margin-top: 24px;
-  background: var(--warm);
+  background: var(--peach);
+  --fg: var(--ink);
+  --text-soft: var(--ink);
+  color: var(--ink);
 }
 
 .small > * {
@@ -2617,13 +2611,9 @@ textarea.input {
 }
 
 /* Consistent edges on the existing panels. Keep pricing tips free to overflow. */
-.mock, .postCover, .meetImg, .lane, .fitCol, .other, .articleCta, .small, .stage, .dialog {
+.mock, .postCover, .meetImg, .fitCol, .other, .articleCta, .small, .stage, .dialog {
   border-radius: 8px;
   box-shadow: 0 0 0 2px var(--panel-edge), 5px 5px 0 2px var(--panel-edge);
-}
-
-.lane:not([data-after]) {
-  background: var(--button-face);
 }
 
 .articleCta { --edge: var(--bg); }

@@ -91,7 +91,17 @@
 
 [data-surface="warm"] { --bg: var(--warm); }
 [data-surface="soft"] { --bg: var(--cool); }
-#pricing { --bg: var(--cool); }
+#how-i-help { --bg: #301722; }
+:root[data-theme="light"] #how-i-help { --bg: var(--peach); --marker: #ad003e; }
+
+#pricing {
+  background-color: #150b19;
+  --marker: var(--yellow);
+  background-image: radial-gradient(#ff79ac33 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+:root[data-theme="light"] #pricing { background-color: #48092d; }
+#pricing > :first-child, #pricing > div:first-of-type { --text-soft: var(--cream); color: var(--cream); }
 #about {
   --bg: var(--portrait);
   --marker: var(--pen);
