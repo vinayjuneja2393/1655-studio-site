@@ -177,6 +177,14 @@
 /* Header */
 
 .header {
+  --bg: var(--pink);
+  --fg: var(--ink);
+  --edge: var(--ink);
+  --text-soft: var(--ink);
+  --muted: var(--ink);
+  --line: rgb(255 255 255 / 28%);
+  --line-strong: var(--ink);
+  color: var(--ink);
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
@@ -191,10 +199,7 @@
 }
 
 .headerOpen {
-  --edge: var(--ink);
-  background: transparent;
   border-bottom-color: transparent;
-  color: var(--ink);
 }
 
 .headerOpen .menuBtn {
@@ -207,7 +212,7 @@
 }
 
 .headerOpen .burger span {
-  background: var(--paper);
+  background: var(--ink);
 }
 
 .brand {
@@ -220,20 +225,12 @@
 .brandMark {
   display: block;
   width: auto;
-  height: 30px;
+  height: 32px;
 }
 
-:global([data-theme="dark"]) .brand {
-  color: var(--paper);
-}
-
-/* On the pink menu the fox would vanish, so the numerals go white and the fox goes black. */
-.headerOpen .brand {
-  color: var(--paper);
-}
-
-.headerOpen .brand [data-fox] {
-  fill: var(--ink);
+/* Keep the fox legible inside the black numerals on the pink bar. */
+.brandMark [data-fox] {
+  fill: var(--cream);
 }
 
 .headerActions {
@@ -276,9 +273,12 @@
   display: block;
 }
 
-.headerOpen .themeBtn {
-  border-color: oklch(0 0 0 / 0.3);
-  color: var(--ink);
+.header :focus-visible {
+  outline-color: var(--ink);
+}
+
+.themeBtn:is(:hover, :focus-visible) {
+  background-color: var(--cream);
 }
 
 .menuBtn {
@@ -289,10 +289,10 @@
   padding: 0 9px 0 22px;
   border-radius: 999px;
   background: var(--fg);
-  color: var(--bg);
+  color: var(--cream);
   font-size: 15px;
   font-weight: 600;
-  transition: transform 150ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+  transition: transform 150ms ease-out;
 }
 
 .menuBtn:active {
@@ -310,6 +310,9 @@
   font-weight: 700;
   white-space: nowrap;
   --lift: 3px;
+  --raised-shadow: var(--yellow);
+  background-color: var(--yellow);
+  color: var(--ink);
 }
 
 @media (width >= 1080px) {
@@ -366,7 +369,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .menuBtn:hover {
-    background: var(--paper);
+    background: var(--cream);
     color: var(--ink);
   }
   .ctaGhost:hover {
@@ -495,7 +498,7 @@
   color: var(--ink);
 }
 
-/* The rows scroll inside their own box, so on a short screen they never slide under the see-through header. */
+/* Give the rows their own scroll area below the header. */
 .menu > nav {
   min-height: 0;
   overflow-y: auto;
@@ -710,7 +713,6 @@
   border-radius: 50%;
   background: var(--ink);
   color: var(--pink);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
 }
 
 .ctaIcon .arrow {
@@ -1832,7 +1834,7 @@
     gap: 14px;
   }
   .brandMark {
-    height: 24px;
+    height: clamp(22px, calc(10vw - 10px), 26px);
   }
   .footTop {
     grid-template-columns: 1fr;
@@ -1940,12 +1942,8 @@
 }
 
 /* Button colours follow their section. */
-.headerBook {
-  background-color: var(--pink);
-  color: var(--ink);
-}
-
 .hero .cta, [aria-labelledby="ready-title"] .cta {
+  --raised-shadow: var(--primary);
   background-color: var(--primary);
   color: var(--ink);
 }
@@ -1961,18 +1959,35 @@
   color: var(--fg);
 }
 
+.headerBook:focus-visible {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+:is(.hero, [aria-labelledby="ready-title"]) .cta:focus-visible {
+  background-color: var(--secondary);
+  color: var(--secondary-ink);
+}
+
+:is(.hero, [aria-labelledby="ready-title"]) .cta:focus-visible .ctaIcon {
+  background-color: var(--primary);
+  color: var(--ink);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .headerBook:hover,
-  .hero .cta:hover, [aria-labelledby="ready-title"] .cta:hover {
+  .headerBook:hover {
+    background-color: var(--ink);
+    color: var(--cream);
+  }
+  :is(.hero, [aria-labelledby="ready-title"]) .cta:hover,
+  :is(.hero, [aria-labelledby="ready-title"]) .ctaGhost:hover {
     background-color: var(--secondary);
     color: var(--secondary-ink);
   }
-  .hero .ctaGhost:hover, [aria-labelledby="ready-title"] .ctaGhost:hover {
-    background-color: var(--secondary);
+  :is(.hero, [aria-labelledby="ready-title"]) .ctaGhost:hover {
     border-color: var(--secondary);
-    color: var(--secondary-ink);
   }
-  .hero .cta:hover .ctaIcon, [aria-labelledby="ready-title"] .cta:hover .ctaIcon {
+  :is(.hero, [aria-labelledby="ready-title"]) .cta:hover .ctaIcon {
     background-color: var(--primary);
     color: var(--ink);
   }

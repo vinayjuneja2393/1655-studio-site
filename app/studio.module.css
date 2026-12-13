@@ -2222,6 +2222,7 @@
 
 .smallBtn {
   composes: press from "./press.module.css";
+  --raised-shadow: var(--yellow);
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -2236,10 +2237,15 @@
   white-space: nowrap;
 }
 
+.smallBtn:focus-visible {
+  background: var(--ink);
+  color: var(--cream);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .smallBtn:hover {
-    background: var(--fg);
-    color: var(--bg);
+    background: var(--ink);
+    color: var(--cream);
   }
   .smallBtn:hover svg {
     transform: translateX(4px);

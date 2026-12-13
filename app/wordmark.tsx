@@ -1,14 +1,11 @@
 import { useId } from "react";
 
-/**
- * The 1655 numerals with the pink fox. The numerals take the text colour, so they are white on the dark theme
- * and black on the light one; the fox stays pink in both. Cropped to the artwork, so height sets the size.
- */
+// Allow for antialiasing around the full paths, which extend to x=1341.42 and y=372.122.
 export function Wordmark({ className }: { className?: string }) {
   // React ids contain characters that url(#…) can't reference, so keep only safe ones.
   const id = `wm${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-    <svg className={className} viewBox="159 128 1182 244" fill="none" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="151 120 1199 260" fill="none" aria-hidden="true" focusable="false">
       <path d="M723.831 286.631C723.831 318.225 706.787 354.853 634.888 367.345C618.551 370.199 599.369 371.785 576.913 371.785C563.399 371.785 550.632 371.468 538.632 370.721C465.761 366.127 422.047 345.164 422.047 278.139V221.857C422.047 143.609 481.342 128.037 576.913 128.037H705.6V187.337H548.596C535.675 187.337 504.882 189.813 504.882 212.997V219.023L513.383 217.437C518.866 216.373 529.486 215.309 544.882 214.429C560.279 213.365 577.977 213.191 597.988 214.071C617.978 214.951 637.282 217.611 656.208 222.205C675.145 226.645 690.91 233.889 703.462 243.987C717.099 255.497 723.831 269.831 723.831 286.641V286.631Z" fill="currentColor" />
       <path d="M336.111 296.85V128.424H243.138L170.718 151.628V227.063L243.138 203.859V296.84H159.035V366.432H414.373V296.84H336.122L336.111 296.85Z" fill="currentColor" />
       <path d="M856.763 214.501H832.854L837.806 192.187H1014.88V128.242H759.534L730.5 255.928V276.83C730.5 292.606 732.976 305.887 737.671 317.018C756.536 361.872 811.36 372.103 885.264 372.103C932.006 372.103 968.13 365.207 993.808 351.385C1019.49 337.573 1032.41 318.266 1032.41 293.476C1032.41 220.865 951.659 214.491 856.752 214.491L856.763 214.501ZM836.517 295.573C834.604 297.609 825.846 297.098 824.373 294.786L816.291 282.007L829.222 285.138C832.578 285.925 838.338 291.819 836.507 295.584L836.517 295.573Z" fill="currentColor" />
