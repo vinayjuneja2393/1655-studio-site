@@ -4,50 +4,49 @@
 /** The moment after someone taps the bio link: today, and after a 1655 build. */
 export const LANES = {
   today: [
-    "A reader taps your bio link.",
-    "Nine buttons. Which one is coaching?",
-    "“How much is it?” lands in your DMs.",
-    "You reply at midnight. Maybe they buy.",
+    "A reader taps your coaching post.",
+    "Your bio opens a list of links.",
+    "They DM you for the price.",
+    "They wait until you have time to reply.",
   ],
   after: [
-    "A reader taps your bio link.",
-    "Your program opens on their phone.",
-    "They see the price, the fit and the next step.",
-    "They book or pay and get confirmation.",
+    "A reader taps the same post.",
+    "Your bio opens the coaching page.",
+    "They check the fee and the schedule.",
+    "They book a call and get confirmation.",
   ],
 };
 
-/** How a typical project runs, week by week. "you" is the client's part that week. */
 export const WEEKS = [
   {
     label: "Before we start",
-    title: "See what’s in the way.",
-    text: "Book a free call. Within 24 hours I’ll send a video of one obstacle I spotted. We agree on the scope, price and launch test in writing. I apply any draft credit, then you pay half to start.",
-    you: "Two minutes to book.",
+    title: "Find the first obstacle.",
+    text: "Within 24 hours of booking, I’ll send a short video of one thing I’d change. We’ll agree on scope, fees and the launch test in writing. You pay half after any draft credit.",
+    you: "Share the link you send buyers today.",
   },
   {
     label: "Week 1",
-    title: "Words first.",
-    text: "A kickoff call, then I write your offer and page copy from your posts, the questions buyers ask and the way you talk. You get a doc to comment on, not a blank form to fill in.",
-    you: "About an hour: send your offer, price, photos and proof.",
+    title: "Get the pitch right.",
+    text: "I read your posts and the questions you hear before a sale. Then I write the page in your voice and send you a draft to mark up.",
+    you: "Set aside an hour for your offer, price, photos and examples.",
   },
   {
     label: "Week 2",
-    title: "I build. You keep posting.",
-    text: "Design and build happen together. Every couple of days a live preview link lands in your inbox, so you can react from your phone between clients.",
-    you: "Ten minutes every few days to leave comments.",
+    title: "Try the page.",
+    text: "I build the site and send a preview every few days. Open it on your phone and flag anything a buyer might misunderstand.",
+    you: "Leave a few comments on each preview.",
   },
   {
-    label: "Week 3",
-    title: "Wire it all up.",
-    text: "I record a test purchase or application on a phone. You see the confirmation arrive. If a step fails, I fix it at no extra cost and test again.",
-    you: "Invite me to the tools we agreed to use.",
+    label: "Before launch",
+    title: "Watch a test order.",
+    text: "I connect the agreed tools and record the trip from your link to a booking or payment confirmation. If a step breaks, I fix it and run the test again at no extra charge.",
+    you: "Invite me to the accounts we’ll connect.",
   },
   {
     label: "Launch",
-    title: "Swap the link.",
-    text: "Once you approve the working flow, the second payment is due and your new link goes live. You get a short video on editing it yourself, so you never have to wait on me.",
-    you: "Hit approve. Tell your audience.",
+    title: "Share your new link.",
+    text: "Once you approve the working site, you pay the balance and I publish it. You get a video showing how to make changes and your included Care begins.",
+    you: "Approve the site and share it with your audience.",
   },
 ] as const;
 
@@ -60,7 +59,7 @@ export const CONCEPTS = [
     name: "Lift Lab",
     who: "Fitness coach",
     offer: "12-week strength program",
-    brief: "From nine links and “DM me for price” to one page: the program, the price, client wins up top, and booking right there.",
+    brief: "Show a sample week, explain the fee and let a busy parent book a call between workouts.",
     services: ["home-base", "sales-pages"],
     mock: {
       bg: "#0d0d0d",
@@ -75,7 +74,7 @@ export const CONCEPTS = [
     name: "Quiet Money",
     who: "Personal finance creator",
     offer: "Paid newsletter + 1:1 coaching",
-    brief: "A home base that sends readers to the paid newsletter first, then to coaching when they’re ready, with a welcome series doing the selling in between.",
+    brief: "Let a reader try the newsletter first. Introduce coaching in the welcome emails when they know the approach.",
     services: ["home-base", "emails"],
     mock: {
       bg: "#f3ede2",
@@ -90,7 +89,7 @@ export const CONCEPTS = [
     name: "Off Air",
     who: "Podcaster",
     offer: "Paid community on Skool",
-    brief: "A sales page for the community behind the show, checkout on Skool, and an email sequence for listeners who aren’t ready to join yet.",
+    brief: "Give podcast listeners a preview of the community and a direct link to join on Skool.",
     services: ["sales-pages", "platforms", "emails"],
     mock: {
       bg: "#1b1b1f",
@@ -105,7 +104,7 @@ export const CONCEPTS = [
     name: "Method Room",
     who: "Independent consultant",
     offer: "6-week advisory sprint",
-    brief: "A quiet, expensive-looking page that names the method, shows the price range and books qualified calls without a single “let’s hop on a call?” DM.",
+    brief: "Show a founder the six-week schedule and starting fee before they book a fit call.",
     services: ["home-base"],
     mock: {
       bg: "#fafaf7",

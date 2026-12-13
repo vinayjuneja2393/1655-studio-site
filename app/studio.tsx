@@ -113,10 +113,10 @@ export function HeaderNav() {
 /* ---------- Meet Vinay ---------- */
 
 const BELIEFS = [
-  "A price on the page beats “DM me for price”.",
-  "Proof beats adjectives.",
-  "One clear button beats five.",
-  "You should be able to edit your own site.",
+  "Put the price where buyers can see it.",
+  "Show a sample of the work.",
+  "Name the next step on the button.",
+  "Make the site easy for its owner to edit.",
 ];
 
 /** Opens the chat. Outlined next to a pink Book button; solid where it's the section's main action. */
@@ -152,16 +152,13 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
             Hey, I’m <Mark kind="circle">Vinay.</Mark>
           </h2>
           <p className={t.meetLead}>
-            I take one build at a time. I start with the questions people ask in your DMs before they buy. Those
-            questions tell me what your page needs to answer.
+            I’m the person writing your page and testing your checkout. I take one build at a time, and I start with what buyers ask before they pay.
           </p>
           <p className={t.meetText}>
-            I work from India with clients mostly in the US, through async updates and calls booked in your time zone. When a
-            project needs an extra pair of hands, I bring in people I trust, and you’ll know who they are. Between projects I
-            build small tools in the <a href="/labs">Labs</a>.
+            I work from India, mostly with clients in the US. You’ll get a preview link every few days and calls in your time zone. If a specialist joins the project, I’ll introduce you. I also build the free tools in <a href="/labs">AI Labs</a>.
           </p>
           <div>
-            <p className={s.listTitle}>Things I believe</p>
+            <p className={s.listTitle}>My checklist</p>
             <ul className={t.beliefs}>
               {BELIEFS.map((b) => (
                 <li key={b}>{b}</li>
@@ -214,7 +211,7 @@ export function PostGrid({ posts }: { posts: Post[] }) {
           <a className={t.postLink} href={postHref(post.slug)}>
             <PostCover post={post} />
             <p className={t.postMeta}>
-              {formatDate(post.date)} · {readMinutes(post)} min read
+              Updated {formatDate(post.updated)} · {readMinutes(post)} min read
             </p>
             <h3 className={t.postTitle}>{post.title}</h3>
             <p className={t.postDesc}>{post.description}</p>
@@ -231,7 +228,7 @@ export function BlogPreview({ surface }: { surface?: Surface } = {}) {
       <p className={s.listTitle}>From the blog</p>
       <div className={t.sectionHead}>
         <h2 id="blog-title" className={t.bigTitle}>
-          Notes on selling <Mark kind="underline">without DMs.</Mark>
+          Fix one thing <Mark kind="underline">today.</Mark>
         </h2>
         <a className={t.headLink} href="/blog">
           All posts
@@ -250,10 +247,10 @@ export function ReadyCta({ surface }: { surface?: Surface } = {}) {
     <section className={t.ready} data-surface={surface} aria-labelledby="ready-title">
       {surface === "invert" && <Image className={t.callFox} alt="The 1655 fox taking a call at a retro computer" width={1448} height={1086} src="/fox-call.webp" unoptimized/>}
       <h2 id="ready-title" className={t.readyTitle}>
-        Show me <Mark kind="circle">your offer.</Mark>
+        Send me <Mark kind="circle">your link.</Mark>
       </h2>
       <p className={t.readyText}>
-        Bring the link you send buyers today. Within 24 hours of booking, I’ll send a video showing one thing I’d change and why.
+        Book a free call and share the page your buyers see. Within 24 hours of booking, I’ll send a short video of the first thing I’d fix.
       </p>
       <div className={t.readyActions}>
         <BookCta label="Book my free call" />
@@ -432,9 +429,9 @@ export function ServicesIndex() {
       </PageHero>
       <Services title="All services" />
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it runs</p>
+        <p className={s.listTitle}>The process</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          Week by week.
+          From first call to launch.
         </h2>
         <WeeksLine />
       </section>
@@ -468,7 +465,7 @@ export function ServicePage({ slug }: { slug: string }) {
           </span>
           <p>
             <span id="result-title" className={t.resultLabel}>
-              The result
+              What changes for buyers
             </span>
             {sv.result}
           </p>
@@ -480,7 +477,7 @@ export function ServicePage({ slug }: { slug: string }) {
           {pad(index + 1)} · {sv.name}
         </p>
         <h2 id="pain-title" className={t.bigTitle}>
-          Sound familiar?
+          Where buyers get stuck.
         </h2>
         <ul className={t.pains}>
           {sv.pain.map((x) => (
@@ -514,11 +511,11 @@ export function ServicePage({ slug }: { slug: string }) {
       <section className={s.list} aria-labelledby="fit-title">
         <p className={s.listTitle}>Fit</p>
         <h2 id="fit-title" className={t.bigTitle}>
-          Is this for you?
+          When this makes sense.
         </h2>
         <div className={t.fit}>
           <div className={t.fitCol} data-yes="">
-            <p className={t.fitHead}>Yes, if</p>
+            <p className={t.fitHead}>A good fit</p>
             <ul className={t.fitList}>
               {sv.goodFit.map((x) => (
                 <li key={x}>
@@ -531,7 +528,7 @@ export function ServicePage({ slug }: { slug: string }) {
             </ul>
           </div>
           <div className={t.fitCol}>
-            <p className={t.fitHead}>Probably not, if</p>
+            <p className={t.fitHead}>Outside this service</p>
             <ul className={t.fitList}>
               {sv.notFit.map((x) => (
                 <li key={x}>
@@ -547,19 +544,19 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it runs</p>
+        <p className={s.listTitle}>The process</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          Week by week.
+          From first call to launch.
         </h2>
         <WeeksLine />
         <p className={s.sectionNote}>
-          {plan.name} starts at {money(plan.price)}. We agree on the exact scope before you pay. <a href="/#pricing">See pricing</a>
+          The {plan.name} build costs {money(plan.price)}. We agree on the pages, tools and launch test before you pay. <a href="/#pricing">See pricing</a>
         </p>
       </section>
 
       <section className={s.list} aria-labelledby="more-title">
         <h2 id="more-title" className={s.listTitle}>
-          Other services
+          Explore the other services
         </h2>
         <div className={t.others}>
           {others.map((o) => (
@@ -585,8 +582,8 @@ export function BlogIndex() {
   return (
     <main>
       <PageHero
-        lines={[{ text: "Notes from" }, { text: "the studio.", pink: true }]}
-        lede="I’m Vinay. Here’s how I’d fix a crowded bio link, an unclear sales page or an inbox full of the same five questions."
+        lines={[{ text: "Sales page" }, { text: "field notes.", pink: true }]}
+        lede="Pick the problem you’re seeing. Each guide walks through an example you can adapt to your offer."
       />
       <section className={s.list} aria-label="Posts">
         <PostGrid posts={POSTS} />
@@ -628,7 +625,7 @@ export function PostPage({ slug }: { slug: string }) {
             All posts
           </a>
           <p className={t.postMeta}>
-            {formatDate(post.date)} · {readMinutes(post)} min read · By Vinay Juneja
+            Updated {formatDate(post.updated)} · {readMinutes(post)} min read · By Vinay Juneja
           </p>
           <h1 className={t.articleTitle}>{post.title}</h1>
           <p className={t.articleLede}>{post.description}</p>
@@ -637,16 +634,15 @@ export function PostPage({ slug }: { slug: string }) {
         <Prose blocks={post.body} />
         <aside className={t.articleCta} aria-labelledby="article-cta-title">
           <p id="article-cta-title" className={t.articleCtaTitle}>
-            Want this done for you?
+            Want me to review your page?
           </p>
           <p className={t.articleCtaText}>
-            I write the offer, build the page and set up checkout and emails. Book a call and get a free video teardown of your
-            current page within 24 hours.
+            Share your link when you book a free call. Within 24 hours of booking, I’ll send a short video showing one change I’d make and why.
           </p>
           <div className={t.articleCtaActions}>
             <BookCta />
             <a className={t.articleCtaLink} href="/check">
-              Or audit my bio link first
+              Run the free audit
               <ArrowRight />
             </a>
           </div>

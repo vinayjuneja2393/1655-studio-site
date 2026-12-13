@@ -338,14 +338,14 @@ export function StartSmall() {
         <div className={t.draftLayout}>
           <div className={t.draftPitch}>
             <h2 className={t.bigTitle} id="draft-title">
-              Try me on <Mark kind="underline">your offer.</Mark>
+              See your <Mark kind="underline">rewrite.</Mark>
             </h2>
             <p className={t.headNote}>
-              Send me your link. I’ll rewrite the headline, offer and button your buyers see first.
-              You’ll also get a 15–20 minute video walking through five fixes, from your bio to checkout.
+              Send me the page you’re using. I’ll rewrite the headline, pitch and button at the top.
+              You’ll also get a 15–20 minute video showing five fixes from bio to checkout.
             </p>
             <p className={t.headNote}>
-              <strong>Use the copy yourself or have me build the page.</strong> {CREDIT}
+              <strong>The copy is yours to publish.</strong> {CREDIT}
             </p>
             <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
               <Roll>{`Get my ${money(DRAFT.price)} draft`}</Roll>
@@ -356,7 +356,7 @@ export function StartSmall() {
           </div>
 
           <div className={t.example}>
-            <p className={t.exampleLabel}>Sample rewrite</p>
+            <p className={t.exampleLabel}>Try an example</p>
             <div className={t.roles} role="group" aria-label="Choose a sample offer">
               {examples.map(item => (
                 <button key={item.role} type="button" aria-pressed={item === example} onClick={() => setExample(item)}>

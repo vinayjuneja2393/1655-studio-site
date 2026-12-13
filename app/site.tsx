@@ -246,162 +246,79 @@ type LabGuide = { lede: ReactNode; steps: ReactNode[]; useFor: string };
 /* What each tool is for and how it works, in three steps. Facts come from the tools themselves. */
 const LAB_GUIDES: Record<string, LabGuide> = {
   shadra: {
-    lede: (
-      <>
-        Turns a still image into <strong>moving artwork</strong> you can post or put on your site.
-      </>
-    ),
+    lede: "Turn a still photo into a moving cover for your next launch.",
     steps: [
-      <>
-        <strong>Add your image</strong>, or start from one of 10 ready-made scenes.
-      </>,
-      <>
-        <strong>Stack effects</strong> such as glass, halftone, dither, bloom and film grain, from more than 80 layers. Drag
-        the handles on the canvas to place each one.
-      </>,
-      <>
-        <strong>Export</strong> a PNG, an MP4 up to 1080p, or an interactive HTML page you can embed.
-      </>,
+      "Upload a photo or pick one of the sample scenes.",
+      "Layer glass, grain or halftone over the image. Drag the handles to keep the effect clear of your subject.",
+      "Export a PNG for a post, an MP4 for video or an interactive HTML page for your site.",
     ],
-    useFor: "Hero images, launch posts and course covers.",
+    useFor: "course covers and website headers.",
   },
   strands: {
-    lede: (
-      <>
-        Draws your <strong>name or logo</strong> in thousands of moving lines.
-      </>
-    ),
+    lede: "Draw your name or logo in moving threads.",
     steps: [
-      <>
-        <strong>Type a word</strong> in one of four typefaces, or upload your logo.
-      </>,
-      <>
-        <strong>Pick a preset</strong>, then shuffle the colours and shape. Drag to turn it in 3D, and your cursor bends the
-        lines.
-      </>,
-      <>
-        <strong>Export</strong> a photo (PNG, JPG or WebP) or a video (MP4, WebM or GIF) at up to 60 fps.
-      </>,
+      "Type a word or upload your logo.",
+      "Choose the colors and shape. Drag to turn the lettering and move your cursor to bend the threads.",
+      "Save a still as PNG, JPG or WebP. For motion, choose MP4, WebM or GIF.",
     ],
-    useFor: "Reel intros, profile banners and title cards.",
+    useFor: "title cards and podcast intros.",
   },
   reelsmith: {
-    lede: (
-      <>
-        Edits a <strong>talking-head reel</strong> in your browser, captions included.
-      </>
-    ),
+    lede: "Turn a talking-head clip into a captioned reel.",
     steps: [
-      <>
-        <strong>Add your vertical video.</strong> It transcribes your voice in the browser, so every caption lands on the
-        word you say.
-      </>,
-      <>
-        <strong>Style it</strong> with dozens of caption looks (some sit behind you), effects, stickers, colour grades,
-        transitions and Studio Sound to clean up your voice.
-      </>,
-      <>
-        <strong>Render</strong> a 1080×1920 MP4 and download the captions as SRT or VTT. Stories mode builds Instagram Story
-        sets the same way.
-      </>,
+      "Open a vertical video and let the browser transcribe it.",
+      "Pick a caption style you can read against the footage. Adjust the sound, colors and transitions.",
+      "Export a vertical MP4. Download an SRT or VTT file if you also need separate captions.",
     ],
-    useFor: "Reels, Shorts and Story sets.",
+    useFor: "lesson previews, Reels and Shorts.",
   },
   moviq: {
-    lede: (
-      <>
-        Turns your screenshots into a <strong>motion showcase</strong> that loops.
-      </>
-    ),
+    lede: "Show a whole project in one looping clip.",
     steps: [
-      <>
-        <strong>Pick a template</strong> from 100: showreels, phone and browser mockups, 3D rings, carousels and more.
-      </>,
-      <>
-        <strong>Drop in 3 to 16 images</strong> or clips, then set the frame (9:16 to 16:9), loop length, background, text
-        and your logo.
-      </>,
-      <>
-        <strong>Export</strong> an MP4 or WebM from 720p up to 4K at 30 or 60 fps, or save one frame as a PNG or JPEG.
-      </>,
+      "Choose a layout that fits the work, such as a carousel, phone or browser.",
+      "Add 3 to 16 images or clips. Set the frame, timing, background and text.",
+      "Export the loop as MP4 or WebM, or save a single frame for the cover.",
     ],
-    useFor: "Portfolio reels, product launches and case study covers.",
+    useFor: "product demos and portfolio reels.",
   },
   diora: {
-    lede: (
-      <>
-        Puts your screens on <strong>real 3D devices</strong>, as a still or a moving shot.
-      </>
-    ),
+    lede: "Put your screenshot on a 3D phone, laptop or tablet.",
     steps: [
-      <>
-        <strong>Pick a device</strong> such as iPhone 17 or 18 Pro, Galaxy S26 Ultra, Pixel 10 Pro, iPad, MacBook, Watch
-        Ultra or a browser window, then drop in a screenshot or a video.
-      </>,
-      <>
-        <strong>Set the shot:</strong> turn the device, frame the camera, pick the light and a background, or start from one
-        of 12 templates. Camera moves and a keyframe timeline animate it.
-      </>,
-      <>
-        <strong>Export</strong> a PNG, JPG or WebP up to 5K, with a transparent background if you want one, or a WebM video up
-        to 4K at 24, 30 or 60 fps.
-      </>,
+      "Choose a device or browser window and drop in a screenshot or video.",
+      "Set the angle, background and lighting. Use camera moves if you want a moving shot.",
+      "Save a PNG, JPG or WebP for a still. Choose WebM to keep the motion.",
     ],
-    useFor: "App launches, case study covers and portfolio shots.",
+    useFor: "app launches and case studies.",
   },
   stipple: {
-    lede: (
-      <>
-        Puts <strong>real-time effects</strong> on a photo or a video.
-      </>
-    ),
+    lede: "Add print texture or animated effects to a photo or video.",
     steps: [
-      <>
-        <strong>Add a photo or video</strong>, or start from one of 10 sample photos or a generated background.
-      </>,
-      <>
-        <strong>Stack up to five effects</strong> from 204, such as dither, halftone, ASCII, glitch, blur and light. Turn
-        on Breathe, Pulse or Flow to animate them, or wire them together in the graph view.
-      </>,
-      <>
-        <strong>Export</strong> a PNG, JPG or WebP up to 4K, or an MP4 or WebM video up to 60 fps that loops cleanly.
-      </>,
+      "Upload your file or start with a sample.",
+      "Combine up to five effects. Try halftone with a little grain, or use Pulse to add motion.",
+      "Export an image as PNG, JPG or WebP. Save a loop as MP4 or WebM.",
     ],
-    useFor: "Post graphics, reel covers and textured hero images.",
+    useFor: "post artwork and video thumbnails.",
   },
   foilpop: {
-    lede: (
-      <>
-        Designs a <strong>3D foil card pack</strong> you tear open, with cards that burst out.
-      </>
-    ),
+    lede: "Reveal a new collection with a pack of virtual cards.",
     steps: [
-      <>
-        <strong>Design the pack:</strong> its name, labels, mascot and colours, and 1 to 8 cards, each with its own name,
-        type, character and rarity.
-      </>,
-      <>
-        <strong>Tear it open</strong> by dragging across the top. A rainbow pours out, the cards burst up and settle into a
-        row, and the foil shifts as you move over them.
-      </>,
-      <>
-        <strong>Export</strong> a PNG or JPG up to 4K, with a transparent background if you want one, or an MP4 or WebM of the
-        whole reveal at 30 or 60 fps, in landscape, Reels, square or 4:5.
-      </>,
+      "Choose the wrapper, then design up to eight cards with names, characters and rarity levels.",
+      "Drag across the top to open the pack. Move over the cards to see the foil catch the light.",
+      "Save the reveal as MP4 or WebM. Use PNG or JPG for a single image.",
     ],
-    useFor: "Launch teasers, giveaway reveals and product drop posts.",
+    useFor: "giveaways and product drops.",
   },
 };
 
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
   { label: "Work", detail: "Concept pages", href: "/#work" },
-  { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
+  { label: "Services", detail: "Bio link · Sales pages · Emails · Courses", href: "/services" },
   { label: "First Draft", detail: money(DRAFT.price), href: "/#start-smaller" },
   { label: "Pricing", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#pricing" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Process", detail: "Week by week", href: "/#how-it-works" },
-  { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
+  { label: "Blog", detail: "Practical sales page guides", href: "/blog" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
 ];
@@ -575,7 +492,7 @@ function HomeMain() {
         <p className={s.listTitle}>FAQs</p>
         <div className={t.sectionHead}>
           <h2 id="faq-title" className={t.bigTitle}>
-            Frequently asked <Mark kind="underline">questions.</Mark>
+            Before you <Mark kind="underline">book.</Mark>
           </h2>
         </div>
         <FaqList />
@@ -670,9 +587,9 @@ export default function Site({
       <footer className={s.footer}>
         <div className={s.footTop}>
           <p className={s.footPitch}>
-            They’re ready to buy.
+            One offer.
             <br />
-            Why make them wait?
+            One link to share.
           </p>
           <nav className={s.footNav} aria-label="Footer">
             <div className={s.footCol}>

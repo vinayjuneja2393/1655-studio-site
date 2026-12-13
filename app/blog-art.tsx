@@ -28,22 +28,22 @@ function BioLinkArt() {
         <rect x="228" y="28" width="124" height="256" rx="18" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
         <rect x="274" y="38" width="32" height="6" rx="3" fill="currentColor" />
         <text x="242" y="78" fontSize="14" fontWeight="800" letterSpacing="-0.4">
-          For coaches
+          Lunch Break
         </text>
         <text x="242" y="95" fontSize="14" fontWeight="800" letterSpacing="-0.4">
-          done with DMs.
+          Strength
         </text>
         <rect x="242" y="108" width="96" height="4" rx="2" fill="currentColor" opacity="0.25" />
         <rect x="242" y="117" width="74" height="4" rx="2" fill="currentColor" opacity="0.25" />
         <text x="242" y="142" fontSize="9" fontWeight="600">
-          ★★★★★
+          12 weeks
         </text>
         <text x="290" y="142" fontSize="7.5" opacity="0.7">
-          real reviews
+          sample week
         </text>
         <rect x="242" y="156" width="96" height="30" rx="15" fill="currentColor" />
         <text x="290" y="175" textAnchor="middle" fontSize="10" fontWeight="700" className={t.artPaper}>
-          Start here →
+          Apply now →
         </text>
         <rect x="242" y="206" width="96" height="58" rx="8" fill="currentColor" opacity="0.08" />
       </g>
@@ -62,10 +62,10 @@ function FirstScreenArt() {
         <rect x="236" y="55" width="20" height="2.5" rx="1" fill="currentColor" />
         <rect x="236" y="61" width="20" height="2.5" rx="1" fill="currentColor" />
         <text x="142" y="90" fontSize="14" fontWeight="800" letterSpacing="-0.4">
-          You earn well.
+          Hiring your
         </text>
         <text x="142" y="107" fontSize="14" fontWeight="800" letterSpacing="-0.4">
-          Still feel behind?
+          first designer?
         </text>
         <rect x="142" y="118" width="108" height="4" rx="2" fill="currentColor" opacity="0.25" />
         <rect x="142" y="127" width="84" height="4" rx="2" fill="currentColor" opacity="0.25" />
@@ -73,7 +73,7 @@ function FirstScreenArt() {
         <circle cx="158" cy="146" r="6" fill="currentColor" opacity="0.35" stroke="currentColor" strokeWidth="1.2" />
         <circle cx="168" cy="146" r="6" fill="currentColor" opacity="0.5" stroke="currentColor" strokeWidth="1.2" />
         <text x="180" y="149" fontSize="7.5" opacity="0.75">
-          ★★★★★ reviews
+          View scorecard
         </text>
         <rect x="142" y="164" width="116" height="26" rx="13" fill="currentColor" />
         <text x="200" y="181" textAnchor="middle" fontSize="10" fontWeight="700" className={t.artPaper}>
@@ -94,7 +94,7 @@ function FirstScreenArt() {
         the fold
       </text>
       <text x="382" y="220" textAnchor="end" fontSize="9" opacity="0.7">
-        most never scroll
+        next screen
       </text>
     </>
   );

@@ -109,12 +109,12 @@ function Question({
         <p className={s.qVerdict} aria-live="polite">
           {value === "yes" && (
             <>
-              <span className={s.qGood}>Good.</span> That part is working.
+              <span className={s.qGood}>Checked.</span> This goes on your completed list.
             </>
           )}
           {needsWork && (
             <>
-              <span className={s.qFixLabel}>Fix:</span> {step.fix}. It’s in your plan below.
+              <span className={s.qFixLabel}>In your plan</span> · {step.fix}.
             </>
           )}
         </p>
@@ -402,7 +402,7 @@ export function PathCheckMain() {
 
             <div className={s.resultActions}>
               <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                <Roll>{fixes.length ? "Get these fixed" : "Book a call"}</Roll>
+                <Roll>{fixes.length ? "Discuss these fixes" : "Book a call"}</Roll>
                 <span className={s.ctaIcon}>
                   <Arrow />
                 </span>
@@ -415,7 +415,7 @@ export function PathCheckMain() {
             {fixes.length > 0 && (
               <div className={s.fixes}>
                 <h3 className={s.fixesTitle}>
-                  Your {fixes.length === 1 ? "fix" : `${fixes.length} fixes`}, in order
+                  Your {fixes.length === 1 ? "next step" : `${fixes.length} next steps`}
                 </h3>
                 {fixes.map((f, i) => (
                   <motion.article
@@ -430,11 +430,11 @@ export function PathCheckMain() {
                     <h4 className={s.fixTitle}>{f.fix}</h4>
                     <div className={s.fixCols}>
                       <div>
-                        <p className={s.fixLabel}>What’s happening</p>
+                        <p className={s.fixLabel}>What to check</p>
                         <p className={s.fixText}>{f.problem}</p>
                       </div>
                       <div>
-                        <p className={s.fixLabel}>Why it costs you</p>
+                        <p className={s.fixLabel}>Why it matters</p>
                         <p className={s.fixText}>{f.cost}</p>
                       </div>
                       <div>

@@ -72,10 +72,10 @@ export async function downloadPlan(opts: {
       write(`Fix ${String(i + 1).padStart(2, "0")}  -  ${f.fix}`, 14, "bold", 8);
       // Each label is kept on the same page as the first lines under it.
       ensure(48);
-      write("What's happening", 9, "bold", 2, 110);
+      write("What to check", 9, "bold", 2, 110);
       write(f.problem, 11, "normal", 8);
       ensure(48);
-      write("Why it costs you", 9, "bold", 2, 110);
+      write("Why it matters", 9, "bold", 2, 110);
       write(f.cost, 11, "normal", 8);
       ensure(48);
       write("How to fix it", 9, "bold", 2, 110);
@@ -97,10 +97,10 @@ export async function downloadPlan(opts: {
   doc.setTextColor(0);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
-  doc.text("Want these fixed for you?", M + 18, y + 30);
+  doc.text("Want a second look at your page?", M + 18, y + 30);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
-  doc.textWithLink(`Book a call: ${CAL_URL.replace("https://", "")}`, M + 18, y + 52, { url: CAL_URL });
+  doc.textWithLink(`Book a call   ${CAL_URL.replace("https://", "")}`, M + 18, y + 52, { url: CAL_URL });
 
   doc.save("1655-sales-path-plan.pdf");
 }

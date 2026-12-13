@@ -85,8 +85,7 @@ export function HowIHelp({ surface }: { surface?: Surface } = {}) {
           From <Mark kind="strike">“DM me”</Mark> to <Mark kind="circle" delay={0.35}>paid.</Mark>
         </h2>
         <p className={t.headNote}>
-          Your content already does the hard part. Things go wrong after someone taps your bio link. Here’s that moment
-          today, and after we work together.
+          Imagine a reader who wants to join your program tonight. Can they get there from the post they just saved?
         </p>
       </div>
       <div className={t.lanes}>
@@ -128,7 +127,7 @@ export function Services({ title = "Services", surface }: { title?: string; surf
         ))}
       </div>
       <p className={s.sectionNote}>
-        Choose what fits your offer. <a href="/#pricing">See pricing</a>
+        See how these services fit together. <a href="/#pricing">Compare the three builds</a>
       </p>
     </section>
   );
@@ -186,12 +185,12 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
       </div>
       <div className={r.after}>
         <div>
-          <h3>Want to try the copy first?</h3>
-          <p>Get a rewritten headline, pitch and button plus a 15–20 minute video with five fixes. {CREDIT}</p>
+          <h3>Need the words first?</h3>
+          <p>First Draft gives you publishable copy and a 15–20 minute video covering five fixes. {CREDIT}</p>
           <a href="#start-smaller">See the {money(DRAFT.price)} First Draft <ArrowRight /></a>
         </div>
         <div>
-          <h3>What happens after launch?</h3>
+          <h3>Care after launch</h3>
           <p>{CARE.text} After your included Care ends, you can keep it for {money(CARE.price)} a month. You pay software providers directly.</p>
         </div>
       </div>
@@ -262,10 +261,10 @@ export function Work({ surface }: { surface?: Surface } = {}) {
       <p className={s.listTitle}>Work</p>
       <div className={t.sectionHead}>
         <h2 id="work-title" className={t.bigTitle}>
-          Four offers. Four ways <Mark kind="underline">to sell.</Mark>
+          What would <Mark kind="underline">you sell?</Mark>
         </h2>
         <p className={t.headNote}>
-          These are concept pages. Each shows how I’d help a different buyer decide what to do next.
+          Four concept pages for four different offers. Each shows the first decision I’d ask a buyer to make.
         </p>
       </div>
       <div className={t.workGrid}>
@@ -316,7 +315,7 @@ export function Weeks({ surface }: { surface?: Surface } = {}) {
       <div className={t.weeksLayout}>
         <div className={t.weeksAside}>
           <h2 id="process-title" className={t.bigTitle}>
-            Week by <Mark kind="underline">week.</Mark>
+            Your build, <Mark kind="underline">week by week.</Mark>
           </h2>
           <p className={t.weeksNow} aria-hidden="true">
             {/* "wait": the old step leaves before the new one arrives, so two labels never overlap. */}
@@ -408,7 +407,7 @@ export function Tools({ surface }: { surface?: Surface } = {}) {
   return (
     <section className={`${s.list} ${s.toolsSection}`} data-surface={surface} aria-labelledby="tools-title">
       <h2 id="tools-title" className={s.listTitle}>
-        Works with
+        Tools I connect
       </h2>
       <div className={s.marquee}>
         {mounted && reduce ? (
