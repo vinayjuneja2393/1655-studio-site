@@ -191,7 +191,9 @@ export const TEARDOWN = {
   vsFree: "The free video you get after booking a call covers your single biggest problem. The teardown covers the whole path.",
 };
 
-export const FOUNDER_NOTE = "The first 5 clients get 25% off, in return for a video testimonial.";
+export const STARTING_RATES = `From ${money(PLANS[0].founder)} at the founder rate (regularly ${money(PLANS[0].price)})`;
+
+export const FOUNDER_NOTE = "The first 5 clients get the founder rate (25% off) in return for a video testimonial.";
 
 /** "1 month" or "3 months". */
 export const months = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
@@ -212,4 +214,4 @@ export const planDeliverables = (p: Plan) =>
     .join(". ");
 
 /** One paragraph on plans and prices, shared by the FAQ, the chat and the llms files. */
-export const PLANS_SUMMARY = `Three plans: ${PLANS.map((p) => `${p.name} at ${money(p.price)}`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. ${TEARDOWN.credit}`;
+export const PLANS_SUMMARY = `Founder rates: ${PLANS.map((p) => `${p.name} at ${money(p.founder)} (regularly ${money(p.price)})`).join(", ")}. Every plan includes Care free after launch (1 month, or 3 with Headliner), then it’s ${money(CARE.price)} a month if you want to keep it. ${FOUNDER_NOTE} Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. ${TEARDOWN.credit}`;

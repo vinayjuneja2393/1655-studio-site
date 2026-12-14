@@ -4,14 +4,11 @@ import {
   AnimatePresence,
   motion,
   type Variants,
-  useAnimationFrame,
   useInView,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
@@ -167,11 +164,10 @@ export function Services({ title = "Services", surface }: { title?: string; surf
         {title}
       </h2>
       <div className={s.outcomes}>
-        {SERVICES.map((sv, i) => (
+        {SERVICES.map((sv) => (
           <article key={sv.slug} className={`${s.outcome} ${t.serviceRow}`}>
             <span className={s.outcomeFill} aria-hidden="true" />
             <div>
-              <span className={t.serviceNum}>{pad(i + 1)}</span>
               <h3 className={t.serviceName}>
                 <a className={t.serviceLink} href={serviceHref(sv.slug)}>
                   {sv.name}
@@ -220,8 +216,8 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
               </svg>
             </h3>
             <p className={t.planPrice}>
-              <span className={s.visuallyHidden}>Founder price </span>{money(p.founder)}
-              <s><span className={s.visuallyHidden}>Regular price </span>{money(p.price)}</s>
+              <span><span className={t.rateLabel}>Founder rate</span>{money(p.founder)}</span>
+              <span><span className={t.rateLabel}>Regular</span><s>{money(p.price)}</s></span>
             </p>
             <p className={t.planLine}>{p.line}</p>
             <p className={t.planTime}>
@@ -269,12 +265,11 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
 
 type Concept = (typeof CONCEPTS)[number];
 
-export function ConceptCard({ c, i }: { c: Concept; i: number }) {
+export function ConceptCard({ c }: { c: Concept }) {
   const style = { "--m-bg": c.mock.bg, "--m-ink": c.mock.ink, "--m-accent": c.mock.accent } as CSSProperties;
   return (
     <article className={t.concept}>
       <div className={t.mock} style={style} aria-hidden="true">
-        <span className={t.mockLabel}>Concept</span>
         <div className={t.mockPage}>
           <div className={t.mockNav}>
             <b>{c.name}</b>
@@ -304,7 +299,7 @@ export function ConceptCard({ c, i }: { c: Concept; i: number }) {
         </div>
       </div>
       <div>
-        <p className={t.conceptNum}>{pad(i + 1)} · Concept</p>
+        <p className={t.conceptNum}>Concept</p>
         <h3 className={t.conceptName}>{c.name}</h3>
         <p className={t.conceptWho}>
           {c.who} · {c.offer}
@@ -335,8 +330,8 @@ export function Work({ surface }: { surface?: Surface } = {}) {
         </p>
       </div>
       <div className={t.workGrid}>
-        {CONCEPTS.map((c, i) => (
-          <ConceptCard key={c.name} c={c} i={i} />
+        {CONCEPTS.map((c) => (
+          <ConceptCard key={c.name} c={c} />
         ))}
       </div>
     </section>
@@ -422,33 +417,9 @@ export function Weeks({ surface }: { surface?: Surface } = {}) {
   );
 }
 
-/* ---------- Works with: two rows that speed up and flip with your scroll ---------- */
+/* ---------- Works with ---------- */
 
-const wrapRange = (min: number, max: number, v: number) => {
-  const r = max - min;
-  return ((((v - min) % r) + r) % r) + min;
-};
-
-function MarqueeRow({ items, speed, outline }: { items: string[]; speed: number; outline?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref);
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const boost = useTransform(velocity, [0, 1000], [0, 4], { clamp: false });
-  const direction = useRef(1);
-  const x = useTransform(baseX, (v) => `${wrapRange(-50, 0, v)}%`);
-
-  useAnimationFrame((_, delta) => {
-    if (!inView) return; // nothing to move while it's off-screen
-    const b = boost.get();
-    if (b < 0) direction.current = -1;
-    else if (b > 0) direction.current = 1;
-    let moveBy = direction.current * speed * (delta / 1000);
-    moveBy += direction.current * moveBy * b;
-    baseX.set(baseX.get() + moveBy);
-  });
-
+function MarqueeRow({ items }: { items: string[] }) {
   const list = (hidden: boolean) => (
     <ul className={s.marqueeList} aria-hidden={hidden || undefined}>
       {items.map((item) => (
@@ -458,11 +429,11 @@ function MarqueeRow({ items, speed, outline }: { items: string[]; speed: number;
   );
 
   return (
-    <div ref={ref} className={`${s.vRow} ${outline ? s.vOutline : ""}`}>
-      <motion.div className={s.vTrack} style={{ x }}>
-        {list(outline ?? false)}
+    <div className={s.vRow}>
+      <div className={s.vTrack}>
+        {list(false)}
         {list(true)}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -482,10 +453,7 @@ export function Tools({ surface }: { surface?: Surface } = {}) {
             ))}
           </ul>
         ) : (
-          <>
-            <MarqueeRow items={TOOLS} speed={-1.6} />
-            <MarqueeRow items={[...TOOLS].reverse()} speed={1.6} outline />
-          </>
+          <MarqueeRow items={TOOLS} />
         )}
       </div>
     </section>

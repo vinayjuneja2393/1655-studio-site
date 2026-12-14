@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FAQ } from "./faq";
 import { Chat, openChat } from "./chat";
-import { PLANS, money } from "./home-data";
+import { STARTING_RATES } from "./home-data";
 import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
@@ -19,11 +19,13 @@ import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
 const COLS = 6;
-const LOGO = 2.2;
-const CURTAINS_START = LOGO + 0.1;
+const LOGO = 0.55;
+const CURTAINS_START = LOGO + 0.04;
 // Three curtains lift in turn (black, pink, yellow), each row staggered across 6 columns.
-const LAYER_GAP = 0.18;
-const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * 0.09 + 0.9;
+const LAYER_GAP = 0.105;
+const COLUMN_GAP = 0.044;
+const LIFT = 0.48;
+const INTRO_DONE = CURTAINS_START + LAYER_GAP * 2 + (COLS - 1) * COLUMN_GAP + LIFT;
 
 /** Set before first paint by the layout script when this visit has already watched the intro. */
 const introSeen = () => typeof document !== "undefined" && document.documentElement.dataset.introSeen === "1";
@@ -56,19 +58,19 @@ function Intro() {
             className={s.introYellow}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP * 2 + i * 0.09 }}
+            transition={{ duration: LIFT, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP * 2 + i * COLUMN_GAP }}
           />
           <motion.div
             className={s.introPink}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP + i * 0.09 }}
+            transition={{ duration: LIFT, ease: CURTAIN_EASE, delay: CURTAINS_START + LAYER_GAP + i * COLUMN_GAP }}
           />
           <motion.div
             className={s.introBlack}
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: CURTAIN_EASE, delay: CURTAINS_START + i * 0.09 }}
+            transition={{ duration: LIFT, ease: CURTAIN_EASE, delay: CURTAINS_START + i * COLUMN_GAP }}
           />
         </div>
       ))}
@@ -76,11 +78,11 @@ function Intro() {
         className={s.introMark}
         initial={{ opacity: 1 }}
         animate={{ opacity: 0 }}
-        transition={{ duration: 0.12, delay: LOGO }}
+        transition={{ duration: 0.09, delay: LOGO }}
       >
         <div className={s.loader}>
           <GlitchMark duration={LOGO} />
-          <BuiltFor start={0.3} each={0.6} />
+          <BuiltFor />
         </div>
       </motion.div>
     </div>
@@ -396,7 +398,7 @@ const LAB_GUIDES: Record<string, LabGuide> = {
 /* Booking isn't a row here: it's the button under the list, so the menu offers it once. */
 const MENU: Row[] = [
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Pricing", detail: `${PLANS.map((p) => p.name).join(" · ")} · from ${money(PLANS[0].price)}`, href: "/#pricing" },
+  { label: "Pricing", detail: STARTING_RATES, href: "/#pricing" },
   { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
@@ -579,7 +581,9 @@ function LabsList({ title }: { title: string }) {
 }
 
 function HomeMain() {
-  const base = introSeen() ? 0.1 : INTRO_DONE - 0.45;
+  const reduce = useReducedMotion();
+  // Keep the existing reduced-motion timing independent of the shorter curtain sequence.
+  const base = introSeen() ? 0.1 : reduce ? 3.56 : INTRO_DONE - 0.76;
   const [risen, setRisen] = useState(false);
   return (
     <main>

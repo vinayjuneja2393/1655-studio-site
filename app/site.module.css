@@ -149,29 +149,11 @@
   color: var(--muted);
 }
 
-.builtWordMask {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  overflow: hidden;
-  height: 1em;
-  padding-bottom: 0.04em;
-  font-size: clamp(44px, 8vw, 88px);
-  line-height: 1;
-}
-
 .builtWord {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  font-weight: 800;
-  font-stretch: var(--wide-xl);
-  letter-spacing: -0.035em;
+  font-size: clamp(14px, 4.4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--yellow);
-}
-
-.builtChar {
-  display: inline-block;
-  will-change: transform;
 }
 
 /* Header */
@@ -1083,7 +1065,15 @@
 .vTrack {
   display: flex;
   width: max-content;
-  will-change: transform;
+  animation: platforms 90s linear infinite;
+}
+
+@keyframes platforms {
+  to { transform: translateX(-50%); }
+}
+
+.vRow:hover .vTrack {
+  animation-play-state: paused;
 }
 
 .marqueeList {
@@ -1112,9 +1102,8 @@
   -webkit-text-stroke: 0;
 }
 
-.vOutline .marqueeList li {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--fg);
+.vTrack .marqueeList li {
+  font-size: clamp(30px, 3.6vw, 52px);
 }
 
 .marqueeStatic {

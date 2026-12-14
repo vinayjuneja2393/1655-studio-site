@@ -5,7 +5,7 @@ import { ThinkingOrb } from "thinking-orbs";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { openChat, useInvertedTheme } from "./chat";
-import { PLANS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import { STARTING_RATES, WEEKS, WEEKS_NOTE } from "./home-data";
 import { INSTAGRAM_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
@@ -82,9 +82,8 @@ export function HeaderNav() {
           </svg>
         </button>
         <div id="services-menu" className={t.dropdown} data-open={open} inert={!open}>
-          {SERVICES.map((sv, i) => (
+          {SERVICES.map((sv) => (
             <a key={sv.slug} className={t.dropItem} href={serviceHref(sv.slug)}>
-              <span className={t.dropNum}>{pad(i + 1)}</span>
               <span>
                 <span className={t.dropName}>{sv.name}</span>
                 <span className={t.dropShort}>{sv.short}</span>
@@ -454,8 +453,7 @@ export function ServicesIndex() {
 }
 
 export function ServicePage({ slug }: { slug: string }) {
-  const index = SERVICES.findIndex((sv) => sv.slug === slug);
-  const sv = SERVICES[index];
+  const sv = SERVICES.find((item) => item.slug === slug)!;
   const others = SERVICES.filter((o) => o.slug !== slug);
 
   return (
@@ -486,7 +484,7 @@ export function ServicePage({ slug }: { slug: string }) {
 
       <section className={s.list} aria-labelledby="pain-title">
         <p className={s.listTitle}>
-          {pad(index + 1)} · {sv.name}
+          {sv.name}
         </p>
         <h2 id="pain-title" className={t.bigTitle}>
           Sound familiar?
@@ -562,7 +560,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </h2>
         <WeeksLine />
         <p className={s.sectionNote}>
-          From {money(PLANS[0].price)}, with every word written for you. <a href="/#pricing">See pricing</a>
+          {STARTING_RATES}, with every word written for you. <a href="/#pricing">See pricing</a>
         </p>
       </section>
 
