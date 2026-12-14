@@ -52,7 +52,12 @@ const themeScript = `(function(){var d=document.documentElement;try{var t=localS
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={display.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={display.variable}
+      data-preview={process.env.VERCEL_ENV === "preview" ? "true" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

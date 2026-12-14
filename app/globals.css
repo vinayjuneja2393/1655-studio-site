@@ -1,6 +1,6 @@
 :root {
   /* Brand palette. Text on any of the three accents is always ink: white on pink is only 3.7:1. */
-  --pink: oklch(0.646 0.248 11.226); /* #FF1D67, the primary action and the one hero accent */
+  --pink: #FF1D67;
   --coral: oklch(0.676 0.212 24.811); /* #FF5050, "needs work" signals; never placed next to pink */
   --yellow: #FEBB22; /* #FEBB22, hover, highlight and "working" signals */
   /* Fixed black and white: text on pink and yellow, the pink menu, the intro. These never flip. */
@@ -83,7 +83,7 @@
   --line: #ffffff40;
   --line-strong: #ffffff66;
   --hover-text: #ff6497;
-  --accent-text: #ff6497;
+  --accent-text: var(--pink);
   --edge: var(--cream);
 }
 [aria-labelledby="ready-title"] {
@@ -95,6 +95,12 @@
   --marker: var(--paper);
   --text-soft: var(--ink);
   --line-strong: var(--ink);
+}
+
+/* Vercel can inject its feedback launcher after the initial page render. */
+html[data-preview] vercel-live-feedback,
+html[data-preview] iframe[src^="https://vercel.live/_next-live/feedback/"] {
+  display: none !important;
 }
 
 /* Set for one frame while the theme flips, so every colour changes at once instead of tweening. */

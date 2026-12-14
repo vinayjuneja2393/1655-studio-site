@@ -604,6 +604,21 @@
   padding: calc(var(--header-h) + clamp(70px, 9vw, 144px)) var(--gutter) clamp(56px, 8vw, 120px);
 }
 
+.hero:not(.pageHero) {
+  --bg: var(--pink);
+  --fg: var(--ink);
+  --text-soft: var(--ink);
+  --muted: var(--ink);
+  --edge: var(--ink);
+  --marker: var(--paper);
+  --headline-accent: var(--paper);
+  --primary: var(--yellow);
+  --secondary: var(--ink);
+  --secondary-ink: var(--paper);
+  color: var(--fg);
+  border-bottom: 2px solid var(--edge);
+}
+
 .homeTitle {
   display: flex;
   flex-wrap: wrap;
