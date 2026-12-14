@@ -147,10 +147,10 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
       <div className={t.meet}>
         <figure className={t.meetPhoto}>
           <Image
-            src="/vinay.jpg"
+            src="/vinay-portrait.webp"
             alt="Vinay Juneja, founder of 1655 Studio"
-            width={880}
-            height={1100}
+            width={1536}
+            height={2048}
             sizes="(max-width: 800px) 90vw, 36vw"
             className={t.meetImg}
           />

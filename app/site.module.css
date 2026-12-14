@@ -484,6 +484,27 @@
   }
 }
 
+/* Give yellow type an ink field in both themes. */
+:global(#contact) .rowLink:is(:hover, :focus-visible) {
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+  color: var(--yellow);
+}
+:global(#contact) .rowLink:is(:hover, :focus-visible) .rowLabel {
+  color: var(--yellow);
+  transition: transform 220ms var(--ease-out);
+}
+:global(#contact) .rowLink:is(:hover, :focus-visible) .rowDetail,
+:global(#contact) .rowLink:is(:hover, :focus-visible) + .copyBtn {
+  color: var(--paper);
+}
+:global(#contact) .rowLink:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -3px;
+}
+:global(#contact) .rowLink:focus-visible .rowLabel { transform: translateX(12px); }
+
 /* Menu */
 
 .menu {
@@ -586,19 +607,20 @@
 .homeTitle {
   display: flex;
   flex-wrap: wrap;
-  column-gap: .2em;
-  font-size: min(8.15vw, 118px);
+  gap: .18em .32em;
+  font-size: min(7.95vw, 115px);
   font-weight: 800;
   font-stretch: var(--wide-l);
-  letter-spacing: -.05em;
-  line-height: .99;
+  letter-spacing: -.04em;
+  line-height: 1.05;
 }
 .homeTitle .lineMask:nth-child(3) { margin-left: auto; }
 @media (max-width: 760px) {
   .homeTitle {
     display: grid;
     font-size: 12.6vw;
-    line-height: 1.02;
+    row-gap: .09em;
+    line-height: 1.06;
   }
   .homeTitle .lineMask:nth-child(n) { text-align: start; margin-left: 0; }
 }
@@ -644,17 +666,17 @@
 .heroFoot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 32px;
-  margin-top: clamp(44px, 5vw, 76px);
-  padding-top: 24px;
+  align-items: start;
+  gap: clamp(32px, 4vw, 64px);
+  margin-top: clamp(58px, 7.2vw, 108px);
+  padding-top: clamp(32px, 3.5vw, 52px);
   border-top: 2px solid var(--edge);
 }
 
 .lede {
-  max-width: 52ch;
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.5;
+  max-width: 50ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.58;
   color: var(--text-soft);
   text-wrap: pretty;
 }
@@ -664,7 +686,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
+  gap: 24px 20px;
 }
 
 /* Says what booking gets you. contain keeps this line from widening the buttons' column. */
@@ -746,7 +768,7 @@
     color: var(--bg);
   }
   .cta:hover .ctaIcon {
-    background: var(--pink);
+    background: var(--yellow);
     color: var(--ink);
   }
   .cta:hover .arrow {
@@ -766,11 +788,11 @@
 
 /* On the home page every section is a colour band, so it pads its own bottom edge too. */
 .list[data-surface] {
-  padding-block: clamp(56px, 7vw, 104px);
+  padding-block: clamp(72px, 10vw, 152px);
 }
 
 .listTitle {
-  margin-bottom: 24px;
+  margin-bottom: clamp(28px, 3vw, 44px);
   font-size: clamp(13px, 1.1vw, 15px);
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1128,23 +1150,29 @@
     transform 420ms var(--ease-out) calc(var(--i) * 40ms + 80ms);
 }
 
-/* "11 more questions": an outlined button, centred under the list. On hover its words turn yellow. */
 .faqToggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
   width: fit-content;
-  height: 56px;
-  margin: clamp(28px, 3.6vw, 48px) auto 0;
-  padding: 0 26px 0 30px;
+  min-height: 56px;
+  margin: clamp(40px, 5vw, 72px) auto 0;
+  padding: 0 28px 0 32px;
   border-radius: 999px;
-  border: 1.5px solid var(--line-strong);
+  border: 2px solid var(--edge);
+  background: var(--ink);
+  color: var(--paper);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+  transition: transform 150ms ease-out;
 }
+.faqToggle:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 5px;
+}
+.faqToggle:is(:hover, :focus-visible) .faqIcon { color: var(--yellow); }
 
 .faqToggle:active {
   transform: scale(0.96);
@@ -1157,14 +1185,6 @@
 
 .faqToggle .faqIcon[data-open="true"] {
   transform: rotate(45deg);
-}
-
-/* A button: the fill changes on hover, never its words or icon. */
-@media (hover: hover) and (pointer: fine) {
-  .faqToggle:hover {
-    background-color: color-mix(in oklch, var(--fg) 9%, transparent);
-    border-color: var(--fg);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1991,7 +2011,7 @@
 }
 
 :is(.hero, [aria-labelledby="ready-title"]) .cta:focus-visible .ctaIcon {
-  background-color: var(--primary);
+  background-color: var(--yellow);
   color: var(--ink);
 }
 
@@ -2009,7 +2029,7 @@
     border-color: var(--secondary);
   }
   :is(.hero, [aria-labelledby="ready-title"]) .cta:hover .ctaIcon {
-    background-color: var(--primary);
+    background-color: var(--yellow);
     color: var(--ink);
   }
 }

@@ -8,8 +8,8 @@
   font-size: clamp(40px, 6.4vw, 92px);
   font-weight: 700;
   font-stretch: var(--wide-xl);
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -18,8 +18,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px 40px;
-  margin-bottom: clamp(32px, 4.4vw, 64px);
+  gap: clamp(26px, 2.6vw, 42px) 52px;
+  margin-bottom: clamp(44px, 6vw, 88px);
 }
 
 .headNote {
@@ -490,6 +490,15 @@
   gap: 16px;
 }
 
+.weeksCtas > a:first-child { --raised-shadow: var(--yellow); }
+.weeksCtas > a:first-child:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.weeksCtas > a:first-child:is(:hover, :focus-visible) > span:last-child {
+  background: var(--yellow);
+  color: var(--ink);
+}
 .weeksWrap {
   position: relative;
   padding-left: 48px;
@@ -620,9 +629,9 @@
 .meetImg {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: var(--yellow);
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: var(--inset);
 }
 
 .meetCaption {
@@ -1201,6 +1210,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 42px);
 }
+.storyTrack { display: grid; min-width: 0; }
 .story {
   background: var(--inset);
   border-radius: 16px;
@@ -1304,23 +1314,9 @@
 @media (max-width: 740px) {
   .stories { grid-template-columns: minmax(0,1fr); }
 }
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(16px) scale(.94); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes stamp {
-  from { opacity: 0; transform: scale(1.5) rotate(12deg); }
-  70% { transform: scale(.92); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .story[data-play] .scene > :nth-child(3) { animation: arrive .42s var(--ease-out) backwards; }
-  .story[data-play] .scene > :nth-child(4) { animation: arrive .42s .65s var(--ease-out) backwards; }
-  .story[data-play] .scene > .stamp { animation-name: stamp; }
-  .story[data-play] .scene > :last-child { animation: arrive .35s 1.1s var(--ease-out) backwards; }
-}
 @media (prefers-reduced-motion: reduce) {
   .storyBar button { display: none; }
+  .story, .scene > * { transform: none !important; opacity: 1 !important; }
 }
 
 /* Service pages: the stage with a code-built diagram, then the one-line result */
@@ -1874,7 +1870,7 @@
 }
 .pricingHead .bigTitle { max-width: none; }
 .pricingNote {
-  margin: 20px 0 clamp(28px,4vw,56px);
+  margin: clamp(28px, 3vw, 44px) 0 clamp(44px, 5.8vw, 88px);
   color: var(--text-soft);
   font-size: clamp(16px,1.25vw,19px);
   line-height: 1.5;
@@ -1890,23 +1886,23 @@
   color: var(--bg);
 }
 .pricingHead .mainCta:is(:hover, :focus-visible) > span:last-child {
-  background: var(--pink);
+  background: var(--yellow);
   color: var(--ink);
 }
 .plans {
-  --plan-gap: clamp(18px, 2.4vw, 36px);
-  --plan-name: 24%;
+  --plan-gap: clamp(28px, 3.6vw, 60px);
+  --plan-name: 23%;
   border-top: 2px solid var(--fg);
 }
 .plan { border-bottom: 1px solid var(--line-strong); }
 .plan summary {
   display: grid;
-  grid-template-columns: var(--plan-name) minmax(0, 1fr) 18% 46px;
+  grid-template-columns: var(--plan-name) minmax(0, 1fr) 14% 46px;
   grid-template-areas: "name scope price toggle" "time scope price toggle";
   column-gap: var(--plan-gap);
-  row-gap: 8px;
+  row-gap: 14px;
   align-items: center;
-  padding: clamp(26px, 2.65vw, 42px) 0;
+  padding: clamp(40px, 4.5vw, 68px) 0;
   list-style: none;
   cursor: pointer;
 }
@@ -1923,10 +1919,10 @@
 .planName { grid-area: name; align-self: end; }
 .planLine {
   grid-area: scope;
-  max-width: 44ch;
+  max-width: 40ch;
   color: var(--text-soft);
-  font-size: clamp(16px,1.35vw,19px);
-  line-height: 1.45;
+  font-size: clamp(16px,1.25vw,18px);
+  line-height: 1.58;
   text-wrap: pretty;
 }
 .planTime {
@@ -1946,7 +1942,7 @@
   font-weight: 450;
   font-stretch: normal;
   font-size: 16px;
-  margin-top: 6px;
+  margin-top: 12px;
   color: var(--muted);
   letter-spacing: normal;
 }
@@ -1978,7 +1974,7 @@
   grid-template-columns: var(--plan-name) minmax(0, 1fr) minmax(255px, 26%);
   gap: var(--plan-gap);
   align-items: start;
-  padding: 14px 0 40px;
+  padding: 0 0 clamp(44px, 5vw, 76px);
   line-height: 1.5;
 }
 .planBody h3, .planBody h4 { font-size: 17px; font-weight: 650; }
@@ -1986,7 +1982,7 @@
 .planList {
   padding-left: 18px;
   display: grid;
-  gap: 10px;
+  gap: 16px;
   font-size: 16px;
   color: var(--text-soft);
 }
@@ -2009,11 +2005,13 @@
     grid-template-columns: 1fr auto 40px;
     grid-template-areas: "name price toggle" "time price toggle" "scope scope scope";
     column-gap: 12px;
-    row-gap: 5px;
+    row-gap: 10px;
+    padding-block: 32px;
   }
   .planTime { font-size: 13px; }
-  .planLine { margin-top: 8px; max-width: 55ch; }
+  .planLine { margin-top: 12px; max-width: 55ch; }
   .planToggle { width: 40px; height: 40px; }
+  .planPrice s { margin-top: 8px; }
   .planPrice s { font-size: 14px; }
   .planName, .planPrice { font-size: clamp(21px, 5.8vw, 30px); }
 }
@@ -2089,7 +2087,7 @@
   grid-template-columns: 24% minmax(0, 1fr) auto;
   gap: clamp(18px, 2.4vw, 36px);
   align-items: center;
-  padding-top: clamp(36px, 4vw, 60px);
+  padding-top: clamp(52px, 6vw, 88px);
 }
 .smallTitle {
   font-size: clamp(22px, 2vw, 30px);
@@ -2118,7 +2116,7 @@
 }
 .smallBtn:is(:hover,:focus-visible) { background: var(--fg); color: var(--bg); outline-color: var(--fg); }
 @media (width < 960px) {
-  .small { grid-template-columns: 1fr; }
+  .small { grid-template-columns: 1fr; gap: 28px; }
   .smallTitle span { display: inline; }
   .smallBtn { justify-self: start; }
 }
