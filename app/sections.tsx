@@ -206,51 +206,61 @@ const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
-      <div className={t.pricingHead}>
-        <h2 id="pricing-title" className={t.bigTitle}>
-          Plans &amp; <Mark kind="underline">pricing.</Mark>
-        </h2>
-        <BookCta className={t.mainCta} />
-      </div>
+      <h2 id="pricing-title" className={`${t.bigTitle} ${t.pricingTitle}`}>
+        Plans &amp; <Mark kind="underline">pricing.</Mark>
+      </h2>
       <p className={t.pricingNote}>Fixed prices in USD. {FOUNDER_NOTE}</p>
       <div className={t.plans}>
-        {PLANS.map(p => (
-          <details key={p.name} className={t.plan}>
-            <summary>
-              <span className={t.planName}>{p.name}</span>
-              <span className={t.planLine}>{p.line}</span>
-              <span className={t.planTime}>{p.time}</span>
-              <span className={t.planPrice}>
-                <span className={s.visuallyHidden}>Founder price </span>{money(p.founder)}
-                <s><span className={s.visuallyHidden}>Regular price </span>{money(p.price)}</s>
-              </span>
-              <span className={t.planToggle} aria-hidden="true" />
-            </summary>
-            <div className={t.planBody}>
-              <h3>{p.base ? `Everything in ${p.base}, plus` : "What’s included"}</h3>
-              <div>
+        {PLANS.map((p, index) => (
+          <article key={p.name} className={t.plan} data-featured={p.main} aria-labelledby={`plan-${index}`}>
+            <h3 id={`plan-${index}`} className={t.planName}>
+              {p.name}
+              <svg width="44" height="42" viewBox="0 0 44 42" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinejoin="round" aria-hidden="true">
+                {Array.from({ length: index + 1 }, (_, n) => (
+                  <path key={n} transform={`translate(0 ${(index - 2 * n) * 4.5})`}
+                    d="M2 21 22 11 42 21 22 31Z" fill={n === index ? "var(--stack-top)" : "var(--card)"} />
+                ))}
+              </svg>
+            </h3>
+            <p className={t.planPrice}>
+              <span className={s.visuallyHidden}>Founder price </span>{money(p.founder)}
+              <s><span className={s.visuallyHidden}>Regular price </span>{money(p.price)}</s>
+            </p>
+            <p className={t.planLine}>{p.line}</p>
+            <p className={t.planTime}>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="8" /><path d="M10 5v5l3 2" />
+              </svg>
+              {p.time}
+            </p>
+            <a className={t.planBook} href={CAL_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOK_LABEL} for ${p.name}`}>
+              <Roll>{BOOK_LABEL}</Roll><Arrow />
+            </a>
+            <details className={t.planScope}>
+              <summary>
+                <span>What’s included<span className={s.visuallyHidden}> in {p.name}</span></span>
+                <span className={t.planToggle} aria-hidden="true" />
+              </summary>
+              <div className={t.planBody}>
+                {p.base && <h4>Everything in {p.base}, plus</h4>}
                 <ul className={t.planList}>
-                  {p.get.map(x => <li key={x}>{bold(x)}</li>)}
+                  {p.get.map(x => <li key={x}><span>{bold(x)}</span></li>)}
                 </ul>
                 {p.ai && (
                   <>
                     <h4>AI tools, set up free</h4>
                     <ul className={t.planList}>
-                      {p.ai.map(x => <li key={x}>{bold(x)}</li>)}
+                      {p.ai.map(x => <li key={x}><span>{bold(x)}</span></li>)}
                     </ul>
                   </>
                 )}
+                <div className={t.planCare}>
+                  <InfoTip label={<b>{months(p.care)} of Care free after launch</b>}>{CARE.text}</InfoTip>
+                  <p>Then {money(CARE.price)} a month, only if you want to keep it.</p>
+                </div>
               </div>
-              <div className={t.planCare}>
-                <InfoTip label={<b>{months(p.care)} of Care free after launch</b>}>{CARE.text}</InfoTip>
-                <p>Then {money(CARE.price)} a month, only if you want to keep it.</p>
-                <a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                  <Roll>{BOOK_LABEL}</Roll>
-                  <ArrowRight />
-                </a>
-              </div>
-            </div>
-          </details>
+            </details>
+          </article>
         ))}
       </div>
       <StartSmall />

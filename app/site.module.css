@@ -674,7 +674,7 @@
 }
 
 .lede {
-  max-width: 50ch;
+  width: 100%;
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.58;
   color: var(--text-soft);
@@ -696,7 +696,7 @@
   font-size: 14px;
   line-height: 1.45;
   text-align: end;
-  text-wrap: balance;
+  text-wrap: pretty;
   color: var(--muted);
 }
 
@@ -944,7 +944,6 @@
 }
 
 .outcomeText {
-  max-width: 34ch;
   font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 400;
   line-height: 1.45;
@@ -1832,6 +1831,7 @@
     justify-items: start;
   }
   .heroActions {
+    width: 100%;
     justify-content: flex-start;
   }
   .ctaNote {

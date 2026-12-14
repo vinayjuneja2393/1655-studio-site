@@ -13,6 +13,8 @@
   text-wrap: balance;
 }
 
+.sectionHead .headNote { flex: 1 1 42ch; }
+
 .sectionHead {
   display: flex;
   flex-wrap: wrap;
@@ -23,7 +25,6 @@
 }
 
 .headNote {
-  max-width: 46ch;
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
   color: var(--text-soft);
@@ -430,7 +431,6 @@
 }
 
 .conceptBrief {
-  max-width: 52ch;
   margin-top: 12px;
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: 1.5;
@@ -585,7 +585,6 @@
 }
 
 .weekText {
-  max-width: 48ch;
   margin-top: 14px;
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
@@ -689,7 +688,6 @@
 }
 
 .meetLead {
-  max-width: 30ch;
   font-size: clamp(20px, 1.9vw, 28px);
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -697,7 +695,6 @@
 }
 
 .meetText {
-  max-width: 52ch;
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.55;
   color: var(--text-soft);
@@ -864,7 +861,6 @@
 }
 
 .readyText {
-  max-width: 46ch;
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
   color: var(--text-soft);
@@ -1860,163 +1856,179 @@
   }
 }
 
-/* Pricing uses one column per decision, with full scope in native disclosures. */
-.pricingHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.pricingHead .bigTitle { max-width: none; }
+/* Align the three offers while each full scope opens independently. */
+.pricingTitle { max-width: none; }
 .pricingNote {
-  margin: clamp(28px, 3vw, 44px) 0 clamp(44px, 5.8vw, 88px);
+  margin: clamp(24px, 2.6vw, 38px) 0 clamp(36px, 4vw, 64px);
   color: var(--text-soft);
-  font-size: clamp(16px,1.25vw,19px);
+  font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
-  text-wrap: pretty;
-}
-.pricingHead .mainCta {
-  --raised-shadow: var(--pink);
-  background: var(--pink);
-  color: var(--ink);
-}
-.pricingHead .mainCta:is(:hover, :focus-visible) {
-  background: var(--fg);
-  color: var(--bg);
-}
-.pricingHead .mainCta:is(:hover, :focus-visible) > span:last-child {
-  background: var(--yellow);
-  color: var(--ink);
 }
 .plans {
-  --plan-gap: clamp(28px, 3.6vw, 60px);
-  --plan-name: 23%;
-  border-top: 2px solid var(--fg);
-}
-.plan { border-bottom: 1px solid var(--line-strong); }
-.plan summary {
   display: grid;
-  grid-template-columns: var(--plan-name) minmax(0, 1fr) 14% 46px;
-  grid-template-areas: "name scope price toggle" "time scope price toggle";
-  column-gap: var(--plan-gap);
-  row-gap: 14px;
-  align-items: center;
-  padding: clamp(40px, 4.5vw, 68px) 0;
-  list-style: none;
-  cursor: pointer;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(18px, 2vw, 32px);
+  row-gap: 18px;
 }
-.plan summary:focus-visible { outline: 0; }
-.plan summary:focus-visible .planToggle { outline: 2px solid var(--fg); outline-offset: 3px; }
-.plan summary::-webkit-details-marker { display: none; }
-.planName, .planPrice {
-  font-size: clamp(26px, 2.65vw, 40px);
-  font-weight: 700;
-  font-stretch: var(--wide-l);
-  line-height: 1.05;
-  letter-spacing: -.035em;
+.plan, .small {
+  border: 2px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 4px 5px 0 var(--edge);
 }
-.planName { grid-area: name; align-self: end; }
-.planLine {
-  grid-area: scope;
-  max-width: 40ch;
-  color: var(--text-soft);
-  font-size: clamp(16px,1.25vw,18px);
-  line-height: 1.58;
-  text-wrap: pretty;
-}
-.planTime {
-  grid-area: time;
+.plan {
+  --card: var(--paper);
+  --stack-top: var(--yellow);
+  --plan-pad: clamp(20px, 2.25vw, 36px);
+  display: grid;
+  gap: 18px;
   align-self: start;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
+  padding: var(--plan-pad) var(--plan-pad) 12px;
+  color: var(--ink);
+  background: var(--card);
 }
+:global([data-theme="dark"]) .plan:not([data-featured="true"]) {
+  --card: #262426;
+  color: var(--paper);
+}
+.plan[data-featured="true"] {
+  --card: var(--ink);
+  --stack-top: var(--pink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 4px 5px 0 var(--pink);
+}
+:global([data-theme="dark"]) .plan[data-featured="true"] { border-color: var(--pink); }
+.planName, .planTime, .planBook, .planScope summary, .smallBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.planName {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 680;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.planName svg { width: clamp(34px, 3vw, 44px); }
 .planPrice {
-  grid-area: price;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: clamp(40px, 4.1vw, 64px);
+  letter-spacing: -.055em;
+  font-weight: 730;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums;
 }
 .planPrice s {
-  display: block;
-  font-weight: 450;
-  font-stretch: normal;
-  font-size: 16px;
-  margin-top: 12px;
-  color: var(--muted);
-  letter-spacing: normal;
+  font-size: clamp(16px, 1.45vw, 21px);
+  letter-spacing: -.02em;
+  font-weight: 500;
+  opacity: .76;
 }
+.planLine, .planBody {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+.planTime {
+  justify-content: flex-start;
+  align-items: flex-start;
+  line-height: 1.45;
+  font-size: clamp(14px, 1.08vw, 16px);
+  font-weight: 550;
+}
+/* Reserve space for the longest offer without limiting line count at larger text sizes. */
+@media (width >= 880px) {
+  .planLine { min-height: 3lh; }
+  .planTime { min-height: 2lh; }
+}
+@media (880px <= width < 960px) {
+  .planLine { min-height: 4lh; }
+}
+@media (width >= 1280px) {
+  .planTime { min-height: 1lh; }
+}
+.planTime svg { flex-shrink: 0; margin-top: .12em; }
+.planBook, .smallBtn {
+  font-weight: 680;
+  font-size: 16px;
+  line-height: 1.2;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.planBook {
+  background: var(--ink);
+  color: var(--paper);
+  margin: 8px 0 4px;
+}
+:global([data-theme="dark"]) .planBook { background: var(--paper); color: var(--ink); }
+.plan[data-featured="true"] .planBook { background: var(--pink); color: var(--ink); }
+.plan .planBook:is(:hover,:focus-visible) {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.planScope { min-width: 0; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
+.planScope summary {
+  list-style: none;
+  min-height: 54px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.planScope summary::-webkit-details-marker { display: none; }
 .planToggle {
-  grid-area: toggle;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
 }
 .planToggle::before, .planToggle::after {
   content: "";
-  grid-area: 1/1;
-  width: 18px;
+  grid-area: 1 / 1;
+  width: 15px;
   height: 2px;
   background: currentColor;
 }
 .planToggle::after { transform: rotate(90deg); transition: transform 160ms ease-out; }
-.plan[open] .planToggle::after { transform: rotate(0); }
-.plan[open] .planToggle, .plan summary:is(:hover, :focus-visible) .planToggle {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: var(--ink);
+.planScope[open] .planToggle::after { transform: none; }
+.planScope summary:is(:hover,:focus-visible) .planToggle { background: var(--yellow); color: var(--ink); }
+.planBody { font-size: 15px; padding: 6px 0 14px; }
+.planBody h4 { font-weight: 650; margin-bottom: 14px; }
+.planList { list-style: none; display: grid; gap: 14px; margin-bottom: 24px; }
+.planList li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; }
+.planList li::before { content: "✓"; font-weight: 650; }
+.planCare { border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); padding-top: 20px; }
+.planCare p { margin-top: 10px; }
+.planCare .tip { width: 100%; }
+.planCare .tipBtn { max-width: 100%; }
+.planCare .tipBubble { max-width: 100%; background: var(--yellow); color: var(--ink); }
+.planBook:focus-visible, .planScope summary:focus-visible, .smallBtn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
-.planBody {
-  display: grid;
-  grid-template-columns: var(--plan-name) minmax(0, 1fr) minmax(255px, 26%);
-  gap: var(--plan-gap);
-  align-items: start;
-  padding: 0 0 clamp(44px, 5vw, 76px);
-  line-height: 1.5;
-}
-.planBody h3, .planBody h4 { font-size: 17px; font-weight: 650; }
-.planBody h4 { margin: 24px 0 10px; }
-.planList {
-  padding-left: 18px;
-  display: grid;
-  gap: 16px;
-  font-size: 16px;
-  color: var(--text-soft);
-}
-.planList b { font-weight: 600; }
-.planCare {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-  font-size: 15px;
-}
-.planCare p { color: var(--muted); }
-.planCare > a { margin-top: 8px; }
-.planCare .tipBubble { left: auto; right: 0; max-width: min(235px, 78vw); }
-@media (max-width: 960px) {
-  .planBody { grid-template-columns: 1fr; }
-  .planCare .tipBubble { right: auto; left: 0; }
-}
-@media (max-width: 800px) {
-  .plan summary {
-    grid-template-columns: 1fr auto 40px;
-    grid-template-areas: "name price toggle" "time price toggle" "scope scope scope";
-    column-gap: 12px;
-    row-gap: 10px;
-    padding-block: 32px;
+.planBook:focus-visible { outline-color: var(--pink); }
+@media (width < 880px) {
+  .plans { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .plan {
+    --plan-pad: clamp(20px, 4vw, 32px);
+    gap: 16px;
   }
-  .planTime { font-size: 13px; }
-  .planLine { margin-top: 12px; max-width: 55ch; }
-  .planToggle { width: 40px; height: 40px; }
-  .planPrice s { margin-top: 8px; }
-  .planPrice s { font-size: 14px; }
-  .planName, .planPrice { font-size: clamp(21px, 5.8vw, 30px); }
 }
-@media (max-width: 720px) {
-  .pricingHead .mainCta { width: 100%; }
+@media (560px <= width < 880px) {
+  .plan { grid-template-columns: 1fr auto; column-gap: 24px; }
+  .planName, .planScope, .planLine { grid-column: 1 / -1; }
+  .planPrice { grid-area: 2 / 1; }
+  .planBook { grid-area: 2 / 2; margin: 0; gap: 24px; }
+  .planTime { grid-column: 1 / -1; }
+}
+@media (width < 360px) {
+  .planBook, .small .smallBtn { font-size: 15px; padding-inline: 14px; }
 }
 
 /* InfoTip: a dotted underline says "there's more here". Mouse users hover, everyone else taps. */
@@ -2081,44 +2093,55 @@
   transition: opacity 160ms ease-out, transform 200ms var(--ease-out), visibility 0s;
 }
 
-/* The teardown is a separate, smaller purchase. */
+/* A separate, one-off purchase with the request and credit in one place. */
 .small {
   display: grid;
-  grid-template-columns: 24% minmax(0, 1fr) auto;
-  gap: clamp(18px, 2.4vw, 36px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px clamp(36px, 5vw, 80px);
   align-items: center;
-  padding-top: clamp(52px, 6vw, 88px);
+  margin-top: clamp(40px, 5vw, 76px);
+  padding: clamp(22px, 3.5vw, 56px);
+  background: var(--yellow);
+  color: var(--ink);
 }
 .smallTitle {
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 650;
-  letter-spacing: -.03em;
-  line-height: 1.15;
+  display: flex;
+  align-items: baseline;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.1;
 }
-.smallTitle span { display: block; margin-top: 6px; }
-.smallWhat {
-  color: var(--text-soft);
-  line-height: 1.5;
-  font-size: 16px;
-  max-width: 56ch;
-  text-wrap: pretty;
-}
+.smallTitle span { font-weight: 550; }
+.smallWhat, .smallCredit { grid-column: 1; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.52; }
+.smallCredit { font-weight: 650; }
 .smallBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 50px;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  padding: 0 20px;
-  font-weight: 600;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  gap: 24px;
+  min-height: 60px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 4px 0 var(--paper);
 }
-.smallBtn:is(:hover,:focus-visible) { background: var(--fg); color: var(--bg); outline-color: var(--fg); }
+.smallBtn svg { color: var(--yellow); }
+.smallBtn:is(:hover,:focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.smallBtn:is(:hover,:focus-visible) svg { color: var(--ink); }
+.smallBtn:active { transform: translate(2px, 2px); }
 @media (width < 960px) {
-  .small { grid-template-columns: 1fr; gap: 28px; }
-  .smallTitle span { display: inline; }
-  .smallBtn { justify-self: start; }
+  .small { grid-template-columns: minmax(0, 1fr); }
+  .smallBtn { grid-area: auto; justify-self: start; margin-top: 6px; }
+}
+@media (width < 560px) {
+  .smallBtn { width: 100%; gap: 8px; }
+  .smallTitle { font-size: clamp(22px, 6.8vw, 32px); gap: 8px; justify-content: space-between; }
 }
 
 /* The form popup: a native dialog, so focus trapping, Escape and the top layer come from the browser. */

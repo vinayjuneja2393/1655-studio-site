@@ -306,9 +306,10 @@ export function StartSmall() {
     <>
       <div id="start-smaller" className={t.small}>
         <h3 className={t.smallTitle}>{TEARDOWN.name} <span>{money(TEARDOWN.price)}</span></h3>
-        <p className={t.smallWhat}>{TEARDOWN.text} {TEARDOWN.credit}</p>
+        <p className={t.smallWhat}>{TEARDOWN.text}</p>
+        <p className={t.smallCredit}>{TEARDOWN.credit}</p>
         <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
-          <Roll>Tell me about your page</Roll>
+          <Roll>Request my teardown</Roll>
           <ArrowRight />
         </button>
       </div>

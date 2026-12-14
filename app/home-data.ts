@@ -185,7 +185,7 @@ export const CARE = {
 export const TEARDOWN = {
   name: "Page Teardown",
   price: 97,
-  text: "A 15–20 minute video of your path from bio link to payment, plus the 5 fixes that matter most and a new first-screen headline. Ready in 3 working days.",
+  text: "I’ll follow your bio link all the way to checkout and show you where buyers might hesitate. Within 3 working days, you’ll get a 15–20 minute video, 5 fixes in priority order and a new headline you can put on your page right away.",
   credit: "The $97 comes off any plan you book within 30 days.",
   /** How it differs from the free video sent after a booked call. */
   vsFree: "The free video you get after booking a call covers your single biggest problem. The teardown covers the whole path.",
