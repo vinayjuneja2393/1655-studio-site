@@ -193,9 +193,6 @@ export function Services({ title = "Services", surface }: { title?: string; surf
           </article>
         ))}
       </div>
-      <p className={s.sectionNote}>
-        Every plan is built from these. <a href="/#pricing">See pricing</a>
-      </p>
     </section>
   );
 }

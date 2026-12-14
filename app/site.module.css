@@ -1186,7 +1186,11 @@
   outline: 3px solid var(--fg);
   outline-offset: 5px;
 }
-.faqToggle:is(:hover, :focus-visible) .faqIcon { color: var(--yellow); }
+.faqToggle:is(:hover, :focus-visible) {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
 
 .faqToggle:active {
   transform: scale(0.96);
