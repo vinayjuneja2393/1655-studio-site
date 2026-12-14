@@ -751,11 +751,11 @@
 }
 
 .postCover[data-tone="yellow"] {
-  background: var(--yellow);
+  background: var(--cream);
 }
 
 .postCover[data-tone="coral"] {
-  background: var(--coral);
+  background: color-mix(in srgb, var(--pink) 20%, var(--paper));
 }
 
 .postCoverLarge {
@@ -1202,17 +1202,13 @@
   gap: clamp(20px, 3vw, 42px);
 }
 .story {
-  --edge: var(--ink);
-  color: var(--ink);
-  background: var(--cream);
-  border: 2px solid;
-  border-radius: 24px;
-  box-shadow: 6px 6px var(--ink);
+  background: var(--inset);
+  border-radius: 16px;
   padding: clamp(18px, 3vw, 44px);
   display: grid;
   grid-template-rows: auto 1fr;
 }
-.story[data-checkout] { background: var(--yellow); }
+.story[data-checkout] { background: var(--fg); color: var(--bg); }
 .storyBar, .receipt li {
   display: flex;
   justify-content: space-between;
@@ -1239,7 +1235,7 @@
   letter-spacing: normal;
   text-transform: none;
 }
-.storyBar button:focus-visible { outline-color: var(--ink); }
+.storyBar button:focus-visible { outline-color: var(--pink); }
 .storyBar button:is(:hover, :focus-visible), .conceptTags a:is(:hover, :focus-visible),
 .headLink:is(:hover, :focus-visible), .back:is(:hover, :focus-visible) {
   background: var(--ink);
@@ -1271,13 +1267,13 @@
   padding: 14px 20px;
   max-width: 86%;
   text-wrap: pretty;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 26px 26px 26px 4px;
-  background: white;
+  background: var(--bg);
 }
 .reply {
-  background: var(--blue);
-  color: white;
+  background: var(--fg);
+  color: var(--bg);
   border-radius: 26px 26px 4px;
   align-self: flex-end;
 }
@@ -1290,13 +1286,14 @@
 .receipt li:first-child { font-weight: 600; }
 .receipt li + li { font-size: .84em; margin-top: 6px; }
 .stamp {
+  background: var(--pink);
+  color: var(--ink);
   align-self: flex-end;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px 18px;
-  border: 3px solid;
-  border-radius: 12px;
+  border-radius: 8px;
   font-weight: 800;
   text-transform: uppercase;
   font-size: 32px;
@@ -1867,221 +1864,163 @@
   }
 }
 
-/* Pricing: three panels in one ruled box. Each panel spans six rows of the parent grid (subgrid), so the
-   names, prices, timelines, lists, Care and buttons line up across all three. Main Stage is pink instead of
-   wearing a badge. */
-
-.plans,
-.small {
-  --plan-pad: clamp(24px, 2.6vw, 40px);
-}
-
-.plans {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-radius: 8px;
-  box-shadow: 0 0 0 2px var(--panel-edge), 6px 6px 0 2px var(--panel-edge);
-}
-
-.plan {
-  display: grid;
-  grid-row: span 6;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  padding: var(--plan-pad);
-  background: var(--bg);
-  color: var(--fg);
-}
-
-.plan + .plan {
-  border-left: 2px solid var(--panel-edge);
-}
-
-/* Pricing panels carry their own ink and shadow colours. */
-.plans, .small { --panel-edge: var(--ink); }
-.plan, .small { --edge: var(--ink); }
-
-.plan:first-child {
-  border-radius: 8px 0 0 8px;
-  --bg: #37270f;
-  --hl-text: var(--yellow);
-}
-
-.plan:last-child {
-  border-radius: 0 8px 8px 0;
-  --bg: #063c36;
-  --hl-text: #71ffcf;
-}
-
-:global([data-theme="light"]) .plan:not([data-main]) {
-  --muted: #312339;
-  --hl-text: var(--ink);
-}
-:global([data-theme="light"]) .plan:first-child { --bg: var(--yellow); }
-:global([data-theme="light"]) .plan:last-child { --bg: #68f2bd; }
-
-.plan:not([data-main]) .planCta > a {
-  --edge: var(--fg);
-  background-color: transparent;
-  border-color: currentColor;
-  color: var(--fg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plan:not([data-main]) .planCta > a:hover {
-    background-color: var(--fg);
-    border-color: var(--fg);
-    color: var(--bg);
-  }
-}
-
-/* Pink in both themes. Text on pink is always solid ink: black is 5.6:1 on this pink, a faded black is not. */
-.plan[data-main] {
-  --bg: var(--pink);
-  --fg: var(--ink);
-  --text-soft: var(--ink);
-  --muted: var(--ink);
-  --hl-text: var(--ink);
-  --line: oklch(0 0 0 / 0.2);
-  --line-strong: oklch(0 0 0 / 0.36);
-  --edge: var(--ink);
-}
-
-.planName {
-  font-size: clamp(28px, 2.6vw, 38px);
-  font-weight: 700;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.planLine {
-  max-width: 28ch;
-  margin-top: 12px;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.planPriceBlock {
-  padding-top: clamp(28px, 3vw, 44px);
-}
-
-.planPrice {
+/* Pricing uses one column per decision, with full scope in native disclosures. */
+.pricingHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 14px;
-  font-size: clamp(44px, 4.6vw, 66px);
-  font-weight: 700;
-  font-stretch: var(--wide-xl);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
-
-.planWas {
-  font-size: 20px;
-  font-weight: 500;
-  font-stretch: normal;
-  letter-spacing: -0.01em;
-  color: var(--muted);
-  text-decoration-thickness: 1.5px;
-}
-
-.planFounder {
-  margin-top: 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--hl-text);
-}
-
-.planTime {
-  margin-top: 20px;
-  margin-bottom: 28px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.planBase {
-  padding-bottom: 12px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.planGroup {
-  margin-top: 24px;
-  padding-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.planList {
-  list-style: none;
-  font-size: 15px;
-  line-height: 1.45;
+.pricingHead .bigTitle { max-width: none; }
+.pricingNote {
+  margin: 20px 0 clamp(28px,4vw,56px);
   color: var(--text-soft);
-}
-
-.planList li {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
+  font-size: clamp(16px,1.25vw,19px);
+  line-height: 1.5;
   text-wrap: pretty;
 }
-
-.planList b {
-  font-weight: 650;
-  color: var(--fg);
+.pricingHead .mainCta {
+  --raised-shadow: var(--pink);
+  background: var(--pink);
+  color: var(--ink);
 }
-
-.planCare {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-strong);
-  font-size: 15px;
-  line-height: 1.45;
+.pricingHead .mainCta:is(:hover, :focus-visible) {
+  background: var(--fg);
+  color: var(--bg);
 }
-
-.planCare b {
+.pricingHead .mainCta:is(:hover, :focus-visible) > span:last-child {
+  background: var(--pink);
+  color: var(--ink);
+}
+.plans {
+  --plan-gap: clamp(18px, 2.4vw, 36px);
+  --plan-name: 24%;
+  border-top: 2px solid var(--fg);
+}
+.plan { border-bottom: 1px solid var(--line-strong); }
+.plan summary {
+  display: grid;
+  grid-template-columns: var(--plan-name) minmax(0, 1fr) 18% 46px;
+  grid-template-areas: "name scope price toggle" "time scope price toggle";
+  column-gap: var(--plan-gap);
+  row-gap: 8px;
+  align-items: center;
+  padding: clamp(26px, 2.65vw, 42px) 0;
+  list-style: none;
+  cursor: pointer;
+}
+.plan summary:focus-visible { outline: 0; }
+.plan summary:focus-visible .planToggle { outline: 2px solid var(--fg); outline-offset: 3px; }
+.plan summary::-webkit-details-marker { display: none; }
+.planName, .planPrice {
+  font-size: clamp(26px, 2.65vw, 40px);
   font-weight: 700;
+  font-stretch: var(--wide-l);
+  line-height: 1.05;
+  letter-spacing: -.035em;
 }
-
-.planCareThen {
-  margin-top: 6px;
+.planName { grid-area: name; align-self: end; }
+.planLine {
+  grid-area: scope;
+  max-width: 44ch;
+  color: var(--text-soft);
+  font-size: clamp(16px,1.35vw,19px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.planTime {
+  grid-area: time;
+  align-self: start;
+  font-size: 14px;
+  line-height: 1.4;
   color: var(--muted);
 }
-
-.planCta {
-  align-self: end;
-  padding-top: 32px;
+.planPrice {
+  grid-area: price;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
-
-.planCta > a {
-  width: 100%;
-  justify-content: space-between;
+.planPrice s {
+  display: block;
+  font-weight: 450;
+  font-stretch: normal;
+  font-size: 16px;
+  margin-top: 6px;
+  color: var(--muted);
+  letter-spacing: normal;
 }
-
-.plan[data-main] .mainCta {
-  --raised-shadow: var(--paper);
-  background: var(--paper);
+.planToggle {
+  grid-area: toggle;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.planToggle::before, .planToggle::after {
+  content: "";
+  grid-area: 1/1;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+.planToggle::after { transform: rotate(90deg); transition: transform 160ms ease-out; }
+.plan[open] .planToggle::after { transform: rotate(0); }
+.plan[open] .planToggle, .plan summary:is(:hover, :focus-visible) .planToggle {
+  background: var(--pink);
+  border-color: var(--pink);
   color: var(--ink);
 }
-.plan[data-main] .mainCta > span:last-child {
-  background: var(--ink);
-  color: var(--paper);
+.planBody {
+  display: grid;
+  grid-template-columns: var(--plan-name) minmax(0, 1fr) minmax(255px, 26%);
+  gap: var(--plan-gap);
+  align-items: start;
+  padding: 14px 0 40px;
+  line-height: 1.5;
 }
-.plan[data-main] .mainCta:is(:hover, :focus-visible) {
-  background: var(--ink);
-  color: var(--paper);
+.planBody h3, .planBody h4 { font-size: 17px; font-weight: 650; }
+.planBody h4 { margin: 24px 0 10px; }
+.planList {
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--text-soft);
 }
-.plan[data-main] .mainCta:is(:hover, :focus-visible) > span:last-child {
-  background: var(--paper);
-  color: var(--ink);
+.planList b { font-weight: 600; }
+.planCare {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  font-size: 15px;
 }
+.planCare p { color: var(--muted); }
+.planCare > a { margin-top: 8px; }
+.planCare .tipBubble { left: auto; right: 0; max-width: min(235px, 78vw); }
+@media (max-width: 960px) {
+  .planBody { grid-template-columns: 1fr; }
+  .planCare .tipBubble { right: auto; left: 0; }
+}
+@media (max-width: 800px) {
+  .plan summary {
+    grid-template-columns: 1fr auto 40px;
+    grid-template-areas: "name price toggle" "time price toggle" "scope scope scope";
+    column-gap: 12px;
+    row-gap: 5px;
+  }
+  .planTime { font-size: 13px; }
+  .planLine { margin-top: 8px; max-width: 55ch; }
+  .planToggle { width: 40px; height: 40px; }
+  .planPrice s { font-size: 14px; }
+  .planName, .planPrice { font-size: clamp(21px, 5.8vw, 30px); }
+}
+@media (max-width: 720px) {
+  .pricingHead .mainCta { width: 100%; }
+}
+
 /* InfoTip: a dotted underline says "there's more here". Mouse users hover, everyone else taps. */
 
 .tip {
@@ -2144,118 +2083,44 @@
   transition: opacity 160ms ease-out, transform 200ms var(--ease-out), visibility 0s;
 }
 
-.plan[data-main] .tipBubble {
-  color: var(--paper);
-}
-
-/* Start smaller: one row under the plans, with the $97 teardown lined up under the
-   middle plan. */
-
+/* The teardown is a separate, smaller purchase. */
 .small {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 24% minmax(0, 1fr) auto;
+  gap: clamp(18px, 2.4vw, 36px);
   align-items: center;
-  margin-top: 24px;
-  background: var(--peach);
-  --fg: var(--ink);
-  --text-soft: var(--ink);
-  color: var(--ink);
+  padding-top: clamp(36px, 4vw, 60px);
 }
-
-.small > * {
-  padding: clamp(22px, 2.2vw, 32px) var(--plan-pad);
-}
-
 .smallTitle {
-  font-size: clamp(22px, 1.9vw, 28px);
-  font-weight: 700;
-  font-stretch: var(--wide-l);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.15;
 }
-
-.smallLine {
-  max-width: 34ch;
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.smallPrice {
-  font-size: clamp(30px, 2.6vw, 40px);
-  font-weight: 700;
-  font-stretch: var(--wide-xl);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.smallName {
-  margin-left: 6px;
-  font-size: 17px;
-  font-weight: 600;
-  font-stretch: normal;
-  letter-spacing: -0.01em;
-}
-
+.smallTitle span { display: block; margin-top: 6px; }
 .smallWhat {
-  max-width: 40ch;
-  margin-top: 10px;
-  font-size: 15px;
-  line-height: 1.45;
   color: var(--text-soft);
+  line-height: 1.5;
+  font-size: 16px;
+  max-width: 56ch;
   text-wrap: pretty;
 }
-
-.smallWhat b {
-  font-weight: 600;
-  color: var(--fg);
-}
-
 .smallBtn {
-  composes: press from "./press.module.css";
-  --raised-shadow: var(--yellow);
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  height: 56px;
-  padding: 0 24px;
-  background: var(--yellow);
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 700;
-  white-space: nowrap;
+  gap: 14px;
+  min-height: 50px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-weight: 600;
 }
-
-.smallBtn:focus-visible {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .smallBtn:hover {
-    background: var(--ink);
-    color: var(--cream);
-  }
-  .smallBtn:hover svg {
-    transform: translateX(4px);
-  }
-}
-
-@media (width < 380px) {
-  .smallBtn {
-    padding-inline: 12px;
-    gap: 6px;
-    font-size: 15px;
-  }
-}
-
-.smallBtn svg {
-  transition: transform 200ms var(--ease-out);
+.smallBtn:is(:hover,:focus-visible) { background: var(--fg); color: var(--bg); outline-color: var(--fg); }
+@media (width < 960px) {
+  .small { grid-template-columns: 1fr; }
+  .smallTitle span { display: inline; }
+  .smallBtn { justify-self: start; }
 }
 
 /* The form popup: a native dialog, so focus trapping, Escape and the top layer come from the browser. */
@@ -2591,36 +2456,17 @@ textarea.input {
   overflow: hidden;
 }
 
-@media (width < 1080px) {
-  .plans {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .plan:first-child { border-radius: 8px 8px 0 0; }
-  .plan:last-child { border-radius: 0 0 8px 8px; }
-  .plan + .plan {
-    border-left: 0;
-    border-top: 2px solid var(--panel-edge);
-  }
-  .small {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .small > * + * {
-    padding-top: 0;
-  }
-}
-
 /* Consistent edges on the existing panels. Keep pricing tips free to overflow. */
-.mock, .postCover, .meetImg, .fitCol, .other, .articleCta, .small, .stage, .dialog {
+.mock, .postCover, .meetImg, .fitCol, .other, .articleCta, .stage, .dialog {
   border-radius: 8px;
-  box-shadow: 0 0 0 2px var(--panel-edge), 5px 5px 0 2px var(--panel-edge);
+  box-shadow: 0 0 0 1px var(--panel-edge);
 }
 
 .articleCta { --edge: var(--bg); }
 
 @media (hover: hover) and (pointer: fine) {
   .postLink:hover .postCover, .other:hover {
-    box-shadow: 0 0 0 2px var(--panel-edge), 7px 7px 0 2px var(--panel-edge);
+    box-shadow: 0 0 0 2px var(--fg);
   }
   .social:hover {
     background: var(--yellow);

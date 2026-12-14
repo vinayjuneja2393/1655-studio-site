@@ -585,7 +585,7 @@ function HomeMain() {
     <main>
       <section className={s.hero}>
         <h1
-          className={s.headline}
+          className={s.homeTitle}
           data-risen={risen || undefined}
           aria-label={HEADLINE.map((l) => l.text).join(" ")}
         >
@@ -604,8 +604,8 @@ function HomeMain() {
 
         <div className={s.heroFoot}>
           <motion.p className={s.lede} {...fade(base + 0.35)}>
-            You already sell a program, course or community. I build the page your bio link opens, write every word on it,
-            and set up checkout and emails, so people who are ready can pay without waiting on your DMs.
+            I build sales pages for creators, coaches and consultants. I write the copy and set up checkout and emails
+            so buyers can book or pay straight from your bio link.
           </motion.p>
 
           <div className={s.heroActions}>
@@ -632,7 +632,6 @@ function HomeMain() {
         </div>
       </section>
 
-      {/* Each section sits on its own colour band (see globals.css). No two neighbours share one. */}
       <HowIHelp surface="warm" />
       <Services surface="soft" />
       <Work surface="base" />

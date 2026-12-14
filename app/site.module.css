@@ -565,7 +565,7 @@
 
 /* Hero */
 
-/* A bright first screen in daylight, plum with pink type at night. */
+/* Use the brand colour for the headline marks. */
 :global([data-theme="light"]) .hero {
   --text-soft: var(--ink);
   --muted: var(--ink);
@@ -573,17 +573,35 @@
 }
 
 .hero {
-  box-shadow: inset 0 -2px var(--edge);
+  border-bottom: 1px solid var(--line);
   --bg: var(--hero-bg);
   --marker: var(--pen);
   background-color: var(--bg);
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(var(--header-h) + 40px) var(--gutter) clamp(32px, 6vh, 64px);
+  justify-content: center;
+  padding: calc(var(--header-h) + clamp(70px, 9vw, 144px)) var(--gutter) clamp(56px, 8vw, 120px);
 }
 
+.homeTitle {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .2em;
+  font-size: min(8.15vw, 118px);
+  font-weight: 800;
+  font-stretch: var(--wide-l);
+  letter-spacing: -.05em;
+  line-height: .99;
+}
+.homeTitle .lineMask:nth-child(3) { margin-left: auto; }
+@media (max-width: 760px) {
+  .homeTitle {
+    display: grid;
+    font-size: 12.6vw;
+    line-height: 1.02;
+  }
+  .homeTitle .lineMask:nth-child(n) { text-align: start; margin-left: 0; }
+}
 .pageHero {
   min-height: auto;
   padding-top: calc(var(--header-h) + clamp(48px, 10vh, 120px));
@@ -611,7 +629,7 @@
 }
 
 /* Once the lines are up, the mask lets go so the hand-drawn marks can spill past the letters. */
-.headline[data-risen] .lineMask {
+:is(.headline, .homeTitle)[data-risen] .lineMask {
   overflow: visible;
 }
 
@@ -628,7 +646,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 32px;
-  margin-top: clamp(28px, 5vh, 56px);
+  margin-top: clamp(44px, 5vw, 76px);
   padding-top: 24px;
   border-top: 2px solid var(--edge);
 }
@@ -748,7 +766,7 @@
 
 /* On the home page every section is a colour band, so it pads its own bottom edge too. */
 .list[data-surface] {
-  padding-block: clamp(64px, 9vw, 128px);
+  padding-block: clamp(56px, 7vw, 104px);
 }
 
 .listTitle {

@@ -121,7 +121,7 @@ export const PLANS: Plan[] = [
     name: "Debut",
     price: 1497,
     founder: 1117,
-    line: "Your business online, ready to sell.",
+    line: "Sell one offer on a site of up to 5 pages. Buyers can pay or apply online.",
     time: "Live in 2–3 weeks",
     get: [
       "A website of **up to 5 pages**",
@@ -137,7 +137,7 @@ export const PLANS: Plan[] = [
     name: "Main Stage",
     price: 2497,
     founder: 1867,
-    line: "Your whole business online, and you in control of it.",
+    line: "Get up to 8 pages, a blog and a connection to your course or community platform.",
     time: "Live in 3–4 weeks",
     base: "Debut",
     get: [
@@ -159,7 +159,7 @@ export const PLANS: Plan[] = [
     name: "Headliner",
     price: 4497,
     founder: 3367,
-    line: "Everything connected, and six months of content run with you.",
+    line: "Connect all your platforms, automate welcome emails and get six months of blog content.",
     time: "Live in 4–6 weeks, then 6 months together",
     base: "Main Stage",
     get: [

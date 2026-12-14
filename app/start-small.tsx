@@ -305,25 +305,12 @@ export function StartSmall() {
   return (
     <>
       <div id="start-smaller" className={t.small}>
-        <div>
-          <h3 className={t.smallTitle}>Want to start smaller?</h3>
-          <p className={t.smallLine}>See exactly what’s costing you buyers before you spend on a plan.</p>
-        </div>
-        <div>
-          <p className={t.smallPrice}>
-            {money(TEARDOWN.price)} <span className={t.smallName}>{TEARDOWN.name}</span>
-          </p>
-          <p className={t.smallWhat}>
-            A <b>15–20 minute video</b> of your path from bio link to payment, plus the <b>5 fixes</b> that matter
-            most. Ready in <b>3 working days</b>. {TEARDOWN.credit}
-          </p>
-        </div>
-        <div>
-          <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
-            <Roll>Tell me about your page</Roll>
-            <ArrowRight />
-          </button>
-        </div>
+        <h3 className={t.smallTitle}>{TEARDOWN.name} <span>{money(TEARDOWN.price)}</span></h3>
+        <p className={t.smallWhat}>{TEARDOWN.text} {TEARDOWN.credit}</p>
+        <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
+          <Roll>Tell me about your page</Roll>
+          <ArrowRight />
+        </button>
       </div>
 
       <dialog

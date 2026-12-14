@@ -115,7 +115,32 @@ export function Chat() {
     watcher.observe(mark);
     return () => watcher.disconnect();
   }, []);
-  const launcherHidden = open || !scrolled || atEnd;
+  // Keep the bottom corner clear while it crosses a receipt or the pricing controls.
+  const [overOffer, setOverOffer] = useState(false);
+  useEffect(() => {
+    const sections = document.querySelectorAll("#how-i-help, #pricing");
+    if (!sections.length) return;
+    let watcher: IntersectionObserver;
+    const observe = () => {
+      watcher?.disconnect();
+      const active = new Set<Element>();
+      watcher = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) active.add(entry.target);
+          else active.delete(entry.target);
+        }
+        setOverOffer(active.size > 0);
+      }, { rootMargin: `-${Math.max(0, window.innerHeight - 80)}px 0px 0px` });
+      sections.forEach(section => watcher.observe(section));
+    };
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      watcher.disconnect();
+      window.removeEventListener("resize", observe);
+    };
+  }, []);
+  const launcherHidden = open || !scrolled || atEnd || overOffer;
 
   useEffect(() => {
     const show = () => setOpen(true);

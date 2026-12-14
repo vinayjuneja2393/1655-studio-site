@@ -86,7 +86,7 @@ function BuyerStory({ checkout = false }: { checkout?: boolean }) {
             <div className={t.stamp}>
               <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <circle cx="14" cy="14" r="14" fill="currentColor" />
-                <path d="m7 14 5 5 9-10" stroke="var(--yellow)" strokeWidth="3" />
+                <path d="m7 14 5 5 9-10" stroke="var(--pink)" strokeWidth="3" />
               </svg>
               Paid
             </div>
@@ -168,85 +168,57 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* ---------- Pricing: three panels whose rows line up across them. Main Stage is the pink one. ---------- */
-
-/** Plan copy marks the words that matter with **double asterisks**; on the page they turn bold. */
+/* Compare the scope, fee and timeline before opening a detailed list. */
 const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
-      <p className={s.listTitle}>Pricing</p>
-      <div className={t.sectionHead}>
+      <div className={t.pricingHead}>
         <h2 id="pricing-title" className={t.bigTitle}>
-          Pick how far you want <Mark kind="underline">to go.</Mark>
+          Plans &amp; <Mark kind="underline">pricing.</Mark>
         </h2>
-        <p className={t.headNote}>Fixed prices in US dollars. We shape the details on a free call around what you sell.</p>
+        <BookCta className={t.mainCta} />
       </div>
+      <p className={t.pricingNote}>Fixed prices in USD. {FOUNDER_NOTE}</p>
       <div className={t.plans}>
-        {PLANS.map((p) => (
-          <article key={p.name} className={t.plan} data-main={p.main || undefined} aria-labelledby={`plan-${p.name}`}>
-            <div>
-              <h3 id={`plan-${p.name}`} className={t.planName}>
-                {p.name}
-              </h3>
-              <p className={t.planLine}>{p.line}</p>
-            </div>
-            <div className={t.planPriceBlock}>
-              <p className={t.planPrice}>
-                <span className={s.visuallyHidden}>Founder price </span>
-                {money(p.founder)}
-                <s className={t.planWas}>
-                  <span className={s.visuallyHidden}>, usual price </span>
-                  {money(p.price)}
-                </s>
-              </p>
-              <div className={t.planFounder}>
-                <InfoTip label="Founder rate, 25% off">{FOUNDER_NOTE}</InfoTip>
+        {PLANS.map(p => (
+          <details key={p.name} className={t.plan}>
+            <summary>
+              <span className={t.planName}>{p.name}</span>
+              <span className={t.planLine}>{p.line}</span>
+              <span className={t.planTime}>{p.time}</span>
+              <span className={t.planPrice}>
+                <span className={s.visuallyHidden}>Founder price </span>{money(p.founder)}
+                <s><span className={s.visuallyHidden}>Regular price </span>{money(p.price)}</s>
+              </span>
+              <span className={t.planToggle} aria-hidden="true" />
+            </summary>
+            <div className={t.planBody}>
+              <h3>{p.base ? `Everything in ${p.base}, plus` : "What’s included"}</h3>
+              <div>
+                <ul className={t.planList}>
+                  {p.get.map(x => <li key={x}>{bold(x)}</li>)}
+                </ul>
+                {p.ai && (
+                  <>
+                    <h4>AI tools, set up free</h4>
+                    <ul className={t.planList}>
+                      {p.ai.map(x => <li key={x}>{bold(x)}</li>)}
+                    </ul>
+                  </>
+                )}
               </div>
-            </div>
-            <p className={t.planTime}>{p.time}</p>
-            <div>
-              {p.base && <p className={t.planBase}>Everything in {p.base}, plus:</p>}
-              <ul className={t.planList}>
-                {p.get.map((x) => (
-                  <li key={x}>{bold(x)}</li>
-                ))}
-              </ul>
-              {p.ai && (
-                <>
-                  <p className={t.planGroup}>AI tools, set up free</p>
-                  <ul className={t.planList}>
-                    {p.ai.map((x) => (
-                      <li key={x}>{bold(x)}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-            <div className={t.planCare}>
-              <InfoTip
-                label={
-                  <span>
-                    <b>{months(p.care)} of Care</b> free after launch
-                  </span>
-                }
-              >
-                {CARE.text}
-              </InfoTip>
-              <p className={t.planCareThen}>Then {money(CARE.price)} a month, only if you want to keep it.</p>
-            </div>
-            <div className={t.planCta}>
-              {p.main ? (
-                <BookCta className={t.mainCta} />
-              ) : (
+              <div className={t.planCare}>
+                <InfoTip label={<b>{months(p.care)} of Care free after launch</b>}>{CARE.text}</InfoTip>
+                <p>Then {money(CARE.price)} a month, only if you want to keep it.</p>
                 <a className={s.ctaGhost} href={CAL_URL} target="_blank" rel="noopener noreferrer">
                   <Roll>{BOOK_LABEL}</Roll>
                   <ArrowRight />
                 </a>
-              )}
+              </div>
             </div>
-          </article>
+          </details>
         ))}
       </div>
       <StartSmall />

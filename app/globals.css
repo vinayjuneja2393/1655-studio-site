@@ -21,66 +21,50 @@
   --z-intro: 100;
 }
 
-/* The same semantic colours apply to every band and everything inside it. */
+/* The site uses a paper canvas, one inset tone and a dark field for process. */
 :root {
-  --edge: #fff7e8;
-  --panel-edge: #fff7e8;
-  --bg: #100e15;
-  --fg: var(--cream);
-  --text-soft: #e9e4ef;
-  --muted: #c3bbcf;
-  --faint: #9f94ac;
+  --edge: var(--cream);
+  --panel-edge: var(--line-strong);
+  --bg: oklch(0.187 0.003 20);
+  --inset: oklch(0.226 0.004 20);
+  --fg: oklch(0.975 0.006 82);
+  --text-soft: oklch(0.895 0.005 82);
+  --muted: oklch(0.774 0.005 82);
+  --faint: oklch(0.697 0.005 82);
   --line: #ffffff26;
   --line-strong: #ffffff56;
-  --hl-text: var(--yellow);
-  --hover-text: var(--yellow);
+  --hl-text: var(--fg);
+  --hover-text: #ff6497;
   --coral-text: var(--peach);
   --accent-text: #ff639b;
   --headline-accent: #ff4286;
-  --pen: var(--yellow);
-  --hero-bg: #211126;
-  --button-face: #100e15;
-  --banner-bg: #48122f;
+  --pen: var(--pink);
+  --hero-bg: var(--bg);
+  --banner-bg: var(--inset);
   --primary: var(--pink);
   --secondary: var(--cream);
   --secondary-ink: var(--ink);
-  --warm: #281827;
-  --cool: #201e40;
-  --portrait: #331d19;
-  --services: #211d75;
-  --process: #090912;
-  --tools: #302211;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
   --edge: var(--ink);
-  --panel-edge: var(--ink);
-  --bg: var(--cream);
+  --bg: oklch(0.986 0.004 85);
+  --inset: oklch(0.958 0.006 85);
   --fg: var(--ink);
-  --text-soft: #231820;
-  --muted: #534653;
-  --faint: #756575;
-  --line: #10081830;
-  --line-strong: #10081870;
-  --hl-text: var(--fg);
-  --hover-text: #9b003a;
+  --text-soft: oklch(0.292 0.004 72);
+  --muted: oklch(0.427 0.005 72);
+  --faint: oklch(0.51 0.005 72);
+  --line: #10081826;
+  --line-strong: #10081866;
+  --hover-text: #a60040;
   --coral-text: #aa2424;
   --accent-text: #ac0042;
-  --headline-accent: var(--cream);
-  --pen: var(--cream);
-  --hero-bg: var(--pink);
-  --button-face: var(--cream);
+  --headline-accent: oklch(0.592 0.235 11.226);
   --banner-bg: var(--pink);
   --primary: var(--yellow);
   --secondary: var(--ink);
   --secondary-ink: var(--cream);
-  --warm: #ffe3eb;
-  --cool: #dfdbff;
-  --portrait: var(--peach);
-  --services: var(--blue);
-  --process: #191429;
-  --tools: var(--yellow);
   color-scheme: light;
 }
 
@@ -88,62 +72,29 @@
   background: var(--bg);
   color: var(--fg);
 }
-
-[data-surface="warm"] { --bg: var(--warm); }
-[data-surface="soft"] { --bg: var(--cool); }
-#how-i-help { --bg: #301722; }
-:root[data-theme="light"] #how-i-help { --bg: var(--peach); --marker: #ad003e; }
-
-#pricing {
-  background-color: #150b19;
-  --marker: var(--yellow);
-  background-image: radial-gradient(#ff79ac33 1px, transparent 1.5px);
-  background-size: 18px 18px;
-}
-:root[data-theme="light"] #pricing { background-color: #48092d; }
-#pricing > :first-child, #pricing > div:first-of-type { --text-soft: var(--cream); color: var(--cream); }
-#about {
-  --bg: var(--portrait);
-  --marker: var(--pen);
-}
-
-:root[data-theme="light"] #about { --muted: #421815; }
-
-/* The dark service and process panels keep the same text contrast in either theme. */
-#services[data-surface], #how-it-works {
-  --bg: var(--services);
+[data-surface="soft"], [data-surface="sun"], #pricing { --bg: var(--inset); }
+[data-surface="sun"] { --marquee-dot: var(--pink); }
+#about { --marker: var(--pink); }
+#how-it-works {
+  --bg: oklch(0.15 0.003 20);
   --fg: var(--paper);
-  --text-soft: #fff8f1;
-  --muted: #e3e1ff;
+  --text-soft: #f8f7f5;
+  --muted: #d0cecc;
   --line: #ffffff40;
   --line-strong: #ffffff66;
-  --hover-text: var(--yellow);
-  --accent-text: var(--yellow);
+  --hover-text: #ff6497;
+  --accent-text: #ff6497;
+  --edge: var(--cream);
 }
-
-#how-it-works { --bg: var(--process); --edge: var(--cream); }
-
 [aria-labelledby="ready-title"] {
   --bg: var(--banner-bg);
   --marker: var(--pen);
   background-color: var(--bg);
 }
-
 :root[data-theme="light"] [aria-labelledby="ready-title"] {
+  --marker: var(--paper);
   --text-soft: var(--ink);
   --line-strong: var(--ink);
-}
-
-/* The tool marquee switches between golden yellow and deep amber. */
-[data-surface="sun"] {
-  --bg: var(--tools);
-  --hover-text: var(--fg);
-  --marquee-dot: var(--pink);
-  background-image:
-    linear-gradient(oklch(0 0 0 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0 0 0 / 0.08) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center;
 }
 
 /* Set for one frame while the theme flips, so every colour changes at once instead of tweening. */
