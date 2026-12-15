@@ -1,11 +1,17 @@
 // Blog posts. Each one has its own folder under app/blog/<slug>; the text lives here so the
 // index, the post page, the sitemap, the schema and llms-full.txt all read the same words.
 
+import { PLANS, money } from "./home-data";
+
+const [DEBUT] = PLANS;
+
+// Text can hold [links](https://example.com); PostPage turns them into anchors.
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] };
 
 export type Post = {
   slug: string;
@@ -13,6 +19,8 @@ export type Post = {
   description: string;
   /** ISO date, YYYY-MM-DD. */
   date: string;
+  /** Set when the post has been rewritten. Same format. */
+  updated?: string;
   /** Two short lines for the cover art. */
   cover: [string, string];
   tone: "pink" | "yellow" | "coral";
@@ -23,24 +31,88 @@ const p = (text: string): Block => ({ type: "p", text });
 const h2 = (text: string): Block => ({ type: "h2", text });
 const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
+const table = (head: string[], ...rows: string[][]): Block => ({ type: "table", head, rows });
 
 export const POSTS: Post[] = [
   {
-    slug: "linktree-vs-home-base",
-    title: "Your bio link has nine buttons. Buyers need one.",
+    slug: "how-much-does-a-sales-page-cost",
+    title: "How much does a sales page cost for a coaching program in 2026?",
     description:
-      "A list of links makes the buyer choose. A home base chooses for them. What that looks like, and when a Linktree is still fine.",
+      "Copy alone is usually quoted at $1,500 to $15,000 or more, and design is often extra. Here’s what each price buys, and when not to hire anyone.",
+    date: "2026-12-15",
+    cover: ["The price,", "in writing."],
+    tone: "yellow",
+    body: [
+      p("I sell sales pages, so I have a side in this. That’s why every number below links to where it came from. They’re asking prices, mostly from companies that sell copywriting or teach it, not a neutral survey."),
+      h2("What people charge"),
+      table(
+        ["What you’re buying", "Published price", "Source"],
+        ["Copy for a short landing page", "$300 to $5,000, depending on experience", "[Mediabistro](https://www.mediabistro.com/employer/blog/trends/freelance-copywriter-rates)"],
+        ["Copy for a sales page", "$1,500 to $15,000 or more", "[NewMedia](https://newmedia.com/blog/copywriting-rates)"],
+        ["Copy for a long sales page", "$3,500 to $5,000 or more from a beginner, up to $25,000 or more from a top writer", "[AWAI price guide, 2025](https://www.professionalwritersalliance.com/wp-content/uploads/2025/01/State_of_the_Industry_2025.pdf)"],
+        ["Landing page design", "$15 to $30 an hour", "[Upwork](https://www.upwork.com/hire/landing-pages-freelancers/)"],
+        ["Copy, design and checkout together, plus a site of up to 5 pages", `${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}`, "[1655, my own price](/#pricing)"],
+      ),
+      p("The first three rows are for words only. You still need someone to design the page, build it and connect the checkout."),
+      h2("Why one page can cost $1,500 or $15,000"),
+      ul(
+        "Research. Interviewing your clients and reading their messages takes days. A cheap quote usually skips it.",
+        "Your price. A page for a $3,000 program has more doubts to answer than a page for a $29 template.",
+        "How finished your offer is. If the writer has to name it, price it and shape it, you’re paying for that too.",
+        "What’s included. Design, checkout, emails and a thank-you page are often separate lines on the bill.",
+      ),
+      h2("What a full quote should include"),
+      ol(
+        "The copy, from headline to FAQ.",
+        "Design that matches the rest of your brand.",
+        "The build, on the platform you already use.",
+        "Checkout or an application form, tested with a real payment.",
+        "A check on a real phone, since that’s where your followers open it.",
+        "A date, and how many rounds of changes you get.",
+      ),
+      p("If one of those is missing, ask who does it and what it costs. That’s where a cheap page gets expensive."),
+      h2("How to tell if it’s worth it"),
+      p("Divide the price of the page by the price of your program. A $3,000 page for a $1,500 program has to bring in two sales you wouldn’t have made otherwise. If you can’t picture where those two people come from, fix that first. A page can’t sell to visitors you don’t have."),
+      h2("When not to hire anyone"),
+      p("Don’t pay for a sales page if you’ve never sold the program. Sell it to a few people in your DMs first, and write down every question they ask. Those questions are your first draft. Put the answers on a simple page with the price and a way to pay, and see what happens."),
+      p("It’s also too early if you’re still changing what’s in the program every month. You’d be paying to rewrite the page each time."),
+      h2("What I charge, and why it’s lower"),
+      p(`My smallest plan is ${money(DEBUT.price)}. I work alone, so there’s no team to pay for, and you talk to the person who writes and builds the page. The first 5 clients pay ${money(DEBUT.founder)} in return for a video testimonial. [What’s in the sales page service](/services/sales-pages).`),
+      h2("Ask these before you pay anyone"),
+      ul(
+        "Who writes the words, you or me?",
+        "Do you build the page, or hand me a document?",
+        "Will you set up the checkout and test it?",
+        "What happens if I don’t like the first draft?",
+        "Do I own everything at the end?",
+      ),
+    ],
+  },
+  {
+    slug: "linktree-vs-home-base",
+    title: "Linktree vs your own page: which should coaches use?",
+    description:
+      "If you sell a program, use your own page. It can show the offer, the price and proof before anyone has to choose a button. Linktree is fine until you have something to sell.",
     date: "2026-12-01",
+    updated: "2026-12-15",
     cover: ["9 buttons.", "1 buyer."],
     tone: "pink",
     body: [
+      table(
+        ["", "Linktree", "Your own page"],
+        ["What buyers see", "A list of buttons", "Your offer, price and proof"],
+        ["Address", "linktr.ee/yourname", "yourname.com"],
+        ["Cost", "Free, or [$7 to $30 a month](https://linktr.ee/s/pricing) billed yearly", "A domain, hosting and the time or money to build it"],
+        ["Best when", "You have nothing to sell yet", "You sell a program, course or package"],
+      ),
+      h2("Your bio link has nine buttons. Buyers need one."),
       p("Somebody watches your reel, nods, and taps your bio link. That tap is the most valuable moment you have. They chose to leave the app to find out more about you. What they find next decides whether that interest turns into a sale or a closed tab."),
       p("For most coaches and creators, what they find is a list. Nine buttons: the podcast, the free guide, the YouTube channel, a discount code, the program, “work with me”, a newsletter, a booking link and something from 2023."),
       h2("What a list of links asks your buyer to do"),
       p("A list hands the decision back to the person least ready to make it. They don’t know which button is for them. They don’t know what the program costs, what’s in it, or whether people like them got results. So they guess, or they leave, or they DM you to ask. Every one of those DMs is a sale you now have to close by hand."),
       p("None of that is the tool’s fault. Linktree, Stan and Beacons do exactly what they say. The problem is that a list of links isn’t a page that sells."),
-      h2("What a home base does instead"),
-      p("A home base is one page your bio link points to. It’s built around the one or two things you actually sell, and it answers a buyer’s questions before they ask them:"),
+      h2("What your own page does instead"),
+      p("I call it a home base: one page your bio link points to. It’s built around the one or two things you actually sell, and it answers a buyer’s questions before they ask them:"),
       ul(
         "Who it’s for, in their words, not yours.",
         "What you sell, by name.",
@@ -133,8 +205,9 @@ export const postHref = (slug: string) => `/blog/${slug}`;
 /** Rough reading time at 220 words a minute. */
 export function readMinutes(post: Post) {
   const words = post.body
-    .flatMap((b) => ("text" in b ? [b.text] : b.items))
+    .flatMap((b) => ("text" in b ? [b.text] : b.type === "table" ? b.rows.flat() : b.items))
     .join(" ")
+    .replace(/\]\([^)]*\)/g, "]")
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 220));
 }

@@ -8,6 +8,6 @@ export default function Image() {
   return ogCard({
     white: "Your content sells.",
     pink: "Your page should too.",
-    label: "Offer, home base and checkout for creators, coaches and consultants",
+    label: "Sales pages and websites for creators, coaches and consultants",
   });
 }

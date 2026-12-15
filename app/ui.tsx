@@ -80,7 +80,7 @@ export function PageHero({ lines, lede, children }: { lines: Line[]; lede: strin
           <span key={l.text} className={s.lineMask}>
             <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
               {l.text}
-            </motion.span>
+            </motion.span>{" "}
           </span>
         ))}
       </h1>

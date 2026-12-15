@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import "./globals.css";
+import { PLANS, money } from "./home-data";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
@@ -15,11 +16,11 @@ const display = Mona_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "1655 Studio · Offer, home base and checkout for creators, coaches and consultants",
+    default: "Sales pages and websites for coaches, creators and consultants · 1655 Studio",
     template: "%s · 1655 Studio",
   },
   description:
-    "1655 writes the offer, builds the home base and wires up checkout and emails for creators, coaches and consultants who already sell a named offer.",
+    `Vinay Juneja writes and builds sales pages and websites for creators, coaches and consultants, with checkout and emails set up. From ${money(PLANS[0].founder)}.`,
   applicationName: "1655 Studio",
   authors: [{ name: "Vinay Juneja", url: X_URL }],
   creator: "Vinay Juneja",

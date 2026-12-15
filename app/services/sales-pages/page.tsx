@@ -7,8 +7,8 @@ import { ServicePage } from "../../studio";
 const service = SERVICES.find((s) => s.slug === "sales-pages")!;
 
 export const metadata: Metadata = {
-  title: service.name,
-  description: service.lede,
+  title: service.seoTitle,
+  description: service.seoDescription,
   alternates: { canonical: "/services/sales-pages" },
 };
 

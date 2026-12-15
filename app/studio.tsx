@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { ThinkingOrb } from "thinking-orbs";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { openChat, useInvertedTheme } from "./chat";
-import { STARTING_RATES, WEEKS, WEEKS_NOTE } from "./home-data";
-import { INSTAGRAM_URL, X_URL } from "./links";
+import { PLANS, STARTING_RATES, WEEKS, WEEKS_NOTE } from "./home-data";
+import { EMAIL, INSTAGRAM_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
@@ -204,7 +204,63 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
   );
 }
 
+/* ---------- About page ---------- */
+
+const ABOUT: [string, ReactNode][] = [
+  ["What I make", "Sales pages, bio link pages and websites, with the copy, checkout and emails."],
+  ["Who it’s for", "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000."],
+  ["Where I work", "Remote from India, on calls booked in your time zone."],
+  ["What it costs", <>{STARTING_RATES}. <a href="/#pricing">See every plan</a>.</>],
+  ["How long it takes", `${PLANS[0].time} for the smallest plan. Dates are agreed in writing first.`],
+  ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
+];
+
+export function AboutMain() {
+  return (
+    <main>
+      <PageHero
+        lines={[{ text: "One studio." }, { text: "One person.", pink: true }]}
+        lede="1655 Studio is run by me, Vinay Juneja. I write and build sales pages and websites for creators, coaches and consultants, and set up the checkout and emails behind them."
+      >
+        <div className={s.heroActions}>
+          <BookCta />
+          <AskButton />
+        </div>
+      </PageHero>
+      <MeetVinay />
+      <section className={s.list} aria-labelledby="facts-title">
+        <h2 id="facts-title" className={t.bigTitle}>
+          The short version.
+        </h2>
+        <dl className={t.facts}>
+          {ABOUT.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <ReadyCta />
+    </main>
+  );
+}
+
 /* ---------- Blog ---------- */
+
+/** Turns [words](href) into links. Outside links open in a new tab. */
+function rich(text: string): ReactNode {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!link) return part;
+    const outside = link[2].startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+    return (
+      <a key={i} href={link[2]} {...outside}>
+        {link[1]}
+      </a>
+    );
+  });
+}
 
 function PostCover({ post, large }: { post: Post; large?: boolean }) {
   return (
@@ -246,7 +302,7 @@ export function BlogPreview({ surface }: { surface?: Surface } = {}) {
           <ArrowRight />
         </a>
       </div>
-      <PostGrid posts={POSTS} />
+      <PostGrid posts={POSTS.slice(0, 3)} />
     </section>
   );
 }
@@ -564,6 +620,23 @@ export function ServicePage({ slug }: { slug: string }) {
         </p>
       </section>
 
+      {sv.faq && (
+        <section className={s.list} aria-labelledby="service-faq-title">
+          <p className={s.listTitle}>Questions</p>
+          <h2 id="service-faq-title" className={t.bigTitle}>
+            Before you book.
+          </h2>
+          <div className={t.serviceFaq}>
+            {sv.faq.map((f) => (
+              <div key={f.q}>
+                <h3 className={t.incTitle}>{f.q}</h3>
+                <p>{rich(f.a)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className={s.list} aria-labelledby="more-title">
         <h2 id="more-title" className={s.listTitle}>
           Other services
@@ -608,12 +681,36 @@ function Prose({ blocks }: { blocks: Block[] }) {
     <div className={t.prose}>
       {blocks.map((b, i) => {
         if (b.type === "h2") return <h2 key={i}>{b.text}</h2>;
-        if (b.type === "p") return <p key={i}>{b.text}</p>;
+        if (b.type === "p") return <p key={i}>{rich(b.text)}</p>;
+        if (b.type === "table")
+          return (
+            <table key={i}>
+              <thead>
+                <tr>
+                  {b.head.map((h) => (
+                    <th key={h} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map(([first, ...cells]) => (
+                  <tr key={first}>
+                    <th scope="row">{first}</th>
+                    {cells.map((c) => (
+                      <td key={c}>{rich(c)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          );
         const List = b.type === "ul" ? "ul" : "ol";
         return (
           <List key={i}>
             {b.items.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>{rich(item)}</li>
             ))}
           </List>
         );
@@ -635,7 +732,8 @@ export function PostPage({ slug }: { slug: string }) {
             All posts
           </a>
           <p className={t.postMeta}>
-            {formatDate(post.date)} · {readMinutes(post)} min read · By Vinay Juneja
+            {post.updated ? `Updated ${formatDate(post.updated)}` : formatDate(post.date)} · {readMinutes(post)} min read · By{" "}
+            <a href="/about">Vinay Juneja</a>
           </p>
           <h1 className={t.articleTitle}>{post.title}</h1>
           <p className={t.articleLede}>{post.description}</p>

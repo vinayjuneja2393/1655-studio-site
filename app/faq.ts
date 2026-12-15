@@ -5,7 +5,7 @@ import { CARE, PLANS_SUMMARY, TEARDOWN, money } from "./home-data";
 export const FAQ = [
   {
     q: "What does 1655 Studio do?",
-    a: "1655 fixes the path between your content and your checkout. It writes your offer, designs and builds your home base (the page your bio link points to), and sets up checkout and email follow-up, so people who are ready to buy can pay without waiting on your DMs.",
+    a: "1655 writes and builds sales pages and websites for creators, coaches and consultants. It writes your offer, designs and builds your home base (the page your bio link points to), and sets up checkout and email follow-up, so people who are ready to buy can pay without waiting on your DMs.",
   },
   {
     q: "Who is 1655 for, and who isn’t it for?",

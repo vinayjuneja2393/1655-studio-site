@@ -602,7 +602,7 @@ function HomeMain() {
                 onAnimationComplete={i === HEADLINE.length - 1 ? () => setRisen(true) : undefined}
               >
                 <HeadlineLine line={l} risen={risen} />
-              </motion.span>
+              </motion.span>{" "}
             </span>
           ))}
         </h1>
@@ -768,6 +768,7 @@ export default function Site({
             <div className={s.footCol}>
               <p className={s.footLabel}>Studio</p>
               <a href="/services">Services</a>
+              <a href="/about">About</a>
               <a href="/#work">Work</a>
               <a href="/#pricing">Pricing</a>
               <a href="/#how-it-works">How it works</a>

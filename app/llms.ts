@@ -1,4 +1,4 @@
-import { POSTS } from "./blog-data";
+import { POSTS, type Block } from "./blog-data";
 import { FAQ } from "./faq";
 import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
 import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
@@ -9,7 +9,17 @@ import { SERVICES } from "./services-data";
 // so the answers an engine reads here always match what a visitor sees.
 
 const SUMMARY =
-  "1655 Studio is a system studio for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up, so buyers can go from content to payment without waiting on DMs. Founded and run by Vinay Juneja, based in India, working remotely with clients mostly in the US.";
+  "1655 Studio writes and builds sales pages and websites for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the page a bio link points to (the “home base”), and sets up checkout and email follow-up, so buyers can go from content to payment without waiting on DMs. Founded and run by Vinay Juneja, based in India, working remotely with clients mostly in the US.";
+
+function blockText(b: Block): string[] {
+  if (b.type === "h2") return [`#### ${b.text}`, ""];
+  if (b.type === "p") return [b.text, ""];
+  if (b.type === "table") {
+    const row = (cells: string[]) => `| ${cells.join(" | ")} |`;
+    return [row(b.head), row(b.head.map(() => "---")), ...b.rows.map(row), ""];
+  }
+  return [...b.items.map((x) => `- ${x}`), ""];
+}
 
 const pages = () =>
   [
@@ -17,6 +27,7 @@ const pages = () =>
     "",
     `- [Home](${SITE_URL}/): what 1655 does, concept work, plans and prices, how a project runs week by week, FAQ and contact.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLANS_SUMMARY}`,
+    `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
     `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
@@ -98,6 +109,7 @@ export function llmsFull() {
       "",
       `Works with: ${sv.platforms.join(", ")}.`,
       "",
+      ...(sv.faq ?? []).flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     ]),
     "## How a project runs, week by week",
     "",
@@ -125,9 +137,7 @@ export function llmsFull() {
       "",
       `${SITE_URL}/blog/${post.slug}`,
       "",
-      ...post.body.flatMap((b) =>
-        b.type === "h2" ? [`#### ${b.text}`, ""] : b.type === "p" ? [b.text, ""] : [...b.items.map((x) => `- ${x}`), ""],
-      ),
+      ...post.body.flatMap(blockText),
     ]),
     "## Bio link audit: the eight questions and their fixes",
     "",

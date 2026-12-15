@@ -150,7 +150,39 @@ function DmArt() {
   );
 }
 
+/** A quote with every line priced, and a tag hanging off the corner. */
+function QuoteArt() {
+  return (
+    <>
+      <g className={t.artBack}>
+        <rect x="104" y="26" width="192" height="252" rx="14" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <text x="124" y="62" fontSize="17" fontWeight="800" letterSpacing="-0.5">
+          One sales page
+        </text>
+        <path d="M124 78h152" stroke="currentColor" strokeWidth="2" />
+        {["Copy", "Design", "Build", "Checkout", "Phone test"].map((label, i) => (
+          <g key={label}>
+            <text x="124" y={102 + i * 24} fontSize="11" fontWeight="500">
+              {label}
+            </text>
+            <path d={`M262 ${97 + i * 24}l4 4 8-9`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        ))}
+        <path d="M124 216h152" stroke="currentColor" strokeWidth="2" />
+      </g>
+      <g className={t.artFront}>
+        <path d="M150 236l24-22h152a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H174l-24-22z" fill="currentColor" />
+        <circle cx="172" cy="242" r="5" className={t.artPaper} />
+        <text x="190" y="249" fontSize="20" fontWeight="800" letterSpacing="-0.6" className={t.artPaper}>
+          $ in writing
+        </text>
+      </g>
+    </>
+  );
+}
+
 const SCENES: Record<string, ComponentType> = {
+  "how-much-does-a-sales-page-cost": QuoteArt,
   "linktree-vs-home-base": BioLinkArt,
   "sales-page-first-screen": FirstScreenArt,
   "sell-without-dms": DmArt,

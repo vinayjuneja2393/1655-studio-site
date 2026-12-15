@@ -1,9 +1,16 @@
 // The four services. Each one has its own page at /services/<slug>, a row on the home page,
 // an entry in the header's Services menu, the schema, llms.txt and the 1655 AI chat prompt.
 
+import { PLANS, money } from "./home-data";
+
+const [DEBUT] = PLANS;
+
 export type Service = {
   slug: string;
   name: string;
+  /** Page title for search and AI answers, in the words buyers type. */
+  seoTitle: string;
+  seoDescription: string;
   /** One line for menus and the home page rows. */
   short: string;
   /** Headline split into masked lines; the last one is pink. */
@@ -17,6 +24,8 @@ export type Service = {
   goodFit: string[];
   notFit: string[];
   platforms: string[];
+  /** Questions buyers ask about this service. Answers can hold [links](/path). */
+  faq?: { q: string; a: string }[];
   /** Which code-built illustration the page shows. */
   visual: "phone" | "salespage" | "emails" | "hub";
 };
@@ -25,9 +34,12 @@ export const SERVICES: Service[] = [
   {
     slug: "home-base",
     name: "Home base + offer copy",
+    seoTitle: "Bio link pages for coaches and creators",
+    seoDescription:
+      "One page to replace your Linktree, written and built for you. It shows your offer, price and proof, and lets buyers book or pay. For coaches, creators and consultants.",
     short: "One page your bio link opens: your offer, price and proof, written for you.",
     headline: ["Ditch the", "link list."],
-    lede: "Right now your bio link opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
+    lede: "I write and build bio link pages for coaches, creators and consultants. Right now yours opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
     pain: [
       "“How much is it?” is the first DM you get, every single day.",
       "Your Linktree has nine buttons and your best offer is number six.",
@@ -54,9 +66,11 @@ export const SERVICES: Service[] = [
   {
     slug: "sales-pages",
     name: "Sales & launch pages",
+    seoTitle: "Sales pages for coaches and consultants, written and built",
+    seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
     short: "A long page for one program or launch, with checkout built in.",
     headline: ["The page", "that takes", "the money."],
-    lede: "One long page for one offer. It answers every question people DM you before they buy, shows the price, and ends at a checkout that works the first time someone taps it.",
+    lede: "I write, design and build sales pages for coaches, consultants and course creators. You get one long page for one offer. It answers every question people DM you before they buy, shows the price, and ends at a checkout that works the first time someone taps it.",
     pain: [
       "You launch in three weeks and the sales page is still a Google Doc.",
       "People ask the same five questions before they pay, one DM at a time.",
@@ -78,14 +92,35 @@ export const SERVICES: Service[] = [
     ],
     notFit: ["The offer doesn’t exist yet.", "You need ads run or a launch managed for you."],
     platforms: ["Framer", "Kajabi", "Podia", "Teachable", "Thinkific", "Stripe", "Razorpay"],
+    faq: [
+      {
+        q: "How much does a sales page for a coaching program cost?",
+        a: `With me, from ${money(DEBUT.founder)} at the founder rate, regularly ${money(DEBUT.price)}. That’s the Debut plan: the sales page, the copy, checkout or an application, and a site of up to 5 pages. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
+      },
+      {
+        q: "How long does it take?",
+        a: "2–3 weeks with Debut. We agree the dates in writing before work starts, and they hold as long as your feedback and materials arrive on time.",
+      },
+      {
+        q: "Do you write the copy too?",
+        a: "Yes, all of it. I write it from what you already have: your posts, your DMs, client messages and results.",
+      },
+      {
+        q: "Can you build it inside Kajabi?",
+        a: "Yes. I can build it in Kajabi, Podia, Teachable or Thinkific, or on your own site. You don’t have to move platforms.",
+      },
+    ],
     visual: "salespage",
   },
   {
     slug: "emails",
     name: "Emails & funnels",
+    seoTitle: "Welcome emails and sales funnels for coaches",
+    seoDescription:
+      "A freebie, welcome emails, a sales sequence and follow-ups, written and set up in Kit, Beehiiv or Substack. For coaches, creators and consultants.",
     short: "A freebie, welcome emails and follow-ups that sell while you’re offline.",
     headline: ["Follow up", "while you", "sleep."],
-    lede: "Most people who see your offer won’t buy that day. A free download, a welcome series and a few well-timed follow-ups keep talking to them, so the sale can happen next week without you typing a word.",
+    lede: "I write and set up email funnels for coaches, creators and consultants. Most people who see your offer won’t buy that day. A free download, a welcome series and a few well-timed follow-ups keep talking to them, so the sale can happen next week without you typing a word.",
     pain: [
       "People say “I’ll think about it” and you never hear from them again.",
       "You have an email list you haven’t written to in months.",
@@ -112,9 +147,12 @@ export const SERVICES: Service[] = [
   {
     slug: "platforms",
     name: "Platform setup",
+    seoTitle: "Kajabi, Skool and Circle setup for coaches",
+    seoDescription:
+      "Your course or community set up in Kajabi, Skool, Circle, Teachable, Thinkific or Podia, so members can pay, join and start without emailing you for help.",
     short: "Kajabi, Skool or Circle set up so members can pay, join and start.",
     headline: ["Buy. Join.", "Start."],
-    lede: "Your course or community, set up so people can pay, get in and start without emailing you for help. Connected to your page and your emails, or moved over from the platform that keeps fighting you.",
+    lede: "I set up courses and communities for coaches and creators, so people can pay, get in and start without emailing you for help. I connect yours to your page and your emails, or move it over from the platform that keeps fighting you.",
     pain: [
       "New members email you asking where to start.",
       "Payments, access and welcome emails live in tools that don’t talk to each other.",

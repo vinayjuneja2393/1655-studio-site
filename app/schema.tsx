@@ -20,7 +20,7 @@ export const siteGraph = {
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image`,
       description:
-        "System studio for creators, coaches and consultants who already sell a named offer. 1655 writes the offer, designs and builds the home base (the page a bio link points to), and sets up checkout and email follow-up.",
+        "1655 Studio writes and builds sales pages and websites for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the page a bio link points to (the “home base”), and sets up checkout and email follow-up.",
       slogan: "Your content sells. Your page should too.",
       email: EMAIL,
       founder: { "@id": PERSON_ID },
@@ -31,6 +31,8 @@ export const siteGraph = {
         "Website design",
         "Framer",
         "Sales pages",
+        "Sales page copywriting",
+        "Websites for coaches",
         "Stripe checkout",
         "Email marketing",
         "Kajabi",
@@ -76,6 +78,7 @@ export const siteGraph = {
       "@type": "Person",
       "@id": PERSON_ID,
       name: "Vinay Juneja",
+      url: `${SITE_URL}/about`,
       jobTitle: "Founder",
       description: "Founder of 1655 Studio.",
       worksFor: { "@id": STUDIO_ID },
@@ -113,15 +116,22 @@ export function postGraph(post: Post) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     url: `${SITE_URL}/blog/${post.slug}`,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     image: `${SITE_URL}/opengraph-image`,
-    author: { "@id": PERSON_ID, "@type": "Person", name: "Vinay Juneja", url: SITE_URL },
+    author: { "@id": PERSON_ID, "@type": "Person", name: "Vinay Juneja", url: `${SITE_URL}/about` },
     publisher: { "@id": STUDIO_ID },
     inLanguage: "en",
   };
 }
+
+export const aboutGraph = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/about`,
+  mainEntity: { "@id": PERSON_ID },
+};
 
 export const faqGraph = {
   "@context": "https://schema.org",

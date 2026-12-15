@@ -645,10 +645,13 @@
   letter-spacing: -0.035em;
 }
 
-/* Extra bottom room so descenders (y, p, g) aren't clipped by the reveal mask; the negative margin keeps the leading. */
+/* Extra bottom room so descenders (y, p, g) aren't clipped by the reveal mask; the negative margin keeps the leading.
+   Same at the end of the line, where tight tracking pulls the box in over the last letter. */
 .lineMask {
   display: block;
   overflow: hidden;
+  padding-inline-end: 0.06em;
+  margin-inline-end: -0.06em;
   padding-bottom: 0.12em;
   margin-bottom: -0.1em;
 }

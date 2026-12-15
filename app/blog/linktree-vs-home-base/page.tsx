@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: post.title,
   description: post.description,
   alternates: { canonical: "/blog/linktree-vs-home-base" },
-  openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date },
+  openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated },
 };
 
 export default function Page() {
