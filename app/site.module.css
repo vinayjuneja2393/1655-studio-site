@@ -599,6 +599,16 @@
   --secondary-ink: var(--paper);
   color: var(--fg);
   border-bottom: 2px solid var(--edge);
+  /* Exactly one screen. The same space goes above the headline, above the line and below the buttons. */
+  --hero-gap: clamp(28px, 5dvh, 56px);
+  min-height: 100dvh;
+  justify-content: space-evenly;
+  gap: var(--hero-gap);
+  padding: calc(var(--header-h) + var(--hero-gap)) var(--gutter) var(--hero-gap);
+}
+
+.hero:not(.pageHero) .heroFoot {
+  margin-top: 0;
 }
 
 .homeTitle {
@@ -693,7 +703,7 @@
   font-size: 14px;
   line-height: 1.45;
   text-align: end;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: var(--muted);
 }
 
@@ -1703,6 +1713,27 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
   gap: clamp(32px, 5vw, 80px);
   padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 56px);
+}
+
+/* The pitch sits at the top and the AI links at the bottom, level with the end of the link columns. */
+.footIntro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.askAi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.askAi svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  flex-shrink: 0;
 }
 
 .footPitch {

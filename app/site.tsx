@@ -8,7 +8,7 @@ import { STARTING_RATES } from "./home-data";
 import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
-import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
+import { ASK_AI, BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
 import { FooterMark } from "./footer-mark";
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
@@ -750,11 +750,30 @@ export default function Site({
 
       <footer className={s.footer}>
         <div className={s.footTop}>
-          <p className={s.footPitch}>
-            Your content sells.
-            <br />
-            Your page should too.
-          </p>
+          <div className={s.footIntro}>
+            <p className={s.footPitch}>
+              Your content sells.
+              <br />
+              Your page should too.
+            </p>
+            <div className={s.footCol}>
+              <p className={s.footLabel}>Ask your AI about 1655</p>
+              <div className={s.askAi}>
+                {ASK_AI.map(({ name, href }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ask ${name} about 1655 (opens in a new tab)`}
+                  >
+                    {name}
+                    <Arrow />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
           <nav className={s.footNav} aria-label="Footer">
             <div className={s.footCol}>
               <p className={s.footLabel}>Start</p>
