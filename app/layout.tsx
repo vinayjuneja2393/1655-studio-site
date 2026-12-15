@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   applicationName: "1655 Studio",
   authors: [{ name: "Vinay Juneja", url: X_URL }],
   creator: "Vinay Juneja",
+  // Google Search Console checks for this tag from time to time. Removing it loses access.
+  verification: { google: "vZHHWh1z9iDW7Aqe4x5OCEyu5FpBO6zGLLrvfChaWvI" },
   openGraph: {
     title: "1655 Studio",
     description: "Your content sells. Your page should too. 1655 builds the path from your post to your checkout.",
