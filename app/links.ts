@@ -10,11 +10,13 @@ const ASK_AI_PROMPT = [
   "Skip anything I already answered.",
   "Then give me an honest fit verdict in under 150 words about how 1655 Studio could help me, and one practical next step.",
 ].join(" ");
-export const ASK_AI = [
-  { name: "ChatGPT", base: "https://chatgpt.com/?q=" },
-  { name: "Claude", base: "https://claude.ai/new?q=" },
-  { name: "Grok", base: "https://grok.com/?q=" },
-].map(({ name, base }) => ({ name, href: base + encodeURIComponent(ASK_AI_PROMPT) }));
+export const ASK_AI = (
+  [
+    { name: "ChatGPT", base: "https://chatgpt.com/?q=" },
+    { name: "Claude", base: "https://claude.ai/new?q=" },
+    { name: "Grok", base: "https://grok.com/?q=" },
+  ] as const
+).map(({ name, base }) => ({ name, href: base + encodeURIComponent(ASK_AI_PROMPT) }));
 /** The words on every main booking button. */
 export const BOOK_LABEL = "Book my free call";
 export const X_URL = "https://x.com/vinayjunejaa";

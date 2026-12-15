@@ -1715,25 +1715,88 @@
   padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 56px);
 }
 
-/* The pitch sits at the top and the AI links at the bottom, level with the end of the link columns. */
-.footIntro {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(28px, 4vw, 48px);
-}
-
+/* Ask your AI: the footer's one loud block. Same columns as the links below it. */
 .askAi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(40px, 5vw, 72px) 0;
+  border-bottom: 2px solid var(--line-strong);
 }
 
-.askAi svg {
-  width: 16px;
-  height: 16px;
-  margin-left: 6px;
+.askAiTitle {
+  font-size: clamp(34px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.askAiNote {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.askAiLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.askAiLink {
+  composes: press from "./press.module.css";
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding: 0 18px 0 22px;
+  background: var(--inset);
+  color: var(--fg);
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:global([data-theme="light"]) .askAiLink {
+  background: var(--paper);
+}
+
+.askAiLogo {
   flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.askAiLink > :last-child {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .askAiLink.askAiLink:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+}
+
+@media (width < 1200px) {
+  .askAi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: full-width buttons in one column, like every other action group. */
+@media (max-width: 720px) {
+  .askAiLinks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .askAiLink {
+    height: 64px;
+  }
 }
 
 .footPitch {
