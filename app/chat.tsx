@@ -4,7 +4,7 @@ import { useChat } from "@ai-sdk/react";
 import { ThinkingOrb, type OrbTheme } from "thinking-orbs";
 import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CHAT_ERRORS, CHAT_LIMITS } from "./chat-limits";
-import { CAL_URL } from "./links";
+import { ASK_CLAUDE_URL, CAL_URL } from "./links";
 import c from "./chat.module.css";
 
 const OPEN_EVENT = "1655:open-chat";
@@ -197,24 +197,43 @@ export function Chat() {
 
   return (
     <>
-      <button
-        ref={launcher}
-        type="button"
-        className={c.launcher}
-        data-hidden={launcherHidden}
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls="ai-chat"
-        aria-hidden={launcherHidden || undefined}
-        aria-label="Ask 1655"
-        tabIndex={launcherHidden ? -1 : 0}
-      >
-        <Orb theme={launcherTheme} />
-        <span className={c.launcherText} aria-hidden="true">
-          Ask 1655
-        </span>
-      </button>
+      <div className={c.dock}>
+        <a
+          href={ASK_CLAUDE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={c.askClaude}
+          data-hidden={launcherHidden}
+          aria-hidden={launcherHidden || undefined}
+          aria-label="Ask Claude about 1655 (opens in a new tab)"
+          tabIndex={launcherHidden ? -1 : 0}
+        >
+          <span>
+            Ask Claude<span className={c.askClaudeMore}> about 1655</span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" strokeWidth="2.2" />
+          </svg>
+        </a>
+        <button
+          ref={launcher}
+          type="button"
+          className={c.launcher}
+          data-hidden={launcherHidden}
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls="ai-chat"
+          aria-hidden={launcherHidden || undefined}
+          aria-label="Ask 1655"
+          tabIndex={launcherHidden ? -1 : 0}
+        >
+          <Orb theme={launcherTheme} />
+          <span className={c.launcherText} aria-hidden="true">
+            Ask 1655
+          </span>
+        </button>
+      </div>
 
       <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
         <header className={c.head}>

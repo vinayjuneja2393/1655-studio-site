@@ -10,18 +10,52 @@
 
 /* Launcher */
 
-/* Same height, text and fill as the Menu button, so the two read as one set of controls. */
-.launcher {
+/* Holds the Claude link and the launcher. Only the two controls take clicks, never the gap. */
+.dock {
   position: fixed;
   right: var(--gutter);
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.launcher,
+.askClaude {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   height: 48px;
-  padding: 0 20px 0 8px;
   border-radius: 999px;
+  pointer-events: auto;
+  transition: transform 200ms var(--ease-out), opacity 150ms ease-out;
+}
+
+/* Opens Claude with a question about 1655 already typed. Outlined, so the studio's own chat stays the main one. */
+.askClaude {
+  gap: 8px;
+  padding: 0 16px 0 20px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1.5px solid var(--fg);
+  box-shadow: 0 12px 32px -12px oklch(0 0 0 / 0.45);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.askClaude svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* Same height, text and fill as the Menu button, so the two read as one set of controls. */
+.launcher {
+  gap: 10px;
+  padding: 0 20px 0 8px;
   background: var(--fg);
   color: var(--bg);
   /* The ring is the page colour: invisible on most bands, an edge on the home page's inverted band,
@@ -29,14 +63,15 @@
   box-shadow:
     0 0 0 1px color-mix(in oklch, var(--bg) 70%, transparent),
     0 12px 32px -12px oklch(0 0 0 / 0.45);
-  transition: transform 200ms var(--ease-out), opacity 150ms ease-out;
 }
 
-.launcher:active {
+.launcher:active,
+.askClaude:active {
   transform: scale(0.96);
 }
 
-.launcher[data-hidden="true"] {
+.launcher[data-hidden="true"],
+.askClaude[data-hidden="true"] {
   opacity: 0;
   transform: scale(0.95);
   pointer-events: none;
@@ -50,7 +85,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .launcher:hover {
+  .launcher:hover,
+  .askClaude:hover {
     transform: translateY(-2px);
   }
 }
@@ -364,8 +400,11 @@
   white-space: nowrap;
 }
 
-/* On a phone the label would cover half the screen's width, so the launcher shrinks to the orb alone. */
+/* On a phone the labels would cover the screen's width, so the launcher shrinks to the orb and the link to "Ask Claude". */
 @media (max-width: 560px) {
+  .askClaudeMore {
+    display: none;
+  }
   .launcher {
     padding: 0 8px;
   }
