@@ -357,7 +357,7 @@ export function StartSmall() {
                 Five quick answers, two of them taps. If the {money(TEARDOWN.price)} teardown will help, I’ll reply
                 with a link to pay. If it won’t, I’ll tell you.
               </p>
-              <form ref={form} className={t.form} noValidate onSubmit={submit}>
+              <form ref={form} className={t.form} noValidate onSubmit={submit} data-clarity-mask="true">
                 <div className={t.pair}>
                   {field("name", "Your name", { autoComplete: "name", maxLength: 120 })}
                   {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", maxLength: 200 })}

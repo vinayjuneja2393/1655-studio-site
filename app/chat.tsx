@@ -234,7 +234,7 @@ export function Chat() {
           </button>
         </header>
 
-        <div ref={log} className={c.log} aria-live="polite">
+        <div ref={log} className={c.log} aria-live="polite" data-clarity-mask="true">
           <div className={c.row}>
             <p className={c.bot}>Hey! Ask me what Vinay builds, how long it takes or what it costs.</p>
           </div>

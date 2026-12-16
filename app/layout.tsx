@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
+import { Clarity } from "./clarity";
 import "./globals.css";
 import { PLANS, money } from "./home-data";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={siteGraph} />
         {children}
         <Analytics />
+        <Clarity />
       </body>
     </html>
   );
