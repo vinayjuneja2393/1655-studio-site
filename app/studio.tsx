@@ -236,6 +236,7 @@ export function AboutMain() {
   return (
     <main>
       <PageHero
+        topic="Vinay Juneja, 1655 Studio"
         lines={[{ text: "One studio." }, { text: "One person.", pink: true }]}
         lede="1655 Studio is run by me, Vinay Juneja. I write and build sales pages and websites for creators, coaches and consultants, and set up the checkout and emails behind them."
       >
@@ -504,6 +505,7 @@ export function ServicesIndex() {
   return (
     <main>
       <PageHero
+        topic="Sales pages and websites for coaches"
         lines={[{ text: "Pick one." }, { text: "Or all four.", pink: true }]}
         lede="Four things I build for creators, coaches and consultants who already sell a named offer. Take one on its own, or put them together into one path from your post to paid."
       >
@@ -528,10 +530,11 @@ export function ServicesIndex() {
 export function ServicePage({ slug }: { slug: string }) {
   const sv = SERVICES.find((item) => item.slug === slug)!;
   const others = SERVICES.filter((o) => o.slug !== slug);
+  const reading = POSTS.filter((post) => post.service === slug);
 
   return (
     <main>
-      <PageHero lines={sv.headline.map((text, k, all) => ({ text, pink: k === all.length - 1 }))} lede={sv.lede}>
+      <PageHero topic={sv.topic} lines={sv.headline.map((text, k, all) => ({ text, pink: k === all.length - 1 }))} lede={sv.lede}>
         <div className={s.heroActions}>
           <BookCta />
           <AskButton />
@@ -654,6 +657,15 @@ export function ServicePage({ slug }: { slug: string }) {
         </section>
       )}
 
+      {reading.length > 0 && (
+        <section className={s.list} aria-labelledby="reading-title">
+          <h2 id="reading-title" className={s.listTitle}>
+            Read before you decide
+          </h2>
+          <PostGrid posts={reading} />
+        </section>
+      )}
+
       <section className={s.list} aria-labelledby="more-title">
         <h2 id="more-title" className={s.listTitle}>
           Other services
@@ -739,6 +751,7 @@ function Prose({ blocks }: { blocks: Block[] }) {
 export function PostPage({ slug }: { slug: string }) {
   const post = POSTS.find((p) => p.slug === slug)!;
   const more = POSTS.filter((p) => p.slug !== slug);
+  const service = SERVICES.find((sv) => sv.slug === post.service)!;
 
   return (
     <main>
@@ -763,7 +776,8 @@ export function PostPage({ slug }: { slug: string }) {
           </p>
           <p className={t.articleCtaText}>
             I write the offer, build the page and set up checkout and emails. Book a call and get a free video teardown of your
-            current page within 24 hours.
+            current page within 24 hours. See what’s included:{" "}
+            <a href={serviceHref(service.slug)}>{service.topic}</a>.
           </p>
           <div className={t.articleCtaActions}>
             <BookCta />

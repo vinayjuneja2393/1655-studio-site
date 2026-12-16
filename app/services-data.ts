@@ -11,6 +11,8 @@ export type Service = {
   /** Page title for search and AI answers, in the words buyers type. */
   seoTitle: string;
   seoDescription: string;
+  /** What the page is, in the words people search. Sits above the headline, inside the h1. */
+  topic: string;
   /** One line for menus and the home page rows. */
   short: string;
   /** Headline split into masked lines; the last one is pink. */
@@ -34,9 +36,10 @@ export const SERVICES: Service[] = [
   {
     slug: "home-base",
     name: "Home base + offer copy",
+    topic: "Bio link pages for coaches and creators",
     seoTitle: "Bio link pages for coaches and creators",
     seoDescription:
-      "One page to replace your Linktree, written and built for you. It shows your offer, price and proof, and lets buyers book or pay. For coaches, creators and consultants.",
+      "A bio link page to replace your Linktree, written and built for you. It shows your offer, price and proof, and lets buyers book or pay.",
     short: "One page your bio link opens: your offer, price and proof, written for you.",
     headline: ["Ditch the", "link list."],
     lede: "I write and build bio link pages for coaches, creators and consultants. Right now yours opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
@@ -66,6 +69,7 @@ export const SERVICES: Service[] = [
   {
     slug: "sales-pages",
     name: "Sales & launch pages",
+    topic: "Sales pages for coaches and consultants",
     seoTitle: "Sales pages for coaches and consultants, written and built",
     seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
     short: "A long page for one program or launch, with checkout built in.",
@@ -106,6 +110,14 @@ export const SERVICES: Service[] = [
         a: "Yes, all of it. I write it from what you already have: your posts, your DMs, client messages and results.",
       },
       {
+        q: "Do you work with coaches in the US?",
+        a: "Yes. I work from India with clients mostly in the US, on calls booked in your time zone. Prices are in US dollars.",
+      },
+      {
+        q: "Who owns the page when it’s done?",
+        a: "You do. You own the words, the design and the domain, and you get a short video on editing it yourself.",
+      },
+      {
         q: "Can you build it inside Kajabi?",
         a: "Yes. I can build it in Kajabi, Podia, Teachable or Thinkific, or on your own site. You don’t have to move platforms.",
       },
@@ -115,6 +127,7 @@ export const SERVICES: Service[] = [
   {
     slug: "emails",
     name: "Emails & funnels",
+    topic: "Welcome emails and sales funnels for coaches",
     seoTitle: "Welcome emails and sales funnels for coaches",
     seoDescription:
       "A freebie, welcome emails, a sales sequence and follow-ups, written and set up in Kit, Beehiiv or Substack. For coaches, creators and consultants.",
@@ -147,6 +160,7 @@ export const SERVICES: Service[] = [
   {
     slug: "platforms",
     name: "Platform setup",
+    topic: "Kajabi, Skool and Circle setup for coaches",
     seoTitle: "Kajabi, Skool and Circle setup for coaches",
     seoDescription:
       "Your course or community set up in Kajabi, Skool, Circle, Teachable, Thinkific or Podia, so members can pay, join and start without emailing you for help.",

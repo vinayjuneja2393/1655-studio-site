@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import { POSTS } from "../../blog-data";
+import { postMeta } from "../../meta";
 import { JsonLd, postGraph } from "../../schema";
 import Site from "../../site";
 import { PostPage } from "../../studio";
 
 const post = POSTS.find((p) => p.slug === "linktree-vs-home-base")!;
 
-export const metadata: Metadata = {
-  title: post.title,
-  description: post.description,
-  alternates: { canonical: "/blog/linktree-vs-home-base" },
-  openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated },
-};
+export const metadata = postMeta(post);
 
 export default function Page() {
   return (

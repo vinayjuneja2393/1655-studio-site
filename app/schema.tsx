@@ -2,6 +2,7 @@ import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
 import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
+import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
@@ -99,11 +100,29 @@ export const siteGraph = {
   ],
 };
 
+/** Home > section > page, for the path search results show above a title. */
+const trail = (section: string, path: string, name: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "1655 Studio", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: section, item: `${SITE_URL}${path}` },
+    { "@type": "ListItem", position: 3, name },
+  ],
+});
+
 export function serviceGraph(sv: Service) {
   return {
     "@context": "https://schema.org",
+    "@graph": [serviceNode(sv), trail("Services", "/services", sv.topic)],
+  };
+}
+
+function serviceNode(sv: Service) {
+  return {
     "@type": "Service",
-    name: sv.name,
+    name: sv.topic,
+    alternateName: sv.name,
+    image: cardUrl(sv.slug),
     description: sv.lede,
     url: `${SITE_URL}/services/${sv.slug}`,
     provider: { "@id": STUDIO_ID },
@@ -115,6 +134,12 @@ export function serviceGraph(sv: Service) {
 export function postGraph(post: Post) {
   return {
     "@context": "https://schema.org",
+    "@graph": [postNode(post), trail("Blog", "/blog", post.title)],
+  };
+}
+
+function postNode(post: Post) {
+  return {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
@@ -122,7 +147,7 @@ export function postGraph(post: Post) {
     dateModified: post.updated ?? post.date,
     url: `${SITE_URL}/blog/${post.slug}`,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    image: `${SITE_URL}/opengraph-image`,
+    image: cardUrl(post.slug),
     author: { "@id": PERSON_ID, "@type": "Person", name: "Vinay Juneja", url: `${SITE_URL}/about` },
     publisher: { "@id": STUDIO_ID },
     inLanguage: "en",

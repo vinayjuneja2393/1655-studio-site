@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "../meta";
 import Site from "../site";
 
-export const metadata: Metadata = {
-  title: "AI Labs",
-  alternates: { canonical: "/labs" },
+export const metadata = pageMeta({
+  title: "AI Labs: free design tools in your browser",
   description:
-    "Free browser tools from 1655 Studio: Shadra turns images into moving artwork, Strands draws your name in moving lines, Reelsmith edits talking-head reels with captions, Moviq turns screenshots into motion showcases, Diora puts your screens on real 3D devices, Stipple puts real-time effects on photos and videos, and Foilpop tears open a 3D card pack you design.",
-};
+    "Seven free browser tools from 1655 Studio for moving artwork, captioned reels, 3D device mockups, photo effects and more. No sign-up, nothing to install.",
+  path: "/labs",
+});
 
 export default function LabsPage() {
   return <Site page="labs" />;

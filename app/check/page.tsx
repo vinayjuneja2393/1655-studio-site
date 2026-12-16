@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     url: "/check",
   },
   description:
-    "A free audit for coaches, creators and consultants. Eight yes-or-no questions show where buyers drop off between your post and your checkout, then you download a fix plan. No email.",
+    "Free bio link audit for coaches and creators. Eight yes-or-no questions show where buyers drop off before your checkout, then you get a fix plan. No email.",
 };
 
 export default function CheckPage() {

@@ -24,6 +24,8 @@ export type Post = {
   /** Two short lines for the cover art. */
   cover: [string, string];
   tone: "pink" | "yellow" | "coral";
+  /** The service this post leads to. The two pages link to each other. */
+  service: string;
   body: Block[];
 };
 
@@ -36,9 +38,10 @@ const table = (head: string[], ...rows: string[][]): Block => ({ type: "table", 
 export const POSTS: Post[] = [
   {
     slug: "best-link-in-bio-for-coaches",
+    service: "home-base",
     title: "The best link in bio for coaches in 2027",
     description:
-      "If you sell a program, the best link in bio is a page on your own domain. For small products, use Stan Store or Beacons. With nothing to sell yet, free Linktree is enough.",
+      "The best link in bio for a coach with a program is a page on your own domain. For small products, use Stan Store or Beacons. Nothing to sell yet? Use free Linktree.",
     date: "2026-12-16",
     cover: ["Four links.", "One pick."],
     tone: "pink",
@@ -83,9 +86,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "stan-store-vs-your-own-website",
-    title: "Stan Store vs your own website: which should coaches use in 2027?",
+    service: "home-base",
+    title: "Stan Store vs your own website for coaches in 2027",
     description:
-      "Use Stan Store if you sell small products and need a checkout this week. Use your own website if you sell one main program, because it has room to answer questions before someone pays.",
+      "Stan Store is better if you sell small products and need a checkout this week. Your own website is better if you sell one main program people ask questions about.",
     date: "2026-12-16",
     cover: ["Rent a stall.", "Own the shop."],
     tone: "coral",
@@ -127,9 +131,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "how-much-does-a-sales-page-cost",
+    service: "sales-pages",
     title: "How much does a sales page cost for a coach in 2027?",
     description:
-      "Plan on $1,500 to $15,000 for the words alone, $800 to $2,500 for a simpler custom page, or $200 to $600 if you do it yourself. Design and checkout are often extra.",
+      "A sales page for a coach costs $1,500 to $15,000 for the words alone, $800 to $2,500 for a simpler custom page, or $200 to $600 if you do it yourself.",
     date: "2026-12-15",
     updated: "2026-12-16",
     cover: ["The price,", "in writing."],
@@ -184,9 +189,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "linktree-vs-home-base",
+    service: "home-base",
     title: "Linktree vs your own page: which should coaches use?",
     description:
-      "If you sell a program, use your own page. It can show the offer, the price and proof before anyone has to choose a button. Linktree is fine until you have something to sell.",
+      "Linktree is fine until you have something to sell. Once you sell a program, use your own page, so people see the offer, price and proof first.",
     date: "2026-12-01",
     updated: "2026-12-16",
     cover: ["9 buttons.", "1 buyer."],
@@ -234,9 +240,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sales-page-first-screen",
-    title: "Your sales page gets 600 pixels to make the sale",
+    service: "sales-pages",
+    title: "Sales page first screen: 6 things it needs on a phone",
     description:
-      "On a phone, people decide on the first screen. Six things it needs before anyone scrolls, and four it can drop.",
+      "The first screen of your sales page is about 600 pixels tall on a phone. Six things it needs before anyone scrolls, and four it can drop.",
     date: "2026-12-01",
     cover: ["600px", "to say yes."],
     tone: "yellow",
@@ -268,9 +275,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sell-without-dms",
-    title: "Stop closing sales in your DMs",
+    service: "emails",
+    title: "Selling in DMs: how to stop closing every sale by hand",
     description:
-      "DMs are a good place to start a sale and a bad place to finish one. Five steps to move the selling onto a page, and keep the people who like to chat first.",
+      "Selling in DMs is a good way to start a sale and a bad way to finish one. Five steps to move the selling onto a page and keep the good chats.",
     date: "2026-12-01",
     cover: ["Seen", "at 2:14am."],
     tone: "coral",

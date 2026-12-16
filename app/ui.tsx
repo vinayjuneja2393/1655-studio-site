@@ -88,11 +88,16 @@ export function LinkedInIcon({ className }: { className?: string }) {
 type Line = { text: string; pink?: boolean };
 
 /** Short page header used by inner pages: masked headline lines, then a lede row. */
-export function PageHero({ lines, lede, children }: { lines: Line[]; lede: string; children?: ReactNode }) {
+export function PageHero({ topic, lines, lede, children }: { topic?: string; lines: Line[]; lede: string; children?: ReactNode }) {
   const base = 0.1;
   return (
     <section className={`${s.hero} ${s.pageHero}`}>
-      <h1 className={s.headline} aria-label={lines.map((l) => l.text).join(" ")}>
+      <h1 className={s.headline} aria-label={[topic, lines.map((l) => l.text).join(" ")].filter(Boolean).join(": ")}>
+        {topic && (
+          <>
+            <span className={s.headTopic}>{topic}</span>{" "}
+          </>
+        )}
         {lines.map((l, i) => (
           <span key={l.text} className={s.lineMask}>
             <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
