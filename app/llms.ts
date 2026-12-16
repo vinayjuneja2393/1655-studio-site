@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { FAQ } from "./faq";
 import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
-import { CAL_URL, INSTAGRAM_URL, LABS, SITE_URL, X_URL } from "./links";
+import { CAL_URL, CONTRA_URL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
 
@@ -39,7 +39,7 @@ const pages = () =>
   ].join("\n");
 
 const contact = () =>
-  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- X: ${X_URL}`, `- Instagram: ${INSTAGRAM_URL}`, "- Email: uxvinayj@gmail.com"].join("\n");
+  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- X: ${X_URL}`, `- Instagram: ${INSTAGRAM_URL}`, `- LinkedIn: ${LINKEDIN_URL}`, `- Contra: ${CONTRA_URL}`, "- Email: uxvinayj@gmail.com"].join("\n");
 
 export function llmsSummary() {
   return [

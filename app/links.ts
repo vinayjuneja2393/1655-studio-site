@@ -23,6 +23,10 @@ export const X_URL = "https://x.com/vinayjunejaa";
 export const X_HANDLE = "@vinayjunejaa";
 export const INSTAGRAM_URL = "https://www.instagram.com/vinayjunejaa";
 export const INSTAGRAM_HANDLE = "@vinayjunejaa";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/vinayjunejaa";
+export const CONTRA_URL = "https://contra.com/vinayjunejaa";
+/** Profiles that say the same thing as this site. Listed in the schema so search engines can tie them to one person. */
+export const PROFILES = [X_URL, INSTAGRAM_URL, LINKEDIN_URL, CONTRA_URL];
 /** Public contact address. The start-smaller form's emails (sent through Resend) also land here. */
 export const EMAIL = "uxvinayj@gmail.com";
 

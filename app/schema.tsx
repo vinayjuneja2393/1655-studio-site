@@ -1,7 +1,7 @@
 import type { Post } from "./blog-data";
 import { FAQ } from "./faq";
 import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-data";
-import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
+import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { SERVICES, type Service } from "./services-data";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
@@ -21,6 +21,9 @@ export const siteGraph = {
       image: `${SITE_URL}/opengraph-image`,
       description:
         "1655 Studio writes and builds sales pages and websites for creators, coaches and consultants who already sell a named offer. It writes the offer, designs and builds the page a bio link points to (the “home base”), and sets up checkout and email follow-up.",
+      // Searching the name brings up homes at 1655 street addresses, so say plainly what this is.
+      disambiguatingDescription:
+        "A one-person web design and copywriting studio at 1655.studio, run by Vinay Juneja. It isn’t a building, an apartment or a street address.",
       slogan: "Your content sells. Your page should too.",
       email: EMAIL,
       founder: { "@id": PERSON_ID },
@@ -72,7 +75,7 @@ export const siteGraph = {
           })),
         ],
       },
-      sameAs: [X_URL, INSTAGRAM_URL],
+      sameAs: PROFILES,
     },
     {
       "@type": "Person",
@@ -80,10 +83,10 @@ export const siteGraph = {
       name: "Vinay Juneja",
       url: `${SITE_URL}/about`,
       jobTitle: "Founder",
-      description: "Founder of 1655 Studio.",
+      description: "Founder of 1655 Studio. Writes and builds sales pages and websites for creators, coaches and consultants.",
       worksFor: { "@id": STUDIO_ID },
-      knowsAbout: ["Framer", "Web design", "Offer copywriting", "Conversion"],
-      sameAs: [X_URL, INSTAGRAM_URL],
+      knowsAbout: ["Sales pages", "Sales page copywriting", "Websites for coaches", "Web design", "Framer"],
+      sameAs: PROFILES,
     },
     {
       "@type": "WebSite",

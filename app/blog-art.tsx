@@ -181,7 +181,89 @@ function QuoteArt() {
   );
 }
 
+const PICKS = ["Link list", "Storefront", "Creator app", "yourname.com"];
+
+/** Four ways to fill a bio link, with the last one picked. */
+function PickArt() {
+  return (
+    <>
+      <g className={t.artBack}>
+        <rect x="112" y="22" width="176" height="256" rx="20" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <rect x="182" y="32" width="36" height="6" rx="3" fill="currentColor" />
+        <circle cx="200" cy="62" r="13" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M195 63l3.5 3.5 7-7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        {PICKS.slice(0, 3).map((label, i) => (
+          <g key={label}>
+            <rect x="130" y={90 + i * 40} width="140" height="30" rx="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <text x="200" y={109.5 + i * 40} textAnchor="middle" fontSize="11" fontWeight="500">
+              {label}
+            </text>
+          </g>
+        ))}
+      </g>
+      <g className={t.artFront}>
+        <rect x="88" y="212" width="224" height="44" rx="10" fill="currentColor" />
+        <text x="108" y="240" fontSize="17" fontWeight="800" letterSpacing="-0.5" className={t.artPaper}>
+          {PICKS[3]}
+        </text>
+        <path
+          d="M270 235l8 8 16-18"
+          fill="none"
+          className={t.artPaperLine}
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+    </>
+  );
+}
+
+/** A rented market stall next to a shop with its own sign. */
+function StallArt() {
+  return (
+    <>
+      <path d="M24 268h352" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <g className={t.artBack}>
+        <path d="M54 128v140M162 128v140" stroke="currentColor" strokeWidth="3" />
+        <path d="M42 128l14-34h104l14 34z" className={t.artPaper} stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+        {[0, 2].map((i) => (
+          <path key={i} d={`M${68 + i * 26} 128l${6 - i * 3} -34h26l${2 + i * 2.5} 34z`} fill="currentColor" opacity="0.85" />
+        ))}
+        <rect x="46" y="204" width="124" height="64" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <text x="108" y="242" textAnchor="middle" fontSize="11" fontWeight="700">
+          their-app/you
+        </text>
+        <rect x="64" y="184" width="22" height="20" rx="2" className={t.artPaper} stroke="currentColor" strokeWidth="2" />
+        <rect x="97" y="176" width="22" height="28" rx="2" className={t.artPaper} stroke="currentColor" strokeWidth="2" />
+        <rect x="130" y="188" width="22" height="16" rx="2" className={t.artPaper} stroke="currentColor" strokeWidth="2" />
+      </g>
+      <g className={t.artFront}>
+        <rect x="206" y="66" width="156" height="202" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <rect x="194" y="50" width="180" height="40" rx="6" fill="currentColor" />
+        <text x="284" y="76" textAnchor="middle" fontSize="18" fontWeight="800" letterSpacing="-0.5" className={t.artPaper}>
+          yourname.com
+        </text>
+        <rect x="222" y="112" width="72" height="104" rx="4" fill="none" stroke="currentColor" strokeWidth="2.4" />
+        <text x="232" y="136" fontSize="11" fontWeight="800" letterSpacing="-0.3">
+          One
+        </text>
+        <text x="232" y="150" fontSize="11" fontWeight="800" letterSpacing="-0.3">
+          program.
+        </text>
+        <rect x="232" y="162" width="50" height="4" rx="2" fill="currentColor" opacity="0.3" />
+        <rect x="232" y="171" width="40" height="4" rx="2" fill="currentColor" opacity="0.3" />
+        <rect x="232" y="188" width="50" height="16" rx="8" fill="currentColor" />
+        <rect x="308" y="140" width="40" height="126" rx="3" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="2.4" />
+        <circle cx="340" cy="208" r="3" fill="currentColor" />
+      </g>
+    </>
+  );
+}
+
 const SCENES: Record<string, ComponentType> = {
+  "best-link-in-bio-for-coaches": PickArt,
+  "stan-store-vs-your-own-website": StallArt,
   "how-much-does-a-sales-page-cost": QuoteArt,
   "linktree-vs-home-base": BioLinkArt,
   "sales-page-first-screen": FirstScreenArt,

@@ -755,6 +755,10 @@
   fill: var(--paper);
 }
 
+.artPaperLine {
+  stroke: var(--paper);
+}
+
 .artFront,
 .artBack {
   transition: transform 500ms var(--ease-out);

@@ -68,6 +68,23 @@ export function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
+export function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="8" cy="8.2" r="1.3" fill="currentColor" />
+      <path
+        d="M8 11.4V17M12 17v-5.6M12 14.2c0-1.7 1-2.8 2.3-2.8s2.1.9 2.1 2.6v3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 type Line = { text: string; pink?: boolean };
 
 /** Short page header used by inner pages: masked headline lines, then a lede row. */

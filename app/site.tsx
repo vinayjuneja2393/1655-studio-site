@@ -9,13 +9,13 @@ import { STARTING_RATES } from "./home-data";
 import { HowIHelp, Pricing, Services, Tools, Weeks, Work } from "./sections";
 import { BlogPreview, HeaderNav, MeetVinay, ReadyCta } from "./studio";
 import { BuiltFor, GlitchMark } from "./glitch-logo";
-import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, X_HANDLE, X_URL } from "./links";
+import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
 import { FooterMark } from "./footer-mark";
 import { Mark } from "./mark";
 import { PathCheckMain } from "./path-check";
 import s from "./site.module.css";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, InstagramIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
+import { Arrow, ArrowRight, InstagramIcon, LinkedInIcon, OUT_EASE, PageHero, Roll, XIcon, fade, rise } from "./ui";
 import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
@@ -791,6 +791,10 @@ export default function Site({
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
                 <InstagramIcon className={s.socialIcon} />
                 Instagram
+              </a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, Vinay Juneja">
+                <LinkedInIcon className={s.socialIcon} />
+                LinkedIn
               </a>
             </div>
           </nav>

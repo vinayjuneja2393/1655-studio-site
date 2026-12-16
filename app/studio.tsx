@@ -6,14 +6,14 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, ty
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { openChat, useInvertedTheme } from "./chat";
 import { PLANS, STARTING_RATES, WEEKS, WEEKS_NOTE } from "./home-data";
-import { EMAIL, INSTAGRAM_URL, X_URL } from "./links";
+import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { AuditCta, BookCta, Services, SketchArrow, pad } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
 import { BlogArt } from "./blog-art";
 import { Mark } from "./mark";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, InstagramIcon, PageHero, XIcon, type Surface } from "./ui";
+import { Arrow, ArrowRight, InstagramIcon, LinkedInIcon, PageHero, XIcon, type Surface } from "./ui";
 
 /* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
    The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
@@ -197,6 +197,16 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
             >
               <InstagramIcon />
             </a>
+            <a
+              className={t.social}
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vinay on LinkedIn"
+              title="Vinay on LinkedIn"
+            >
+              <LinkedInIcon />
+            </a>
           </div>
         </div>
       </div>
@@ -213,6 +223,13 @@ const ABOUT: [string, ReactNode][] = [
   ["What it costs", <>{STARTING_RATES}. <a href="/#pricing">See every plan</a>.</>],
   ["How long it takes", `${PLANS[0].time} for the smallest plan. Dates are agreed in writing first.`],
   ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
+  [
+    "Where else I am",
+    <>
+      <a href={CONTRA_URL} target="_blank" rel="noopener noreferrer">Contra</a>, where you can read reviews and hire me, and{" "}
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </>,
+  ],
 ];
 
 export function AboutMain() {
@@ -695,11 +712,11 @@ function Prose({ blocks }: { blocks: Block[] }) {
                 </tr>
               </thead>
               <tbody>
-                {b.rows.map(([first, ...cells]) => (
-                  <tr key={first}>
+                {b.rows.map(([first, ...cells], row) => (
+                  <tr key={row}>
                     <th scope="row">{first}</th>
-                    {cells.map((c) => (
-                      <td key={c}>{rich(c)}</td>
+                    {cells.map((c, col) => (
+                      <td key={col}>{rich(c)}</td>
                     ))}
                   </tr>
                 ))}
