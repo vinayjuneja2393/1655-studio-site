@@ -4,8 +4,8 @@ const PROJECT = "ztyd4ah36s";
 
 /**
  * Microsoft Clarity: heatmaps and session recordings. Live site only, so local work and previews don't count.
- * It loads once the browser is idle, so it never competes with the page, and it adds nothing to the HTML that
- * search engines and AI crawlers read. Typed fields are masked by Clarity; the chat and the form carry
+ * It loads once the browser is idle, so it doesn't compete with the page, and it adds no text for search
+ * engines or AI crawlers to read, only a script. Typed fields are masked by Clarity; the chat and the form carry
  * data-clarity-mask as well, so what people write there is never uploaded.
  */
 export function Clarity() {
