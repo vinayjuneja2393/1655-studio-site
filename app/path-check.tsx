@@ -2,7 +2,6 @@
 
 import {
   animate,
-  motion,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -11,6 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useEffect, useRef, useState } from "react";
 import { CAL_URL } from "./links";
 import { downloadPlan } from "./plan-pdf";
@@ -51,7 +51,7 @@ function Question({
   const inView = useInView(ref, { amount: 0.5 });
 
   return (
-    <motion.div
+    <m.div
       ref={(el) => {
         ref.current = el;
         setRef(el);
@@ -63,25 +63,25 @@ function Question({
       style={reduce ? undefined : { scale, opacity }}
     >
       <span className={s.qNumberMask} aria-hidden="true">
-        <motion.span
+        <m.span
           className={s.qNumber}
           initial={{ y: "100%" }}
           animate={{ y: inView ? "0%" : "100%" }}
           transition={{ duration: 0.6, ease: OUT_EASE }}
         >
           {pad(index + 1)}
-        </motion.span>
+        </m.span>
       </span>
       <div className={s.qBody}>
-        <motion.span
+        <m.span
           className={s.qTag}
           initial={{ opacity: 0, x: -8 }}
           animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
           transition={{ duration: 0.4, ease: OUT_EASE, delay: 0.05 }}
         >
           {step.tag}
-        </motion.span>
-        <motion.p
+        </m.span>
+        <m.p
           id={`q${index + 1}-text`}
           className={s.qText}
           initial={{ opacity: 0, y: 18 }}
@@ -92,7 +92,7 @@ function Question({
             Question {index + 1} of {STEPS.length}:{" "}
           </span>
           {step.q}
-        </motion.p>
+        </m.p>
         <div className={s.qAnswers}>
           {ANSWERS.map((a) => (
             <button
@@ -119,7 +119,7 @@ function Question({
           )}
         </p>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -177,10 +177,10 @@ function Tick({
       aria-label={`Go to question ${index + 1}: ${STEPS[index].tag}${answered ? ", answered" : ""}`}
       aria-current={active ? "step" : undefined}
     >
-      <motion.span className={s.tickLabel} style={{ opacity: labelOpacity }} aria-hidden="true">
+      <m.span className={s.tickLabel} style={{ opacity: labelOpacity }} aria-hidden="true">
         <span className={s.tickNum}>{pad(index + 1)}</span> {STEPS[index].tag}
-      </motion.span>
-      <motion.span className={s.tickBar} style={{ width }} aria-hidden="true" />
+      </m.span>
+      <m.span className={s.tickBar} style={{ width }} aria-hidden="true" />
     </button>
   );
 }
@@ -350,12 +350,12 @@ export function PathCheckMain() {
         lines={[{ text: "Bio link" }, { text: "audit.", pink: true }]}
         lede="For coaches, creators and consultants who sell from their bio link. Eight yes-or-no questions follow a buyer from your post to your checkout. One minute, a fix plan you can download, no email."
       >
-        <motion.a className={s.cta} href="#q1" {...fade(0.45)}>
+        <a className={s.cta} href="#q1" {...fade(0.45)}>
           <Roll>Start the audit</Roll>
           <span className={`${s.ctaIcon} ${s.ctaIconDown}`}>
             <Arrow />
           </span>
-        </motion.a>
+        </a>
       </PageHero>
 
       <section className={s.check} aria-label="Bio link audit questions">
@@ -382,7 +382,7 @@ export function PathCheckMain() {
 
         {done ? (
           <>
-            <motion.div
+            <m.div
               className={s.resultHead}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -398,7 +398,7 @@ export function PathCheckMain() {
                 </p>
                 <p className={s.resultSub}>{v.sub}</p>
               </div>
-            </motion.div>
+            </m.div>
 
             <div className={s.resultActions}>
               <a className={s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
@@ -418,7 +418,7 @@ export function PathCheckMain() {
                   Your {fixes.length === 1 ? "fix" : `${fixes.length} fixes`}, in order
                 </h3>
                 {fixes.map((f, i) => (
-                  <motion.article
+                  <m.article
                     key={f.tag}
                     className={s.fix}
                     initial={{ opacity: 0, y: 28 }}
@@ -446,7 +446,7 @@ export function PathCheckMain() {
                         </ol>
                       </div>
                     </div>
-                  </motion.article>
+                  </m.article>
                 ))}
               </div>
             )}

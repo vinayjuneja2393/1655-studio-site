@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 
 export default function ServicesPage() {
   return (
-    <Site page="inner">
+    <Site>
       <ServicesIndex />
     </Site>
   );

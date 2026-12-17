@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import m from "./mark.module.css";
 
 type Kind = "circle" | "underline" | "strike";
@@ -30,23 +31,23 @@ const DRAW = [0.65, 0, 0.35, 1] as const;
 
 /**
  * A word marked by hand: circled, underlined or struck through. It draws once, when it scrolls into view,
- * or when `play` turns true. With reduced motion it is simply there.
+ * or with CSS alone at `drawAt` seconds after the page’s entrance begins (the hero, which can’t wait for scripts).
+ * With reduced motion it is simply there.
  */
 export function Mark({
   children,
   kind = "circle",
-  play,
+  drawAt,
   delay = 0,
 }: {
   children: ReactNode;
   kind?: Kind;
-  play?: boolean;
+  drawAt?: number;
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   const reduce = useReducedMotion();
-  const on = play ?? seen;
   const stroke = STROKES[kind];
   const duration = kind === "circle" ? 0.6 : 0.4;
 
@@ -54,7 +55,18 @@ export function Mark({
     <span ref={ref} className={m.mark} data-kind={kind}>
       {children}
       <svg className={m.svg} viewBox={stroke.viewBox} preserveAspectRatio="none" fill="none" aria-hidden="true">
-        {stroke.paths.map((d, i) => (
+        {stroke.paths.map((d, i) => drawAt !== undefined ? (
+          <path
+            key={d}
+            className={m.draw}
+            d={d}
+            pathLength={1}
+            stroke="currentColor"
+            strokeWidth={i === 0 ? stroke.width : stroke.width * 0.7}
+            strokeLinecap="round"
+            style={{ "--in-delay": `${(drawAt + i * 0.22).toFixed(2)}s`, animationDuration: `${duration}s` } as CSSProperties}
+          />
+        ) : (
           <motion.path
             key={d}
             d={d}
@@ -62,7 +74,7 @@ export function Mark({
             strokeWidth={i === 0 ? stroke.width : stroke.width * 0.7}
             strokeLinecap="round"
             initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-            animate={on || reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+            animate={seen || reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             transition={{
               pathLength: { duration, ease: DRAW, delay: delay + i * 0.22 },
               opacity: { duration: 0.01, delay: delay + i * 0.22 },

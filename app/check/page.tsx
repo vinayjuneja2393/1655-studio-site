@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PathCheckMain } from "../path-check";
 import Site from "../site";
 
 export const metadata: Metadata = {
@@ -14,5 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function CheckPage() {
-  return <Site page="check" />;
+  return (
+    <Site>
+      <PathCheckMain />
+    </Site>
+  );
 }

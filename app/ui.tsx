@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { BOOK_LABEL, CAL_URL } from "./links";
 import s from "./site.module.css";
 
 /** The colour band a home page section sits on. Each one sets its own background and text colours in globals.css. */
@@ -7,17 +7,20 @@ export type Surface = "base" | "warm" | "soft" | "sun" | "invert";
 
 export const OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
-export const rise = (delay: number) => ({
-  initial: { y: "110%" },
-  animate: { y: "0%" },
-  transition: { duration: 0.7, ease: OUT_EASE, delay },
+/* The entrances are CSS (see "Entrances" in globals.css), so they start with the first paint instead of waiting
+   for the scripts. Delays are in seconds. */
+const enter = (kind: "rise" | "fade", delay: number) => ({
+  "data-in": kind,
+  style: { "--in-delay": `${delay.toFixed(2)}s` } as CSSProperties,
 });
 
-export const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: OUT_EASE, delay },
-});
+/** A headline line coming up from behind its mask. */
+export const rise = (delay: number) => enter("rise", delay);
+
+/** Text and buttons settling in. */
+export const fade = (delay: number) => enter("fade", delay);
+
+export const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Roll({ children }: { children: string }) {
   return (
@@ -44,6 +47,27 @@ export function ArrowRight() {
     <svg className={s.arrowRight} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
     </svg>
+  );
+}
+
+export function BookCta({ label = BOOK_LABEL, className }: { label?: string; className?: string }) {
+  return (
+    <a className={className ? `${s.cta} ${className}` : s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+      <Roll>{label}</Roll>
+      <span className={s.ctaIcon}>
+        <Arrow />
+      </span>
+    </a>
+  );
+}
+
+/** The free self-audit at /check, for visitors who aren't ready to book. Always the secondary button. */
+export function AuditCta({ label = "Audit my bio link" }: { label?: string }) {
+  return (
+    <a className={s.ctaGhost} href="/check">
+      <Roll>{label}</Roll>
+      <ArrowRight />
+    </a>
   );
 }
 
@@ -100,16 +124,16 @@ export function PageHero({ topic, lines, lede, children }: { topic?: string; lin
         )}
         {lines.map((l, i) => (
           <span key={l.text} className={s.lineMask}>
-            <motion.span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
+            <span className={`${s.line} ${l.pink ? s.pinkText : ""}`} {...rise(base + i * 0.07)}>
               {l.text}
-            </motion.span>{" "}
+            </span>{" "}
           </span>
         ))}
       </h1>
       <div className={s.heroFoot}>
-        <motion.p className={s.lede} {...fade(base + 0.25)}>
+        <p className={s.lede} {...fade(base + 0.25)}>
           {lede}
-        </motion.p>
+        </p>
         {children}
       </div>
     </section>

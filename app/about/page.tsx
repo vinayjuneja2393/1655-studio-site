@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={aboutGraph} />
-      <Site page="inner">
+      <Site>
         <AboutMain />
       </Site>
     </>

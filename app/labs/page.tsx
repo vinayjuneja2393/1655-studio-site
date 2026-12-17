@@ -1,3 +1,4 @@
+import { LabsMain } from "../labs-main";
 import { pageMeta } from "../meta";
 import Site from "../site";
 
@@ -9,5 +10,9 @@ export const metadata = pageMeta({
 });
 
 export default function LabsPage() {
-  return <Site page="labs" />;
+  return (
+    <Site>
+      <LabsMain />
+    </Site>
+  );
 }

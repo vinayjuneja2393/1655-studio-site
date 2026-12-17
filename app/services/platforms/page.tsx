@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={serviceGraph(service)} />
-      <Site page="inner">
+      <Site>
         <ServicePage slug="platforms" />
       </Site>
     </>

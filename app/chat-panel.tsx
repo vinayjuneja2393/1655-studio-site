@@ -1,0 +1,244 @@
+"use client";
+
+import { useChat } from "@ai-sdk/react";
+import { ThinkingOrb } from "thinking-orbs";
+import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { CHAT_ERRORS, CHAT_LIMITS } from "./chat-limits";
+import { CAL_URL } from "./links";
+import c from "./chat.module.css";
+
+const STORE_KEY = "1655-ai-chat";
+
+const STARTERS = ["What do you build?", "How long does it take?", "What does it cost?", "Is this right for a coach?"];
+
+const OWN_ERRORS: string[] = Object.values(CHAT_ERRORS);
+
+/** Turns URLs and bare cal.com / 1655.studio links in a reply into real links. */
+function linkify(text: string): ReactNode[] {
+  const pattern = /(https?:\/\/[^\s)]+|(?:www\.)?(?:cal\.com|1655\.studio)\/?[^\s)]*)/g;
+  return text.split(pattern).map((chunk, i) => {
+    if (i % 2 === 0) return <Fragment key={i}>{chunk}</Fragment>;
+    const trimmed = chunk.replace(/[.,!?]+$/, "");
+    const tail = chunk.slice(trimmed.length);
+    const href = trimmed.startsWith("http") ? trimmed : `https://${trimmed.replace(/^www\./, "")}`;
+    return (
+      <Fragment key={i}>
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {trimmed}
+        </a>
+        {tail}
+      </Fragment>
+    );
+  });
+}
+
+/** The chat window. Loaded by chat.tsx only when someone is about to use it, since it brings the AI library along. */
+export default function ChatPanel({ open, close }: { open: boolean; close: () => void }) {
+  // "ai" once a free Gemini key is set on the server, "faq" until then. Decides what the window calls itself.
+  const [mode, setMode] = useState<"ai" | "faq">("faq");
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, setMessages, status, error, regenerate, stop } = useChat();
+  const field = useRef<HTMLTextAreaElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const restored = useRef(false);
+
+  const busy = status === "submitted" || status === "streaming";
+  const full = messages.length >= CHAT_LIMITS.messages;
+
+  // Keep the conversation for this visit, so it survives moving between pages.
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    try {
+      const saved = sessionStorage.getItem(STORE_KEY);
+      if (saved) setMessages(JSON.parse(saved));
+    } catch {
+      // Storage blocked or bad data: start fresh.
+    }
+  }, [setMessages]);
+
+  useEffect(() => {
+    if (status !== "ready" || !restored.current) return;
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify(messages));
+    } catch {
+      // Private mode: the chat still works, it just won't carry across pages.
+    }
+  }, [messages, status]);
+
+  useEffect(() => {
+    if (!open) return;
+    fetch("/api/chat")
+      .then((r) => r.json())
+      .then((d: { mode?: string }) => setMode(d.mode === "ai" ? "ai" : "faq"))
+      .catch(() => {});
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    field.current?.focus({ preventScroll: true });
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, close]);
+
+  useEffect(() => {
+    const el = log.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, status, open]);
+
+  const send = (text: string) => {
+    const clean = text.trim().slice(0, CHAT_LIMITS.chars);
+    if (!clean || busy || full) return;
+    sendMessage({ text: clean });
+    setInput("");
+  };
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    send(input);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      send(input);
+    }
+  };
+
+  return (
+      <div id="ai-chat" className={c.panel} data-open={open} role="dialog" aria-label="Chat with 1655" inert={!open}>
+        <header className={c.head}>
+          <span className={c.orb} aria-hidden="true">
+            <ThinkingOrb state="composing" size={32} theme="auto" />
+          </span>
+          <div className={c.headText}>
+            <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
+            <p className={c.note}>
+              {mode === "ai"
+                ? "An AI that knows how Vinay works. It can get things wrong."
+                : "Quick answers about the studio. Vinay answers the rest on a call."}
+            </p>
+          </div>
+          <button type="button" className={c.close} onClick={close} aria-label="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        </header>
+
+        <div ref={log} className={c.log} aria-live="polite" data-clarity-mask="true">
+          <div className={c.row}>
+            <p className={c.bot}>Hey! Ask me what Vinay builds, how long it takes or what it costs.</p>
+          </div>
+
+          {messages.length === 0 && (
+            <div className={c.starters}>
+              <p className={c.startersLabel}>Try one</p>
+              {STARTERS.map((q) => (
+                <button key={q} type="button" className={c.starter} onClick={() => send(q)}>
+                  {q}
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {messages.map((m) => {
+            const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+            if (!text) return null;
+            return m.role === "user" ? (
+              <p key={m.id} className={c.user}>
+                {text}
+              </p>
+            ) : (
+              <div key={m.id} className={c.row}>
+                <p className={c.bot}>{linkify(text)}</p>
+              </div>
+            );
+          })}
+
+          {status === "submitted" && (
+            // The 20px "shaping" orb in its inline pill, shown while the answer is being put together.
+            <p className={c.thinking} role="status">
+              <ThinkingOrb state="shaping" size={20} aria-hidden="true" />
+              Gathering answers…
+            </p>
+          )}
+
+          {error && (
+            <div className={c.error} role="alert">
+              <p>
+                {OWN_ERRORS.includes(error.message) ? (
+                  linkify(error.message)
+                ) : (
+                  <>
+                    Sorry, I lost my train of thought. Try again, or{" "}
+                    <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                      ask Vinay on a call
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+              <button type="button" onClick={() => regenerate()}>
+                Try again
+              </button>
+            </div>
+          )}
+
+          {full && (
+            <p className={c.full}>
+              This chat’s got long. A call would be quicker:{" "}
+              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                book one here
+              </a>
+              .
+            </p>
+          )}
+        </div>
+
+        <form className={c.form} onSubmit={onSubmit}>
+          <label htmlFor="ai-chat-input" className={c.srOnly}>
+            Ask 1655 a question
+          </label>
+          <textarea
+            ref={field}
+            id="ai-chat-input"
+            className={c.input}
+            rows={1}
+            value={input}
+            maxLength={CHAT_LIMITS.chars}
+            placeholder={full ? "Book a call to keep going" : "Ask a question…"}
+            disabled={full}
+            enterKeyHint="send"
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
+          />
+          {busy ? (
+            <button type="button" className={c.send} onClick={() => stop()} aria-label="Stop the reply">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
+              </svg>
+            </button>
+          ) : (
+            <button type="submit" className={c.send} disabled={!input.trim() || full} aria-label="Send">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
+        </form>
+        <p className={c.foot}>
+          Rather talk to Vinay?{" "}
+          <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+            Book a call
+          </a>
+        </p>
+      </div>
+  );
+}

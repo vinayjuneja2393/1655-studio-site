@@ -1,17 +1,6 @@
-"use client";
-
-import {
-  AnimatePresence,
-  motion,
-  type Variants,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, WEEKS, WEEKS_NOTE, money, months } from "./home-data";
+import type { CSSProperties } from "react";
+import { BuyerStory } from "./buyer-story";
+import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, money, months } from "./home-data";
 import { InfoTip } from "./info-tip";
 import { BOOK_LABEL, CAL_URL } from "./links";
 import { Mark } from "./mark";
@@ -19,30 +8,7 @@ import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, OUT_EASE, Roll, type Surface } from "./ui";
-
-export const pad = (n: number) => String(n).padStart(2, "0");
-
-export function BookCta({ label = BOOK_LABEL, className }: { label?: string; className?: string }) {
-  return (
-    <a className={className ? `${s.cta} ${className}` : s.cta} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-      <Roll>{label}</Roll>
-      <span className={s.ctaIcon}>
-        <Arrow />
-      </span>
-    </a>
-  );
-}
-
-/** The free self-audit at /check, for visitors who aren't ready to book. Always the secondary button. */
-export function AuditCta({ label = "Audit my bio link" }: { label?: string }) {
-  return (
-    <a className={s.ctaGhost} href="/check">
-      <Roll>{label}</Roll>
-      <ArrowRight />
-    </a>
-  );
-}
+import { Arrow, Roll, type Surface } from "./ui";
 
 /** A hand-drawn-looking arrow between two steps. Points right; CSS turns it down on narrow screens. */
 export function SketchArrow({ className }: { className?: string }) {
@@ -55,85 +21,6 @@ export function SketchArrow({ className }: { className?: string }) {
 }
 
 /* ---------- What changes: the moment after the bio-link tap, today and with 1655 ---------- */
-
-const sceneStep: Variants = {
-  waiting: { opacity: 0, y: 14, scale: 0.97 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.36, ease: OUT_EASE } },
-};
-
-const stampStep: Variants = {
-  waiting: { opacity: 0, scale: 1.35, rotate: 10 },
-  visible: { opacity: 1, scale: 1, rotate: 0, transition: { type: "spring", duration: 0.42, bounce: 0.18 } },
-};
-
-function BuyerStory({ checkout = false }: { checkout?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  // Track a stationary wrapper so the moving panel never shifts its own scroll thresholds.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 52%"] });
-  const y = useTransform(scrollYProgress, [0, 1], [checkout ? 86 : 48, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [checkout ? 2.4 : -2.4, 0]);
-  const visible = useInView(ref, { amount: 0.28 });
-  const [replay, setReplay] = useState(0);
-  const title = checkout ? "With 1655" : "Today";
-  return (
-    <div ref={ref} className={t.storyTrack}>
-      <motion.article
-        className={t.story}
-        data-checkout={checkout || undefined}
-        style={reduce ? undefined : { y, scale, rotate }}
-      >
-        <div className={t.storyBar}>
-          <h3>{title}</h3>
-          <button type="button" onClick={() => setReplay(n => n + 1)} aria-label={`Replay animation for ${title}`}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-            </svg>
-            Replay
-          </button>
-        </div>
-        <motion.div
-          key={replay}
-          className={t.scene}
-          initial={replay && !reduce ? "waiting" : false}
-          animate={reduce || visible ? "visible" : "waiting"}
-          variants={{
-            waiting: {},
-            visible: { transition: { delayChildren: checkout && !replay ? 0.22 : 0, staggerChildren: 0.38 } },
-          }}
-        >
-          {checkout ? (
-            <>
-              <p>11:42 PM · Your bio link</p>
-              <h4>One tap to the offer.</h4>
-              <motion.ul variants={sceneStep} className={t.receipt}>
-                <li>Six weeks of coaching <b>$1,200</b></li>
-                <li>Weekly calls + a personal plan</li>
-              </motion.ul>
-              <motion.div variants={stampStep} className={t.stamp}>
-                <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <circle cx="14" cy="14" r="14" fill="currentColor" />
-                  <path d="m7 14 5 5 9-10" stroke="var(--pink)" strokeWidth="3" />
-                </svg>
-                Paid
-              </motion.div>
-              <motion.p variants={sceneStep}>11:45 PM · Welcome email sent</motion.p>
-            </>
-          ) : (
-            <>
-              <p>11:42 PM · Your inbox</p>
-              <h4>Nine links. One DM.</h4>
-              <motion.div variants={sceneStep} className={t.message}>Hey! How much is coaching?</motion.div>
-              <motion.div variants={sceneStep} className={t.reply}>Just saw this! It’s $1,200 for six weeks.</motion.div>
-              <motion.p variants={sceneStep}>8:16 AM · Seen</motion.p>
-            </>
-          )}
-        </motion.div>
-      </motion.article>
-    </div>
-  );
-}
 
 export function HowIHelp({ surface }: { surface?: Surface } = {}) {
   return (
@@ -338,85 +225,6 @@ export function Work({ surface }: { surface?: Surface } = {}) {
   );
 }
 
-/* ---------- How it works: week by week. The rail fills as you scroll; the week in the middle of the screen lights up. ---------- */
-
-type Week = (typeof WEEKS)[number];
-
-const stepState = (i: number, active: number) => (i < active ? "done" : i === active ? "active" : "next");
-
-function WeekItem({ w, i, active, onActive }: { w: Week; i: number; active: number; onActive: (i: number) => void }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
-
-  useEffect(() => {
-    if (inView) onActive(i);
-  }, [inView, i, onActive]);
-
-  return (
-    <li ref={ref} id={`step-${i + 1}`} className={t.week} data-state={stepState(i, active)}>
-      <span className={t.weekNode} aria-hidden="true" />
-      <p className={t.weekLabel}>
-        {pad(i + 1)} · {w.label}
-      </p>
-      <h3 className={t.weekTitle}>{w.title}</h3>
-      <p className={t.weekText}>{w.text}</p>
-    </li>
-  );
-}
-
-export function Weeks({ surface }: { surface?: Surface } = {}) {
-  const reduce = useReducedMotion();
-  const wrap = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start 55%", "end 55%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
-  const [active, setActive] = useState(0);
-
-  return (
-    <section id="how-it-works" className={s.list} data-surface={surface} aria-labelledby="process-title">
-      <p className={s.listTitle}>How it works</p>
-      <div className={t.weeksLayout}>
-        <div className={t.weeksAside}>
-          <h2 id="process-title" className={t.bigTitle}>
-            Week by <Mark kind="underline">week.</Mark>
-          </h2>
-          <p className={t.weeksNow} aria-hidden="true">
-            {/* "wait": the old step leaves before the new one arrives, so two labels never overlap. */}
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={active}
-                initial={{ opacity: 0, y: "30%", filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: "-20%", filter: "blur(4px)", transition: { duration: 0.14, ease: OUT_EASE } }}
-                transition={{ duration: 0.24, ease: OUT_EASE }}
-              >
-                {WEEKS[active].label}
-              </motion.span>
-            </AnimatePresence>
-          </p>
-          <p className={t.headNote}>{WEEKS_NOTE}</p>
-          <div className={t.weeksCtas}>
-            <BookCta />
-            <AuditCta />
-          </div>
-        </div>
-
-        <div>
-          <div ref={wrap} className={t.weeksWrap}>
-            <span className={t.weeksRail} aria-hidden="true">
-              <motion.span className={t.weeksFill} style={{ scaleY: reduce ? 1 : fill }} />
-            </span>
-            <ol className={t.weeks}>
-              {WEEKS.map((w, i) => (
-                <WeekItem key={w.label} w={w} i={i} active={active} onActive={setActive} />
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Works with ---------- */
 
 function MarqueeRow({ items }: { items: string[] }) {
@@ -439,22 +247,13 @@ function MarqueeRow({ items }: { items: string[] }) {
 }
 
 export function Tools({ surface }: { surface?: Surface } = {}) {
-  const reduce = useReducedMotion();
   return (
     <section className={`${s.list} ${s.toolsSection}`} data-surface={surface} aria-labelledby="tools-title">
       <h2 id="tools-title" className={s.listTitle}>
         Works with
       </h2>
       <div className={s.marquee}>
-        {reduce ? (
-          <ul className={`${s.marqueeList} ${s.marqueeStatic}`}>
-            {TOOLS.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        ) : (
-          <MarqueeRow items={TOOLS} />
-        )}
+        <MarqueeRow items={TOOLS} />
       </div>
     </section>
   );

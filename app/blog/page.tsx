@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <Site page="inner">
+    <Site>
       <BlogIndex />
     </Site>
   );

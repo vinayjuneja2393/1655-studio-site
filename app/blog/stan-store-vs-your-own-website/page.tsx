@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={postGraph(post)} />
-      <Site page="inner">
+      <Site>
         <PostPage slug="stan-store-vs-your-own-website" />
       </Site>
     </>

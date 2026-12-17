@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HomeMain } from "./home-main";
 import { JsonLd, faqGraph } from "./schema";
 import Site from "./site";
 
@@ -10,7 +11,9 @@ export default function Home() {
   return (
     <>
       <JsonLd data={faqGraph} />
-      <Site />
+      <Site>
+        <HomeMain />
+      </Site>
     </>
   );
 }

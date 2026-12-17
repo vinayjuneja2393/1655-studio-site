@@ -12,6 +12,22 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   pointer-events: none;
+  /* Seconds. The mark plays for --logo, then black, pink and yellow lift in turn, staggered across 6 columns. */
+  --logo: 0.55s;
+  --frame: calc(var(--logo) / 4);
+  --lift: 0.48s;
+  --curtains: calc(var(--logo) + 0.04s);
+  animation: introGone 1ms linear 1.5s forwards;
+}
+
+@keyframes introGone {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
 }
 
 .introCol {
@@ -24,20 +40,28 @@
   position: absolute;
   inset: 0 -2px;
   transform-origin: top;
-  will-change: transform;
+  animation: introLift var(--lift) cubic-bezier(0.76, 0, 0.24, 1)
+    calc(var(--curtains) + var(--layer) * 0.105s + var(--i) * 0.044s) forwards;
+}
+
+@keyframes introLift {
+  to { transform: scaleY(0); }
 }
 
 .introYellow {
+  --layer: 2;
   z-index: 1;
   background: var(--yellow);
 }
 
 .introPink {
+  --layer: 1;
   z-index: 2;
   background: var(--pink);
 }
 
 .introBlack {
+  --layer: 0;
   z-index: 3;
   background: var(--ink);
 }
@@ -48,6 +72,11 @@
   inset: 0;
   display: grid;
   place-items: center;
+  animation: introFade 90ms linear var(--logo) forwards;
+}
+
+@keyframes introFade {
+  to { opacity: 0; }
 }
 
 .loader {
@@ -63,12 +92,31 @@
   aspect-ratio: 3 / 1;
 }
 
-.mark img {
+.mark svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.mark .markDefs {
+  width: 0;
+  height: 0;
+}
+
+.markFrame {
+  opacity: 0;
+  animation: markFrame var(--frame) steps(1, end) calc(var(--i) * var(--frame));
+}
+
+/* The last frame stays until the whole mark fades. */
+.markFrame:nth-of-type(5) {
+  animation-fill-mode: forwards;
+}
+
+@keyframes markFrame {
+  from, to { opacity: 1; }
 }
 
 .markGlitch {
@@ -82,7 +130,8 @@
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(to bottom, oklch(0 0 0 / 0.35) 0 1px, transparent 1px 3px);
-  animation: markFlash 160ms steps(2, end) forwards;
+  opacity: 0;
+  animation: markFlash 160ms steps(2, end) calc(var(--frame) * 3) forwards;
 }
 
 .markGhostA,
@@ -91,23 +140,19 @@
   inset: 0;
   opacity: 0;
   mix-blend-mode: screen;
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
 }
 
 .markGhostA {
-  background: var(--pink);
-  animation: markGhostA 180ms steps(3, end) forwards;
+  animation: markGhostA 180ms steps(3, end) calc(var(--frame) * 3) forwards;
 }
 
 .markGhostB {
-  background: var(--yellow);
-  animation: markGhostB 180ms steps(3, end) forwards;
+  animation: markGhostB 180ms steps(3, end) calc(var(--frame) * 3) forwards;
 }
 
 .markSlice {
-  animation: markSlice 180ms steps(4, end) forwards;
+  clip-path: inset(0 0 100% 0);
+  animation: markSlice 180ms steps(4, end) calc(var(--frame) * 3) forwards;
 }
 
 @keyframes markSlice {
@@ -587,6 +632,8 @@
 }
 
 .hero:not(.pageHero) {
+  /* The entrance starts while the last curtains lift, or straight away when the intro is skipped. */
+  --in-base: 0.74s;
   --bg: var(--pink);
   --fg: var(--ink);
   --text-soft: var(--ink);
@@ -605,6 +652,10 @@
   justify-content: space-evenly;
   gap: var(--hero-gap);
   padding: calc(var(--header-h) + var(--hero-gap)) var(--gutter) var(--hero-gap);
+}
+
+:global([data-intro-seen]) .hero:not(.pageHero) {
+  --in-base: 0.1s;
 }
 
 .hero:not(.pageHero) .heroFoot {
@@ -670,9 +721,16 @@
   text-align: end;
 }
 
-/* Once the lines are up, the mask lets go so the hand-drawn marks can spill past the letters. */
-:is(.headline, .homeTitle)[data-risen] .lineMask {
+/* Once the home lines are up, the mask lets go so the hand-drawn marks can spill past the letters. */
+.homeTitle .lineMask {
   overflow: visible;
+  clip-path: inset(-1em);
+  animation: unmask calc(var(--in-base) + 0.95s) steps(1, end) backwards;
+}
+
+@keyframes unmask {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(-1em); }
 }
 
 .line {
@@ -1129,12 +1187,6 @@
   font-size: clamp(30px, 3.6vw, 52px);
 }
 
-.marqueeStatic {
-  flex-wrap: wrap;
-  row-gap: 12px;
-  padding: 0 var(--gutter);
-}
-
 /* FAQ accordion. Height opens through grid rows (0fr -> 1fr), so no measuring and it can reverse mid-way.
    Opening takes 320ms, closing is quicker at 220ms. */
 
@@ -1218,6 +1270,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .homeTitle .lineMask {
+    animation: none;
+  }
+  /* No travel: the names wrap into a plain list, and the copy that made the loop seamless goes. */
+  .vTrack {
+    width: auto;
+    animation: none;
+  }
+  .vTrack .marqueeList {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding: 0 var(--gutter);
+  }
+  .vTrack .marqueeList[aria-hidden] {
+    display: none;
+  }
   .faqMore,
   .faqMoreItem {
     transition: none !important;

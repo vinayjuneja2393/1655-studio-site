@@ -187,7 +187,29 @@ button {
   outline-offset: 3px;
 }
 
+/* Entrances: rise() and fade() in ui.tsx set the kind and the delay; a section can push them all back with --in-base. */
+[data-in] {
+  animation: in-fade 0.6s var(--ease-out) calc(var(--in-base, 0s) + var(--in-delay, 0s)) backwards;
+}
+
+[data-in="rise"] {
+  animation-name: in-rise;
+  animation-duration: 0.7s;
+}
+
+@keyframes in-rise {
+  from { transform: translateY(110%); }
+}
+
+@keyframes in-fade {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-in] {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
