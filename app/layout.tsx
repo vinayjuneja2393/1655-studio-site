@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   // Google Search Console checks for this tag from time to time. Removing it loses access.
   verification: {
     google: "vZHHWh1z9iDW7Aqe4x5OCEyu5FpBO6zGLLrvfChaWvI",
-    other: { "business-profile-verification": "cdHe11jqAPModOy2kPcquEA9neoQhB1RBB3NTFaBT04" }, // ChatGPT Business Hub
+    other: { "business-profile-verification": "EgrqLqLDQlupScxQOBe2SFz4MzJ9no0lyAf2bsQOBy8" }, // ChatGPT Business Hub
   },
   openGraph: {
     title: "1655 Studio",
