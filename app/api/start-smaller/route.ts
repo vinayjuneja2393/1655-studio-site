@@ -1,4 +1,3 @@
-import { EMAIL } from "../../links";
 import { ISSUES, OTHER, SELLS, describe } from "../../start-small-options";
 
 export const maxDuration = 15;
@@ -8,6 +7,8 @@ export const maxDuration = 15;
 // instead. The sender must be on a domain verified in Resend (1655.studio is).
 const KEY = process.env.RESEND_API_KEY;
 const FROM = "1655 Studio <forms@1655.studio>";
+// Form answers still go to the older inbox until hello@1655.studio is confirmed to receive mail.
+const TO = "uxvinayj@gmail.com";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_WINDOW = 5;
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
       headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: FROM,
-        to: [EMAIL],
+        to: [TO],
         reply_to: email,
         subject: `Start smaller: ${name}`,
         text: lines.join("\n"),

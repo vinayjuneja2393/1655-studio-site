@@ -27,8 +27,8 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/vinayjunejaa";
 export const CONTRA_URL = "https://contra.com/vinayjunejaa";
 /** Profiles that say the same thing as this site. Listed in the schema so search engines can tie them to one person. */
 export const PROFILES = [X_URL, INSTAGRAM_URL, LINKEDIN_URL, CONTRA_URL];
-/** Public contact address. The start-smaller form's emails (sent through Resend) also land here. */
-export const EMAIL = "uxvinayj@gmail.com";
+/** Public contact address. */
+export const EMAIL = "hello@1655.studio";
 
 // Each lab is its own Vercel project, served at /labs/<slug> through a rewrite in next.config.ts.
 // Inside each tool the logo reads "1655/Lab-<num>", not the tool's name, so keep num in step with those builds.
