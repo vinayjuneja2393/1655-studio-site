@@ -197,6 +197,14 @@ button {
   animation-duration: 0.7s;
 }
 
+[data-in="slide"] {
+  animation-name: in-slide;
+}
+
+@keyframes in-slide {
+  from { transform: translateY(16px); }
+}
+
 @keyframes in-rise {
   from { transform: translateY(110%); }
 }

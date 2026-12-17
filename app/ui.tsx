@@ -9,7 +9,7 @@ export const OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 /* The entrances are CSS (see "Entrances" in globals.css), so they start with the first paint instead of waiting
    for the scripts. Delays are in seconds. */
-const enter = (kind: "rise" | "fade", delay: number) => ({
+const enter = (kind: "rise" | "fade" | "slide", delay: number) => ({
   "data-in": kind,
   style: { "--in-delay": `${delay.toFixed(2)}s` } as CSSProperties,
 });
@@ -19,6 +19,9 @@ export const rise = (delay: number) => enter("rise", delay);
 
 /** Text and buttons settling in. */
 export const fade = (delay: number) => enter("fade", delay);
+
+/** The first paragraph: it moves but is never invisible, so browsers (and visitors) have the text from the first paint. */
+export const slide = (delay = 0) => enter("slide", delay);
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -131,7 +134,7 @@ export function PageHero({ topic, lines, lede, children }: { topic?: string; lin
         ))}
       </h1>
       <div className={s.heroFoot}>
-        <p className={s.lede} {...fade(base + 0.25)}>
+        <p className={s.lede} {...slide()}>
           {lede}
         </p>
         {children}

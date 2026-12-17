@@ -13,11 +13,11 @@
   grid-template-columns: repeat(6, 1fr);
   pointer-events: none;
   /* Seconds. The mark plays for --logo, then black, pink and yellow lift in turn, staggered across 6 columns. */
-  --logo: 0.55s;
+  --logo: 0.32s;
   --frame: calc(var(--logo) / 4);
-  --lift: 0.48s;
-  --curtains: calc(var(--logo) + 0.04s);
-  animation: introGone 1ms linear 1.5s forwards;
+  --lift: 0.34s;
+  --curtains: calc(var(--logo) + 0.02s);
+  animation: introGone 1ms linear 0.95s forwards;
 }
 
 @keyframes introGone {
@@ -41,7 +41,7 @@
   inset: 0 -2px;
   transform-origin: top;
   animation: introLift var(--lift) cubic-bezier(0.76, 0, 0.24, 1)
-    calc(var(--curtains) + var(--layer) * 0.105s + var(--i) * 0.044s) forwards;
+    calc(var(--curtains) + var(--layer) * 0.06s + var(--i) * 0.025s) forwards;
 }
 
 @keyframes introLift {
@@ -633,7 +633,7 @@
 
 .hero:not(.pageHero) {
   /* The entrance starts while the last curtains lift, or straight away when the intro is skipped. */
-  --in-base: 0.74s;
+  --in-base: 0.3s;
   --bg: var(--pink);
   --fg: var(--ink);
   --text-soft: var(--ink);

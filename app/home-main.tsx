@@ -8,7 +8,7 @@ import { HowIHelp, Pricing, Services, Tools, Work } from "./sections";
 import s from "./site.module.css";
 import { BlogPreview, MeetVinay, ReadyCta } from "./studio";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, Roll, fade, rise } from "./ui";
+import { Arrow, ArrowRight, Roll, fade, rise, slide } from "./ui";
 import { Weeks } from "./weeks";
 
 const HEADLINE = [
@@ -54,7 +54,7 @@ export function HomeMain() {
         </h1>
 
         <div className={s.heroFoot}>
-          <p className={s.lede} {...fade(0.35)}>
+          <p className={s.lede} {...slide()}>
             I build sales pages for creators, coaches and consultants. I write the copy and set up checkout and emails
             so buyers can book or pay straight from your bio link.
           </p>
