@@ -22,6 +22,8 @@ export type Service = {
   pain: string[];
   /** What the visitor ends up with, said once, plainly. */
   result: string;
+  /** The question the "what you get" list answers, in the words people search. */
+  includesTitle: string;
   includes: { title: string; text: string }[];
   goodFit: string[];
   notFit: string[];
@@ -49,6 +51,7 @@ export const SERVICES: Service[] = [
       "Your camera roll is full of client wins nobody ever sees.",
     ],
     result: "Someone taps your bio link and lands on one page that answers their questions and lets them book or pay.",
+    includesTitle: "What goes on a bio link page?",
     includes: [
       { title: "Your offer, in plain words", text: "I turn your posts, DMs and client wins into a headline, a promise and a clear “this is for you if”." },
       { title: "One page, built to sell", text: "Who you help, each offer with its price or range, proof up top, and one button. Nothing to hunt for." },
@@ -81,6 +84,7 @@ export const SERVICES: Service[] = [
       "Your checkout sits on a different site that looks nothing like you.",
     ],
     result: "One page that walks a buyer from “what is this?” to paid, with no DM in between.",
+    includesTitle: "What’s in a sales page?",
     includes: [
       { title: "Sales copy", text: "Problem, your method, what’s inside, proof, price and FAQ, written the way your buyers talk." },
       { title: "Design and build", text: "On your own site, or inside Kajabi, Podia, Teachable or Thinkific." },
@@ -140,6 +144,7 @@ export const SERVICES: Service[] = [
       "You paste the same link into the same reply twenty times a week.",
     ],
     result: "New followers join your list, hear from you on a schedule, and get the offer when they’re ready for it.",
+    includesTitle: "What’s in an email funnel?",
     includes: [
       { title: "A freebie people want", text: "A checklist, guide or quiz that leads straight to what you sell, with its own sign-up page." },
       { title: "Welcome emails", text: "The first few emails a new subscriber gets: who you are, what you believe, what you sell." },
@@ -173,6 +178,7 @@ export const SERVICES: Service[] = [
       "You hate your platform, but moving feels like a month of work.",
     ],
     result: "Someone pays, gets in straight away, and knows exactly what to do first.",
+    includesTitle: "What does setup include?",
     includes: [
       { title: "A layout that makes sense", text: "Modules, lessons or community spaces in the order members move through them." },
       { title: "Pay, then straight in", text: "Checkout gives instant access, with the right emails on the way in." },

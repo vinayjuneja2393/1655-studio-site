@@ -398,9 +398,9 @@ export function ServicesIndex() {
       </PageHero>
       <Services title="All services" />
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it runs</p>
+        <p className={s.listTitle}>Week by week</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          Week by week.
+          How long does it take?
         </h2>
         <WeeksLine />
       </section>
@@ -459,7 +459,7 @@ export function ServicePage({ slug }: { slug: string }) {
       <section className={s.list} aria-labelledby="includes-title">
         <p className={s.listTitle}>What you get</p>
         <h2 id="includes-title" className={t.bigTitle}>
-          Here’s what I do.
+          {sv.includesTitle}
         </h2>
         <ol className={t.incGrid}>
           {sv.includes.map((x, k) => (
@@ -512,9 +512,9 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it runs</p>
+        <p className={s.listTitle}>Week by week</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          Week by week.
+          How long does it take?
         </h2>
         <WeeksLine />
         <p className={s.sectionNote}>
@@ -656,6 +656,18 @@ export function PostPage({ slug }: { slug: string }) {
         </header>
         <PostCover post={post} large />
         <Prose blocks={post.body} />
+        <p className={t.author}>
+          <strong>Vinay Juneja</strong> runs <a href="/about">1655 Studio</a>, a one-person studio that writes and builds
+          websites and sales pages for coaches, creators and consultants. Find him on{" "}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>{" "}
+          or{" "}
+          <a href={X_URL} target="_blank" rel="noopener noreferrer">
+            X
+          </a>
+          .
+        </p>
         <aside className={t.articleCta} aria-labelledby="article-cta-title">
           <p id="article-cta-title" className={t.articleCtaTitle}>
             Want this done for you?

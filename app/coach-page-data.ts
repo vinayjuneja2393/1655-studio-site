@@ -13,7 +13,7 @@ export const COACH_PAGE = {
   headline: ["Get found.", "Get booked."],
   lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
 
-  priceTitle: "What it costs.",
+  priceTitle: "What does a coaching website cost?",
   priceHead: ["Plan", "Price", "What you get", "Live in"],
   priceRows: PLANS.map((p) => [
     p.name,
@@ -23,7 +23,7 @@ export const COACH_PAGE = {
   ]),
   priceNote: `${FOUNDER_NOTE} Every plan includes the copy.`,
 
-  pagesTitle: "What’s on it.",
+  pagesTitle: "What goes on a coaching website?",
   pages: [
     { title: "Home", text: "Who you help, what changes for them, and one button. A stranger should get it in five seconds." },
     { title: "Your program", text: "The sales page: what’s in it, who it’s for, what it costs and the questions people ask before they pay." },
@@ -37,19 +37,19 @@ export const COACH_PAGE = {
   kinds: [
     {
       title: "Life coach websites",
-      text: "People buy a feeling of trust first. So the first screen says who you help in plain words, shows one kind message from a client, and offers a short call.",
+      text: "A life coach website has to earn trust before anything else. The first screen says who you help in plain words, shows one kind message from a client, and offers a short call.",
     },
     {
       title: "Business coach websites",
-      text: "Buyers want to see how you work. So the page names your method, shows the price or a range, and puts results next to who got them.",
+      text: "A business coach website has to show how you work. It names your method, gives the price or a range, and puts each result next to the person who got it.",
     },
     {
       title: "Fitness and wellness coach websites",
-      text: "People want to know what a week looks like. So the page shows the plan, the time it takes and what they need at home, then the price.",
+      text: "A fitness coach website should show what a week looks like. It covers the plan, the time it takes and what clients need at home, then the price.",
     },
     {
       title: "Career and executive coach websites",
-      text: "Buyers compare you quietly before they write. So the page answers who you’ve worked with, how long it takes and how private it is.",
+      text: "An executive coach website gets compared quietly before anyone writes to you. It says who you’ve worked with, how long coaching takes and how private it is.",
     },
   ],
 

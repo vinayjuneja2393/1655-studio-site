@@ -2721,3 +2721,25 @@ textarea.input {
     color: var(--muted);
   }
 }
+
+/* Who wrote the article, under the last paragraph. */
+.author {
+  max-width: 66ch;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.author strong {
+  color: var(--fg);
+}
+
+.author a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}

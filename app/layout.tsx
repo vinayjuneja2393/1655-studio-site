@@ -17,7 +17,7 @@ const display = Mona_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sales pages and websites for coaches, creators and consultants · 1655 Studio",
+    default: "Sales pages for coaches, creators and consultants · 1655 Studio",
     template: "%s · 1655 Studio",
   },
   description:

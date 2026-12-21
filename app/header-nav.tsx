@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { COACH_PAGE } from "./coach-page-data";
 import { SERVICES, serviceHref } from "./services-data";
 import t from "./studio.module.css";
 import { ArrowRight } from "./ui";
@@ -80,6 +81,12 @@ export function HeaderNav() {
               </span>
             </a>
           ))}
+          <a className={t.dropItem} href={COACH_PAGE.path}>
+            <span>
+              <span className={t.dropName}>{COACH_PAGE.topic}</span>
+              <span className={t.dropShort}>The whole site: up to 5 pages, written and built.</span>
+            </span>
+          </a>
           <a className={t.dropAll} href="/services">
             All services
             <ArrowRight />
