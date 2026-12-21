@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
     slug: "sales-pages",
     name: "Sales & launch pages",
     topic: "Sales pages for coaches and consultants",
-    seoTitle: "Sales pages for coaches and consultants, written and built",
+    seoTitle: "Sales pages for coaches and consultants",
     seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
     short: "A long page for one program or launch, with checkout built in.",
     headline: ["The page", "that takes", "the money."],
