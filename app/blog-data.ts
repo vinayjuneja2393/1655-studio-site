@@ -53,7 +53,7 @@ export const POSTS: Post[] = [
         ["1655 Studio (me)", `[${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}](/websites-for-coaches)`, "Framer, Kajabi or custom code", "You sell one named program and want the words written too"],
         ["Heart Light Digital", "[$1,400 to $2,100](https://heartlightdigital.com/emerge-package/)", "WordPress", "You’re a holistic practitioner and want the first year of hosting included"],
         ["Elley Mae", "[$1,400 for a sales page, from $6,000 for a site](https://elleymae.com/)", "Showit", "Your copy is ready and you want a designed sales page"],
-        ["Web Designer Joe", "[£1,500](https://www.webdesignerjoe.com/)", "Not stated", "You want up to 10 pages with the copy included, fast"],
+        ["Web Designer Joe", "[£1,500, or €1,750 in the euro area](https://www.webdesignerjoe.com/)", "Not stated", "You want up to 10 pages with the copy included, fast"],
         ["Big Apple Media", "[Most land at $2,000 to $5,000](https://bigapplemedia.com/life-coach-website-design/)", "WordPress", "You’re a life coach with more than one program page to build"],
         ["Lovely Impact", "[$3,850 or $6,850](https://lovelyimpact.com/website-design-packages/)", "Showit", "You want a polished site at a fixed price and can wait 4 to 8 weeks"],
         ["Knapsack Creative", "[From $4,950](https://knapsackcreative.com/custom-website-design)", "Squarespace", "Your words and photos are ready and you want it built in a day"],
