@@ -261,7 +261,113 @@ function StallArt() {
   );
 }
 
+const DESIGNERS = ["$995", "$1,500", "$3,850", "$5,000", "$6,500"];
+
+/** A page of names with a price beside each one, and one of them circled. */
+function PriceListArt() {
+  return (
+    <>
+      <g className={t.artBack}>
+        <rect x="70" y="22" width="260" height="260" rx="16" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <text x="92" y="60" fontSize="18" fontWeight="800" letterSpacing="-0.5">
+          Designer
+        </text>
+        <text x="308" y="60" textAnchor="end" fontSize="18" fontWeight="800" letterSpacing="-0.5">
+          Price
+        </text>
+        <path d="M92 74h216" stroke="currentColor" strokeWidth="2.4" />
+        {DESIGNERS.map((price, i) => (
+          <g key={price}>
+            <circle cx="104" cy={100 + i * 38} r="9" fill="currentColor" opacity={0.2 + i * 0.12} />
+            <rect x="122" y={96 + i * 38} width={[74, 92, 66, 84, 58][i]} height="8" rx="4" fill="currentColor" opacity="0.28" />
+            <text x="308" y={105 + i * 38} textAnchor="end" fontSize="15" fontWeight="700">
+              {price}
+            </text>
+          </g>
+        ))}
+      </g>
+      <g className={t.artFront}>
+        <path
+          d="M240 138c8-14 74-18 82-1 7 16-26 24-52 22-24-2-38-10-28-24 6-8 22-12 38-13"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </g>
+    </>
+  );
+}
+
+const SIZES = [
+  { x: 28, w: 88, h: 84, label: "$500" },
+  { x: 132, w: 112, h: 142, label: "$3,000" },
+  { x: 260, w: 116, h: 214, label: "$15,000" },
+];
+
+/** Three browser windows, each bigger and dearer than the last. */
+function SizesArt() {
+  return (
+    <>
+      <path d="M14 262h372" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      {SIZES.map(({ x, w, h, label }, i) => (
+        <g key={label} className={i === 1 ? t.artFront : t.artBack}>
+          <rect x={x} y={262 - h} width={w} height={h} rx="10" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+          <path d={`M${x} ${262 - h + 18}h${w}`} stroke="currentColor" strokeWidth="2" />
+          {[0, 1, 2].map((d) => (
+            <circle key={d} cx={x + 11 + d * 8} cy={262 - h + 9} r="2.4" fill="currentColor" />
+          ))}
+          <text x={x + w / 2} y={262 - h + 48} textAnchor="middle" fontSize={i === 0 ? 19 : 22} fontWeight="800" letterSpacing="-0.6">
+            {label}
+          </text>
+          {Array.from({ length: [1, 3, 6][i] }).map((_, k) => (
+            <rect key={k} x={x + 14} y={262 - h + 62 + k * 22} width={w - 28 - (k % 2) * 18} height="10" rx="5" fill="currentColor" opacity="0.22" />
+          ))}
+        </g>
+      ))}
+    </>
+  );
+}
+
+const TIERS = [
+  { x: 34, h: 96, label: "$29" },
+  { x: 148, h: 156, label: "$99" },
+  { x: 262, h: 224, label: "$299" },
+];
+
+/** Three price blocks like steps, with a hand-drawn arrow at the first one. */
+function StepsArt() {
+  return (
+    <>
+      <path d="M18 266h364" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <g className={t.artBack}>
+        {TIERS.map(({ x, h, label }, i) => (
+          <g key={label}>
+            <rect x={x} y={266 - h} width="104" height={h} rx="8" className={i === 0 ? undefined : t.artPaper} fill={i === 0 ? "currentColor" : undefined} stroke="currentColor" strokeWidth="3" />
+            <text x={x + 52} y={266 - h + 40} textAnchor="middle" fontSize="28" fontWeight="800" letterSpacing="-1" className={i === 0 ? t.artPaper : undefined}>
+              {label}
+            </text>
+            <text x={x + 52} y={266 - h + 58} textAnchor="middle" fontSize="11" fontWeight="500" className={i === 0 ? t.artPaper : undefined}>
+              a month
+            </text>
+          </g>
+        ))}
+      </g>
+      <g className={t.artFront}>
+        <text x="86" y="84" textAnchor="middle" fontSize="17" fontWeight="800" letterSpacing="-0.4">
+          Start here
+        </text>
+        <path d="M84 96c-8 20-6 36 0 56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path d="M74 142l11 13 8-15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
 const SCENES: Record<string, ComponentType> = {
+  "web-designers-for-coaches": PriceListArt,
+  "coaching-website-cost": SizesArt,
+  "stan-store-pricing": StepsArt,
   "best-link-in-bio-for-coaches": PickArt,
   "stan-store-vs-your-own-website": StallArt,
   "how-much-does-a-sales-page-cost": QuoteArt,

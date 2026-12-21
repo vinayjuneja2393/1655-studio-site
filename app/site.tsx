@@ -234,6 +234,7 @@ export default function Site({ children }: { children: ReactNode }) {
             <div className={s.footCol}>
               <p className={s.footLabel}>Studio</p>
               <a href="/services">Services</a>
+              <a href="/websites-for-coaches">Websites for coaches</a>
               <a href="/about">About</a>
               <a href="/#work">Work</a>
               <a href="/#pricing">Pricing</a>

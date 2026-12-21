@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "./blog-data";
+import { COACH_PAGE } from "./coach-page-data";
 import { LABS, SITE_URL } from "./links";
 import { SERVICES } from "./services-data";
 
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}${COACH_PAGE.path}`, changeFrequency: "monthly", priority: 0.9 },
     ...SERVICES.map((sv) => ({
       url: `${SITE_URL}/services/${sv.slug}`,
       changeFrequency: "monthly" as const,

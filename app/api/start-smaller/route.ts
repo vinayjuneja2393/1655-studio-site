@@ -65,9 +65,10 @@ export async function POST(req: Request) {
   const issue = picks(body.issue, ISSUES);
   const issueOther = text(body.issueOther, 200);
   const note = text(body.note, 3000, true);
+  const found = text(body.found, 200);
 
   if (!name || !email || !site || !sells || !issue) return fail(400, "invalid");
-  if (sellsOther === null || issueOther === null || note === null) return fail(400, "invalid");
+  if (sellsOther === null || issueOther === null || note === null || found === null) return fail(400, "invalid");
   if ((sells.includes(OTHER) && !sellsOther) || (issue.includes(OTHER) && !issueOther)) return fail(400, "invalid");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "invalid");
 
@@ -87,6 +88,7 @@ export async function POST(req: Request) {
     ...describe(issue, issueOther).map((i) => `- ${i}`),
   ];
   if (note) lines.push("", "Notes:", note);
+  if (found) lines.push("", `Found 1655 through: ${found}`);
   lines.push("", "Sent from the start-smaller form on 1655.studio. Reply to this email to answer them.");
 
   try {

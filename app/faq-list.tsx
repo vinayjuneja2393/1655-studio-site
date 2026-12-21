@@ -25,7 +25,11 @@ function FaqItem({ index, q, a }: { index: number; q: string; a: string }) {
       </h3>
       <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} className={s.faqPanel} inert={!open}>
         <div className={s.faqPanelInner}>
-          <p className={s.faqA}>{a}</p>
+          <div className={s.faqA}>
+            {a.split("\n\n").map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
         </div>
       </div>
     </div>

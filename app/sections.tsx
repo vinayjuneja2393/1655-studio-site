@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
+import { COACH_PAGE } from "./coach-page-data";
 import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, money, months } from "./home-data";
 import { InfoTip } from "./info-tip";
 import { BOOK_LABEL, CAL_URL } from "./links";
@@ -76,6 +77,9 @@ export function Services({ title = "Services", surface }: { title?: string; surf
           </article>
         ))}
       </div>
+      <p className={s.sectionNote}>
+        Coach who needs the whole site? <a href={COACH_PAGE.path}>See websites for coaches</a>
+      </p>
     </section>
   );
 }

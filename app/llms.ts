@@ -1,4 +1,5 @@
 import { POSTS, type Block } from "./blog-data";
+import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
 import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
@@ -28,6 +29,7 @@ const pages = () =>
     `- [Home](${SITE_URL}/): what 1655 does, concept work, plans and prices, how a project runs week by week, FAQ and contact.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLANS_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
+    `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
     `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
@@ -51,7 +53,7 @@ export function llmsSummary() {
     "",
     "## Quick answers",
     "",
-    ...FAQ.map((f) => `- **${f.q}** ${f.a}`),
+    ...FAQ.map((f) => `- **${f.q}** ${f.a.replaceAll("\n\n", " ")}`),
     "",
     contact(),
     "",
@@ -89,6 +91,15 @@ export function llmsFull() {
     "",
     `${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start at ${SITE_URL}/#start-smaller.`,
     "",
+    `## ${COACH_PAGE.topic}`,
+    "",
+    COACH_PAGE.lede,
+    "",
+    "What’s on it:",
+    ...COACH_PAGE.pages.map((x) => `- **${x.title}.** ${x.text}`),
+    "",
+    ...COACH_PAGE.kinds.flatMap((x) => [`**${x.title}.** ${x.text}`, ""]),
+    ...COACH_PAGE.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     "## Services",
     "",
     "Every plan is built from these.",

@@ -16,13 +16,14 @@ type Answers = {
   issue: string[];
   issueOther: string;
   note: string;
+  found: string;
 };
 type Field = keyof Answers;
 type Group = "sells" | "issue";
 type TextField = Exclude<Field, Group>;
 type Errors = Partial<Record<Field, string>>;
 
-const EMPTY: Answers = { name: "", email: "", site: "", sells: [], sellsOther: "", issue: [], issueOther: "", note: "" };
+const EMPTY: Answers = { name: "", email: "", site: "", sells: [], sellsOther: "", issue: [], issueOther: "", note: "", found: "" };
 
 const OPTIONS = { sells: SELLS, issue: ISSUES };
 const OTHER_OF = { sells: "sellsOther", issue: "issueOther" } as const;
@@ -64,6 +65,7 @@ const clean = (a: Answers) => ({
   issue: a.issue,
   issueOther: a.issue.includes(OTHER) ? a.issueOther.trim() : "",
   note: a.note.trim(),
+  found: a.found.trim(),
 });
 
 /** Every answer in one block, for the prefilled email used if Resend is ever switched off. */
@@ -75,6 +77,7 @@ const summary = (a: ReturnType<typeof clean>) =>
     `Sells: ${describe(a.sells, a.sellsOther).join(", ")}`,
     `Not working: ${describe(a.issue, a.issueOther).join("; ")}`,
     ...(a.note ? [`Notes: ${a.note}`] : []),
+    ...(a.found ? [`Found 1655 through: ${a.found}`] : []),
   ].join("\n");
 
 type Status = "idle" | "sending" | "sent" | "mailed" | "error";
@@ -376,6 +379,13 @@ export function StartSmall() {
                     Anything else I should know? <span className={t.labelHint}>Optional</span>
                   </>,
                   { placeholder: "Your price, who it’s for, what you’ve tried.", maxLength: 3000, multiline: true },
+                )}
+                {field(
+                  "found",
+                  <>
+                    How did you find me? <span className={t.labelHint}>Optional</span>
+                  </>,
+                  { placeholder: "ChatGPT, Google, Instagram, a friend…", maxLength: 200 },
                 )}
                 <div className={t.honey} aria-hidden="true">
                   <label htmlFor="ss-company">Company</label>

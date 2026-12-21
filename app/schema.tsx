@@ -1,4 +1,5 @@
 import type { Post } from "./blog-data";
+import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
 import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
@@ -167,8 +168,49 @@ export const faqGraph = {
   mainEntity: FAQ.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: f.a.replaceAll("\n\n", " ") },
   })),
+};
+
+/** The websites-for-coaches page: what it is, what each plan costs, and its questions. */
+export const coachGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: COACH_PAGE.topic,
+      serviceType: "Website design and copywriting for coaches",
+      image: cardUrl(COACH_PAGE.path.slice(1)),
+      description: COACH_PAGE.lede,
+      url: `${SITE_URL}${COACH_PAGE.path}`,
+      provider: { "@id": STUDIO_ID },
+      areaServed: "Worldwide",
+      audience: { "@type": "Audience", audienceType: "Life, business, fitness, career and executive coaches" },
+      offers: PLANS.map((p) => ({
+        "@type": "Offer",
+        name: `${p.name} plan`,
+        price: p.price,
+        priceCurrency: "USD",
+        url: `${SITE_URL}${COACH_PAGE.path}`,
+        description: `${p.line} ${p.time}. Founder rate ${money(p.founder)} for the first 5 clients.`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: COACH_PAGE.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "1655 Studio", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: COACH_PAGE.topic },
+      ],
+    },
+  ],
 };
 
 export function JsonLd({ data }: { data: object }) {

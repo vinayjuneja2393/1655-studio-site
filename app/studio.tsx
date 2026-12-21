@@ -149,7 +149,7 @@ export function AboutMain() {
 /* ---------- Blog ---------- */
 
 /** Turns [words](href) into links. Outside links open in a new tab. */
-function rich(text: string): ReactNode {
+export function rich(text: string): ReactNode {
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!link) return part;
@@ -595,7 +595,7 @@ function Prose({ blocks }: { blocks: Block[] }) {
         if (b.type === "p") return <p key={i}>{rich(b.text)}</p>;
         if (b.type === "table")
           return (
-            <table key={i}>
+            <table key={i} data-wide={b.head.length > 3 || undefined}>
               <thead>
                 <tr>
                   {b.head.map((h) => (
@@ -610,7 +610,9 @@ function Prose({ blocks }: { blocks: Block[] }) {
                   <tr key={row}>
                     <th scope="row">{first}</th>
                     {cells.map((c, col) => (
-                      <td key={col}>{rich(c)}</td>
+                      <td key={col} data-label={b.head[col + 1]}>
+                        <span>{rich(c)}</span>
+                      </td>
                     ))}
                   </tr>
                 ))}
@@ -632,7 +634,9 @@ function Prose({ blocks }: { blocks: Block[] }) {
 
 export function PostPage({ slug }: { slug: string }) {
   const post = POSTS.find((p) => p.slug === slug)!;
-  const more = POSTS.filter((p) => p.slug !== slug);
+  const others = POSTS.filter((p) => p.slug !== slug);
+  // The closest reads first: posts that lead to the same service, then the newest.
+  const more = [...others.filter((p) => p.service === post.service), ...others.filter((p) => p.service !== post.service)].slice(0, 6);
   const service = SERVICES.find((sv) => sv.slug === post.service)!;
 
   return (

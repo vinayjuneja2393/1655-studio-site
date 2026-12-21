@@ -1367,6 +1367,10 @@
   transition-duration: 320ms;
 }
 
+.faqA p + p {
+  margin-top: 0.8em;
+}
+
 .faqItem[data-open="true"] .faqA {
   opacity: 1;
   transform: none;
