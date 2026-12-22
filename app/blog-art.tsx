@@ -451,7 +451,46 @@ function CutsArt() {
   );
 }
 
+const WEEK: [string, string][] = [
+  ["Likes", "2,431"],
+  ["Comments", "186"],
+  ["Saves", "540"],
+  ["Sales", "0"],
+];
+
+/** A good week of numbers, ending in a circled zero. */
+function LikesArt() {
+  return (
+    <>
+      <g className={t.artBack}>
+        <rect x="46" y="28" width="308" height="244" rx="16" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        {WEEK.map(([label, n], i) => (
+          <g key={label}>
+            <text x="72" y={80 + i * 54} fontSize="30" fontWeight="800" letterSpacing="-1.2">
+              {label}
+            </text>
+            <text x="322" y={80 + i * 54} textAnchor="end" fontSize="30" fontWeight="800" letterSpacing="-1.2">
+              {n}
+            </text>
+            {i < WEEK.length - 1 && <path d={`M72 ${98 + i * 54}h250`} stroke="currentColor" strokeWidth="1.6" opacity="0.3" />}
+          </g>
+        ))}
+      </g>
+      <g className={t.artFront}>
+        <path
+          d="M318 208c-22-6-44 4-45 24-1 19 18 30 38 27 19-3 30-17 26-33-4-14-20-22-40-18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+      </g>
+    </>
+  );
+}
+
 const SCENES: Record<string, ComponentType> = {
+  "sales-funnel-for-coaches": LikesArt,
   "kajabi-vs-skool": RoomsArt,
   "stan-store-alternatives": CutsArt,
   "web-designers-for-coaches": PriceListArt,

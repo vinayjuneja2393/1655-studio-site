@@ -148,9 +148,10 @@ export function AboutMain() {
 
 /* ---------- Blog ---------- */
 
-/** Turns [words](href) into links. Outside links open in a new tab. */
+/** Turns [words](href) into links and **words** into bold. Outside links open in a new tab. */
 export function rich(text: string): ReactNode {
-  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+  return text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/).map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!link) return part;
     const outside = link[2].startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -630,7 +631,17 @@ function Prose({ blocks }: { blocks: Block[] }) {
     <div className={t.prose}>
       {blocks.map((b, i) => {
         if (b.type === "h2") return <h2 key={i}>{b.text}</h2>;
+        if (b.type === "h3") return <h3 key={i}>{b.text}</h3>;
         if (b.type === "p") return <p key={i}>{rich(b.text)}</p>;
+        if (b.type === "quote") return <blockquote key={i}>{rich(b.text)}</blockquote>;
+        if (b.type === "img")
+          return (
+            <figure key={i}>
+              {/* A small flat PNG already, so it skips the image optimiser. */}
+              <Image src={b.src} alt={b.alt} width={b.width} height={b.height} unoptimized />
+              <figcaption>{b.caption}</figcaption>
+            </figure>
+          );
         if (b.type === "table")
           return (
             <table key={i} data-wide={b.head.length > 3 || undefined}>

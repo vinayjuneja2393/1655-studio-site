@@ -216,7 +216,7 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: "What is an email funnel?",
-        a: "A few emails that go out on their own after someone joins your list. They download your freebie, hear from you over the next week or so, and get your offer once they know you a bit.",
+        a: "A few emails that go out on their own after someone joins your list. They download your freebie, hear from you over the next week or so, and get your offer once they know you a bit. [See the whole path, from post to paid](/blog/sales-funnel-for-coaches).",
       },
       {
         q: "How many emails should a welcome sequence have?",

@@ -14,7 +14,10 @@ const SUMMARY =
 
 function blockText(b: Block): string[] {
   if (b.type === "h2") return [`#### ${b.text}`, ""];
+  if (b.type === "h3") return [`##### ${b.text}`, ""];
   if (b.type === "p") return [b.text, ""];
+  if (b.type === "quote") return [`> ${b.text}`, ""];
+  if (b.type === "img") return [`Image: ${b.alt}`, ""];
   if (b.type === "table") {
     const row = (cells: string[]) => `| ${cells.join(" | ")} |`;
     return [row(b.head), row(b.head.map(() => "---")), ...b.rows.map(row), ""];

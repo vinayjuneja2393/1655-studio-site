@@ -5,10 +5,13 @@ import { PLANS, money } from "./home-data";
 
 const [DEBUT] = PLANS;
 
-// Text can hold [links](https://example.com); PostPage turns them into anchors.
+// Text can hold [links](https://example.com) and **bold**; PostPage turns them into tags.
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "quote"; text: string }
+  | { type: "img"; src: string; width: number; height: number; alt: string; caption: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] };
@@ -16,6 +19,8 @@ export type Block =
 export type Post = {
   slug: string;
   title: string;
+  /** The browser and search title, when the words people search differ from the headline. */
+  seoTitle?: string;
   description: string;
   /** ISO date, YYYY-MM-DD. */
   date: string;
@@ -31,11 +36,116 @@ export type Post = {
 
 const p = (text: string): Block => ({ type: "p", text });
 const h2 = (text: string): Block => ({ type: "h2", text });
+const h3 = (text: string): Block => ({ type: "h3", text });
+const quote = (text: string): Block => ({ type: "quote", text });
 const ul = (...items: string[]): Block => ({ type: "ul", items });
 const ol = (...items: string[]): Block => ({ type: "ol", items });
 const table = (head: string[], ...rows: string[][]): Block => ({ type: "table", head, rows });
 
 export const POSTS: Post[] = [
+  {
+    slug: "sales-funnel-for-coaches",
+    service: "emails",
+    title: "Why your followers like everything and buy nothing",
+    seoTitle: "Sales funnel for coaches: why followers don’t buy",
+    description:
+      "Lots of likes and no sales? Here’s a simple sales funnel for coaches in five steps, plus what 61 coaching websites showed about pricing.",
+    date: "2026-12-22",
+    cover: ["2,431 likes.", "0 sales."],
+    tone: "pink",
+    body: [
+      p("You post a reel and it does well. The comments say “needed this today”. A few people save it. Then you check your bookings, and nothing has moved."),
+      p("If that’s your month, your content probably isn’t the problem. People who like your posts already enjoy you. What they can’t see is what you sell, what it costs and what to do next."),
+      p("Those missing steps are your sales funnel."),
+      h2("What is a sales funnel?"),
+      p("A sales funnel is the set of steps a stranger takes between seeing your content and paying you. For a coach there are usually five: they see a post, tap your link, read about your offer, decide if it’s worth the price, and pay or book. A good funnel answers one question at each step and makes the next step obvious."),
+      p("You already have one, planned or not. If someone has to scroll past nine links, send you a DM, wait for a reply and then ask how to pay, that’s your funnel. It asks a lot of a person who liked a reel forty seconds ago."),
+      {
+        type: "img",
+        src: "/posts/sales-funnel-steps.png",
+        width: 1600,
+        height: 1532,
+        alt: "The five steps of a sales funnel for coaches: see, tap, read, decide, pay, with what a follower asks and what they need at each step.",
+        caption: "The five steps, and what someone needs at each one.",
+      },
+      h2("Why likes don’t turn into sales"),
+      p("A like costs nothing. Joining your program means trusting you with money, time and a bit of pride. Before anyone does that, they want to know a few things:"),
+      ul(
+        "Is this for someone like me?",
+        "What exactly do I get?",
+        "What does it cost?",
+        "Has it worked for anyone else?",
+        "What happens after I pay?",
+      ),
+      p("Instagram is a bad place to answer these. Captions get cut off, and yesterday’s story is gone. Your posts can make people curious, but something else has to do the answering. When nothing does, they keep liking and keep scrolling."),
+      h2("What 61 coaching websites showed"),
+      p("I wanted to know how often coaches leave the answers out. So in December 2026 I had my AI assistant go through 61 coaching websites from four public lists of good examples ([Site Builder Report](https://www.sitebuilderreport.com/inspiration/coaching-websites), [Heartbeat](https://www.heartbeat.chat/guide/coaching-websites), [Coaching Sites That Work](https://coachingsitesthatwork.com/coaching-website-design-examples/) and [OptimizePress](https://www.optimizepress.com/coaching-website-examples/))."),
+      p("It read each home page and the pages linked from it on the same site, looking for one thing: a price, or a price range, for any coaching, program, course or membership. Sites with no price got a second check in a real browser."),
+      p("**24 of the 61 showed no price at all. Only 7 had one on the home page.**"),
+      {
+        type: "img",
+        src: "/posts/61-coaching-websites.png",
+        width: 1600,
+        height: 1132,
+        alt: "Dot chart of 61 coaching websites. 24 show no price, 30 show a price on another page, 7 show a price on the home page.",
+        caption: "61 coaching websites, checked in December 2026.",
+      },
+      p("These are sites people hold up as good examples. It’s still a small sample, and it says nothing about what each coach earns. Some of the 24 are big names. With a large email list and regular launches, a missing price probably costs them less."),
+      p("If you have 4,000 followers and no list, I think it costs you more. Everyone who wants to know the price has to ask you for it. Some will. I suspect a lot of them just leave."),
+      h2("How to build a sales funnel for coaches"),
+      p("Build it backwards. Start where the money changes hands and work back to your posts, because sending more people to a page that can’t sell only wastes good posts."),
+      h3("1. Name one offer and put a price on it"),
+      p("“1:1 coaching, DM me for details” is hard to buy. “Strong at 40: twelve weeks, weekly calls, a plan you can do at home, $1,200” is easy to say yes or no to."),
+      p("If your price changes from client to client, write “from $900”. You may get fewer DMs. The people who do write will already know roughly what it costs."),
+      h3("2. Give that offer its own page"),
+      p("Send your bio link to one page about one offer. Put who it’s for and what they’ll get [at the top](/blog/sales-page-first-screen). Below that, what’s included, proof, the price and a button."),
+      p("You already know what to write. Open your DMs, find the questions people ask before they join, and answer them on the page in the words they used."),
+      p("[A list of links](/blog/linktree-vs-home-base) makes people choose before they know anything. If you keep yours, put the paid offer first."),
+      h3("3. Let people say yes at 11:42 PM"),
+      p("People don’t shop during your working hours. The button should open a checkout or a booking calendar, and it has to work on a phone."),
+      p("Good checkouts lose people too. Baymard Institute averaged 50 studies and put [online cart abandonment at 70.22%](https://baymard.com/lists/cart-abandonment-rate). That’s online shopping, so don’t expect the same number for coaching. I’d still take the lesson: every extra step is another place to stop."),
+      p("For high ticket offers, a discovery call makes sense. Show the price before the call. Otherwise you can spend thirty minutes finding out they had $300 in mind."),
+      h3("4. Follow up with people who aren’t ready"),
+      p("Most people who read your page won’t buy that day. If you don’t have their email, you’re hoping the algorithm shows you to them again."),
+      p("Offer something small in return for it, like a checklist you already use with clients. Then send [four emails](/services/emails):"),
+      ol(
+        "The thing you promised, and who you are in three lines.",
+        "The mistake you see most often, and how to fix it.",
+        "One client’s story, told with their permission.",
+        "The offer, the price and the link.",
+      ),
+      h3("5. Point your posts at the page"),
+      p("Now your content has a job. Keep teaching. Once or twice a week, talk about the offer itself: who it’s for, or a question someone asked before they joined."),
+      p("End with one clear instruction. “The twelve-week plan and the price are in my bio” tells people why they should tap. “Link in bio” doesn’t."),
+      h2("If you only fix one thing"),
+      p("Here’s a sales funnel example with made-up numbers. In one month:"),
+      ul(
+        "4,000 people see your posts",
+        "120 tap your bio link",
+        "60 read your offer",
+        "6 book a call",
+        "2 buy, at $1,200 each",
+      ),
+      p("That’s $2,400. To make $4,800 you could reach 8,000 people, if every other number holds. Or you could get 12 of those 60 readers to book instead of 6. The first needs thousands more people. The second needs a better page."),
+      p("So write down your own five numbers and find the weak step:"),
+      ul(
+        "**Few taps:** your posts aren’t pointing at anything.",
+        "**Taps, but no bookings:** look at the page and the price.",
+        "**Bookings, but no sales:** look at the offer, or the call.",
+      ),
+      quote("Fix the weakest step first. Post more after that."),
+      h2("Questions coaches ask"),
+      h3("How do I get coaching clients from Instagram?"),
+      p("Post about one problem you solve. Send people to one page about one offer, with the price on it, and let them book or pay right there. Then email the ones who weren’t ready."),
+      h3("Do I need a sales funnel with only 1,000 followers?"),
+      p("Yes, a small one. One page, one price and one way to pay is enough. When you’re small, you can’t afford to lose the few people who are ready."),
+      h3("Do I need funnel software?"),
+      p("Not to start. A page, a payment link, a booking calendar and an email tool will do it. Move to an all-in-one tool when keeping them connected starts to annoy you."),
+      h3("Should coaches show their prices?"),
+      p("I would. If every client is different, show a “from” price so people know the range before they write to you."),
+      p("If your posts do well and your sales don’t, start with the free [bio link audit](/check). It’s 8 quick questions, takes about a minute and doesn’t ask for your email."),
+    ],
+  },
   {
     slug: "kajabi-vs-skool",
     service: "platforms",
@@ -531,6 +641,7 @@ export const POSTS: Post[] = [
       p("“My coaching” isn’t an offer. “The 12-Week Strength Reset” is. A name makes the thing feel real and finished, and it gives people something to ask for. If your offer doesn’t have a name yet, give it one before you touch the page."),
       h2("3. There’s a price, or at least a range"),
       p("Hiding the price doesn’t make people curious. It makes them assume it’s too expensive, or it makes them DM you, which puts you back to closing every sale by hand. You don’t need the exact number on the first screen. “From $1,200” or “payment plans available” is enough to let the right buyers keep reading."),
+      p("Leaving it out is common. In December 2026 I had 61 coaching websites checked, and [24 showed no price at all](/blog/sales-funnel-for-coaches)."),
       h2("4. Proof is visible without scrolling"),
       p("One line is enough: a short quote, a result, a screenshot of a client message. Put it under the headline, not in a testimonial section halfway down. Strangers need a reason to believe you before they’ll read why they should."),
       h2("5. There’s one clear next step, and maybe a second"),
@@ -571,7 +682,7 @@ export const POSTS: Post[] = [
       h2("Step 4: Change what you send in DMs"),
       p("When someone asks “how much?”, reply like a person, then send the page: “It’s $1,200 for 12 weeks. Everything’s here, including what people got out of it. Happy to answer anything it doesn’t cover.” The page does the explaining. You do the reassuring."),
       h2("Step 5: Follow up automatically"),
-      p("Most people won’t buy the day they see your offer. A short email sequence for people who download your freebie, or start checkout and stop, keeps them warm without you remembering who to chase. If you sell from Instagram, a comment-keyword flow can send the page link the moment someone asks."),
+      p("Most people won’t buy the day they see your offer. A short email sequence for people who download your freebie, or start checkout and stop, keeps them warm without you remembering who to chase. That’s the last step of a [simple sales funnel](/blog/sales-funnel-for-coaches). If you sell from Instagram, a comment-keyword flow can send the page link the moment someone asks."),
       h2("What changes"),
       p("You’ll still get DMs. They’ll just be better ones: people who’ve read the page, seen the price and want to talk about fit. Those are the conversations worth your time."),
       p("And the people who never wanted to talk at all can finally just buy."),
@@ -584,7 +695,7 @@ export const postHref = (slug: string) => `/blog/${slug}`;
 /** Rough reading time at 220 words a minute. */
 export function readMinutes(post: Post) {
   const words = post.body
-    .flatMap((b) => ("text" in b ? [b.text] : b.type === "table" ? b.rows.flat() : b.items))
+    .flatMap((b) => ("text" in b ? [b.text] : b.type === "img" ? [b.caption] : b.type === "table" ? b.rows.flat() : b.items))
     .join(" ")
     .replace(/\]\([^)]*\)/g, "]")
     .split(/\s+/).length;

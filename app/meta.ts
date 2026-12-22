@@ -27,7 +27,7 @@ export function pageMeta(page: { title: string; description: string; path: strin
 }
 
 export const postMeta = (post: Post) =>
-  pageMeta({ title: post.title, description: post.description, path: `/blog/${post.slug}`, card: post.slug, post });
+  pageMeta({ title: post.seoTitle ?? post.title, description: post.description, path: `/blog/${post.slug}`, card: post.slug, post });
 
 export const serviceMeta = (sv: Service) =>
   pageMeta({ title: sv.seoTitle, description: sv.seoDescription, path: `/services/${sv.slug}`, card: sv.slug });
