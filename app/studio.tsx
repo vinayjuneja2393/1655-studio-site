@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { PLANS, STARTING_RATES, WEEKS, WEEKS_NOTE } from "./home-data";
+import { FOUNDER_NOTE, PLANS, PRICE_HEAD, STARTING_RATES, WEEKS, WEEKS_NOTE, planRow } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { Services, SketchArrow } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
@@ -365,6 +365,35 @@ function ServiceVisual({ kind }: { kind: Service["visual"] }) {
 
 /* ---------- Services pages ---------- */
 
+/** Plans and prices as a table. On a phone each plan becomes its own block. */
+export function PriceTable({ rows }: { rows: string[][] }) {
+  return (
+    <table className={t.priceTable}>
+      <thead>
+        <tr>
+          {PRICE_HEAD.map((h) => (
+            <th key={h} scope="col">
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, ...cells]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {cells.map((cell, i) => (
+              <td key={cell} data-label={PRICE_HEAD[i + 1]}>
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function WeeksLine() {
   return (
     <>
@@ -476,6 +505,18 @@ export function ServicePage({ slug }: { slug: string }) {
         </p>
       </section>
 
+      <section className={s.list} aria-labelledby="cost-title">
+        <p className={s.listTitle}>Price</p>
+        <h2 id="cost-title" className={t.bigTitle}>
+          {sv.cost.title}
+        </h2>
+        <PriceTable rows={sv.cost.plans.map(({ plan, what }) => planRow(plan, what))} />
+        <p className={s.sectionNote}>
+          {FOUNDER_NOTE} Only want this piece? Tell me on the call and I’ll price it on its own before you pay anything.{" "}
+          <a href="/#pricing">See everything in each plan</a>
+        </p>
+      </section>
+
       <section className={s.list} aria-labelledby="fit-title">
         <p className={s.listTitle}>Fit</p>
         <h2 id="fit-title" className={t.bigTitle}>
@@ -517,9 +558,6 @@ export function ServicePage({ slug }: { slug: string }) {
           How long does it take?
         </h2>
         <WeeksLine />
-        <p className={s.sectionNote}>
-          {STARTING_RATES}, with every word written for you. <a href="/#pricing">See pricing</a>
-        </p>
       </section>
 
       {sv.faq && (

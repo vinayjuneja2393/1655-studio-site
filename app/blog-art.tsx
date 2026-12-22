@@ -364,7 +364,96 @@ function StepsArt() {
   );
 }
 
+const HOUSE_ROOMS = ["Website", "Emails", "Checkout", "Courses"];
+
+/** One round room full of members, next to a house with four rooms. */
+function RoomsArt() {
+  return (
+    <>
+      <g className={t.artFront}>
+        <circle cx="104" cy="156" r="78" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        {Array.from({ length: 8 }, (_, i) => {
+          const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+          // Rounded so the server and the browser write the same numbers.
+          const at = (r: number, v: number) => Math.round(r * v * 10) / 10;
+          return (
+            <circle
+              key={i}
+              cx={104 + at(54, Math.cos(a))}
+              cy={156 + at(54, Math.sin(a))}
+              r="11"
+              fill="currentColor"
+              opacity={i === 0 ? 1 : 0.24}
+            />
+          );
+        })}
+        <text x="104" y="152" textAnchor="middle" fontSize="15" fontWeight="800" letterSpacing="-0.4">
+          Members
+        </text>
+        <text x="104" y="169" textAnchor="middle" fontSize="11" fontWeight="500">
+          $9 or $99
+        </text>
+      </g>
+      <text x="201" y="162" textAnchor="middle" fontSize="16" fontWeight="800">
+        or
+      </text>
+      <g className={t.artBack}>
+        <path d="M216 116l78-66 78 66" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M226 110h136v130H226z" className={t.artPaper} stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M294 110v130M226 175h136" stroke="currentColor" strokeWidth="2" />
+        {HOUSE_ROOMS.map((label, i) => (
+          <text key={label} x={260 + (i % 2) * 68} y={147 + Math.floor(i / 2) * 65} textAnchor="middle" fontSize="12" fontWeight="700">
+            {label}
+          </text>
+        ))}
+        <text x="294" y="98" textAnchor="middle" fontSize="13" fontWeight="800">
+          From $179
+        </text>
+      </g>
+    </>
+  );
+}
+
+/** What each platform takes from two $1,500 sales. The numbers match the table in the post. */
+const CUTS: [string, number][] = [
+  ["Gumroad", 301],
+  ["Beacons Free", 270],
+  ["Podia Mover", 199],
+  ["Payhip Free", 150],
+  ["Stan Store", 29],
+];
+
+/** A bar for each platform, drawn to scale. */
+function CutsArt() {
+  return (
+    <>
+      <g className={t.artBack}>
+        <rect x="34" y="24" width="332" height="254" rx="16" className={t.artPaper} stroke="currentColor" strokeWidth="3" />
+        <text x="56" y="60" fontSize="17" fontWeight="800" letterSpacing="-0.4">
+          You sell two $1,500 programs
+        </text>
+        <path d="M56 74h288" stroke="currentColor" strokeWidth="2.4" />
+      </g>
+      <g className={t.artFront}>
+        {CUTS.map(([label, fee], i) => (
+          <g key={label}>
+            <text x="56" y={104 + i * 36} fontSize="12" fontWeight="600">
+              {label}
+            </text>
+            <rect x="146" y={92 + i * 36} width={Math.round((fee / 301) * 148)} height="16" rx="4" fill="currentColor" />
+            <text x={154 + Math.round((fee / 301) * 148)} y={105 + i * 36} fontSize="13" fontWeight="800">
+              {`$${fee}`}
+            </text>
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+
 const SCENES: Record<string, ComponentType> = {
+  "kajabi-vs-skool": RoomsArt,
+  "stan-store-alternatives": CutsArt,
   "web-designers-for-coaches": PriceListArt,
   "coaching-website-cost": SizesArt,
   "stan-store-pricing": StepsArt,

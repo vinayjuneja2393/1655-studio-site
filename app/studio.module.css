@@ -2640,9 +2640,15 @@ textarea.input {
   color: var(--fg);
 }
 
+/* Breaks between the two prices, not inside one. */
 .priceTable tbody td:first-of-type {
   font-weight: 600;
   color: var(--fg);
+  text-wrap: balance;
+}
+
+.priceTable tbody td:last-of-type {
+  min-width: 8em;
 }
 
 @media (max-width: 760px) {

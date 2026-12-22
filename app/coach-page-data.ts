@@ -1,7 +1,7 @@
 // The "Websites for coaches" page: the words people search and ask AI for, with the price in plain sight.
 // The page, its schema and the llms files all read from here.
 
-import { FOUNDER_NOTE, PLANS, money } from "./home-data";
+import { FOUNDER_NOTE, PLANS, money, planRow } from "./home-data";
 
 const [DEBUT, MAIN] = PLANS;
 
@@ -14,13 +14,7 @@ export const COACH_PAGE = {
   lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
 
   priceTitle: "What does a coaching website cost?",
-  priceHead: ["Plan", "Price", "What you get", "Live in"],
-  priceRows: PLANS.map((p) => [
-    p.name,
-    `${money(p.founder)} founder rate, regularly ${money(p.price)}`,
-    p.line,
-    p.time.replace("Live in ", ""),
-  ]),
+  priceRows: PLANS.map((p) => planRow(p, p.line)),
   priceNote: `${FOUNDER_NOTE} Every plan includes the copy.`,
 
   pagesTitle: "What goes on a coaching website?",

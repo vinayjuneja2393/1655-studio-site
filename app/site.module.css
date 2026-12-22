@@ -1048,7 +1048,7 @@
   content: "+ ";
 }
 
-.outcomeLink, .sectionNote a {
+.outcomeLink {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1107,9 +1107,11 @@
 }
 
 .sectionNote a {
+  font-weight: 600;
   color: var(--fg);
-  margin-left: 6px;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {

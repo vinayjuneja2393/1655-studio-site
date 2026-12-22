@@ -1,9 +1,9 @@
 // The four services. Each one has its own page at /services/<slug>, a row on the home page,
 // an entry in the header's Services menu, the schema, llms.txt and the 1655 AI chat prompt.
 
-import { PLANS, money } from "./home-data";
+import { PLANS, money, type Plan } from "./home-data";
 
-const [DEBUT] = PLANS;
+const [DEBUT, MAIN, HEADLINER] = PLANS;
 
 export type Service = {
   slug: string;
@@ -28,6 +28,8 @@ export type Service = {
   goodFit: string[];
   notFit: string[];
   platforms: string[];
+  /** What it costs: only the plans that include this service, and what each one gives you of it. */
+  cost: { title: string; plans: { plan: Plan; what: string }[] };
   /** Questions buyers ask about this service. Answers can hold [links](/path). */
   faq?: { q: string; a: string }[];
   /** Which code-built illustration the page shows. */
@@ -41,7 +43,7 @@ export const SERVICES: Service[] = [
     topic: "Bio link pages for coaches and creators",
     seoTitle: "Bio link pages for coaches and creators",
     seoDescription:
-      "A bio link page to replace your Linktree, written and built for you. It shows your offer, price and proof, and lets buyers book or pay.",
+      `A bio link page to replace your Linktree, written and built for you. Buyers see your offer, price and proof, then book or pay. From ${money(DEBUT.founder)}.`,
     short: "One page your bio link opens: your offer, price and proof, written for you.",
     headline: ["Ditch the", "link list."],
     lede: "I write and build bio link pages for coaches, creators and consultants. Right now yours opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
@@ -67,6 +69,41 @@ export const SERVICES: Service[] = [
     ],
     notFit: ["You’re still figuring out what to sell.", "You want a big site with a blog, a shop and a podcast archive."],
     platforms: ["Framer", "Kajabi", "Custom code", "Cal.com", "Stripe"],
+    cost: {
+      title: "What does a bio link page cost?",
+      plans: [
+        {
+          plan: DEBUT,
+          what: "The page your bio link opens, as part of a site of up to 5 pages, with checkout or an application and every word written",
+        },
+      ],
+    },
+    faq: [
+      {
+        q: "What should I put on my link in bio page?",
+        a: "Who you help, the name of your offer, the price or a range, a kind word from a client or two, and one button to book or pay. Your podcast, freebie and other links go underneath.",
+      },
+      {
+        q: "Is it better than Linktree or Stan Store?",
+        a: "It is if you sell a program people ask about before they pay. If you have nothing to sell yet, free Linktree is fine. If you sell small products, a Stan Store does the job. [Compare the options](/blog/best-link-in-bio-for-coaches).",
+      },
+      {
+        q: "Can I keep my Stan Store?",
+        a: "Yes. Your program goes at the top of the new page, and a link further down goes to your store. Your small products keep selling there.",
+      },
+      {
+        q: "Will it be on my own domain?",
+        a: "Yes, on a domain you own. You own the words and the design too, and you get a short video on editing the page yourself.",
+      },
+      {
+        q: "Do I have to write anything?",
+        a: "No. I write it from your posts, your DMs and what your clients say. You get a doc to comment on, not a blank form to fill in.",
+      },
+      {
+        q: "What if I haven’t sold anything yet?",
+        a: "Then it’s too early to pay me. Put up a free page, sell to a few people in your DMs, and write down what they ask before they pay. Come back when you know.",
+      },
+    ],
     visual: "phone",
   },
   {
@@ -100,6 +137,13 @@ export const SERVICES: Service[] = [
     ],
     notFit: ["The offer doesn’t exist yet.", "You need ads run or a launch managed for you."],
     platforms: ["Framer", "Kajabi", "Podia", "Teachable", "Thinkific", "Stripe", "Razorpay"],
+    cost: {
+      title: "What does a sales page cost?",
+      plans: [
+        { plan: DEBUT, what: "One sales page with checkout or an application, the copy, and a site of up to 5 pages around it" },
+        { plan: HEADLINER, what: "Up to 3 sales pages, plus your emails set up and every platform you sell on connected" },
+      ],
+    },
     faq: [
       {
         q: "How much does a sales page for a coaching program cost?",
@@ -160,6 +204,41 @@ export const SERVICES: Service[] = [
     ],
     notFit: ["You want a weekly newsletter written for you, forever.", "You want cold email or bought lists."],
     platforms: ["Kit", "Beehiiv", "Substack", "ManyChat"],
+    cost: {
+      title: "What does an email funnel cost?",
+      plans: [
+        {
+          plan: HEADLINER,
+          what: "Your email tool set up with a welcome sequence, a newsletter and its signup page, plus the website and everything else in Main Stage",
+        },
+      ],
+    },
+    faq: [
+      {
+        q: "What is an email funnel?",
+        a: "A few emails that go out on their own after someone joins your list. They download your freebie, hear from you over the next week or so, and get your offer once they know you a bit.",
+      },
+      {
+        q: "How many emails should a welcome sequence have?",
+        a: "I start with four over a week: a welcome, your story, the offer and a last call. If your program costs more and people take longer to decide, a few extra help.",
+      },
+      {
+        q: "Do I need a big email list first?",
+        a: "No, but you do need people tapping your bio link, because that’s where sign-ups come from. If nobody is visiting yet, fix that first and come back for the emails.",
+      },
+      {
+        q: "Who writes the emails?",
+        a: "I do, from your posts and the way you talk. You get a doc to comment on before anything goes out.",
+      },
+      {
+        q: "Do I have to change my email tool?",
+        a: "No. I set it up in Kit, Beehiiv or Substack, whichever you already use.",
+      },
+      {
+        q: "Are funnels outdated?",
+        a: "The long ones with five upsells feel that way. Someone signing up, getting a few useful emails and then a clear offer doesn’t. It’s how you stay in touch with people who weren’t ready on day one.",
+      },
+    ],
     visual: "emails",
   },
   {
@@ -194,6 +273,39 @@ export const SERVICES: Service[] = [
     ],
     notFit: ["You need the lessons written or filmed. You bring the content.", "You need a custom app built from scratch."],
     platforms: ["Kajabi", "Skool", "Circle", "Teachable", "Thinkific", "Podia"],
+    cost: {
+      title: "What does Kajabi or Skool setup cost?",
+      plans: [
+        { plan: MAIN, what: "One of Skool, Kajabi or Teachable, connected to your site and styled to match, plus the site itself" },
+        { plan: HEADLINER, what: "Every platform you sell on, connected, plus your emails set up" },
+      ],
+    },
+    faq: [
+      {
+        q: "Is Kajabi or Skool better for coaches?",
+        a: "Skool, if people pay you for the community. Kajabi, if you sell a course or program and want the site, emails and checkout in one place. [See what each one costs](/blog/kajabi-vs-skool).",
+      },
+      {
+        q: "What do I pay the platform itself?",
+        a: "That’s separate, and you pay them directly. Skool is $9 or $99 a month plus a fee on each payment. Kajabi starts at $179 a month. I checked both on December 22, 2026.",
+      },
+      {
+        q: "I’m on Circle, Thinkific or Podia. Which plan covers that?",
+        a: "Headliner, which connects every platform you sell on. Main Stage covers one of Skool, Kajabi or Teachable.",
+      },
+      {
+        q: "Can you move my course from another platform?",
+        a: "Yes, from Teachable, Thinkific, Podia or a Facebook group. Your members get invited across to the new place.",
+      },
+      {
+        q: "Do you make the lessons?",
+        a: "No. You bring the videos and worksheets. I set up the order, the checkout, the access and what new members see first.",
+      },
+      {
+        q: "Do I still need a website?",
+        a: "With Kajabi, not always, because it comes with one. With Skool, yes, if your program costs enough that people want to read about it before they pay. [See websites for coaches](/websites-for-coaches).",
+      },
+    ],
     visual: "hub",
   },
 ];

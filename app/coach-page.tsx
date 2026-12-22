@@ -3,7 +3,7 @@ import { POSTS } from "./blog-data";
 import { COACH_PAGE as c } from "./coach-page-data";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
-import { PostGrid, ReadyCta, rich } from "./studio";
+import { PostGrid, PriceTable, ReadyCta, rich } from "./studio";
 import t from "./studio.module.css";
 import { Arrow, BookCta, PageHero, pad } from "./ui";
 
@@ -25,29 +25,7 @@ export function CoachPage() {
         <h2 id="price-title" className={t.bigTitle}>
           {c.priceTitle}
         </h2>
-        <table className={t.priceTable}>
-          <thead>
-            <tr>
-              {c.priceHead.map((h) => (
-                <th key={h} scope="col">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {c.priceRows.map(([name, ...cells]) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                {cells.map((cell, i) => (
-                  <td key={cell} data-label={c.priceHead[i + 1]}>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <PriceTable rows={c.priceRows} />
         <p className={s.sectionNote}>
           {c.priceNote} <a href="/#pricing">See everything in each plan</a>
         </p>

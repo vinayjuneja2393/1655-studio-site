@@ -114,7 +114,11 @@ const trail = (section: string, path: string, name: string) => ({
 export function serviceGraph(sv: Service) {
   return {
     "@context": "https://schema.org",
-    "@graph": [serviceNode(sv), trail("Services", "/services", sv.topic)],
+    "@graph": [
+      serviceNode(sv),
+      ...(sv.faq ? [faqNode(sv.faq)] : []),
+      trail("Services", "/services", sv.topic),
+    ],
   };
 }
 
@@ -129,8 +133,26 @@ function serviceNode(sv: Service) {
     provider: { "@id": STUDIO_ID },
     areaServed: "Worldwide",
     audience: { "@type": "Audience", audienceType: "Creators, coaches and consultants who sell a named offer" },
+    offers: sv.cost.plans.map(({ plan, what }) => ({
+      "@type": "Offer",
+      name: `${plan.name} plan`,
+      price: plan.price,
+      priceCurrency: "USD",
+      url: `${SITE_URL}/services/${sv.slug}`,
+      description: `${what}. ${plan.time}. Founder rate ${money(plan.founder)} for the first 5 clients.`,
+    })),
   };
 }
+
+/** Questions on a page, with the link markup taken out of the answers. */
+const faqNode = (faq: { q: string; a: string }[]) => ({
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
+  })),
+});
 
 export function postGraph(post: Post) {
   return {
@@ -195,14 +217,7 @@ export const coachGraph = {
         description: `${p.line} ${p.time}. Founder rate ${money(p.founder)} for the first 5 clients.`,
       })),
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: COACH_PAGE.faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
-      })),
-    },
+    faqNode(COACH_PAGE.faq),
     {
       "@type": "BreadcrumbList",
       itemListElement: [

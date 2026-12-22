@@ -96,7 +96,7 @@ export const TOOLS = [
 /** Whole US dollars: 1497 becomes "$1,497". */
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-type Plan = {
+export type Plan = {
   name: string;
   price: number;
   /** At least 25% off, ending in 7. For the first 5 clients. */
@@ -194,6 +194,15 @@ export const TEARDOWN = {
 export const STARTING_RATES = `From ${money(PLANS[0].founder)} at the founder rate (regularly ${money(PLANS[0].price)})`;
 
 export const FOUNDER_NOTE = "The first 5 clients get the founder rate (25% off) in return for a video testimonial.";
+
+/** Column heads and one row for the price tables on the service and coach pages. */
+export const PRICE_HEAD = ["Plan", "Price", "What you get", "Live in"];
+export const planRow = (p: Plan, what: string) => [
+  p.name,
+  `${money(p.founder)} founder rate, regularly ${money(p.price)}`,
+  what,
+  p.time.replace("Live in ", ""),
+];
 
 /** "1 month" or "3 months". */
 export const months = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
