@@ -268,6 +268,7 @@ export default function Site({ children }: { children: ReactNode }) {
         </div>
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>
+          <a href="/privacy">Privacy policy</a>
         </div>
         <div className={s.giant} data-footer-mark>
           <FooterMark />

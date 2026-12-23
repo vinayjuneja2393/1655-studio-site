@@ -4,6 +4,7 @@ import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { FOUNDER_NOTE, PLANS, PRICE_HEAD, STARTING_RATES, WEEKS, WEEKS_NOTE, planRow } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
+import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
 import { SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
@@ -678,6 +679,21 @@ function Prose({ blocks }: { blocks: Block[] }) {
         );
       })}
     </div>
+  );
+}
+
+export function PrivacyMain() {
+  return (
+    <main>
+      <article className={t.article}>
+        <header className={t.articleHead}>
+          <p className={t.postMeta}>Updated {formatDate(PRIVACY_UPDATED)}</p>
+          <h1 className={t.articleTitle}>Privacy policy</h1>
+          <p className={t.articleLede}>{PRIVACY_LEDE}</p>
+        </header>
+        <Prose blocks={PRIVACY} />
+      </article>
+    </main>
   );
 }
 

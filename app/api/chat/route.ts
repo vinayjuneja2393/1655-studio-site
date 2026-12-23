@@ -15,6 +15,16 @@ const PER_MODEL_MS = 6000;
 // Stop trying models after this, so the reply (plus its typing) always lands well inside maxDuration.
 const AI_BUDGET_MS = 14000;
 
+// Google only allows the free tier for people outside the EEA, the UK and Switzerland
+// (ai.google.dev/gemini-api/terms). Visitors there, or anywhere Vercel can't place, get the FAQ answers.
+const NO_FREE_TIER = new Set(
+  "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH GF GP MQ YT RE MF AX".split(" "),
+);
+const aiAllowed = (req: Request) => {
+  const country = req.headers.get("x-vercel-ip-country");
+  return Boolean(KEY && country && !NO_FREE_TIER.has(country));
+};
+
 // Pacing, so a reply reads like someone typing instead of a wall of text landing at once.
 const THINK_MS = 900; // the "Gathering answers…" pill shows for at least this long
 const WORD_MS = 28;
@@ -42,14 +52,14 @@ const plain = (status: number, text: string) =>
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Tells the chat window whether it's talking to the AI or the FAQ, so its label stays honest. */
-export function GET() {
-  return Response.json({ mode: KEY ? "ai" : "faq" });
+export function GET(req: Request) {
+  return Response.json({ mode: aiAllowed(req) ? "ai" : "faq" });
 }
 
-async function reply(messages: UIMessage[]) {
+async function reply(messages: UIMessage[], useAi: boolean) {
   const last = messages.filter((m) => m.role === "user").at(-1);
   const question = last?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
-  if (!KEY) return answerFromFaq(question);
+  if (!useAi || !KEY) return answerFromFaq(question);
 
   const google = createGoogleGenerativeAI({ apiKey: KEY });
   const modelMessages = await convertToModelMessages(messages);
@@ -103,7 +113,7 @@ export async function POST(req: Request) {
     }))
     .filter((m) => m.parts.length > 0);
 
-  const text = await reply(messages);
+  const text = await reply(messages, aiAllowed(req));
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {

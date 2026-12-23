@@ -396,6 +396,9 @@ export function StartSmall() {
                     {status === "sending" ? "Sending…" : "Send it to Vinay"}
                     <ArrowRight />
                   </button>
+                  <p className={t.formSmall}>
+                    I only use this to reply to you. <a href="/privacy">Privacy policy</a>
+                  </p>
                   {status === "error" && (
                     <p className={t.formError} role="alert">
                       {failure} Try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.

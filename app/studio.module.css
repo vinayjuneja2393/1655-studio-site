@@ -2620,6 +2620,13 @@ textarea.input {
   color: var(--coral-text);
 }
 
+.formSmall {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.formSmall a,
 .formError a,
 .dialogNote a {
   color: var(--fg);

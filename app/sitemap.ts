@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { POSTS } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { LABS, SITE_URL } from "./links";
+import { PRIVACY_UPDATED } from "./privacy-data";
 import { SERVICES } from "./services-data";
 
 // Only posts carry a date. Stamping every page with the build time tells crawlers nothing true.
@@ -25,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}/check`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/labs`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/privacy`, lastModified: new Date(PRIVACY_UPDATED), changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/llms-full.txt`, changeFrequency: "monthly", priority: 0.3 },
     ...LABS.map((lab) => ({
       url: `${SITE_URL}/labs/${lab.slug}`,

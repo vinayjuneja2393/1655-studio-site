@@ -1976,12 +1976,31 @@
 .footRow {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 12px 24px;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.footRow a {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* A finger-sized target without making the row taller. */
+.footRow a::before {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footRow a:hover {
+    color: var(--fg);
+  }
 }
 
 .giant {

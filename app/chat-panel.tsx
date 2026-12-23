@@ -118,7 +118,7 @@ export default function ChatPanel({ open, close }: { open: boolean; close: () =>
             <p className={c.name}>{mode === "ai" ? "1655 AI" : "1655 Assistant"}</p>
             <p className={c.note}>
               {mode === "ai"
-                ? "An AI that knows how Vinay works. It can get things wrong."
+                ? "An AI that knows how Vinay works. It can get things wrong, so keep private details out."
                 : "Quick answers about the studio. Vinay answers the rest on a call."}
             </p>
           </div>
@@ -237,7 +237,8 @@ export default function ChatPanel({ open, close }: { open: boolean; close: () =>
           Rather talk to Vinay?{" "}
           <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
             Book a call
-          </a>
+          </a>{" "}
+          · <a href="/privacy">Privacy</a>
         </p>
       </div>
   );
