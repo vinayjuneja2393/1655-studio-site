@@ -575,16 +575,17 @@ export const POSTS: Post[] = [
   {
     slug: "linktree-vs-home-base",
     service: "home-base",
-    title: "Linktree vs your own page: which should coaches use?",
+    title: "Linktree vs your own website: which should coaches use?",
+    seoTitle: "Linktree vs website: which should coaches use?",
     description:
-      "Linktree is fine until you have something to sell. Once you sell a program, use your own page, so people see the offer, price and proof first.",
+      "Linktree is fine until you have something to sell. Once you sell a program, use your own website, so people see the offer, price and proof first.",
     date: "2026-12-01",
-    updated: "2026-12-16",
+    updated: "2026-12-23",
     cover: ["9 buttons.", "1 buyer."],
     tone: "pink",
     body: [
       table(
-        ["", "Linktree", "Your own page"],
+        ["", "Linktree", "Your own website"],
         ["What buyers see", "A list of buttons", "Your offer, price and proof"],
         ["Address", "linktr.ee/yourname", "yourname.com"],
         ["Cost", "Free, or [$7 to $30 a month](https://linktr.ee/s/pricing) billed yearly", "A domain, hosting and the time or money to build it"],
@@ -610,6 +611,9 @@ export const POSTS: Post[] = [
       p("Everything else (the podcast, the free guide, the YouTube channel) can still live on the page. It just sits below the offer instead of competing with it."),
       h2("When a Linktree is still fine"),
       p("If you don’t sell anything yet, a list of links is fine. It’s also fine if the list has one link on it, pointing at a real sales page. The trouble starts when you have a real offer with a real price, and the way to it is button number six."),
+      h2("Does a Linktree count as a website?"),
+      p("Not really. It’s one page on Linktree’s site, at linktr.ee/yourname. You can change the buttons and the look, but the address belongs to them. A website sits on your own domain, so every link, share and mention points at something you own."),
+      p("It doesn’t have to be big. One page on your own domain counts, and for one offer it’s often enough."),
       h2("How to tell if yours is costing you sales"),
       ol(
         "Open your bio link on your phone, as if you’d never heard of yourself.",
