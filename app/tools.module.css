@@ -1,0 +1,455 @@
+/* The free tools: /tools and the pages under it. */
+
+/* ---------- Platform picker ---------- */
+
+.picker {
+  display: grid;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.questions {
+  display: grid;
+  gap: clamp(44px, 5vw, 72px);
+}
+
+.question {
+  min-width: 0;
+  border: 0;
+}
+
+.questionText {
+  display: grid;
+  gap: 10px;
+  max-width: 22ch;
+  padding: 0;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.questionNum {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 20px;
+}
+
+.option {
+  min-height: 56px;
+  font-size: 16px;
+}
+
+.radio {
+  border-radius: 50%;
+}
+
+.option:has(:checked) .radio {
+  box-shadow: inset 0 0 0 4px var(--bg);
+}
+
+.standings {
+  display: none;
+}
+
+.standingsLabel {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+@media (width >= 960px) {
+  .picker {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .standings {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 48px);
+    align-self: start;
+  }
+}
+
+.ranks {
+  --row: clamp(76px, 7.4vw, 108px);
+  position: relative;
+  height: calc(var(--row) * 4);
+  list-style: none;
+}
+
+.rank {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line-strong);
+  font-size: clamp(44px, 5vw, 74px);
+  font-weight: 700;
+  font-stretch: var(--wide-l);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--faint);
+  transition: transform 460ms var(--ease-out), color 200ms ease-out;
+}
+
+.rank[data-first="true"] {
+  color: var(--headline-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank {
+    transition: none;
+  }
+}
+
+.winner {
+  margin-bottom: clamp(32px, 4vw, 56px);
+  font-size: clamp(72px, 15vw, 216px);
+  font-weight: 800;
+  font-stretch: var(--wide-xl);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--headline-accent);
+}
+
+.reasons {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.1em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.note,
+.runnerUp {
+  max-width: 62ch;
+  margin-top: clamp(28px, 3vw, 40px);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.note {
+  padding: 18px 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+}
+
+.runnerUp strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* ---------- Link checkers ---------- */
+
+.scanForm {
+  width: 100%;
+  max-width: 680px;
+}
+
+.scanLabel {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.scanRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scanInput {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 60px;
+  padding: 0 22px;
+  border: 2px solid var(--fg);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+}
+
+.scanInput::placeholder {
+  color: var(--faint);
+}
+
+.scanInput:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.scanInput[aria-invalid="true"] {
+  border-color: var(--coral-text);
+}
+
+.scanBtn {
+  flex: 0 0 auto;
+  min-width: 168px;
+  height: 60px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.scanBtn:active {
+  transform: scale(0.96);
+}
+
+.scanBtn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@media (width < 520px) {
+  .scanBtn {
+    flex: 1 1 100%;
+  }
+}
+
+.scanMsg {
+  min-height: 24px;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.scanMsg[data-bad="true"] {
+  color: var(--coral-text);
+  font-weight: 500;
+}
+
+.checked {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.group {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.groupTitle {
+  max-width: 20ch;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.checks {
+  list-style: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 5fr) minmax(0, 6fr);
+  gap: 8px clamp(16px, 3vw, 48px);
+  padding: 22px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 1.5em;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stateIcon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.state[data-state="fix"] {
+  color: var(--coral-text);
+}
+
+.state[data-state="pass"],
+.state[data-state="info"] {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.itemTitle {
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.itemBody {
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.itemBody strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+@media (width < 760px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.limits {
+  max-width: 68ch;
+  margin-top: clamp(48px, 6vw, 80px);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.limits a {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- What a checker looks at, for people deciding whether to use it ---------- */
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(28px, 3.4vw, 56px);
+  margin-top: clamp(32px, 4.4vw, 56px);
+}
+
+.lookTitle {
+  margin-bottom: 10px;
+  font-size: clamp(20px, 1.7vw, 25px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.lookText {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- Tools index ---------- */
+
+.toolRows {
+  list-style: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.toolRow {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) 28px;
+  align-items: center;
+  gap: 10px clamp(20px, 4vw, 64px);
+  padding: clamp(26px, 3.2vw, 44px) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.toolName {
+  font-size: clamp(30px, 4.2vw, 62px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  transition: color 150ms ease-out;
+}
+
+.toolShort {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.toolRow > svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toolRow:hover .toolName {
+    color: var(--headline-accent);
+  }
+  .toolRow:hover > svg {
+    transform: translateX(6px);
+  }
+}
+
+@media (width < 760px) {
+  .toolRow {
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  .toolShort {
+    grid-column: 1;
+  }
+  .toolRow > svg {
+    grid-area: 1 / 2;
+  }
+}
+
+/* The link box belongs to the hero, so the line and the gap under the hero go. */
+.checker > section:first-child {
+  padding-bottom: clamp(20px, 2.4vw, 32px);
+  border-bottom: 0;
+}
+
+.scan {
+  padding: 0 var(--gutter);
+}
+
+.report {
+  margin-top: clamp(48px, 7vw, 104px);
+  scroll-margin-top: calc(var(--header-h) + 32px);
+}
+
+.report:focus {
+  outline: none;
+}
+
+.score {
+  font-size: clamp(96px, 17vw, 244px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}

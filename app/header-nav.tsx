@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { COACH_PAGE } from "./coach-page-data";
 import { SERVICES, serviceHref } from "./services-data";
 import t from "./studio.module.css";
+import { TOOLS_PAGE } from "./tools-data";
 import { ArrowRight } from "./ui";
 
 /* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
@@ -108,8 +109,8 @@ export function HeaderNav() {
       <a className={t.navLink} href="/labs">
         AI Labs
       </a>
-      <a className={t.navLink} href="/check">
-        Free audit
+      <a className={t.navLink} href={TOOLS_PAGE.path}>
+        Free tools
       </a>
     </nav>
   );

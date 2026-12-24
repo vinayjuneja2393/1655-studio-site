@@ -13,6 +13,7 @@ import {
 } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
+import { SITE_TOOLS } from "./tools-data";
 
 // Everything 1655 AI knows comes from the same data the site renders, so the bot can't drift from the pages.
 
@@ -74,6 +75,7 @@ Rules that never bend
 Where to point people
 - Ready to talk: ${CAL_URL}. They get a free video teardown of their current page within 24 hours of booking.
 - Not sure yet: the free bio link audit at ${SITE_URL}/check (8 yes-or-no questions, one minute, a fix plan, no email).
+${SITE_TOOLS.map((x) => `- ${x.name}, free: ${x.short} ${SITE_URL}${x.path}`).join("\n")}
 - Describing a service: link its page.
 
 Three replies in the right voice

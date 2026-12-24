@@ -105,6 +105,18 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
     answer: "Kajabi, Skool or Circle set up so members can pay, join and start without messaging you. More: 1655.studio/services/platforms",
   },
   {
+    keys: ["framer", "webflow", "astro", "which platform", "platform picker", "framer or webflow", "kajabi or framer"],
+    answer: "It depends on who’ll edit the site and what you sell. The free picker ranks Framer, Webflow, Astro and Kajabi in five questions: 1655.studio/tools/platform-picker",
+  },
+  {
+    keys: ["seo", "aeo", "seo checker", "chatgpt", "google", "found on google", "ai search"],
+    answer: "Every plan includes SEO and AEO. To see how your page does today, try the free checker: 1655.studio/tools/seo-checker",
+  },
+  {
+    keys: ["free tools", "tools", "website analyzer", "analyze my website", "check my website", "check my site"],
+    answer: "There are four, no email needed: a website analyzer, an SEO and AEO checker, a platform picker and a bio link audit. 1655.studio/tools",
+  },
+  {
     keys: ["path check", "audit", "check my page", "free check", "bio link audit"],
     answer: "It’s a free 1-minute audit: 8 yes-or-no questions about your bio link, page and checkout, then a fix plan you can download. No email. 1655.studio/check",
   },

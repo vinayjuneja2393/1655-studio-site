@@ -5,6 +5,7 @@ import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-d
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
+import { TOOLS_PAGE, type Tool } from "./tools-data";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
 const PERSON_ID = `${SITE_URL}/#vinay`;
@@ -193,6 +194,26 @@ export const faqGraph = {
     acceptedAnswer: { "@type": "Answer", text: f.a.replaceAll("\n\n", " ") },
   })),
 };
+
+/** A free tool: what it does, that it's free, and who made it. */
+export const toolGraph = (tool: Tool) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: tool.name,
+      url: `${SITE_URL}${tool.path}`,
+      description: tool.seoDescription,
+      image: cardUrl(tool.slug),
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      publisher: { "@id": STUDIO_ID },
+    },
+    trail("Free tools", TOOLS_PAGE.path, tool.name),
+  ],
+});
 
 /** The websites-for-coaches page: what it is, what each plan costs, and its questions. */
 export const coachGraph = {

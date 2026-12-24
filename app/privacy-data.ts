@@ -5,7 +5,7 @@ import { h2, p, table, ul, type Block } from "./blog-data";
 import { EMAIL } from "./links";
 
 /** ISO date, YYYY-MM-DD. */
-export const PRIVACY_UPDATED = "2026-12-23";
+export const PRIVACY_UPDATED = "2026-12-24";
 
 export const PRIVACY_LEDE =
   "What this website collects about you, who sees it and how to get it deleted. There’s no mailing list, and I don’t sell your details.";
@@ -29,10 +29,11 @@ export const PRIVACY: Block[] = [
     ["Read the site", "Pages you open, the site you came from, your rough location, device and browser", "[Vercel](https://vercel.com/legal/privacy-policy), which hosts the site, and [Microsoft Clarity](https://www.microsoft.com/privacy/privacystatement)"],
     ["Send the form", "Your name, email, website, what you sell, what isn’t working and any notes", "[Resend](https://resend.com/legal/privacy-policy) delivers it to my Gmail inbox"],
     ["Use the chat", "What you type", "[Google Gemini](https://policies.google.com/privacy)"],
+    ["Use a website checker", "The link you type in", "My server opens that page, then forgets it"],
     ["Book a call", "Your name, email and anything you add to the booking", "[Cal.com](https://cal.com/privacy)"],
     ["Email me", "Your address and whatever you write", "My email provider"],
   ),
-  p("Like any website, the server also sees your IP address. The form and the chat use it for a short time to stop spam."),
+  p("Like any website, the server also sees your IP address. The form, the chat and the website checkers use it for a short time to stop spam."),
   h2("Recordings of visits"),
   p("I use Microsoft Clarity to see where people click, scroll and get stuck. It makes heatmaps and recordings of visits. What you type in the form and the chat is hidden before it leaves your browser, so I never see it there."),
   p("Microsoft collects this data too, and can use it to improve its own products and advertising. Its [privacy statement](https://www.microsoft.com/privacy/privacystatement) explains how."),
@@ -42,6 +43,8 @@ export const PRIVACY: Block[] = [
   h2("The chat"),
   p("When you ask the chat something, your message and the last few before it go to Google’s Gemini AI, which writes the reply. I use Google’s free version. Google can use those messages to improve its products, and people at Google may read them. I don’t keep a copy."),
   p("If you’re in the UK, Switzerland or the European Economic Area, the chat gives you answers I wrote in advance, and nothing goes to Google’s AI."),
+  h2("The free website checkers"),
+  p("The [website analyzer and the SEO checker](/tools) open the page you type in, read its code and show you the results. The site you check sees a visit from my server, not from you. I don’t save the link or the results. The platform picker and the bio link audit run in your browser and don’t send me your answers, though a recording of your visit may show what you tapped."),
   h2("The AI Labs tools"),
   p("The [Labs tools](/labs) work on your photos and videos inside your browser. Your files aren’t uploaded to me. Some tools save your settings or projects on your device, and some download fonts or other files they need from companies such as Google, which then see your IP address. Reelsmith’s image search sends your search words to [Openverse](https://openverse.org/privacy)."),
   h2("How long I keep things"),

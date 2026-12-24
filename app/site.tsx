@@ -12,6 +12,7 @@ import { STARTING_RATES } from "./home-data";
 import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
 import { CONTACT, RowLink, type Row } from "./rows";
 import s from "./site.module.css";
+import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 import { Arrow, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
 import { Wordmark } from "./wordmark";
 
@@ -77,7 +78,7 @@ function ThemeToggle() {
 const MENU: Row[] = [
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
   { label: "Pricing", detail: STARTING_RATES, href: "/#pricing" },
-  { label: "Bio link audit", detail: "Free · 1 minute · fix plan", href: "/check" },
+  { label: "Free tools", detail: "Platform picker · Website and SEO checks", href: TOOLS_PAGE.path },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),
   { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
@@ -225,11 +226,13 @@ export default function Site({ children }: { children: ReactNode }) {
           </p>
           <nav className={s.footNav} aria-label="Footer">
             <div className={s.footCol}>
-              <p className={s.footLabel}>Start</p>
-              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                Book a call
-              </a>
-              <a href="/check">Audit my bio link</a>
+              <p className={s.footLabel}>Free tools</p>
+              {SITE_TOOLS.map((tool) => (
+                <a key={tool.path} href={tool.path}>
+                  {tool.name.replace("Website ", "").replace(/^./, (c) => c.toUpperCase())}
+                </a>
+              ))}
+              <a href="/check">Bio link audit</a>
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Studio</p>
@@ -245,6 +248,9 @@ export default function Site({ children }: { children: ReactNode }) {
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Contact</p>
+              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                Book a call
+              </a>
               <a href={`mailto:${EMAIL}`}>Email me</a>
               <button type="button" onClick={openChat}>
                 Chat with 1655

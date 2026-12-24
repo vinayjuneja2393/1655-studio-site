@@ -5,6 +5,7 @@ import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOT
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
+import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 
 // Plain-text views of the site for AI crawlers, built from the same data the pages render,
 // so the answers an engine reads here always match what a visitor sees.
@@ -37,6 +38,8 @@ const pages = () =>
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
     ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),
+    `- [${TOOLS_PAGE.topic}](${SITE_URL}${TOOLS_PAGE.path}): ${TOOLS_PAGE.seoDescription}`,
+    ...SITE_TOOLS.map((x) => `  - [${x.name}](${SITE_URL}${x.path}): ${x.seoDescription}`),
     `- [Bio link audit](${SITE_URL}/check): a free 8-question self-audit for coaches, creators and consultants, following the path from a social post to checkout, with a downloadable step-by-step fix plan (PDF). No email required.`,
     `- [AI Labs](${SITE_URL}/labs): browser tools built at 1655.`,
     ...LABS.map((l) => `  - [${l.name}](${SITE_URL}/labs/${l.slug}): ${l.blurb}.`),

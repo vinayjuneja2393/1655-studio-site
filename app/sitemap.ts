@@ -4,6 +4,7 @@ import { COACH_PAGE } from "./coach-page-data";
 import { LABS, SITE_URL } from "./links";
 import { PRIVACY_UPDATED } from "./privacy-data";
 import { SERVICES } from "./services-data";
+import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 
 // Only posts carry a date. Stamping every page with the build time tells crawlers nothing true.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.updated ?? post.date),
       changeFrequency: "yearly" as const,
       priority: 0.6,
+    })),
+    ...[TOOLS_PAGE, ...SITE_TOOLS].map(({ path }) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     { url: `${SITE_URL}/check`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/labs`, changeFrequency: "monthly", priority: 0.6 },
