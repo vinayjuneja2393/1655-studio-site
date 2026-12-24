@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PHONE_TEST } from "./scan/phone";
 import { PLATFORMS, PRICES_CHECKED, TABLE_HEAD } from "./picker-data";
 import { PlatformPicker } from "./platform-picker";
 import { SiteScan } from "./site-scan";
@@ -135,14 +136,24 @@ export function AnalyzerMain() {
         { title: "The first screen", text: "Your main headline, your first button and whether your links say where they go." },
         { title: "The reasons to buy", text: "A price or a link to one, proof from other people and a way to reach you." },
         { title: "Whether everyone can use it", text: "Image descriptions, form labels, named buttons, headings in order and the page language." },
-        { title: "Phones and speed", text: "The phone setup, zooming, how fast your site answers, and scripts or images that slow it down." },
+        {
+          title: "Phones and speed",
+          text: PHONE_TEST
+            ? "Google opens your page on a simulated phone and scores its speed, text contrast and button size. I add the phone setup and what holds the page up."
+            : "The phone setup, zooming, how fast your site answers, and scripts or images that slow it down.",
+        },
       ]}
     >
       <SiteScan
         kind="site"
         name="Website check"
         button="Check my site"
-        limits="This reads your page’s code. It can’t see your photos, colours or layout, and it can’t tell if your words are any good. For speed on a real phone, use Google’s own test."
+        phoneTest={PHONE_TEST}
+        limits={
+          PHONE_TEST
+            ? "Most of these checks read your page’s code. The phone results come from Google’s PageSpeed test, and its score can move a few points each time you run it. None of this can tell if your design looks good or your words are any good."
+            : "This reads your page’s code. It can’t see your photos, colours or layout, and it can’t tell if your words are any good. For speed on a real phone, use Google’s own test."
+        }
       />
     </CheckerPage>
   );

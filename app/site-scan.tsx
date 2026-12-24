@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import type { PhoneReport } from "./scan/phone";
 import type { Check, Report, ScanError, ScanKind, State } from "./scan/types";
 import s from "./site.module.css";
 import k from "./tools.module.css";
@@ -49,15 +50,76 @@ function asText(name: string, report: Report, todo: Check[]) {
   ].join("\n");
 }
 
+type Phone = { state: "running" } | { state: "failed" } | { state: "done"; report: PhoneReport };
+
+function CheckList({ checks }: { checks: Check[] }) {
+  return (
+    <ul className={k.checks}>
+      {[...checks]
+        .sort((a, b) => ORDER[a.state] - ORDER[b.state])
+        .map((c) => (
+          <li key={c.title} className={k.item}>
+            <p className={k.state} data-state={c.state}>
+              <StateIcon state={c.state} />
+              {LABEL[c.state]}
+            </p>
+            <h4 className={k.itemTitle}>{c.title}</h4>
+            <div className={k.itemBody}>
+              <p>{c.found}</p>
+              {c.fix && (
+                <p>
+                  <strong>How to fix it:</strong> {c.fix}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+type Props = {
+  kind: ScanKind;
+  name: string;
+  button: string;
+  limits: string;
+  /** Also ask Google to test the page on a phone. Takes up to a minute, so it fills in after the rest. */
+  phoneTest?: boolean;
+};
+
 /** The link box and the results, shared by the website analyzer and the SEO checker. */
-export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name: string; button: string; limits: string }) {
+export function SiteScan({ kind, name, button, limits, phoneTest = false }: Props) {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [copied, setCopied] = useState(false);
+  const [phone, setPhone] = useState<Phone | null>(null);
+  const phoneCall = useRef<AbortController | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLElement>(null);
+
+  const testPhone = async (page: string) => {
+    const call = new AbortController();
+    phoneCall.current = call;
+    setPhone({ state: "running" });
+    try {
+      const res = await fetch("/api/speed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: page }),
+        signal: call.signal,
+      });
+      if (!res.ok) throw new Error("failed");
+      const found: PhoneReport = await res.json();
+      if (call.signal.aborted) return;
+      setPhone({ state: "done", report: found });
+      setCopied(false);
+    } catch {
+      // Checking another page cancels this one. Only a real failure is worth showing.
+      if (!call.signal.aborted) setPhone({ state: "failed" });
+    }
+  };
 
   const run = async (e: FormEvent) => {
     e.preventDefault();
@@ -67,6 +129,8 @@ export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name:
       input.current?.focus();
       return;
     }
+    phoneCall.current?.abort();
+    setPhone(null);
     setBusy(true);
     setError(null);
     setCopied(false);
@@ -83,6 +147,7 @@ export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name:
         return;
       }
       setReport(data);
+      if (phoneTest) void testPhone(data.url);
       const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
       requestAnimationFrame(() => {
         result.current?.focus({ preventScroll: true });
@@ -96,11 +161,15 @@ export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name:
     }
   };
 
+  // Google's test has its own score, so it never changes the first one after someone has read it.
   const all = report?.groups.flatMap((g) => g.checks) ?? [];
   const scored = all.filter((c) => c.state !== "info");
   const passed = scored.filter((c) => c.state === "pass").length;
-  const todo = all.filter((c) => c.state === "fix" || c.state === "look").sort((a, b) => ORDER[a.state] - ORDER[b.state]);
-  const fixes = todo.filter((c) => c.state === "fix").length;
+  const needsWork = (checks: Check[]) =>
+    checks.filter((c) => c.state === "fix" || c.state === "look").sort((a, b) => ORDER[a.state] - ORDER[b.state]);
+  const found = needsWork(all);
+  const fixes = found.filter((c) => c.state === "fix").length;
+  const todo = phone?.state === "done" ? needsWork([...all, ...phone.report.checks]) : found;
 
   const copy = async () => {
     if (!report) return;
@@ -161,8 +230,19 @@ export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name:
               <span className={s.resultOf}>/{scored.length}</span>
             </p>
             <div>
-              <p className={s.resultVerdict}>{verdict(fixes, todo.length - fixes)}</p>
+              <p className={s.resultVerdict}>{verdict(fixes, found.length - fixes)}</p>
               <p className={k.checked}>{report.url}</p>
+              {phone && (
+                <p className={k.checked}>
+                  {phone.state === "running" && "Phone speed: Google is testing it now. This can take a minute."}
+                  {phone.state === "failed" && "Phone speed: Google couldn’t test this page."}
+                  {phone.state === "done" && (
+                    <>
+                      Phone speed: <a href="#phone">{phone.report.score} out of 100</a>
+                    </>
+                  )}
+                </p>
+              )}
             </div>
           </div>
 
@@ -178,35 +258,30 @@ export function SiteScan({ kind, name, button, limits }: { kind: ScanKind; name:
           {report.groups.map((g) => (
             <div key={g.title} className={k.group}>
               <h3 className={k.groupTitle}>{g.title}</h3>
-              <ul className={k.checks}>
-                {[...g.checks]
-                  .sort((a, b) => ORDER[a.state] - ORDER[b.state])
-                  .map((c) => (
-                    <li key={c.title} className={k.item}>
-                      <p className={k.state} data-state={c.state}>
-                        <StateIcon state={c.state} />
-                        {LABEL[c.state]}
-                      </p>
-                      <h4 className={k.itemTitle}>{c.title}</h4>
-                      <div className={k.itemBody}>
-                        <p>{c.found}</p>
-                        {c.fix && (
-                          <p>
-                            <strong>How to fix it:</strong> {c.fix}
-                          </p>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-              </ul>
+              <CheckList checks={g.checks} />
             </div>
           ))}
+
+          {phone && (
+            <div id="phone" className={k.group} aria-busy={phone.state === "running"}>
+              <h3 className={k.groupTitle}>How does it do on a phone?</h3>
+              {phone.state === "done" ? (
+                <CheckList checks={phone.report.checks} />
+              ) : (
+                <p className={k.waiting} data-running={phone.state === "running"}>
+                  {phone.state === "running"
+                    ? "Google is opening your page on a simulated phone. It can take a minute, and the results will show up here."
+                    : "Google couldn’t finish the test. Try again in a few minutes, or use the link below to run it on Google’s own page."}
+                </p>
+              )}
+            </div>
+          )}
 
           <p className={k.limits}>
             {limits}{" "}
             {kind === "site" && (
               <a href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(report.url)}`} target="_blank" rel="noopener noreferrer">
-                Test this page on Google PageSpeed
+                {phoneTest ? "See Google’s full report" : "Test this page on Google PageSpeed"}
               </a>
             )}
           </p>

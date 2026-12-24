@@ -1,3 +1,4 @@
+import { rateLimit } from "../../rate-limit";
 import { checkSeo } from "../../scan/check-seo";
 import { checkSite } from "../../scan/check-site";
 import { ScanFailure, fetchPage, fetchSide, toUrl, type Page } from "../../scan/fetch-page";
@@ -13,23 +14,7 @@ export const maxDuration = 30;
 const PAGE = { ms: 12_000, bytes: 6_000_000 };
 const SIDE = { ms: 6_000, bytes: 1_000_000 };
 
-const WINDOW_MS = 10 * 60 * 1000;
-const PER_WINDOW = 15;
-
-// Best effort: counts live per server instance, enough to stop one person from using this to flood a site.
-const hits = new Map<string, { count: number; reset: number }>();
-
-function limited(ip: string) {
-  const now = Date.now();
-  if (hits.size > 5000) for (const [key, entry] of hits) if (entry.reset < now) hits.delete(key);
-  const entry = hits.get(ip);
-  if (!entry || entry.reset < now) {
-    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > PER_WINDOW;
-}
+const limited = rateLimit(15);
 
 const fail = (status: number, error: ScanError) => Response.json({ error }, { status });
 
@@ -51,8 +36,7 @@ export async function POST(req: Request) {
   }
   if (typeof body?.url !== "string" || (body.kind !== "site" && body.kind !== "seo")) return fail(400, "bad_link");
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (limited(ip)) return fail(429, "too_many");
+  if (limited(req)) return fail(429, "too_many");
 
   try {
     const page = await fetchPage(toUrl(body.url), PAGE);

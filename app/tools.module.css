@@ -330,6 +330,28 @@
   }
 }
 
+.checked a {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Holds roughly the height the results will need, so nothing below jumps far when they arrive. */
+.waiting {
+  max-width: 52ch;
+  padding: 22px 0;
+  border-top: 1px solid var(--line-strong);
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.waiting[data-running="true"] {
+  min-height: 320px;
+}
+
 .limits {
   max-width: 68ch;
   margin-top: clamp(48px, 6vw, 80px);
