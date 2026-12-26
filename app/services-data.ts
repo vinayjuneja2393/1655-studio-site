@@ -1,9 +1,7 @@
 // The four services. Each one has its own page at /services/<slug>, a row on the home page,
 // an entry in the header's Services menu, the schema, llms.txt and the 1655 AI chat prompt.
 
-import { PLANS, money, type Plan } from "./home-data";
-
-const [DEBUT, MAIN, HEADLINER] = PLANS;
+import { FROM, LIVE_IN, PLAN, addonRow, money, planRow } from "./home-data";
 
 export type Service = {
   slug: string;
@@ -28,8 +26,8 @@ export type Service = {
   goodFit: string[];
   notFit: string[];
   platforms: string[];
-  /** What it costs: only the plans that include this service, and what each one gives you of it. */
-  cost: { title: string; plans: { plan: Plan; what: string }[] };
+  /** What it costs: rows for the price table, in the order of PRICE_HEAD. */
+  cost: { title: string; rows: string[][] };
   /** Questions buyers ask about this service. Answers can hold [links](/path). */
   faq?: { q: string; a: string }[];
   /** Which code-built illustration the page shows. */
@@ -43,7 +41,7 @@ export const SERVICES: Service[] = [
     topic: "Bio link pages for coaches and creators",
     seoTitle: "Bio link pages for coaches and creators",
     seoDescription:
-      `A bio link page to replace your Linktree, written and built for you. Buyers see your offer, price and proof, then book or pay. From ${money(DEBUT.founder)}.`,
+      `A bio link page to replace your Linktree, written and built for you. Buyers see your offer, price and proof, then book or pay. ${FROM}.`,
     short: "One page your bio link opens: your offer, price and proof, written for you.",
     headline: ["Ditch the", "link list."],
     lede: "I write and build bio link pages for coaches, creators and consultants. Right now yours opens a list of buttons, and buyers have to guess which one is for them. I replace it with one page that says who you help, what you sell, what it costs and how to start. I write every word of it.",
@@ -71,11 +69,8 @@ export const SERVICES: Service[] = [
     platforms: ["Framer", "Kajabi", "Custom code", "Cal.com", "Stripe"],
     cost: {
       title: "What does a bio link page cost?",
-      plans: [
-        {
-          plan: DEBUT,
-          what: "The page your bio link opens, as part of a site of up to 5 pages, with checkout or an application and every word written",
-        },
+      rows: [
+        planRow("The page your bio link opens, as part of a site of up to 5 pages, with booking or payment set up and every word written."),
       ],
     },
     faq: [
@@ -111,7 +106,7 @@ export const SERVICES: Service[] = [
     name: "Sales & launch pages",
     topic: "Sales pages for coaches and consultants",
     seoTitle: "Sales pages for coaches and consultants",
-    seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
+    seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. ${FROM}, live in ${LIVE_IN}.`,
     short: "A long page for one program or launch, with checkout built in.",
     headline: ["The page", "that takes", "the money."],
     lede: "I write, design and build sales pages for coaches, consultants and course creators. You get one long page for one offer. It answers every question people DM you before they buy, shows the price, and ends at a checkout that works the first time someone taps it.",
@@ -139,19 +134,18 @@ export const SERVICES: Service[] = [
     platforms: ["Framer", "Kajabi", "Podia", "Teachable", "Thinkific", "Stripe", "Razorpay"],
     cost: {
       title: "What does a sales page cost?",
-      plans: [
-        { plan: DEBUT, what: "One sales page with checkout or an application, the copy, and a site of up to 5 pages around it" },
-        { plan: HEADLINER, what: "Up to 3 sales pages, plus your emails set up and every platform you sell on connected" },
+      rows: [
+        planRow("One sales page with booking or payment set up, the copy, and a site of up to 5 pages around it."),
       ],
     },
     faq: [
       {
         q: "How much does a sales page for a coaching program cost?",
-        a: `With me, from ${money(DEBUT.founder)} at the founder rate, regularly ${money(DEBUT.price)}. That’s the Debut plan: the sales page, the copy, checkout or an application, and a site of up to 5 pages. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
+        a: `With me, from ${money(PLAN.from)} for the first 5 clients, in return for a video testimonial. That covers the sales page, the copy, booking or payment, and a site of up to 5 pages. You get your exact price on the call. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
       },
       {
         q: "How long does it take?",
-        a: "2–3 weeks with Debut. We agree the dates in writing before work starts, and they hold as long as your feedback and materials arrive on time.",
+        a: `${LIVE_IN}, counted from your first payment and content. We agree the dates in writing before work starts, and they hold as long as your feedback arrives on time.`,
       },
       {
         q: "Do you write the copy too?",
@@ -206,11 +200,8 @@ export const SERVICES: Service[] = [
     platforms: ["Kit", "Beehiiv", "Substack", "ManyChat"],
     cost: {
       title: "What does an email funnel cost?",
-      plans: [
-        {
-          plan: HEADLINER,
-          what: "Your email tool set up with a welcome sequence, a newsletter and its signup page, plus the website and everything else in Main Stage",
-        },
+      rows: [
+        addonRow("Emails and newsletter", "Onboarding emails written and set up, plus your newsletter design. It’s an add-on to the base plan. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
       ],
     },
     faq: [
@@ -275,9 +266,8 @@ export const SERVICES: Service[] = [
     platforms: ["Kajabi", "Skool", "Circle", "Teachable", "Thinkific", "Podia"],
     cost: {
       title: "What does Kajabi or Skool setup cost?",
-      plans: [
-        { plan: MAIN, what: "One of Skool, Kajabi or Teachable, connected to your site and styled to match, plus the site itself" },
-        { plan: HEADLINER, what: "Every platform you sell on, connected, plus your emails set up" },
+      rows: [
+        addonRow("Platform setup", "One platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to the base plan."),
       ],
     },
     faq: [
@@ -290,8 +280,8 @@ export const SERVICES: Service[] = [
         a: "That’s separate, and you pay them directly. Skool is $9 or $99 a month plus a fee on each payment. Kajabi starts at $179 a month. I checked both on December 22, 2026.",
       },
       {
-        q: "I’m on Circle, Thinkific or Podia. Which plan covers that?",
-        a: "Headliner, which connects every platform you sell on. Main Stage covers one of Skool, Kajabi or Teachable.",
+        q: "I’m on Circle, Thinkific or Podia. Do you set those up too?",
+        a: "Yes. The platform add-on covers one platform, and all three count. If you use more than one, tell me on the call and I’ll price them together.",
       },
       {
         q: "Can you move my course from another platform?",

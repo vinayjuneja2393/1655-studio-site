@@ -3,13 +3,13 @@
 import { AnimatePresence, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import * as m from "framer-motion/m";
 import { useEffect, useRef, useState } from "react";
-import { WEEKS, WEEKS_NOTE } from "./home-data";
+import { LIVE_IN, WEEKS, WEEKS_NOTE } from "./home-data";
 import { Mark } from "./mark";
 import s from "./site.module.css";
 import t from "./studio.module.css";
 import { AuditCta, BookCta, OUT_EASE, pad, type Surface } from "./ui";
 
-/* ---------- How it works: week by week. The rail fills as you scroll; the week in the middle of the screen lights up. ---------- */
+/* ---------- How it works: start to live in 15 days. The rail fills as you scroll; the step in the middle of the screen lights up. ---------- */
 
 type Week = (typeof WEEKS)[number];
 
@@ -48,7 +48,7 @@ export function Weeks({ surface }: { surface?: Surface } = {}) {
       <div className={t.weeksLayout}>
         <div className={t.weeksAside}>
           <h2 id="process-title" className={t.bigTitle}>
-            Week by <Mark kind="underline">week.</Mark>
+            Live in <Mark kind="underline">{LIVE_IN}.</Mark>
           </h2>
           <p className={t.weeksNow} aria-hidden="true">
             {/* "wait": the old step leaves before the new one arrives, so two labels never overlap. */}

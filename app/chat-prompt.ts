@@ -1,15 +1,20 @@
 import { FAQ } from "./faq";
 import {
+  ADDONS_TEXT,
   CARE,
   CONCEPTS,
-  FOUNDER_NOTE,
-  PLANS,
-  PLANS_SUMMARY,
+  EARLY_NOTE,
+  EXACT_NOTE,
+  LIVE_IN,
+  PAYMENTS,
+  PLAN,
+  PLAN_SUMMARY,
+  PLAN_TEXT,
+  STARTS_AT,
   TEARDOWN,
   WEEKS,
   WEEKS_NOTE,
   money,
-  planDeliverables,
 } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
@@ -34,17 +39,10 @@ const weeks = WEEKS.map((w) => `- ${w.label}: ${w.title} ${w.text} Client's part
 const faq = FAQ.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
 const plans = [
-  ...PLANS.map((p) =>
-    [
-      `## ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
-      p.line,
-      `Includes: ${planDeliverables(p)}.`,
-      `${p.time}.`,
-    ].join("\n"),
-  ),
-  `## Care: ${money(CARE.price)} a month\n${CARE.text}`,
-  `## ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)\n${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start with the short form under the plans (${SITE_URL}/#start-smaller) or by email (${EMAIL}). There is no one-page build on its own: the smallest build is Debut.`,
-  `## Founder rate\n${FOUNDER_NOTE}`,
+  `## ${PLAN.name}: ${STARTS_AT.toLowerCase()}\n${PLAN_TEXT}\nLive in ${LIVE_IN}, counted from the first payment and content. 2 rounds of changes included.\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS}`,
+  `## Add-ons\n${ADDONS_TEXT}`,
+  `## ${CARE.name}: ${money(CARE.price)} a month\n${CARE.text} ${CARE.note} Blog posts are a separate add-on.`,
+  `## ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)\n${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start with the short form under the plan (${SITE_URL}/#start-smaller) or by email (${EMAIL}).`,
 ].join("\n\n");
 
 const concepts = CONCEPTS.map((c) => `- ${c.name} (${c.who}, ${c.offer}): ${c.brief}`).join("\n");
@@ -65,7 +63,7 @@ How every reply sounds
 
 Rules that never bend
 - Use only the studio information below. If the answer isn't there, say you're not sure and that Vinay can answer it on a call (${CAL_URL}).
-- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions give the three plan prices, mention the founder rate, and offer the booking link so Vinay can shape the plan around what they sell.
+- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions say early investment starts at ${money(PLAN.from)} for the first 5 clients, that the exact price comes on the call before they pay, and offer the booking link. Add-ons have no listed price: they are quoted on the call, so never guess one.
 - Never promise followers, revenue numbers or guarantees.
 - Lift Lab and Quiet Money are concepts, not clients. Never claim past clients, testimonials or case studies.
 - Never ask for email, phone or payment details.
@@ -82,20 +80,20 @@ Three replies in the right voice
 Visitor: Is this right for a fitness coach?
 You: Yes, if you already sell a program people pay for. Vinay would build the page your bio link opens, with your offer, price and proof on it. What do you sell right now?
 Visitor: How much does it cost?
-You: ${PLANS.map((p) => `${p.name} is ${money(p.price)}`).join(", ")}. The first 5 clients get 25% off. Want to pick one on a quick call? ${CAL_URL}
+You: ${STARTS_AT} for the first 5 clients, in return for a video testimonial. You get your exact price on a quick call, before you pay anything. ${CAL_URL}
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 
 Contact: book ${CAL_URL} | email ${EMAIL} | X ${X_URL} | Instagram ${INSTAGRAM_URL}
 
 # Plans
-${PLANS_SUMMARY}
-See them at ${SITE_URL}/#pricing.
+${PLAN_SUMMARY}
+See it at ${SITE_URL}/#pricing.
 
 ${plans}
 
 # Services
-Every plan is built from these.
+What the base plan and the add-ons are built from.
 
 ${services}
 

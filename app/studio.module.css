@@ -431,7 +431,7 @@
   text-transform: uppercase;
 }
 
-/* How it works: week by week */
+/* How it works: start to live in 15 days */
 
 .weeksLayout {
   display: grid;
@@ -2003,113 +2003,70 @@
   }
 }
 
-/* Align the three offers while each full scope opens independently. */
+/* Pricing: the plan in one dark panel, the price on the left and the results on the right. */
 .pricingTitle { max-width: none; }
 .pricingNote {
+  max-width: 62ch;
   margin: clamp(24px, 2.6vw, 38px) 0 clamp(36px, 4vw, 64px);
   color: var(--text-soft);
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
+  text-wrap: pretty;
 }
-.plans {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(18px, 2vw, 32px);
-  row-gap: 18px;
-}
-.plan, .small {
+.base, .monthly, .small {
   border: 2px solid var(--edge);
   border-radius: 20px;
   box-shadow: 4px 5px 0 var(--edge);
 }
-.plan {
-  --card: var(--paper);
-  --stack-top: var(--yellow);
-  --plan-pad: clamp(20px, 2.25vw, 36px);
+.base {
   display: grid;
-  gap: 18px;
-  align-self: start;
-  padding: var(--plan-pad) var(--plan-pad) 12px;
-  color: var(--ink);
-  background: var(--card);
-}
-:global([data-theme="dark"]) .plan:not([data-featured="true"]) {
-  --card: #262426;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(22px, 3.5vw, 56px);
   color: var(--paper);
-}
-.plan[data-featured="true"] {
-  --card: var(--ink);
-  --stack-top: var(--pink);
-  color: var(--paper);
+  background: var(--ink);
   border-color: var(--ink);
   box-shadow: 4px 5px 0 var(--pink);
 }
-:global([data-theme="dark"]) .plan[data-featured="true"] { border-color: var(--pink); }
-.planName, .planTime, .planBook, .planScope summary, .smallBtn {
+:global([data-theme="dark"]) .base { border-color: var(--pink); }
+.baseAside { align-self: start; }
+@media (width >= 960px) {
+  /* The price and the button stay in view while the list scrolls past. */
+  .baseAside { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+.basePrice {
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 730;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+}
+.baseText {
+  max-width: 40ch;
+  margin-top: 20px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.baseTime {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 680;
+  letter-spacing: -.02em;
+}
+.baseActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin-top: 30px;
+}
+.planBook, .smallBtn {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-}
-.planName {
-  font-size: clamp(24px, 2.2vw, 34px);
-  font-weight: 680;
-  letter-spacing: -.04em;
-  line-height: 1.12;
-}
-.planName svg { width: clamp(34px, 3vw, 44px); }
-.planPrice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(16px, 2vw, 30px);
-  font-size: clamp(40px, 4.1vw, 64px);
-  letter-spacing: -.055em;
-  font-weight: 730;
-  line-height: 1.05;
-  font-variant-numeric: lining-nums;
-}
-.planPrice > span {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-}
-.rateLabel {
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-.planPrice s {
-  font-size: clamp(16px, 1.45vw, 21px);
-  letter-spacing: -.02em;
-  font-weight: 500;
-  opacity: .76;
-}
-.planLine, .planBody {
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.5;
-}
-.planTime {
-  justify-content: flex-start;
-  align-items: flex-start;
-  line-height: 1.45;
-  font-size: clamp(14px, 1.08vw, 16px);
-  font-weight: 550;
-}
-/* Reserve space for the longest offer without limiting line count at larger text sizes. */
-@media (width >= 880px) {
-  .planLine { min-height: 3lh; }
-  .planTime { min-height: 2lh; }
-}
-@media (880px <= width < 960px) {
-  .planLine { min-height: 4lh; }
-}
-@media (width >= 1280px) {
-  .planTime { min-height: 1lh; }
-}
-.planTime svg { flex-shrink: 0; margin-top: .12em; }
-.planBook, .smallBtn {
+  gap: 24px;
   font-weight: 680;
   font-size: 16px;
   line-height: 1.2;
@@ -2119,137 +2076,100 @@
   border-radius: 999px;
   transition: background .16s ease, color .16s ease, transform .16s ease;
 }
-.planBook {
-  background: var(--ink);
-  color: var(--paper);
-  margin: 8px 0 4px;
-}
-:global([data-theme="dark"]) .planBook { background: var(--paper); color: var(--ink); }
-.plan[data-featured="true"] .planBook { background: var(--pink); color: var(--ink); }
-.plan .planBook:is(:hover,:focus-visible) {
-  background: var(--yellow);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-.planScope { min-width: 0; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
-.planScope summary {
-  list-style: none;
-  min-height: 54px;
+.planBook { background: var(--pink); color: var(--ink); }
+.planBook:is(:hover,:focus-visible) { background: var(--yellow); }
+.planBook:active { transform: scale(.97); }
+.baseContact {
+  padding: 12px 0;
   font-size: 16px;
   font-weight: 600;
-  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 }
-.planScope summary::-webkit-details-marker { display: none; }
-.planToggle {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+@media (hover: hover) and (pointer: fine) {
+  .baseContact:hover { color: var(--yellow); }
+}
+.baseList { list-style: none; }
+.baseList li {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  gap: 6px 24px;
+  padding: 17px 0;
+  border-bottom: 1px solid #ffffff40;
 }
-.planToggle::before, .planToggle::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: 15px;
-  height: 2px;
-  background: currentColor;
+.baseList li:first-child { padding-top: 0; }
+.baseList h3 {
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 680;
+  letter-spacing: -.02em;
+  line-height: 1.3;
 }
-.planToggle::after { transform: rotate(90deg); transition: transform 160ms ease-out; }
-.planScope[open] .planToggle::after { transform: none; }
-.planScope summary:is(:hover,:focus-visible) .planToggle { background: var(--yellow); color: var(--ink); }
-.planBody { font-size: 15px; padding: 6px 0 14px; }
-.planBody h4 { font-weight: 650; margin-bottom: 14px; }
-.planList { list-style: none; display: grid; gap: 14px; margin-bottom: 24px; }
-.planList li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; }
-.planList li::before { content: "✓"; font-weight: 650; }
-.planCare { border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); padding-top: 20px; }
-.planCare p { margin-top: 10px; }
-.planCare .tip { width: 100%; }
-.planCare .tipBtn { max-width: 100%; }
-.planCare .tipBubble { max-width: 100%; background: var(--yellow); color: var(--ink); }
-.planBook:focus-visible, .planScope summary:focus-visible, .smallBtn:focus-visible {
+.baseList p, .baseFree { font-size: clamp(15.5px, 1.15vw, 17px); line-height: 1.5; text-wrap: pretty; }
+.baseFree { padding-top: 18px; }
+.baseFree b { font-weight: 680; color: var(--yellow); }
+
+.addons { margin: clamp(48px, 5.5vw, 84px) 0 0; }
+.addonsTitle {
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.addonsList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(22px, 2.4vw, 36px);
+}
+.addonsList li { padding-top: 18px; border-top: 2px solid var(--fg); }
+.addonsList h4 {
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 680;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.addonsList p, .addonsNote {
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.addonsNote { margin-top: clamp(20px, 2vw, 30px); }
+
+.monthly {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 76px);
+  padding: clamp(22px, 3.5vw, 56px);
+  background: var(--paper);
+  color: var(--ink);
+}
+:global([data-theme="dark"]) .monthly { background: #262426; color: var(--paper); }
+.monthly .smallTitle { justify-content: space-between; }
+.monthly .smallTitle span { font-weight: 720; font-variant-numeric: lining-nums; }
+.monthly small { font-size: .5em; font-weight: 600; letter-spacing: -.01em; }
+.monthly .smallWhat { max-width: 74ch; text-wrap: pretty; }
+
+.planBook:focus-visible, .baseContact:focus-visible, .smallBtn:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
-.planBook:focus-visible { outline-color: var(--pink); }
-@media (width < 880px) {
-  .plans { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .plan {
-    --plan-pad: clamp(20px, 4vw, 32px);
-    gap: 16px;
-  }
+.planBook:focus-visible { outline-color: var(--paper); }
+@media (width < 960px) {
+  .base { grid-template-columns: minmax(0, 1fr); }
+  .addonsList { grid-template-columns: minmax(0, 1fr); }
 }
-@media (560px <= width < 880px) {
-  .plan { grid-template-columns: 1fr auto; column-gap: 24px; }
-  .planName, .planScope, .planLine { grid-column: 1 / -1; }
-  .planPrice { grid-area: 2 / 1; }
-  .planBook { grid-area: 2 / 2; margin: 0; gap: 24px; }
-  .planTime { grid-column: 1 / -1; }
+@media (width < 560px) {
+  .baseList li { grid-template-columns: minmax(0, 1fr); }
+  .planBook { width: 100%; }
 }
 @media (width < 360px) {
   .planBook, .small .smallBtn { font-size: 15px; padding-inline: 14px; }
-}
-
-/* InfoTip: a dotted underline says "there's more here". Mouse users hover, everyone else taps. */
-
-.tip {
-  position: relative;
-  display: inline-block;
-}
-
-.tipBtn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  text-align: start;
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  cursor: help;
-}
-
-/* 16px of text and icon, 40px+ to hit. */
-.tipBtn::before {
-  content: "";
-  position: absolute;
-  inset: -12px -8px;
-}
-
-.tipIcon {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.tipBubble {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  z-index: 5;
-  width: max-content;
-  max-width: min(290px, calc(100vw - 2 * (var(--gutter) + var(--plan-pad, 0px))));
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.45;
-  text-wrap: pretty;
-  transform-origin: top left;
-  opacity: 0;
-  transform: translateY(-4px) scale(0.97);
-  visibility: hidden;
-  transition: opacity 120ms ease-out, transform 120ms var(--ease-out), visibility 0s linear 120ms;
-}
-
-.tipBubble[data-open="true"] {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-  transition: opacity 160ms ease-out, transform 200ms var(--ease-out), visibility 0s;
 }
 
 /* A separate, one-off purchase with the request and credit in one place. */
@@ -2258,7 +2178,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 20px clamp(36px, 5vw, 80px);
   align-items: center;
-  margin-top: clamp(40px, 5vw, 76px);
+  margin-top: clamp(24px, 2.6vw, 38px);
   padding: clamp(22px, 3.5vw, 56px);
   background: var(--yellow);
   color: var(--ink);
@@ -2643,7 +2563,7 @@ textarea.input {
   overflow: hidden;
 }
 
-/* Consistent edges on the existing panels. Keep pricing tips free to overflow. */
+/* Consistent edges on the existing panels. */
 .mock, .postCover, .meetImg, .fitCol, .other, .articleCta, .stage, .dialog {
   border-radius: 8px;
   box-shadow: 0 0 0 1px var(--panel-edge);

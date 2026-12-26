@@ -8,7 +8,7 @@ import { Chat } from "./chat";
 import { openChat } from "./chat-events";
 import { FooterMark } from "./footer-mark";
 import { HeaderNav } from "./header-nav";
-import { STARTING_RATES } from "./home-data";
+import { FROM, LIVE_IN } from "./home-data";
 import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
 import { CONTACT, RowLink, type Row } from "./rows";
 import s from "./site.module.css";
@@ -77,7 +77,7 @@ function ThemeToggle() {
 
 const MENU: Row[] = [
   { label: "Services", detail: "Home base · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Pricing", detail: STARTING_RATES, href: "/#pricing" },
+  { label: "Pricing", detail: `${FROM}, live in ${LIVE_IN}`, href: "/#pricing" },
   { label: "Free tools", detail: "Platform picker · Website and SEO checks", href: TOOLS_PAGE.path },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),

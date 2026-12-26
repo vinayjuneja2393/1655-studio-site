@@ -1,9 +1,18 @@
 // Shown on the home page, mirrored into FAQPage schema and written into llms.txt / llms-full.txt,
 // so every place an engine reads says the same thing. Ordered the way a buyer thinks it through.
-import { CARE, PLANS_SUMMARY, TEARDOWN, money } from "./home-data";
-
-/** The plans summary in short paragraphs, so it reads easily when an answer opens. */
-const PRICES = PLANS_SUMMARY.replace(" Every plan includes", "\n\nEvery plan includes").replace(" Not ready", "\n\nNot ready");
+import {
+  ADDONS,
+  ADDONS_NOTE,
+  CARE,
+  EARLY_NOTE,
+  EXACT_NOTE,
+  LIVE_IN,
+  PAYMENTS,
+  PLAN,
+  STARTS_AT,
+  TEARDOWN,
+  money,
+} from "./home-data";
 
 export const FAQ = [
   {
@@ -16,7 +25,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: "One of three plans.\n\nDebut gets your business online: a website of up to 5 pages, a sales page, your copy written, SEO and AEO done for you, and how-to videos.\n\nMain Stage adds up to 8 pages, a blog with 5 to 7 posts, your course or community platform, a content plan and AI tools.\n\nHeadliner adds every platform you sell on, email and a newsletter, more sales pages, up to 8 blog posts a month for 6 months, and 3 months of social posts planned and tested with you.\n\nEvery plan includes Care free after launch: 1 month with Debut and Main Stage, 3 months with Headliner. The exact scope goes in writing after the plan call, so you know what’s included before you pay.",
+    a: `One base plan: up to 5 pages and a sales page with every word written for you, booking and payment set up, SEO and AEO, an AI file that knows your business, how-to videos and 30 days of help after launch.\n\nFree with it: ${PLAN.free.join(", ")}.\n\nYou can add more when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
   },
   {
     q: "Do you write the copy, or do I?",
@@ -28,14 +37,14 @@ export const FAQ = [
   },
   {
     q: "How long does a project take?",
-    a: "Debut takes 2–3 weeks, Main Stage 3–4 weeks, and Headliner 4–6 weeks, then 6 months of content work together. The timeline is agreed in writing before work starts, and it holds as long as feedback and materials arrive on time.",
+    a: `${LIVE_IN}, counted from your first payment and content. That includes 2 rounds of changes. The dates are agreed in writing before work starts, and they hold as long as your feedback arrives on time. Add-ons get their own dates.`,
   },
   {
     q: "How much does it cost, and how do I pay?",
-    a: `${PRICES}\n\nEvery plan is shaped on a short call around what you sell, and the price is fixed before you pay.\n\nDebut and Main Stage: 50% to start, 50% at launch. Headliner: 50% to start, 25% at launch, 25% a month later.\n\nPrices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
+    a: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE}\n\n${PAYMENTS} Add-ons are quoted on the same call. ${CARE.name} is ${money(CARE.price)} a month, only if you want it.\n\nPrices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
   },
   {
-    q: "Can I start with something smaller than a plan?",
+    q: "Can I start with something smaller?",
     a: `Yes: the ${money(TEARDOWN.price)} ${TEARDOWN.name}. ${TEARDOWN.text}\n\n${TEARDOWN.credit} ${TEARDOWN.vsFree}\n\nPaid in full by payment link, no call needed. Start by telling Vinay about your page at 1655.studio/#start-smaller.`,
   },
   {
@@ -44,11 +53,11 @@ export const FAQ = [
   },
   {
     q: "Do I own the site? Can I edit it myself?",
-    a: `Yes. You own the content, the design and the domain. You can update text and images yourself.\n\nYour plan also includes Care free for the first month (three with Headliner) for blogs, search checks and edits. After that, Care is ${money(CARE.price)} a month if you want to keep it. 1655 keeps a copy of the work for its portfolio.`,
+    a: `Yes. You own the content, the design and the domain. You can update text and images yourself, and you get how-to videos made on your own site.\n\nIf you’d rather not, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month. 1655 keeps a copy of the work for its portfolio.`,
   },
   {
     q: "What happens after launch?",
-    a: `Your bio links point to the new home base, checkout and emails are live, and you can run it yourself.\n\nCare starts free at launch, for 1 month with Debut and Main Stage or 3 with Headliner: blogs written or updated, a monthly search check, and up to 10 hours of site edits and copy changes. After that, Care is ${money(CARE.price)} a month if you want to keep it.`,
+    a: `Your bio link points to the new site, booking and payment are live, and you can run it yourself. You get 30 days of help from Vinay for questions and small fixes.\n\nAfter that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it. ${CARE.text}`,
   },
   {
     q: "Can you guarantee results?",

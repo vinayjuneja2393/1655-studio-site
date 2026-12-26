@@ -1,7 +1,7 @@
 import type { Post } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { FOUNDER_NOTE, PLANS, TEARDOWN, money, planDeliverables } from "./home-data";
+import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, PLAN_TEXT, STARTS_AT, TEARDOWN } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
@@ -9,6 +9,9 @@ import { TOOLS_PAGE, type Tool } from "./tools-data";
 
 const STUDIO_ID = `${SITE_URL}/#studio`;
 const PERSON_ID = `${SITE_URL}/#vinay`;
+
+/** The plan's price is a starting point, so it goes out as a minimum, never as a fixed price. */
+const startingPrice = { "@type": "PriceSpecification", minPrice: PLAN.from, priceCurrency: "USD" };
 
 /** Who 1655 is, in the form search and answer engines read: one graph, linked by @id. */
 export const siteGraph = {
@@ -51,14 +54,31 @@ export const siteGraph = {
         "@type": "OfferCatalog",
         name: "Plans and services",
         itemListElement: [
-          ...PLANS.map((p) => ({
+          {
             "@type": "Offer",
-            name: `${p.name} plan`,
-            price: p.price,
-            priceCurrency: "USD",
+            name: PLAN.name,
+            priceSpecification: startingPrice,
             url: `${SITE_URL}/#pricing`,
-            description: `${p.line} Founder rate ${money(p.founder)}: ${FOUNDER_NOTE} ${planDeliverables(p)}.`,
+            description: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE} ${PLAN_TEXT}`,
+          },
+          ...ADDONS.map((x) => ({
+            "@type": "Offer",
+            name: x.name,
+            url: `${SITE_URL}/#pricing`,
+            description: `${x.what} An add-on, quoted on the call.`,
           })),
+          {
+            "@type": "Offer",
+            name: CARE.name,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: CARE.price,
+              priceCurrency: "USD",
+              unitCode: "MON",
+            },
+            url: `${SITE_URL}/#pricing`,
+            description: `${CARE.text} ${CARE.note}`,
+          },
           {
             "@type": "Offer",
             name: TEARDOWN.name,
@@ -134,13 +154,13 @@ function serviceNode(sv: Service) {
     provider: { "@id": STUDIO_ID },
     areaServed: "Worldwide",
     audience: { "@type": "Audience", audienceType: "Creators, coaches and consultants who sell a named offer" },
-    offers: sv.cost.plans.map(({ plan, what }) => ({
+    offers: sv.cost.rows.map(([name, , what, time]) => ({
       "@type": "Offer",
-      name: `${plan.name} plan`,
-      price: plan.price,
-      priceCurrency: "USD",
+      name,
+      // Add-ons have no listed price, so none goes out here either.
+      ...(name === PLAN.name && { priceSpecification: startingPrice }),
       url: `${SITE_URL}/services/${sv.slug}`,
-      description: `${what}. ${plan.time}. Founder rate ${money(plan.founder)} for the first 5 clients.`,
+      description: `${what} When: ${time.toLowerCase()}.`,
     })),
   };
 }
@@ -215,7 +235,7 @@ export const toolGraph = (tool: Tool) => ({
   ],
 });
 
-/** The websites-for-coaches page: what it is, what each plan costs, and its questions. */
+/** The websites-for-coaches page: what it is, what it costs, and its questions. */
 export const coachGraph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -229,14 +249,13 @@ export const coachGraph = {
       provider: { "@id": STUDIO_ID },
       areaServed: "Worldwide",
       audience: { "@type": "Audience", audienceType: "Life, business, fitness, career and executive coaches" },
-      offers: PLANS.map((p) => ({
+      offers: {
         "@type": "Offer",
-        name: `${p.name} plan`,
-        price: p.price,
-        priceCurrency: "USD",
+        name: PLAN.name,
+        priceSpecification: startingPrice,
         url: `${SITE_URL}${COACH_PAGE.path}`,
-        description: `${p.line} ${p.time}. Founder rate ${money(p.founder)} for the first 5 clients.`,
-      })),
+        description: `${PLAN.line} Live in ${LIVE_IN}. ${STARTS_AT}. ${EARLY_NOTE}`,
+      },
     },
     faqNode(COACH_PAGE.faq),
     {

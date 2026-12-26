@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { Clarity } from "./clarity";
 import "./globals.css";
-import { PLANS, money } from "./home-data";
+import { FROM } from "./home-data";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · 1655 Studio",
   },
   description:
-    `Vinay Juneja writes and builds sales pages and websites for creators, coaches and consultants, with checkout and emails set up. From ${money(PLANS[0].founder)}.`,
+    `Vinay Juneja writes and builds sales pages and websites for creators, coaches and consultants, with checkout and emails set up. ${FROM}.`,
   applicationName: "1655 Studio",
   authors: [{ name: "Vinay Juneja", url: X_URL }],
   creator: "Vinay Juneja",

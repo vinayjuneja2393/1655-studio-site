@@ -1,21 +1,23 @@
 // The "Websites for coaches" page: the words people search and ask AI for, with the price in plain sight.
 // The page, its schema and the llms files all read from here.
 
-import { FOUNDER_NOTE, PLANS, money, planRow } from "./home-data";
-
-const [DEBUT, MAIN] = PLANS;
+import { ADDONS, CARE_ROW, EARLY_NOTE, EXACT_NOTE, FROM, LIVE_IN, PLAN, STARTS_AT, addonRow, money, planRow } from "./home-data";
 
 export const COACH_PAGE = {
   path: "/websites-for-coaches",
   topic: "Websites for coaches",
   seoTitle: "Websites for coaches, written and built",
-  seoDescription: `Websites for coaches from ${money(DEBUT.founder)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written. Live in 2–3 weeks.`,
+  seoDescription: `Websites for coaches from ${money(PLAN.from)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written. Live in ${LIVE_IN}.`,
   headline: ["Get found.", "Get booked."],
-  lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. From ${money(DEBUT.founder)}, live in 2–3 weeks.`,
+  lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. ${FROM}, live in ${LIVE_IN}.`,
 
   priceTitle: "What does a coaching website cost?",
-  priceRows: PLANS.map((p) => planRow(p, p.line)),
-  priceNote: `${FOUNDER_NOTE} Every plan includes the copy.`,
+  priceRows: [
+    planRow("Up to 5 pages and a sales page, with every word written, booking or payment set up, and SEO and AEO done."),
+    ...ADDONS.map((x) => addonRow(x.name, x.what)),
+    CARE_ROW,
+  ],
+  priceNote: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE}`,
 
   pagesTitle: "What goes on a coaching website?",
   pages: [
@@ -57,7 +59,7 @@ export const COACH_PAGE = {
   faq: [
     {
       q: "How much does a website for a coach cost?",
-      a: `With me, ${money(DEBUT.founder)} at the founder rate, regularly ${money(DEBUT.price)}, for up to 5 pages with the copy written. Up to 8 pages with a blog is ${money(MAIN.founder)}, regularly ${money(MAIN.price)}. Other designers publish prices from $995 to $15,000. [See what coaching websites cost](/blog/coaching-website-cost).`,
+      a: `With me, from ${money(PLAN.from)} for the first 5 clients. That’s up to 5 pages and a sales page, with the copy written. You get your exact price on the call. Other designers publish prices from $995 to $15,000. [See what coaching websites cost](/blog/coaching-website-cost).`,
     },
     {
       q: "Do you write the words?",
@@ -65,7 +67,7 @@ export const COACH_PAGE = {
     },
     {
       q: "How long does it take?",
-      a: "2–3 weeks for up to 5 pages. 3–4 weeks for up to 8 pages with a blog. The dates go in writing before you pay.",
+      a: `${LIVE_IN} for up to 5 pages, counted from your first payment and content. The dates go in writing before you pay.`,
     },
     {
       q: "What will my website be built on?",

@@ -1,9 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { CARE, PLANS, TEARDOWN, money } from "./home-data";
-
-const PLAN_PRICES = PLANS.map((p) => `${p.name} ${money(p.price)}`).join(", ");
+import { CARE, LIVE_IN, STARTS_AT, TEARDOWN, money } from "./home-data";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -15,15 +13,20 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["cost", "price", "pricing", "much", "budget", "charge", "fee", "fees", "rate", "rates", "expensive", "cheap", "pay", "payment", "upi", "invoice", "usd"],
-    answer: `Three plans: ${PLAN_PRICES}. The first 5 clients get 25% off. Pick one on a quick call: cal.com/1655studio`,
+    answer: `${STARTS_AT} for the first 5 clients, in return for a video testimonial. You get your exact price on a quick call, before you pay: cal.com/1655studio`,
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Debut gets you online, Main Stage adds a blog, your course platform and AI tools, Headliner adds email and six months of content with Vinay. ${PLAN_PRICES}. See them: 1655.studio/#pricing`,
+    answer: `One base plan: up to 5 pages, a sales page, the words, booking and payment, SEO and how-to videos. ${STARTS_AT}. See all of it: 1655.studio/#pricing`,
+  },
+  {
+    keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
+    answer:
+      "Three, and only if you need them: a platform like Kajabi or Skool set up, onboarding emails with a newsletter design, or 2 months of blogs and SEO. You get a price on the call: cal.com/1655studio",
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "teardown", "paid teardown", "$97", "page teardown"],
-    answer: `Not ready for a plan? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. Start here: 1655.studio/#start-smaller`,
+    answer: `Not ready for a full project? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. Start here: 1655.studio/#start-smaller`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
@@ -37,8 +40,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
-    answer:
-      "Week 1 is words, week 2 is design and build, week 3 wires up checkout and emails, then launch. Debut takes 2–3 weeks, Main Stage 3–4, Headliner 4–6.",
+    answer: `${LIVE_IN} from your first payment and content. Words first, then design and build, then booking and payment get tested, with 2 rounds of changes before launch.`,
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],
@@ -64,7 +66,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: `Your bio link points at the new page and checkout and emails run on their own. Every plan includes Care free after launch (1 month, or 3 with Headliner): blogs, a search check and site edits. After that it’s ${money(CARE.price)} a month if you want it.`,
+    answer: `You get 30 days of help after launch. After that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it: up to 15 hours of edits, fixes and a monthly Google and AI check.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],
@@ -110,7 +112,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["seo", "aeo", "seo checker", "chatgpt", "google", "found on google", "ai search"],
-    answer: "Every plan includes SEO and AEO. To see how your page does today, try the free checker: 1655.studio/tools/seo-checker",
+    answer: "SEO and AEO are part of the base plan. To see how your page does today, try the free checker: 1655.studio/tools/seo-checker",
   },
   {
     keys: ["free tools", "tools", "website analyzer", "analyze my website", "check my website", "check my site"],

@@ -27,7 +27,7 @@ export function CoachPage() {
         </h2>
         <PriceTable rows={c.priceRows} />
         <p className={s.sectionNote}>
-          {c.priceNote} <a href="/#pricing">See everything in each plan</a>
+          {c.priceNote} <a href="/#pricing">See everything you get</a>
         </p>
       </section>
 

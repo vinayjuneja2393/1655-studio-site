@@ -1,9 +1,7 @@
 // Blog posts. Each one has its own folder under app/blog/<slug>; the text lives here so the
 // index, the post page, the sitemap, the schema and llms-full.txt all read the same words.
 
-import { PLANS, money } from "./home-data";
-
-const [DEBUT] = PLANS;
+import { FROM, PLAN, money } from "./home-data";
 
 // Text can hold [links](https://example.com) and **bold**; PostPage turns them into tags.
 export type Block =
@@ -279,6 +277,7 @@ export const POSTS: Post[] = [
     description:
       "Ten web designers and studios that build websites for coaches, with the price each one publishes, the platform they build on and who each one suits.",
     date: "2026-12-21",
+    updated: "2026-12-26",
     cover: ["Ten names.", "Ten prices."],
     tone: "yellow",
     body: [
@@ -286,7 +285,7 @@ export const POSTS: Post[] = [
       table(
         ["Designer", "Published price", "Builds on", "Pick them if"],
         ["MangoDiv", "[$995 or $2,950](https://mangodiv.com/pricing/)", "Not stated", "You want a simple site live in about 2 weeks"],
-        ["1655 Studio (me)", `[${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}](/websites-for-coaches)`, "Framer, Kajabi or custom code", "You sell one named program and want the words written too"],
+        ["1655 Studio (me)", `[${FROM}](/websites-for-coaches)`, "Framer, Kajabi or custom code", "You sell one named program and want the words written too"],
         ["Heart Light Digital", "[$1,400 to $2,100](https://heartlightdigital.com/emerge-package/)", "WordPress", "You’re a holistic practitioner and want the first year of hosting included"],
         ["Elley Mae", "[$1,400 for a sales page, from $6,000 for a site](https://elleymae.com/)", "Showit", "Your copy is ready and you want a designed sales page"],
         ["Web Designer Joe", "[£1,500, or €1,750 in the euro area](https://www.webdesignerjoe.com/)", "Not stated", "You want up to 10 pages with the copy included, fast"],
@@ -298,7 +297,7 @@ export const POSTS: Post[] = [
       ),
       h2("Web designers for coaches under $2,000"),
       p("MangoDiv’s $995 build covers the main pages, with the words written from a short questionnaire. Web Designer Joe includes up to 10 pages and all the copy for £1,500, and says it goes live 10 days after he gets your brief."),
-      p(`My smallest plan is a site of up to 5 pages with a sales page, checkout or an application, and the copy. It costs ${money(DEBUT.price)}, or ${money(DEBUT.founder)} for the first 5 clients. I’m a new studio, so the two builds on my site are concepts, not client work. That’s what the lower price is for.`),
+      p(`My plan is a site of up to 5 pages with a sales page, booking or payment set up, and the copy. It starts at ${money(PLAN.from)} for the first 5 clients, in return for a video testimonial, and you get your exact price on a call. I’m a new studio, so the two builds on my site are concepts, not client work. That’s what the lower price is for.`),
       h2("Web designers for coaches from $2,000 to $5,000"),
       p("Lovely Impact works only with coaches and builds only on Showit. The $3,850 package has four pages and takes about 4 weeks. Copywriting is $1,000 extra. The $6,850 one includes the copy, six pages and email setup."),
       p("Big Apple Media says most coaching websites cost $2,000 to $5,000, depending on how many program pages you need and whether they write the copy."),
@@ -325,6 +324,7 @@ export const POSTS: Post[] = [
     description:
       "A coaching website costs under $500 if you build it, about $1,000 to $7,000 from a designer with set prices, and $5,000 to $15,000 or more fully custom.",
     date: "2026-12-21",
+    updated: "2026-12-26",
     cover: ["$500 or", "$15,000?"],
     tone: "pink",
     body: [
@@ -336,7 +336,7 @@ export const POSTS: Post[] = [
         ["Pay monthly for a ready-made coach site", "[From $69 a month](https://www.coachingwebsites.com/pricing/)", "Ask before you sign up"],
         ["Hire a designer with set prices", "[$995](https://mangodiv.com/pricing/) to [$6,850](https://lovelyimpact.com/website-design-packages/)", "Sometimes them, sometimes you"],
         ["Hire someone for a fully custom site", "[$5,000 to $15,000 or more](https://lovelyimpact.com/how-much-does-a-coaching-website-actually-cost/)", "Ask. It changes the price"],
-        ["Hire me", `[${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}](/websites-for-coaches)`, "Me"],
+        ["Hire me", `[${FROM}](/websites-for-coaches)`, "Me"],
       ),
       h2("What a coaching website costs every year"),
       p("The build is one bill. The platform is another, and it comes back every year."),
@@ -377,6 +377,7 @@ export const POSTS: Post[] = [
     description:
       "Stan Store costs $29, $99 or $299 a month, and takes 0% of your sales. Most coaches should start on the $29 plan. Here’s when the other two make sense.",
     date: "2026-12-21",
+    updated: "2026-12-26",
     cover: ["Three plans.", "Start small."],
     tone: "coral",
     body: [
@@ -401,7 +402,7 @@ export const POSTS: Post[] = [
         ["Stan Creator, billed yearly", "$900"],
         ["Stan Creator Pro, billed yearly", "$2,844"],
         ["Stan Creator Max, billed yearly", "$9,000"],
-        ["A site from me, once", `${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}, plus your domain and any platform fee`],
+        ["A site from me, once", `${FROM}, plus your domain and any platform fee`],
       ),
       p("I sell websites, so check my maths. On the $29 plan, Stan is cheaper than hiring me for the first three years. On the $99 plan, it isn’t."),
       h2("Is Stan Store worth it for coaches?"),
@@ -418,7 +419,7 @@ export const POSTS: Post[] = [
     description:
       "The best Linktree alternative for a coach with a program is a page on your own domain. For small products it’s Stan Store or Beacons. For courses, Kajabi.",
     date: "2026-12-16",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     cover: ["Four links.", "One pick."],
     tone: "pink",
     body: [
@@ -452,7 +453,7 @@ export const POSTS: Post[] = [
         ["Beacons", "Creator Plus, billed yearly", "$300"],
         ["Kajabi", "Basic, billed yearly", "$1,716"],
         ["Your own page", "Carrd Pro Standard, built by you", "$19 plus a domain"],
-        ["Your own page", "Written and built by me", `${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}, once`],
+        ["Your own page", "Written and built by me", `${FROM}, once`],
       ),
       h2("How to choose in one minute"),
       ol(
@@ -518,7 +519,7 @@ export const POSTS: Post[] = [
     description:
       "A sales page for a coach costs $1,500 to $15,000 for the words alone, $800 to $2,500 for a simpler custom page, or $200 to $600 if you do it yourself.",
     date: "2026-12-15",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     cover: ["The price,", "in writing."],
     tone: "yellow",
     body: [
@@ -534,7 +535,7 @@ export const POSTS: Post[] = [
         ["Sales page design for a coach, with a copy formula you fill in", "$1,400", "[Elley Mae](https://elleymae.com/)"],
         ["Landing page design", "$15 to $30 an hour", "[Upwork](https://www.upwork.com/hire/landing-pages-freelancers/)"],
         ["Doing it yourself with a template, AI-assisted copy and a testimonial tool", "$200 to $600", "[Project Cost Estimator, 2026](https://projectcostestimator.com/blog/coaching-business-website-cost-2026)"],
-        ["Copy, design and checkout together, plus a site of up to 5 pages", `${money(DEBUT.founder)} founder rate, regularly ${money(DEBUT.price)}`, "[1655, my own price](/#pricing)"],
+        ["Copy, design and checkout together, plus a site of up to 5 pages", FROM, "[1655, my own price](/#pricing)"],
       ),
       p("The first three rows are for words only. You still need someone to design the page, build it and connect the checkout. The $800 to $2,500 row is for production, so ask who writes it."),
       h2("Why one page can cost $1,500 or $15,000"),
@@ -560,7 +561,7 @@ export const POSTS: Post[] = [
       p("Don’t pay for a sales page if you’ve never sold the program. Sell it to a few people in your DMs first, and write down every question they ask. Those questions are your first draft. Put the answers on a simple page with the price and a way to pay, and see what happens."),
       p("It’s also too early if you’re still changing what’s in the program every month. You’d be paying to rewrite the page each time."),
       h2("What I charge, and why it’s lower"),
-      p(`My smallest plan is ${money(DEBUT.price)}. I work alone, so there’s no team to pay for, and you talk to the person who writes and builds the page. The first 5 clients pay ${money(DEBUT.founder)} in return for a video testimonial. [What’s in the sales page service](/services/sales-pages).`),
+      p(`My price starts at ${money(PLAN.from)} for the first 5 clients, in return for a video testimonial. I work alone, so there’s no team to pay for, and you talk to the person who writes and builds the page. [What’s in the sales page service](/services/sales-pages).`),
       p("Need more than one page? Here’s [what a coaching website costs](/blog/coaching-website-cost)."),
       h2("Ask these before you pay anyone"),
       ul(

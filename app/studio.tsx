@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { FOUNDER_NOTE, PLANS, PRICE_HEAD, STARTING_RATES, WEEKS, WEEKS_NOTE, planRow } from "./home-data";
+import { EARLY_NOTE, FROM, LIVE_IN, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
@@ -103,8 +103,8 @@ const ABOUT: [string, ReactNode][] = [
   ["What I make", "Sales pages, bio link pages and websites, with the copy, checkout and emails."],
   ["Who it’s for", "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000."],
   ["Where I work", "Remote from India, on calls booked in your time zone."],
-  ["What it costs", <>{STARTING_RATES}. <a href="/#pricing">See every plan</a>.</>],
-  ["How long it takes", `${PLANS[0].time} for the smallest plan. Dates are agreed in writing first.`],
+  ["What it costs", <>{FROM} for the first 5 clients. <a href="/#pricing">See what you get</a>.</>],
+  ["How long it takes", `${LIVE_IN}, counted from your first payment and content. Dates are agreed in writing first.`],
   ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
   [
     "Where else I am",
@@ -367,7 +367,7 @@ function ServiceVisual({ kind }: { kind: Service["visual"] }) {
 
 /* ---------- Services pages ---------- */
 
-/** Plans and prices as a table. On a phone each plan becomes its own block. */
+/** Prices as a table. On a phone each row becomes its own block. */
 export function PriceTable({ rows }: { rows: string[][] }) {
   return (
     <table className={t.priceTable}>
@@ -429,7 +429,7 @@ export function ServicesIndex() {
       </PageHero>
       <Services title="All services" />
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>Week by week</p>
+        <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           How long does it take?
         </h2>
@@ -512,10 +512,10 @@ export function ServicePage({ slug }: { slug: string }) {
         <h2 id="cost-title" className={t.bigTitle}>
           {sv.cost.title}
         </h2>
-        <PriceTable rows={sv.cost.plans.map(({ plan, what }) => planRow(plan, what))} />
+        <PriceTable rows={sv.cost.rows} />
         <p className={s.sectionNote}>
-          {FOUNDER_NOTE} Only want this piece? Tell me on the call and I’ll price it on its own before you pay anything.{" "}
-          <a href="/#pricing">See everything in each plan</a>
+          {STARTS_AT}. {EARLY_NOTE} Only want this piece? Tell me on the call and I’ll price it on its own before you pay anything.{" "}
+          <a href="/#pricing">See everything you get</a>
         </p>
       </section>
 
@@ -555,7 +555,7 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>Week by week</p>
+        <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           How long does it take?
         </h2>

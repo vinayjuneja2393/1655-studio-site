@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { CARE, CONCEPTS, PLANS, PLANS_SUMMARY, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money, months, plain } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, LIVE_IN, PAYMENTS, PLAN, PLAN_SUMMARY, STARTS_AT, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -30,8 +30,8 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, concept work, plans and prices, how a project runs week by week, FAQ and contact.`,
-    `  - [Pricing](${SITE_URL}/#pricing): ${PLANS_SUMMARY}`,
+    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plan and prices, how a project runs day by day, FAQ and contact.`,
+    `  - [Pricing](${SITE_URL}/#pricing): ${PLAN_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
     `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
     `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
@@ -76,22 +76,24 @@ export function llmsFull() {
     "",
     "## Pricing",
     "",
-    `${PLANS_SUMMARY} Prices in US dollars. Every plan is shaped on a short call around what the client sells.`,
+    `${PLAN_SUMMARY} Prices in US dollars. ${PAYMENTS}`,
     "",
-    ...PLANS.flatMap((p) => [
-      `### ${p.name}: ${money(p.price)} (founder rate ${money(p.founder)})`,
-      "",
-      `${p.line} ${p.time}.`,
-      "",
-      ...(p.base ? [`- Everything in ${p.base}`] : []),
-      ...p.get.map((x) => `- ${plain(x)}`),
-      ...(p.ai ? [`- AI tools, set up free: ${plain(p.ai.join("; "))}`] : []),
-      `- ${months(p.care)} of Care free after launch, then ${money(CARE.price)} a month if you want to keep it`,
-      "",
-    ]),
-    `### Care: ${money(CARE.price)} a month, after the free months in each plan`,
+    `### ${PLAN.name}: ${STARTS_AT.toLowerCase()}`,
     "",
-    CARE.text,
+    `${PLAN.line} Live in ${LIVE_IN}, counted from the first payment and content.`,
+    "",
+    ...PLAN.get.map((x) => `- **${x.outcome}.** ${x.what}`),
+    `- Free with it: ${PLAN.free.join(", ")}`,
+    "",
+    "### Add-ons, quoted on the call",
+    "",
+    ...ADDONS.map((x) => `- **${x.name}.** ${x.what}`),
+    "",
+    ADDONS_NOTE,
+    "",
+    `### ${CARE.name}: ${money(CARE.price)} a month`,
+    "",
+    `${CARE.text} ${CARE.note}`,
     "",
     `### ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)`,
     "",
@@ -108,7 +110,7 @@ export function llmsFull() {
     ...COACH_PAGE.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     "## Services",
     "",
-    "Every plan is built from these.",
+    "What the base plan and the add-ons are built from.",
     "",
     ...SERVICES.flatMap((sv) => [
       `### ${sv.name}`,
@@ -116,7 +118,7 @@ export function llmsFull() {
       sv.lede,
       "",
       `**${sv.cost.title}**`,
-      ...sv.cost.plans.map(({ plan, what }) => `- ${plan.name}, ${money(plan.founder)} founder rate, regularly ${money(plan.price)}: ${what}. ${plan.time}.`),
+      ...sv.cost.rows.map(([name, price, what, time]) => `- ${name}, ${price}: ${what} When: ${time.toLowerCase()}.`),
       "",
       "Good fit if:",
       ...sv.goodFit.map((x) => `- ${x}`),
@@ -131,7 +133,7 @@ export function llmsFull() {
       "",
       ...(sv.faq ?? []).flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     ]),
-    "## How a project runs, week by week",
+    "## How a project runs, day by day",
     "",
     ...WEEKS.map((w) => `- **${w.label}: ${w.title}** ${w.text} Your part: ${w.you}`),
     "",

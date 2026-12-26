@@ -1,9 +1,8 @@
 import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
 import { COACH_PAGE } from "./coach-page-data";
-import { CARE, CONCEPTS, FOUNDER_NOTE, PLANS, TOOLS, money, months } from "./home-data";
-import { InfoTip } from "./info-tip";
-import { BOOK_LABEL, CAL_URL } from "./links";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, STARTS_AT, TOOLS, money } from "./home-data";
+import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
 import { Mark } from "./mark";
 import { SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
@@ -84,68 +83,72 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* Compare the scope, fee and timeline before opening a detailed list. */
-const bold = (text: string) => text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+/* ---------- Pricing: one plan told as results, the add-ons, then monthly maintenance and the teardown ---------- */
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
+      <p className={s.listTitle}>Pricing</p>
       <h2 id="pricing-title" className={`${t.bigTitle} ${t.pricingTitle}`}>
-        Plans &amp; <Mark kind="underline">pricing.</Mark>
+        Let’s get your <Mark kind="underline">base ready.</Mark>
       </h2>
-      <p className={t.pricingNote}>Fixed prices in USD. {FOUNDER_NOTE}</p>
-      <div className={t.plans}>
-        {PLANS.map((p, index) => (
-          <article key={p.name} className={t.plan} data-featured={p.main} aria-labelledby={`plan-${index}`}>
-            <h3 id={`plan-${index}`} className={t.planName}>
-              {p.name}
-              <svg width="44" height="42" viewBox="0 0 44 42" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinejoin="round" aria-hidden="true">
-                {Array.from({ length: index + 1 }, (_, n) => (
-                  <path key={n} transform={`translate(0 ${(index - 2 * n) * 4.5})`}
-                    d="M2 21 22 11 42 21 22 31Z" fill={n === index ? "var(--stack-top)" : "var(--card)"} />
-                ))}
-              </svg>
-            </h3>
-            <p className={t.planPrice}>
-              <span><span className={t.rateLabel}>Founder rate</span>{money(p.founder)}</span>
-              <span><span className={t.rateLabel}>Regular</span><s>{money(p.price)}</s></span>
-            </p>
-            <p className={t.planLine}>{p.line}</p>
-            <p className={t.planTime}>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" /><path d="M10 5v5l3 2" />
-              </svg>
-              {p.time}
-            </p>
-            <a className={t.planBook} href={CAL_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOK_LABEL} for ${p.name}`}>
-              <Roll>{BOOK_LABEL}</Roll><Arrow />
+      <p className={t.pricingNote}>{PLAN.line}</p>
+
+      <div className={t.base}>
+        <div className={t.baseAside}>
+          <p className={t.basePrice}>{STARTS_AT}.</p>
+          <p className={t.baseText}>
+            {EARLY_NOTE} {EXACT_NOTE}
+          </p>
+          <p className={t.baseTime}>Live in {LIVE_IN}</p>
+          <div className={t.baseActions}>
+            <a className={t.planBook} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+              <Roll>{BOOK_LABEL}</Roll>
+              <Arrow />
             </a>
-            <details className={t.planScope}>
-              <summary>
-                <span>What’s included<span className={s.visuallyHidden}> in {p.name}</span></span>
-                <span className={t.planToggle} aria-hidden="true" />
-              </summary>
-              <div className={t.planBody}>
-                {p.base && <h4>Everything in {p.base}, plus</h4>}
-                <ul className={t.planList}>
-                  {p.get.map(x => <li key={x}><span>{bold(x)}</span></li>)}
-                </ul>
-                {p.ai && (
-                  <>
-                    <h4>AI tools, set up free</h4>
-                    <ul className={t.planList}>
-                      {p.ai.map(x => <li key={x}><span>{bold(x)}</span></li>)}
-                    </ul>
-                  </>
-                )}
-                <div className={t.planCare}>
-                  <InfoTip label={<b>{months(p.care)} of Care free after launch</b>}>{CARE.text}</InfoTip>
-                  <p>Then {money(CARE.price)} a month, only if you want to keep it.</p>
-                </div>
-              </div>
-            </details>
-          </article>
-        ))}
+            <a className={t.baseContact} href={`mailto:${EMAIL}`}>
+              Contact me
+            </a>
+          </div>
+        </div>
+        <div>
+          <ul className={t.baseList}>
+            {PLAN.get.map((x) => (
+              <li key={x.outcome}>
+                <h3>{x.outcome}</h3>
+                <p>{x.what}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={t.baseFree}>
+            <b>Free with it:</b> {PLAN.free.join(", ")}.
+          </p>
+        </div>
+      </div>
+
+      <div className={t.addons}>
+        <h3 className={t.addonsTitle}>Add these when you’re ready to grow.</h3>
+        <ul className={t.addonsList}>
+          {ADDONS.map((x) => (
+            <li key={x.name}>
+              <h4>{x.outcome}</h4>
+              <p>{x.what}</p>
+            </li>
+          ))}
+        </ul>
+        <p className={t.addonsNote}>{ADDONS_NOTE}</p>
+      </div>
+
+      <div className={t.monthly}>
+        <h3 className={t.smallTitle}>
+          {CARE.name}{" "}
+          <span>
+            {money(CARE.price)} <small>a month</small>
+          </span>
+        </h3>
+        <p className={t.smallWhat}>
+          {CARE.text} {CARE.note}
+        </p>
       </div>
       <StartSmall />
     </section>
