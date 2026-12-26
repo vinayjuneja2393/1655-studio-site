@@ -117,9 +117,8 @@ export const PLAN = {
 
 /** Extras on top of the plan. No prices on the site: they're quoted on the call. */
 export const ADDONS = [
-  { name: "Platform setup", outcome: "Get your course or community running", what: "One platform set up for you, like Kajabi, Teachable or Skool." },
-  { name: "Emails and newsletter", outcome: "Look after new clients from day one", what: "Onboarding emails written and set up, plus your newsletter design." },
-  { name: "Blogs and SEO", outcome: "Give Google and AI more to find", what: "2 months of blogs and SEO: 6 posts on what your buyers search for." },
+  { name: "Platform setup", outcome: "Get your course or community running", what: "1 platform set up for you, like Kajabi, Teachable or Skool." },
+  { name: "SEO, blogs and email", outcome: "Keep people finding you", what: "A 2-month contract: SEO and AEO, 5–7 blogs, and your newsletter and emails set up." },
 ];
 export const ADDONS_NOTE = "You get a price for these on the call. Your base works without them.";
 
@@ -130,14 +129,13 @@ export const CARE = {
   note: "It’s optional, and starts after your 30 days of help.",
 };
 
-/** The one smaller way in. Not a plan. */
-export const TEARDOWN = {
-  name: "Page Teardown",
-  price: 97,
-  text: "I’ll follow your bio link all the way to checkout and show you where buyers might hesitate. Within 3 working days, you’ll get a 15–20 minute video, 5 fixes in priority order and a new headline you can put on your page right away.",
-  credit: "The $97 comes off your project if you book it within 30 days.",
-  /** How it differs from the free video sent after a booked call. */
-  vsFree: "The free video you get after booking a call covers your single biggest problem. The teardown covers the whole path.",
+/** The one smaller way in. Not a plan: one page, with the client's own words. */
+export const SPRINT = {
+  name: "Sprint",
+  price: 297,
+  text: "One page, or a ready-made template, set up for you with your words and photos. Good when you need something simple up fast.",
+  days: "3–5 days",
+  vsPlan: "You send the words. If you want them written for you, that’s the base plan.",
 };
 
 /** "From $999", for menus, search descriptions and tables. */
@@ -152,6 +150,7 @@ export const PAYMENTS = "You pay in 3 parts: one to start, one in the middle and
 export const PRICE_HEAD = ["What", "Price", "What you get", "When"];
 export const planRow = (what: string) => [PLAN.name, FROM, what, LIVE_IN];
 export const addonRow = (name: string, what: string) => [name, "Quoted on the call", what, "Agreed in writing"];
+export const SPRINT_ROW = [SPRINT.name, `${money(SPRINT.price)}, one time`, `${SPRINT.text} ${SPRINT.vsPlan}`, SPRINT.days];
 export const CARE_ROW = [CARE.name, `${money(CARE.price)} a month`, CARE.text, "Starts after launch"];
 
 const list = (items: { outcome: string; what: string }[]) => items.map((x) => `${x.outcome}: ${x.what}`).join(" ");
@@ -161,4 +160,4 @@ export const PLAN_TEXT = `${PLAN.line} ${list(PLAN.get)} Free with it: ${PLAN.fr
 export const ADDONS_TEXT = `${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}`;
 
 /** One paragraph on the plan and prices, shared by the FAQ, the chat and the llms files. */
-export const PLAN_SUMMARY = `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE} The base plan covers up to 5 pages and a sales page with the words written, booking and payment, SEO and AEO, an AI file and how-to videos, live in ${LIVE_IN}. Add-ons (${ADDONS.map((x) => x.name).join(", ")}) are quoted on the call. ${CARE.name} is ${money(CARE.price)} a month, if you want it. Not ready for a full project? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. ${TEARDOWN.credit}`;
+export const PLAN_SUMMARY = `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE} The base plan covers up to 5 pages and a sales page with the words written, booking and payment, SEO and AEO, an AI file and how-to videos, live in ${LIVE_IN}. Add-ons are quoted on the call. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${CARE.name} is ${money(CARE.price)} a month, if you want it. Need something smaller? A ${SPRINT.name} is ${money(SPRINT.price)}: ${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan}`;

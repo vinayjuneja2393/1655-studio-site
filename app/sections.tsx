@@ -83,7 +83,7 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* ---------- Pricing: one plan told as results, the add-ons, then monthly maintenance and the teardown ---------- */
+/* ---------- Pricing: one plan told as results, the add-ons, then monthly maintenance and the Sprint ---------- */
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (

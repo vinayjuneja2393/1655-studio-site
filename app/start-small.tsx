@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { TEARDOWN, money } from "./home-data";
+import { SPRINT, money } from "./home-data";
 import { EMAIL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
@@ -93,7 +93,7 @@ type InputOptions = {
   autoFocus?: boolean;
 };
 
-/** The $97 teardown, under the plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
+/** The Sprint, under the plan. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -183,7 +183,7 @@ export function StartSmall() {
       });
       // The Resend key is missing: hand the answers to their email app instead.
       if (res.status === 503) {
-        const subject = `Start smaller: ${answers.name}`;
+        const subject = `Sprint: ${answers.name}`;
         window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(answers))}`;
         setStatus("mailed");
         return;
@@ -307,12 +307,19 @@ export function StartSmall() {
 
   return (
     <>
-      <div id="start-smaller" className={t.small}>
-        <h3 className={t.smallTitle}>{TEARDOWN.name} <span>{money(TEARDOWN.price)}</span></h3>
-        <p className={t.smallWhat}>{TEARDOWN.text}</p>
-        <p className={t.smallCredit}>{TEARDOWN.credit}</p>
+      <div id="sprint" className={t.small}>
+        <h3 className={t.smallTitle}>
+          {SPRINT.name}{" "}
+          <span>
+            {money(SPRINT.price)} <small>one time</small>
+          </span>
+        </h3>
+        <p className={t.smallWhat}>
+          {SPRINT.text} {SPRINT.vsPlan}
+        </p>
+        <p className={t.smallCredit}>Live in {SPRINT.days}</p>
         <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
-          <Roll>Request my teardown</Roll>
+          <Roll>Start a Sprint</Roll>
           <ArrowRight />
         </button>
       </div>
@@ -344,7 +351,7 @@ export function StartSmall() {
             <>
               <p className={t.dialogNote}>
                 {status === "sent"
-                  ? `I’ll read it myself and reply to ${values.email.trim()}, with a link to pay if the teardown will help.`
+                  ? `I’ll read it myself and reply to ${values.email.trim()}, with how we start if a Sprint fits.`
                   : "Your email app should open with your answers filled in. Press send there and I’ll reply."}
               </p>
               <div className={t.form}>
@@ -357,8 +364,8 @@ export function StartSmall() {
           ) : (
             <>
               <p className={t.dialogNote}>
-                Five quick answers, two of them taps. If the {money(TEARDOWN.price)} teardown will help, I’ll reply
-                with a link to pay. If it won’t, I’ll tell you.
+                Five quick answers, two of them taps. If a Sprint fits, I’ll reply with how we start.
+                If it doesn’t, I’ll tell you.
               </p>
               <form ref={form} className={t.form} noValidate onSubmit={submit} data-clarity-mask="true">
                 <div className={t.pair}>

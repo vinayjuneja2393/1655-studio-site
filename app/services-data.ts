@@ -1,7 +1,7 @@
 // The four services. Each one has its own page at /services/<slug>, a row on the home page,
 // an entry in the header's Services menu, the schema, llms.txt and the 1655 AI chat prompt.
 
-import { FROM, LIVE_IN, PLAN, addonRow, money, planRow } from "./home-data";
+import { FROM, LIVE_IN, PLAN, SPRINT_ROW, addonRow, money, planRow } from "./home-data";
 
 export type Service = {
   slug: string;
@@ -71,6 +71,7 @@ export const SERVICES: Service[] = [
       title: "What does a bio link page cost?",
       rows: [
         planRow("The page your bio link opens, as part of a site of up to 5 pages, with booking or payment set up and every word written."),
+        SPRINT_ROW,
       ],
     },
     faq: [
@@ -201,7 +202,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does an email funnel cost?",
       rows: [
-        addonRow("Emails and newsletter", "Onboarding emails written and set up, plus your newsletter design. It’s an add-on to the base plan. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
+        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to the base plan. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
       ],
     },
     faq: [
@@ -267,7 +268,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does Kajabi or Skool setup cost?",
       rows: [
-        addonRow("Platform setup", "One platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to the base plan."),
+        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to the base plan."),
       ],
     },
     faq: [

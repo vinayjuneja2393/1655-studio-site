@@ -2120,7 +2120,7 @@
 .addonsList {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 48px);
   margin-top: clamp(22px, 2.4vw, 36px);
 }
@@ -2152,7 +2152,7 @@
 :global([data-theme="dark"]) .monthly { background: #262426; color: var(--paper); }
 .monthly .smallTitle { justify-content: space-between; }
 .monthly .smallTitle span { font-weight: 720; font-variant-numeric: lining-nums; }
-.monthly small { font-size: .5em; font-weight: 600; letter-spacing: -.01em; }
+.smallTitle small { font-size: .5em; font-weight: 600; letter-spacing: -.01em; }
 .monthly .smallWhat { max-width: 74ch; text-wrap: pretty; }
 
 .planBook:focus-visible, .baseContact:focus-visible, .smallBtn:focus-visible {
@@ -2172,7 +2172,7 @@
   .planBook, .small .smallBtn { font-size: 15px; padding-inline: 14px; }
 }
 
-/* A separate, one-off purchase with the request and credit in one place. */
+/* The Sprint: one page, one price, with its form behind the button. */
 .small {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

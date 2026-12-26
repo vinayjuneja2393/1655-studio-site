@@ -1,7 +1,7 @@
 import type { Post } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, PLAN_TEXT, STARTS_AT, TEARDOWN } from "./home-data";
+import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, PLAN_TEXT, SPRINT, STARTS_AT } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
@@ -81,11 +81,11 @@ export const siteGraph = {
           },
           {
             "@type": "Offer",
-            name: TEARDOWN.name,
-            price: TEARDOWN.price,
+            name: SPRINT.name,
+            price: SPRINT.price,
             priceCurrency: "USD",
-            url: `${SITE_URL}/#start-smaller`,
-            description: `${TEARDOWN.text} ${TEARDOWN.credit}`,
+            url: `${SITE_URL}/#sprint`,
+            description: `${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan}`,
           },
           ...SERVICES.map((sv) => ({
           "@type": "Offer",

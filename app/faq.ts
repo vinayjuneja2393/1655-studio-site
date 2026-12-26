@@ -9,8 +9,8 @@ import {
   LIVE_IN,
   PAYMENTS,
   PLAN,
+  SPRINT,
   STARTS_AT,
-  TEARDOWN,
   money,
 } from "./home-data";
 
@@ -45,7 +45,7 @@ export const FAQ = [
   },
   {
     q: "Can I start with something smaller?",
-    a: `Yes: the ${money(TEARDOWN.price)} ${TEARDOWN.name}. ${TEARDOWN.text}\n\n${TEARDOWN.credit} ${TEARDOWN.vsFree}\n\nPaid in full by payment link, no call needed. Start by telling Vinay about your page at 1655.studio/#start-smaller.`,
+    a: `Yes: a ${SPRINT.name} for ${money(SPRINT.price)}. ${SPRINT.text} It’s live in ${SPRINT.days}.\n\n${SPRINT.vsPlan}\n\nStart by telling Vinay about your page at 1655.studio/#sprint.`,
   },
   {
     q: "What do you need from me to start?",

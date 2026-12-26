@@ -1,4 +1,4 @@
-// The tap options in the start-smaller form. The API route checks answers against these same lists,
+// The tap options in the Sprint form. The API route checks answers against these same lists,
 // so an option renamed here is renamed in both places.
 
 export const OTHER = "Something else";

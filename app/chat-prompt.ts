@@ -10,8 +10,8 @@ import {
   PLAN,
   PLAN_SUMMARY,
   PLAN_TEXT,
+  SPRINT,
   STARTS_AT,
-  TEARDOWN,
   WEEKS,
   WEEKS_NOTE,
   money,
@@ -42,7 +42,7 @@ const plans = [
   `## ${PLAN.name}: ${STARTS_AT.toLowerCase()}\n${PLAN_TEXT}\nLive in ${LIVE_IN}, counted from the first payment and content. 2 rounds of changes included.\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS}`,
   `## Add-ons\n${ADDONS_TEXT}`,
   `## ${CARE.name}: ${money(CARE.price)} a month\n${CARE.text} ${CARE.note} Blog posts are a separate add-on.`,
-  `## ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)\n${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start with the short form under the plan (${SITE_URL}/#start-smaller) or by email (${EMAIL}).`,
+  `## ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)\n${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start with the short form under the plan (${SITE_URL}/#sprint) or by email (${EMAIL}).`,
 ].join("\n\n");
 
 const concepts = CONCEPTS.map((c) => `- ${c.name} (${c.who}, ${c.offer}): ${c.brief}`).join("\n");

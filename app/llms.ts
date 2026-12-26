@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, LIVE_IN, PAYMENTS, PLAN, PLAN_SUMMARY, STARTS_AT, TEARDOWN, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, LIVE_IN, PAYMENTS, PLAN, PLAN_SUMMARY, SPRINT, STARTS_AT, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -95,9 +95,9 @@ export function llmsFull() {
     "",
     `${CARE.text} ${CARE.note}`,
     "",
-    `### ${TEARDOWN.name}: ${money(TEARDOWN.price)} (the one smaller way in, not a plan)`,
+    `### ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)`,
     "",
-    `${TEARDOWN.text} ${TEARDOWN.credit} ${TEARDOWN.vsFree} Paid in full by payment link, no call needed. Start at ${SITE_URL}/#start-smaller.`,
+    `${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start at ${SITE_URL}/#sprint.`,
     "",
     `## ${COACH_PAGE.topic}`,
     "",

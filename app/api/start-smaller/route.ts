@@ -2,7 +2,7 @@ import { ISSUES, OTHER, SELLS, describe } from "../../start-small-options";
 
 export const maxDuration = 15;
 
-// The start-smaller form on the pricing section posts here, and Resend emails the answers to Vinay.
+// The Sprint form on the pricing section posts here, and Resend emails the answers to Vinay.
 // Needs RESEND_API_KEY in Vercel. Without it this answers 503 and the form opens a prefilled email
 // instead. The sender must be on a domain verified in Resend (1655.studio is).
 const KEY = process.env.RESEND_API_KEY;
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
   ];
   if (note) lines.push("", "Notes:", note);
   if (found) lines.push("", `Found 1655 through: ${found}`);
-  lines.push("", "Sent from the start-smaller form on 1655.studio. Reply to this email to answer them.");
+  lines.push("", "Sent from the Sprint form on 1655.studio. Reply to this email to answer them.");
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
         from: FROM,
         to: [TO],
         reply_to: email,
-        subject: `Start smaller: ${name}`,
+        subject: `Sprint: ${name}`,
         text: lines.join("\n"),
       }),
       signal: AbortSignal.timeout(10000),

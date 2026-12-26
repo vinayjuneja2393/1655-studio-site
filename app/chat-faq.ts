@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { CARE, LIVE_IN, STARTS_AT, TEARDOWN, money } from "./home-data";
+import { CARE, LIVE_IN, SPRINT, STARTS_AT, money } from "./home-data";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -22,11 +22,11 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   {
     keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
     answer:
-      "Three, and only if you need them: a platform like Kajabi or Skool set up, onboarding emails with a newsletter design, or 2 months of blogs and SEO. You get a price on the call: cal.com/1655studio",
+      "Two, and only if you need them: 1 platform like Kajabi or Skool set up, or a 2-month contract with SEO, AEO, 5–7 blogs and your newsletter and emails set up. You get a price on the call: cal.com/1655studio",
   },
   {
-    keys: ["small", "cheaper", "starter", "smaller", "teardown", "paid teardown", "$97", "page teardown"],
-    answer: `Not ready for a full project? The ${money(TEARDOWN.price)} ${TEARDOWN.name}: a 15–20 minute video of your path from bio link to payment and the 5 fixes that matter most, in 3 working days. Start here: 1655.studio/#start-smaller`,
+    keys: ["small", "cheaper", "starter", "smaller", "sprint", "one page", "single page", "template"],
+    answer: `A ${SPRINT.name} is ${money(SPRINT.price)}: one page or a template, set up with your words and photos, live in ${SPRINT.days}. Start here: 1655.studio/#sprint`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],

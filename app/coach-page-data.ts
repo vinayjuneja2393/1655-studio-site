@@ -1,7 +1,7 @@
 // The "Websites for coaches" page: the words people search and ask AI for, with the price in plain sight.
 // The page, its schema and the llms files all read from here.
 
-import { ADDONS, CARE_ROW, EARLY_NOTE, EXACT_NOTE, FROM, LIVE_IN, PLAN, STARTS_AT, addonRow, money, planRow } from "./home-data";
+import { ADDONS, CARE_ROW, EARLY_NOTE, EXACT_NOTE, FROM, LIVE_IN, PLAN, SPRINT_ROW, STARTS_AT, addonRow, money, planRow } from "./home-data";
 
 export const COACH_PAGE = {
   path: "/websites-for-coaches",
@@ -16,6 +16,7 @@ export const COACH_PAGE = {
     planRow("Up to 5 pages and a sales page, with every word written, booking or payment set up, and SEO and AEO done."),
     ...ADDONS.map((x) => addonRow(x.name, x.what)),
     CARE_ROW,
+    SPRINT_ROW,
   ],
   priceNote: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE}`,
 
