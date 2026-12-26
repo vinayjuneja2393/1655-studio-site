@@ -1,7 +1,7 @@
 import { AskButton } from "./ask-button";
 import { POSTS } from "./blog-data";
 import { COACH_PAGE as c } from "./coach-page-data";
-import { SERVICES, serviceHref } from "./services-data";
+import { EXTRA_OFFERS } from "./services-data";
 import s from "./site.module.css";
 import { PostGrid, PriceTable, ReadyCta, rich } from "./studio";
 import t from "./studio.module.css";
@@ -116,8 +116,8 @@ export function CoachPage() {
           Only need one piece?
         </h2>
         <div className={t.others}>
-          {SERVICES.filter((o) => o.slug !== "home-base").map((o) => (
-            <a key={o.slug} className={t.other} href={serviceHref(o.slug)}>
+          {EXTRA_OFFERS.map((o) => (
+            <a key={o.name} className={t.other} href={o.href}>
               <span className={t.otherName}>{o.name}</span>
               <span className={t.otherShort}>{o.short}</span>
               <span className={t.otherGo} aria-hidden="true">

@@ -3,9 +3,9 @@ import {
   ADDONS_TEXT,
   CARE,
   CONCEPTS,
+  DATES,
   EARLY_NOTE,
   EXACT_NOTE,
-  LIVE_IN,
   PAYMENTS,
   PLAN,
   PLAN_SUMMARY,
@@ -39,7 +39,7 @@ const weeks = WEEKS.map((w) => `- ${w.label}: ${w.title} ${w.text} Client's part
 const faq = FAQ.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
 const plans = [
-  `## ${PLAN.name}: ${STARTS_AT.toLowerCase()}\n${PLAN_TEXT}\nLive in ${LIVE_IN}, counted from the first payment and content. 2 rounds of changes included.\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS}`,
+  `## ${PLAN.name}: ${STARTS_AT.toLowerCase()}\n${PLAN_TEXT}\n${DATES} 2 rounds of changes included.\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS}`,
   `## Add-ons\n${ADDONS_TEXT}`,
   `## ${CARE.name}: ${money(CARE.price)} a month\n${CARE.text} ${CARE.note} Blog posts are a separate add-on.`,
   `## ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)\n${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start with the short form under the plan (${SITE_URL}/#sprint) or by email (${EMAIL}).`,
@@ -65,6 +65,7 @@ Rules that never bend
 - Use only the studio information below. If the answer isn't there, say you're not sure and that Vinay can answer it on a call (${CAL_URL}).
 - Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions say early investment starts at ${money(PLAN.from)} for the first 5 clients, that the exact price comes on the call before they pay, and offer the booking link. Add-ons have no listed price: they are quoted on the call, so never guess one.
 - Never promise followers, revenue numbers or guarantees.
+- Never give a delivery date or number of days for a website: only the Sprint has one. Say the dates come in writing before they pay.
 - Lift Lab and Quiet Money are concepts, not clients. Never claim past clients, testimonials or case studies.
 - Never ask for email, phone or payment details.
 - For questions unrelated to 1655, selling online, websites, offers, emails or course platforms, say in one friendly sentence that you only help with those.
@@ -93,7 +94,7 @@ See it at ${SITE_URL}/#pricing.
 ${plans}
 
 # Services
-What the base plan and the add-ons are built from.
+What the website and the extras are made of.
 
 ${services}
 

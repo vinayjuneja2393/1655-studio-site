@@ -1,14 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { COACH_PAGE } from "./coach-page-data";
-import { SERVICES, serviceHref } from "./services-data";
+import { EXTRA_OFFERS, MAIN_OFFERS, type Offer } from "./services-data";
 import t from "./studio.module.css";
 import { TOOLS_PAGE } from "./tools-data";
 import { ArrowRight } from "./ui";
 
-/* ---------- Header nav: Services opens a menu of the four services; hover on a mouse, tap or Enter anywhere.
+/* ---------- Header nav: Services opens a menu: the two website offers, then the extras; hover on a mouse, tap or Enter anywhere.
    The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
+
+function DropItem({ offer }: { offer: Offer }) {
+  return (
+    <a className={t.dropItem} href={offer.href}>
+      <span className={t.dropName}>
+        {offer.name}
+        {offer.price && <span className={t.dropPrice}>{offer.price}</span>}
+      </span>
+      <span className={t.dropShort}>{offer.short}</span>
+    </a>
+  );
+}
 
 export function HeaderNav() {
   const [open, setOpen] = useState(false);
@@ -73,21 +84,23 @@ export function HeaderNav() {
             <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </button>
-        <div id="services-menu" className={t.dropdown} data-open={open} inert={!open}>
-          {SERVICES.map((sv) => (
-            <a key={sv.slug} className={t.dropItem} href={serviceHref(sv.slug)}>
-              <span>
-                <span className={t.dropName}>{sv.name}</span>
-                <span className={t.dropShort}>{sv.short}</span>
-              </span>
-            </a>
+        <div
+          id="services-menu"
+          className={t.dropdown}
+          data-open={open}
+          inert={!open}
+          // The website offers are sections of the home page, so following one there doesn't reload: close the menu.
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a")) setOpen(false);
+          }}
+        >
+          {MAIN_OFFERS.map((offer) => (
+            <DropItem key={offer.name} offer={offer} />
           ))}
-          <a className={t.dropItem} href={COACH_PAGE.path}>
-            <span>
-              <span className={t.dropName}>{COACH_PAGE.topic}</span>
-              <span className={t.dropShort}>The whole site: up to 5 pages, written and built.</span>
-            </span>
-          </a>
+          <p className={t.dropLabel}>I also do</p>
+          {EXTRA_OFFERS.map((offer) => (
+            <DropItem key={offer.name} offer={offer} />
+          ))}
           <a className={t.dropAll} href="/services">
             All services
             <ArrowRight />

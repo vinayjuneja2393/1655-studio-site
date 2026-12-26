@@ -164,6 +164,20 @@
   letter-spacing: -0.01em;
 }
 
+.dropPrice {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Splits the two website offers from everything else. */
+.dropLabel {
+  margin: 8px 16px 4px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .dropShort {
   display: block;
   margin-top: 2px;
@@ -431,7 +445,7 @@
   text-transform: uppercase;
 }
 
-/* How it works: start to live in 15 days */
+/* How it works, step by step */
 
 .weeksLayout {
   display: grid;
@@ -2003,111 +2017,151 @@
   }
 }
 
-/* Pricing: the plan in one dark panel, the price on the left and the results on the right. */
+/* Pricing: name, price, button, ticks. Same order in every card, so the eye can compare them. */
 .pricingTitle { max-width: none; }
-.pricingNote {
-  max-width: 62ch;
-  margin: clamp(24px, 2.6vw, 38px) 0 clamp(36px, 4vw, 64px);
-  color: var(--text-soft);
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.5;
-  text-wrap: pretty;
+.offers {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(20px, 2vw, 30px);
+  margin-top: clamp(32px, 4vw, 60px);
 }
-.base, .monthly, .small {
+.offersSide {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: inherit;
+}
+.offer {
+  --tick: currentColor;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(24px, 2.9vw, 44px);
   border: 2px solid var(--edge);
   border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
   box-shadow: 4px 5px 0 var(--edge);
 }
-.base {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 5vw, 80px);
-  padding: clamp(22px, 3.5vw, 56px);
-  color: var(--paper);
+:global([data-theme="dark"]) .offer:not([data-tone]) { background: #262426; color: var(--paper); }
+.offer[data-tone="main"] {
+  --tick: var(--pink);
   background: var(--ink);
+  color: var(--paper);
   border-color: var(--ink);
   box-shadow: 4px 5px 0 var(--pink);
 }
-:global([data-theme="dark"]) .base { border-color: var(--pink); }
-.baseAside { align-self: start; }
-@media (width >= 960px) {
-  /* The price and the button stay in view while the list scrolls past. */
-  .baseAside { position: sticky; top: calc(var(--header-h) + 32px); }
+:global([data-theme="dark"]) .offer[data-tone="main"] { border-color: var(--pink); }
+.offer[data-tone="sprint"] { background: var(--yellow); scroll-margin-top: calc(var(--header-h) + 24px); }
+
+.offerName {
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.15;
 }
-.basePrice {
-  font-size: clamp(34px, 4vw, 60px);
-  font-weight: 730;
-  letter-spacing: -.045em;
-  line-height: 1.04;
-  text-wrap: balance;
-  font-variant-numeric: lining-nums;
-}
-.baseText {
-  max-width: 40ch;
-  margin-top: 20px;
+.offerLine {
+  max-width: 46ch;
+  margin-top: 8px;
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: 1.5;
   text-wrap: pretty;
 }
-.baseTime {
-  margin-top: 20px;
-  font-size: clamp(18px, 1.5vw, 22px);
-  font-weight: 680;
-  letter-spacing: -.02em;
+.offerLabel {
+  margin-top: clamp(24px, 2.6vw, 40px);
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
 }
-.baseActions {
+.offerPrice {
+  margin: 16px 0 0 -.03em; /* the $ has space built in on its left; this lines it up with the text */
+  font-size: clamp(56px, 5vw, 76px);
+  font-weight: 740;
+  letter-spacing: -.055em;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.offerPrice small {
+  margin-left: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.offer[data-tone="main"] .offerPrice {
+  margin-top: 4px;
+  font-size: clamp(88px, 9.6vw, 148px);
+}
+.offerNote {
+  max-width: 52ch;
+  margin-top: 14px;
+  font-size: clamp(15.5px, 1.12vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.offerActions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 26px;
-  margin-top: 30px;
+  gap: 12px 28px;
+  margin-top: 26px;
 }
-.planBook, .smallBtn {
+.offerActions .offerBtn { flex: 1; margin-top: 0; }
+.offerBtn {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  font-weight: 680;
-  font-size: 16px;
-  line-height: 1.2;
-  min-height: 54px;
-  padding: 12px 20px;
-  border: 2px solid transparent;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 24px;
+  padding: 14px 24px;
   border-radius: 999px;
-  transition: background .16s ease, color .16s ease, transform .16s ease;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 680;
+  line-height: 1.2;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
 }
-.planBook { background: var(--pink); color: var(--ink); }
-.planBook:is(:hover,:focus-visible) { background: var(--yellow); }
-.planBook:active { transform: scale(.97); }
-.baseContact {
+.offer[data-tone="main"] .offerBtn { background: var(--pink); color: var(--ink); }
+.offerBtn:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .offerBtn:hover { background: var(--paper); color: var(--ink); }
+  .offer[data-tone="main"] .offerBtn:hover { background: var(--yellow); }
+  .offerContact:hover { color: var(--yellow); }
+}
+.offerContact {
+  flex-shrink: 0;
   padding: 12px 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
 }
-@media (hover: hover) and (pointer: fine) {
-  .baseContact:hover { color: var(--yellow); }
+.offerBtn:focus-visible, .offerContact:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
-.baseList { list-style: none; }
-.baseList li {
+.offer[data-tone="main"] .offerBtn:focus-visible { outline-color: var(--paper); }
+.offer[data-tone="sprint"] .offerBtn:focus-visible { outline-color: var(--ink); }
+
+.ticks {
+  list-style: none;
   display: grid;
-  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
-  gap: 6px 24px;
-  padding: 17px 0;
-  border-bottom: 1px solid #ffffff40;
+  gap: 13px;
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.4;
 }
-.baseList li:first-child { padding-top: 0; }
-.baseList h3 {
-  font-size: clamp(17px, 1.35vw, 20px);
-  font-weight: 680;
-  letter-spacing: -.02em;
-  line-height: 1.3;
+.ticks li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
 }
-.baseList p, .baseFree { font-size: clamp(15.5px, 1.15vw, 17px); line-height: 1.5; text-wrap: pretty; }
-.baseFree { padding-top: 18px; }
-.baseFree b { font-weight: 680; color: var(--yellow); }
+.ticks svg { width: 20px; height: 20px; margin-top: .14em; color: var(--tick); }
+.ticks span { text-wrap: pretty; }
+.ticks b { font-weight: 700; }
 
 .addons { margin: clamp(48px, 5.5vw, 84px) 0 0; }
 .addonsTitle {
@@ -2141,86 +2195,13 @@
 }
 .addonsNote { margin-top: clamp(20px, 2vw, 30px); }
 
-.monthly {
-  display: grid;
-  gap: 16px;
-  margin-top: clamp(40px, 5vw, 76px);
-  padding: clamp(22px, 3.5vw, 56px);
-  background: var(--paper);
-  color: var(--ink);
-}
-:global([data-theme="dark"]) .monthly { background: #262426; color: var(--paper); }
-.monthly .smallTitle { justify-content: space-between; }
-.monthly .smallTitle span { font-weight: 720; font-variant-numeric: lining-nums; }
-.smallTitle small { font-size: .5em; font-weight: 600; letter-spacing: -.01em; }
-.monthly .smallWhat { max-width: 74ch; text-wrap: pretty; }
-
-.planBook:focus-visible, .baseContact:focus-visible, .smallBtn:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-.planBook:focus-visible { outline-color: var(--paper); }
 @media (width < 960px) {
-  .base { grid-template-columns: minmax(0, 1fr); }
-  .addonsList { grid-template-columns: minmax(0, 1fr); }
+  .offers, .addonsList { grid-template-columns: minmax(0, 1fr); }
 }
 @media (width < 560px) {
-  .baseList li { grid-template-columns: minmax(0, 1fr); }
-  .planBook { width: 100%; }
-}
-@media (width < 360px) {
-  .planBook, .small .smallBtn { font-size: 15px; padding-inline: 14px; }
-}
-
-/* The Sprint: one page, one price, with its form behind the button. */
-.small {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px clamp(36px, 5vw, 80px);
-  align-items: center;
-  margin-top: clamp(24px, 2.6vw, 38px);
-  padding: clamp(22px, 3.5vw, 56px);
-  background: var(--yellow);
-  color: var(--ink);
-}
-.smallTitle {
-  display: flex;
-  align-items: baseline;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-  font-size: clamp(28px, 3vw, 48px);
-  font-weight: 720;
-  letter-spacing: -.045em;
-  line-height: 1.1;
-}
-.smallTitle span { font-weight: 550; }
-.smallWhat, .smallCredit { grid-column: 1; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.52; }
-.smallCredit { font-weight: 650; }
-.smallBtn {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  gap: 24px;
-  min-height: 60px;
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 3px 4px 0 var(--paper);
-}
-.smallBtn svg { color: var(--yellow); }
-.smallBtn:is(:hover,:focus-visible) {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 3px 4px 0 var(--ink);
-}
-.smallBtn:is(:hover,:focus-visible) svg { color: var(--ink); }
-.smallBtn:active { transform: translate(2px, 2px); }
-@media (width < 960px) {
-  .small { grid-template-columns: minmax(0, 1fr); }
-  .smallBtn { grid-area: auto; justify-self: start; margin-top: 6px; }
-}
-@media (width < 560px) {
-  .smallBtn { width: 100%; gap: 8px; }
-  .smallTitle { font-size: clamp(22px, 6.8vw, 32px); gap: 8px; justify-content: space-between; }
+  .offerActions { flex-direction: column; align-items: stretch; }
+  .offerActions .offerBtn { flex: none; }
+  .offerContact { align-self: center; }
 }
 
 /* The form popup: a native dialog, so focus trapping, Escape and the top layer come from the browser. */
@@ -2273,8 +2254,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dialog,
-  .dialog:not([open]),
-  .tipBubble {
+  .dialog:not([open]) {
     transform: none;
   }
 }

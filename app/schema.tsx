@@ -1,7 +1,7 @@
 import type { Post } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, PLAN_TEXT, SPRINT, STARTS_AT } from "./home-data";
+import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, PLAN, PLAN_TEXT, SPRINT, STARTS_AT } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
@@ -254,7 +254,7 @@ export const coachGraph = {
         name: PLAN.name,
         priceSpecification: startingPrice,
         url: `${SITE_URL}${COACH_PAGE.path}`,
-        description: `${PLAN.line} Live in ${LIVE_IN}. ${STARTS_AT}. ${EARLY_NOTE}`,
+        description: `${PLAN.line} ${STARTS_AT}. ${EARLY_NOTE}`,
       },
     },
     faqNode(COACH_PAGE.faq),

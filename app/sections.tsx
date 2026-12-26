@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
-import { COACH_PAGE } from "./coach-page-data";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, LIVE_IN, PLAN, STARTS_AT, TOOLS, money } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, PLAN, TOOLS, money } from "./home-data";
 import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
 import { Mark } from "./mark";
-import { SERVICES, serviceHref } from "./services-data";
+import { OFFERS, SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
+import { TickList } from "./tick-list";
 import { Arrow, Roll, type Surface } from "./ui";
 
 /** A hand-drawn-looking arrow between two steps. Points right; CSS turns it down on narrow screens. */
@@ -42,7 +42,7 @@ export function HowIHelp({ surface }: { surface?: Surface } = {}) {
   );
 }
 
-/* ---------- Services: rows that flood white on hover or focus; the whole row opens the service page ---------- */
+/* ---------- Services: rows that flood white on hover or focus; the whole row is a link ---------- */
 
 export function Services({ title = "Services", surface }: { title?: string; surface?: Surface }) {
   return (
@@ -51,39 +51,36 @@ export function Services({ title = "Services", surface }: { title?: string; surf
         {title}
       </h2>
       <div className={s.outcomes}>
-        {SERVICES.map((sv) => (
-          <article key={sv.slug} className={`${s.outcome} ${t.serviceRow}`}>
+        {OFFERS.map((o) => (
+          <article key={o.name} className={`${s.outcome} ${t.serviceRow}`}>
             <span className={s.outcomeFill} aria-hidden="true" />
             <div>
               <h3 className={t.serviceName}>
-                <a className={t.serviceLink} href={serviceHref(sv.slug)}>
-                  {sv.name}
+                <a className={t.serviceLink} href={o.href}>
+                  {o.name}
                 </a>
               </h3>
             </div>
-            <p className={s.outcomeText}>{sv.short}</p>
+            <p className={s.outcomeText}>{o.short}</p>
             <div className={s.outcomeSide}>
               <ul className={s.outcomeIncludes}>
-                {sv.includes.slice(0, 4).map((x) => (
-                  <li key={x.title}>{x.title}</li>
+                {o.points.map((x) => (
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
               <span className={s.outcomeLink} aria-hidden="true">
-                See what’s included
+                {o.price ?? "See what’s included"}
                 <Arrow />
               </span>
             </div>
           </article>
         ))}
       </div>
-      <p className={s.sectionNote}>
-        Coach who needs the whole site? <a href={COACH_PAGE.path}>See websites for coaches</a>
-      </p>
     </section>
   );
 }
 
-/* ---------- Pricing: one plan told as results, the add-ons, then monthly maintenance and the Sprint ---------- */
+/* ---------- Pricing: one card for the main offer, with the Sprint and maintenance beside it. Add-ons go underneath. ---------- */
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
@@ -92,37 +89,41 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
       <h2 id="pricing-title" className={`${t.bigTitle} ${t.pricingTitle}`}>
         Let’s get your <Mark kind="underline">base ready.</Mark>
       </h2>
-      <p className={t.pricingNote}>{PLAN.line}</p>
 
-      <div className={t.base}>
-        <div className={t.baseAside}>
-          <p className={t.basePrice}>{STARTS_AT}.</p>
-          <p className={t.baseText}>
+      <div className={t.offers}>
+        <article className={t.offer} data-tone="main" aria-labelledby="offer-main">
+          <h3 id="offer-main" className={t.offerName}>
+            {PLAN.name}
+          </h3>
+          <p className={t.offerLine}>{PLAN.line}</p>
+          <p className={t.offerLabel}>Early investment starts at</p>
+          <p className={t.offerPrice}>{money(PLAN.from)}</p>
+          <p className={t.offerNote}>
             {EARLY_NOTE} {EXACT_NOTE}
           </p>
-          <p className={t.baseTime}>Live in {LIVE_IN}</p>
-          <div className={t.baseActions}>
-            <a className={t.planBook} href={CAL_URL} target="_blank" rel="noopener noreferrer">
+          <div className={t.offerActions}>
+            <a className={t.offerBtn} href={CAL_URL} target="_blank" rel="noopener noreferrer">
               <Roll>{BOOK_LABEL}</Roll>
               <Arrow />
             </a>
-            <a className={t.baseContact} href={`mailto:${EMAIL}`}>
+            <a className={t.offerContact} href={`mailto:${EMAIL}`}>
               Contact me
             </a>
           </div>
-        </div>
-        <div>
-          <ul className={t.baseList}>
-            {PLAN.get.map((x) => (
-              <li key={x.outcome}>
-                <h3>{x.outcome}</h3>
-                <p>{x.what}</p>
-              </li>
-            ))}
-          </ul>
-          <p className={t.baseFree}>
-            <b>Free with it:</b> {PLAN.free.join(", ")}.
-          </p>
+          <TickList items={PLAN.get} />
+        </article>
+
+        <div className={t.offersSide}>
+          <StartSmall />
+          <article className={t.offer} aria-labelledby="offer-care">
+            <h3 id="offer-care" className={t.offerName}>
+              {CARE.name}
+            </h3>
+            <p className={t.offerPrice}>
+              {money(CARE.price)} <small>a month</small>
+            </p>
+            <TickList items={CARE.get} />
+          </article>
         </div>
       </div>
 
@@ -138,19 +139,6 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
         </ul>
         <p className={t.addonsNote}>{ADDONS_NOTE}</p>
       </div>
-
-      <div className={t.monthly}>
-        <h3 className={t.smallTitle}>
-          {CARE.name}{" "}
-          <span>
-            {money(CARE.price)} <small>a month</small>
-          </span>
-        </h3>
-        <p className={t.smallWhat}>
-          {CARE.text} {CARE.note}
-        </p>
-      </div>
-      <StartSmall />
     </section>
   );
 }

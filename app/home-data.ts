@@ -1,7 +1,7 @@
 // Home page content. Rendered on the page and reused by the schema and llms files,
 // so every place a person or an engine reads says the same thing.
 
-/** How a project runs, start to live in 15 days. "you" is the client's part in that stretch. */
+/** How a project runs. "you" is the client's part in that step. No dates here: they are agreed per project. */
 export const WEEKS = [
   {
     label: "Before we start",
@@ -10,19 +10,19 @@ export const WEEKS = [
     you: "Two minutes to book.",
   },
   {
-    label: "Days 1–5",
+    label: "Words",
     title: "Words first.",
     text: "A kickoff call, then I write your offer and every page from your posts, your clients’ wins and the way you talk. You get a doc to comment on, not a blank form to fill in.",
     you: "About an hour: send your offer, price, photos and proof.",
   },
   {
-    label: "Days 6–11",
+    label: "Build",
     title: "I build. You keep posting.",
     text: "Design and build happen together. Every couple of days a live preview link lands in your inbox, so you can react from your phone between clients. The second payment is due here.",
     you: "Ten minutes every few days to leave comments.",
   },
   {
-    label: "Days 12–15",
+    label: "Test",
     title: "I test it like a buyer.",
     text: "Booking and payment get connected, then tested on a phone with real test purchases, the way your buyers will do it. You ask for changes, and 2 rounds are included.",
     you: "Logins for your tools, and your list of changes.",
@@ -30,13 +30,13 @@ export const WEEKS = [
   {
     label: "Launch",
     title: "Swap the link.",
-    text: "You approve it, make the last payment, and your bio link points to the new site. You get how-to videos made on your own pages, then 30 days of help from me.",
+    text: "You approve it, make the last payment, and your bio link points to the new site. You get how-to videos made on your own pages, then 15 days of support from me.",
     you: "Hit approve. Tell your audience.",
   },
 ] as const;
 
 export const WEEKS_NOTE =
-  "The 15 days start once your first payment and content are in. Add-ons get their own dates, in writing.";
+  "How long it takes depends on your project. You get the dates in writing before you pay.";
 
 /** Concept builds: the kinds of pages 1655 makes, shown as clearly labelled concepts, not client work. */
 export const CONCEPTS = [
@@ -96,23 +96,23 @@ export const TOOLS = [
 /** Whole US dollars: 1497 becomes "$1,497". */
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/** The one plan. The site gives a starting price; the exact figure is given on the call. */
+/** The main offer. The site gives a starting price; the exact figure is given on the call. */
 export const PLAN = {
-  name: "The base plan",
+  name: "Base Website Design",
   from: 999,
-  line: "A website that explains what you do, sells your offer and takes the booking or payment. Written, designed and set up for you.",
-  days: 15,
-  /** The result first, then what gets delivered to make it happen. */
+  line: "A website that explains what you do, sells your offer and takes the booking or payment.",
+  short: "Up to 5 pages, with every word written for you.",
+  /** Each line starts with what you get and ends with what it does for you. */
   get: [
-    { outcome: "People get what you do", what: "Up to 5 pages, designed and built for you. Made to work on a phone first." },
-    { outcome: "Your offer explains itself", what: "One sales page that answers what people usually ask in your DMs." },
-    { outcome: "It sounds like you", what: "Every word is written for you, from your posts, your calls and your client wins." },
-    { outcome: "They can book or pay right there", what: "Booking and payment set up, then tested before you go live." },
-    { outcome: "Google and AI can find you", what: "Basic SEO and AEO, plus Google Analytics and Search Console, so you see where visitors come from." },
-    { outcome: "Your AI knows your business", what: "An AI file (skill.md) with your offer, your buyers and your voice. You get it as a normal document too." },
-    { outcome: "You can run it yourself", what: "How-to videos made on your own site, and 30 days of help after launch." },
+    { what: "Up to 5 pages", why: "that make what you do clear" },
+    { what: "1 sales page", why: "that answers what people ask in your DMs" },
+    { what: "Every word written", why: "for you, in your voice" },
+    { what: "Booking and payment", why: "set up, so people can buy right there" },
+    { what: "SEO and AEO", why: "so Google and AI can find you" },
+    { what: "An AI file", why: "that knows your offer, buyers and voice" },
+    { what: "How-to videos", why: "so you can run it yourself" },
+    { what: "15 days of support", why: "after your site is live" },
   ],
-  free: ["A links page for your Instagram bio", "3 launch graphics", "5 blog ideas to start with"],
 };
 
 /** Extras on top of the plan. No prices on the site: they're quoted on the call. */
@@ -120,44 +120,59 @@ export const ADDONS = [
   { name: "Platform setup", outcome: "Get your course or community running", what: "1 platform set up for you, like Kajabi, Teachable or Skool." },
   { name: "SEO, blogs and email", outcome: "Keep people finding you", what: "A 2-month contract: SEO and AEO, 5–7 blogs, and your newsletter and emails set up." },
 ];
-export const ADDONS_NOTE = "You get a price for these on the call. Your base works without them.";
+export const ADDONS_NOTE = "You get a price for these on the call. Your website works without them.";
 
 export const CARE = {
   name: "Monthly maintenance",
   price: 297,
   text: "Up to 15 hours in total, every month: site edits, copy changes, fixes and a monthly check on how you show up in Google and AI answers.",
-  note: "It’s optional, and starts after your 30 days of help.",
+  note: "It’s optional, and starts after your 15 days of support.",
+  get: [
+    { what: "Up to 15 hours", why: "in total, every month" },
+    { what: "Site edits", why: "copy changes and fixes" },
+    { what: "A monthly check", why: "on how you show up in Google and AI answers" },
+    { what: "Optional", why: "and starts after your 15 days of support" },
+  ],
 };
 
 /** The one smaller way in. Not a plan: one page, with the client's own words. */
 export const SPRINT = {
-  name: "Sprint",
+  name: "Sprint Website Design",
   price: 297,
-  text: "One page, or a ready-made template, set up for you with your words and photos. Good when you need something simple up fast.",
+  text: "One page, or a ready-made template, set up for you with your words and photos.",
+  short: "One page or a template, set up fast.",
   days: "3–5 days",
-  vsPlan: "You send the words. If you want them written for you, that’s the base plan.",
+  vsPlan: "You send the words. If you want them written for you, that’s Base Website Design.",
+  get: [
+    { what: "One page", why: "or a ready-made template" },
+    { what: "Your words and photos", why: "put in place for you" },
+    { what: "Live in 3–5 days", why: "" },
+  ],
 };
 
 /** "From $999", for menus, search descriptions and tables. */
 export const FROM = `From ${money(PLAN.from)}`;
 export const STARTS_AT = `Early investment starts at ${money(PLAN.from)}`;
-export const LIVE_IN = `${PLAN.days} days`;
+export const DATES = "How long it takes depends on your project. You get the dates in writing before you pay.";
 export const EARLY_NOTE = "That’s for the first 5 clients, in return for a video testimonial.";
 export const EXACT_NOTE = "You get your exact price on the call, before you pay anything.";
 export const PAYMENTS = "You pay in 3 parts: one to start, one in the middle and one before handover.";
 
 /** Rows for the price tables on the service and coach pages. */
 export const PRICE_HEAD = ["What", "Price", "What you get", "When"];
-export const planRow = (what: string) => [PLAN.name, FROM, what, LIVE_IN];
+export const planRow = (what: string) => [PLAN.name, FROM, what, "Agreed in writing"];
 export const addonRow = (name: string, what: string) => [name, "Quoted on the call", what, "Agreed in writing"];
 export const SPRINT_ROW = [SPRINT.name, `${money(SPRINT.price)}, one time`, `${SPRINT.text} ${SPRINT.vsPlan}`, SPRINT.days];
 export const CARE_ROW = [CARE.name, `${money(CARE.price)} a month`, CARE.text, "Starts after launch"];
 
-const list = (items: { outcome: string; what: string }[]) => items.map((x) => `${x.outcome}: ${x.what}`).join(" ");
+/** Whether the second half of a tick line needs a comma before it: "SEO and AEO, so Google and AI can find you". */
+export const tickComma = (why: string) => /^(so|copy|and) /.test(why);
+/** A tick line as one string: "Up to 5 pages that make what you do clear". */
+export const tick = (x: { what: string; why: string }) => `${x.what}${tickComma(x.why) ? "," : ""} ${x.why}`.trim();
 
-/** Everything in the plan as plain text, for the chat, llms files and schema. */
-export const PLAN_TEXT = `${PLAN.line} ${list(PLAN.get)} Free with it: ${PLAN.free.join(", ")}.`;
+/** Everything in the main offer as plain text, for the chat, llms files and schema. */
+export const PLAN_TEXT = `${PLAN.line} You get: ${PLAN.get.map(tick).join("; ")}.`;
 export const ADDONS_TEXT = `${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}`;
 
 /** One paragraph on the plan and prices, shared by the FAQ, the chat and the llms files. */
-export const PLAN_SUMMARY = `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE} The base plan covers up to 5 pages and a sales page with the words written, booking and payment, SEO and AEO, an AI file and how-to videos, live in ${LIVE_IN}. Add-ons are quoted on the call. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${CARE.name} is ${money(CARE.price)} a month, if you want it. Need something smaller? A ${SPRINT.name} is ${money(SPRINT.price)}: ${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan}`;
+export const PLAN_SUMMARY = `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE} ${PLAN.name} covers up to 5 pages and a sales page with the words written, booking and payment, SEO and AEO, an AI file, how-to videos and 15 days of support after launch. Add-ons are quoted on the call. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${CARE.name} is ${money(CARE.price)} a month, if you want it. Need something smaller? ${SPRINT.name} is ${money(SPRINT.price)}: ${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan}`;

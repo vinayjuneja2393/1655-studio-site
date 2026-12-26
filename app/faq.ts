@@ -4,9 +4,9 @@ import {
   ADDONS,
   ADDONS_NOTE,
   CARE,
+  DATES,
   EARLY_NOTE,
   EXACT_NOTE,
-  LIVE_IN,
   PAYMENTS,
   PLAN,
   SPRINT,
@@ -25,7 +25,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: `One base plan: up to 5 pages and a sales page with every word written for you, booking and payment set up, SEO and AEO, an AI file that knows your business, how-to videos and 30 days of help after launch.\n\nFree with it: ${PLAN.free.join(", ")}.\n\nYou can add more when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
+    a: `${PLAN.name}: up to 5 pages and a sales page with every word written for you, booking and payment set up, SEO and AEO with Google Analytics and Search Console, an AI file that knows your business, how-to videos and 15 days of support after launch.\n\nYou can add more when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
   },
   {
     q: "Do you write the copy, or do I?",
@@ -37,7 +37,7 @@ export const FAQ = [
   },
   {
     q: "How long does a project take?",
-    a: `${LIVE_IN}, counted from your first payment and content. That includes 2 rounds of changes. The dates are agreed in writing before work starts, and they hold as long as your feedback arrives on time. Add-ons get their own dates.`,
+    a: `${DATES} They hold as long as your content and feedback arrive on time. 2 rounds of changes are included.`,
   },
   {
     q: "How much does it cost, and how do I pay?",
@@ -45,7 +45,7 @@ export const FAQ = [
   },
   {
     q: "Can I start with something smaller?",
-    a: `Yes: a ${SPRINT.name} for ${money(SPRINT.price)}. ${SPRINT.text} It’s live in ${SPRINT.days}.\n\n${SPRINT.vsPlan}\n\nStart by telling Vinay about your page at 1655.studio/#sprint.`,
+    a: `Yes: ${SPRINT.name}, for ${money(SPRINT.price)}. ${SPRINT.text} It’s live in ${SPRINT.days}.\n\n${SPRINT.vsPlan}\n\nStart by telling Vinay about your page at 1655.studio/#sprint.`,
   },
   {
     q: "What do you need from me to start?",
@@ -57,7 +57,7 @@ export const FAQ = [
   },
   {
     q: "What happens after launch?",
-    a: `Your bio link points to the new site, booking and payment are live, and you can run it yourself. You get 30 days of help from Vinay for questions and small fixes.\n\nAfter that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it. ${CARE.text}`,
+    a: `Your bio link points to the new site, booking and payment are live, and you can run it yourself. You get 15 days of support from Vinay after the site goes live, for questions and small fixes.\n\nAfter that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it. ${CARE.text}`,
   },
   {
     q: "Can you guarantee results?",

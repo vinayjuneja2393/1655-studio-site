@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { CARE, LIVE_IN, SPRINT, STARTS_AT, money } from "./home-data";
+import { CARE, DATES, PLAN, SPRINT, STARTS_AT, money } from "./home-data";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -17,7 +17,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["plan", "plans", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `One base plan: up to 5 pages, a sales page, the words, booking and payment, SEO and how-to videos. ${STARTS_AT}. See all of it: 1655.studio/#pricing`,
+    answer: `${PLAN.name}: up to 5 pages, a sales page, the words, booking and payment, SEO and how-to videos. ${STARTS_AT}. See all of it: 1655.studio/#pricing`,
   },
   {
     keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
@@ -26,12 +26,12 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "sprint", "one page", "single page", "template"],
-    answer: `A ${SPRINT.name} is ${money(SPRINT.price)}: one page or a template, set up with your words and photos, live in ${SPRINT.days}. Start here: 1655.studio/#sprint`,
+    answer: `${SPRINT.name} is ${money(SPRINT.price)}: one page or a template, set up with your words and photos, live in ${SPRINT.days}. Start here: 1655.studio/#sprint`,
   },
   {
     keys: ["build", "what do you do", "services", "offer", "make", "get", "deliver", "exactly"],
     answer:
-      "Four things: the page your bio link opens, sales pages with checkout, emails that follow up for you, and Kajabi, Skool or Circle setup. Most people pick two or three.",
+      "Mainly websites: up to 5 pages, with the words written for you. There’s a smaller Sprint too. On top of that: sales pages, emails, and Kajabi, Skool or Circle setup.",
   },
   {
     keys: ["what does 1655", "about", "studio", "who are you", "what is 1655"],
@@ -40,7 +40,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["week", "weeks", "process", "steps", "run", "works", "how does it work", "timeline", "long", "time", "fast", "quick", "deadline"],
-    answer: `${LIVE_IN} from your first payment and content. Words first, then design and build, then booking and payment get tested, with 2 rounds of changes before launch.`,
+    answer: `Words first, then design and build, then I test it, with 2 rounds of changes before launch. ${DATES}`,
   },
   {
     keys: ["right for", "fit", "for me", "coach", "coaches", "creator", "creators", "consultant", "fitness", "podcaster", "podcast", "who is 1655 for", "niche"],
@@ -66,7 +66,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["after launch", "support", "maintenance", "care plan", "monthly"],
-    answer: `You get 30 days of help after launch. After that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it: up to 15 hours of edits, fixes and a monthly Google and AI check.`,
+    answer: `You get 15 days of support after your site is live. After that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it: up to 15 hours of edits, fixes and a monthly Google and AI check.`,
   },
   {
     keys: ["guarantee", "results", "promise", "refund", "sales guaranteed"],
@@ -112,7 +112,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["seo", "aeo", "seo checker", "chatgpt", "google", "found on google", "ai search"],
-    answer: "SEO and AEO are part of the base plan. To see how your page does today, try the free checker: 1655.studio/tools/seo-checker",
+    answer: "SEO and AEO come with every website. To see how your page does today, try the free checker: 1655.studio/tools/seo-checker",
   },
   {
     keys: ["free tools", "tools", "website analyzer", "analyze my website", "check my website", "check my site"],

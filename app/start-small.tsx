@@ -5,6 +5,7 @@ import { SPRINT, money } from "./home-data";
 import { EMAIL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
+import { TickList } from "./tick-list";
 import { ArrowRight, Roll } from "./ui";
 
 type Answers = {
@@ -93,7 +94,7 @@ type InputOptions = {
   autoFocus?: boolean;
 };
 
-/** The Sprint, under the plan. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
+/** The Sprint card, beside the main offer. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -307,22 +308,19 @@ export function StartSmall() {
 
   return (
     <>
-      <div id="sprint" className={t.small}>
-        <h3 className={t.smallTitle}>
-          {SPRINT.name}{" "}
-          <span>
-            {money(SPRINT.price)} <small>one time</small>
-          </span>
+      <article id="sprint" className={t.offer} data-tone="sprint" aria-labelledby="offer-sprint">
+        <h3 id="offer-sprint" className={t.offerName}>
+          {SPRINT.name}
         </h3>
-        <p className={t.smallWhat}>
-          {SPRINT.text} {SPRINT.vsPlan}
+        <p className={t.offerPrice}>
+          {money(SPRINT.price)} <small>one time</small>
         </p>
-        <p className={t.smallCredit}>Live in {SPRINT.days}</p>
-        <button type="button" className={t.smallBtn} onClick={open} aria-haspopup="dialog">
+        <button type="button" className={t.offerBtn} onClick={open} aria-haspopup="dialog">
           <Roll>Start a Sprint</Roll>
           <ArrowRight />
         </button>
-      </div>
+        <TickList items={SPRINT.get} />
+      </article>
 
       <dialog
         ref={dialog}

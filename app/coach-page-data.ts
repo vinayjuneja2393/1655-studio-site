@@ -1,15 +1,15 @@
 // The "Websites for coaches" page: the words people search and ask AI for, with the price in plain sight.
 // The page, its schema and the llms files all read from here.
 
-import { ADDONS, CARE_ROW, EARLY_NOTE, EXACT_NOTE, FROM, LIVE_IN, PLAN, SPRINT_ROW, STARTS_AT, addonRow, money, planRow } from "./home-data";
+import { ADDONS, CARE_ROW, EARLY_NOTE, DATES, EXACT_NOTE, FROM, PLAN, SPRINT_ROW, STARTS_AT, addonRow, money, planRow } from "./home-data";
 
 export const COACH_PAGE = {
   path: "/websites-for-coaches",
   topic: "Websites for coaches",
   seoTitle: "Websites for coaches, written and built",
-  seoDescription: `Websites for coaches from ${money(PLAN.from)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written. Live in ${LIVE_IN}.`,
+  seoDescription: `Websites for coaches from ${money(PLAN.from)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written.`,
   headline: ["Get found.", "Get booked."],
-  lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. ${FROM}, live in ${LIVE_IN}.`,
+  lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. ${FROM}.`,
 
   priceTitle: "What does a coaching website cost?",
   priceRows: [
@@ -68,7 +68,7 @@ export const COACH_PAGE = {
     },
     {
       q: "How long does it take?",
-      a: `${LIVE_IN} for up to 5 pages, counted from your first payment and content. The dates go in writing before you pay.`,
+      a: DATES,
     },
     {
       q: "What will my website be built on?",

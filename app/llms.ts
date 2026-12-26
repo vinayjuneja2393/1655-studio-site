@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, LIVE_IN, PAYMENTS, PLAN, PLAN_SUMMARY, SPRINT, STARTS_AT, TOOLS, WEEKS, WEEKS_NOTE, money } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, DATES, PAYMENTS, PLAN, PLAN_SUMMARY, SPRINT, STARTS_AT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -30,11 +30,11 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plan and prices, how a project runs day by day, FAQ and contact.`,
+    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plan and prices, how a project runs step by step, FAQ and contact.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLAN_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
     `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
-    `- [Services](${SITE_URL}/services): the four services, alone or combined.`,
+    `- [Services](${SITE_URL}/services): the website offers and what else 1655 does.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
     ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),
@@ -80,10 +80,9 @@ export function llmsFull() {
     "",
     `### ${PLAN.name}: ${STARTS_AT.toLowerCase()}`,
     "",
-    `${PLAN.line} Live in ${LIVE_IN}, counted from the first payment and content.`,
+    `${PLAN.line} ${DATES}`,
     "",
-    ...PLAN.get.map((x) => `- **${x.outcome}.** ${x.what}`),
-    `- Free with it: ${PLAN.free.join(", ")}`,
+    ...PLAN.get.map((x) => `- ${tick(x)}`),
     "",
     "### Add-ons, quoted on the call",
     "",
@@ -110,7 +109,7 @@ export function llmsFull() {
     ...COACH_PAGE.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     "## Services",
     "",
-    "What the base plan and the add-ons are built from.",
+    "What the website and the extras are made of.",
     "",
     ...SERVICES.flatMap((sv) => [
       `### ${sv.name}`,
@@ -133,7 +132,7 @@ export function llmsFull() {
       "",
       ...(sv.faq ?? []).flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
     ]),
-    "## How a project runs, day by day",
+    "## How a project runs, step by step",
     "",
     ...WEEKS.map((w) => `- **${w.label}: ${w.title}** ${w.text} Your part: ${w.you}`),
     "",

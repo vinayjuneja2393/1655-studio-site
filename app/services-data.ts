@@ -1,7 +1,7 @@
-// The four services. Each one has its own page at /services/<slug>, a row on the home page,
-// an entry in the header's Services menu, the schema, llms.txt and the 1655 AI chat prompt.
+// The service pages at /services/<slug>, also used by the schema, llms.txt and the chat prompt.
+// What the menu and the services lists show is OFFERS, at the bottom: the main offer, the Sprint and three extras.
 
-import { FROM, LIVE_IN, PLAN, SPRINT_ROW, addonRow, money, planRow } from "./home-data";
+import { DATES, FROM, PLAN, SPRINT, SPRINT_ROW, addonRow, money, planRow, tick } from "./home-data";
 
 export type Service = {
   slug: string;
@@ -37,7 +37,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "home-base",
-    name: "Home base + offer copy",
+    name: "Bio link pages",
     topic: "Bio link pages for coaches and creators",
     seoTitle: "Bio link pages for coaches and creators",
     seoDescription:
@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
     name: "Sales & launch pages",
     topic: "Sales pages for coaches and consultants",
     seoTitle: "Sales pages for coaches and consultants",
-    seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. ${FROM}, live in ${LIVE_IN}.`,
+    seoDescription: `Sales page copy, design and checkout for coaching programs, courses and cohorts, done by one person. ${FROM}.`,
     short: "A long page for one program or launch, with checkout built in.",
     headline: ["The page", "that takes", "the money."],
     lede: "I write, design and build sales pages for coaches, consultants and course creators. You get one long page for one offer. It answers every question people DM you before they buy, shows the price, and ends at a checkout that works the first time someone taps it.",
@@ -146,7 +146,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How long does it take?",
-        a: `${LIVE_IN}, counted from your first payment and content. We agree the dates in writing before work starts, and they hold as long as your feedback arrives on time.`,
+        a: DATES,
       },
       {
         q: "Do you write the copy too?",
@@ -202,7 +202,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does an email funnel cost?",
       rows: [
-        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to the base plan. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
+        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to your website. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
       ],
     },
     faq: [
@@ -268,7 +268,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does Kajabi or Skool setup cost?",
       rows: [
-        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to the base plan."),
+        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to your website."),
       ],
     },
     faq: [
@@ -302,3 +302,21 @@ export const SERVICES: Service[] = [
 ];
 
 export const serviceHref = (slug: string) => `/services/${slug}`;
+
+export type Offer = { name: string; short: string; href: string; price?: string; points: string[] };
+
+/** The two website offers. Both live in the pricing section. */
+export const MAIN_OFFERS: Offer[] = [
+  { name: PLAN.name, short: PLAN.short, href: "/#pricing", price: FROM, points: PLAN.get.slice(0, 4).map((x) => x.what) },
+  { name: SPRINT.name, short: SPRINT.short, href: "/#sprint", price: money(SPRINT.price), points: SPRINT.get.map(tick) },
+];
+
+/** What else 1655 does, next to the website. The bio link page keeps its own page but isn't sold on its own here. */
+export const EXTRA_OFFERS: Offer[] = SERVICES.filter((sv) => sv.slug !== "home-base").map((sv) => ({
+  name: sv.name,
+  short: sv.short,
+  href: serviceHref(sv.slug),
+  points: sv.includes.slice(0, 4).map((x) => x.title),
+}));
+
+export const OFFERS = [...MAIN_OFFERS, ...EXTRA_OFFERS];

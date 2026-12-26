@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { EARLY_NOTE, FROM, LIVE_IN, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
+import { DATES, EARLY_NOTE, FROM, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
-import { SERVICES, serviceHref, type Service } from "./services-data";
+import { OFFERS, SERVICES, serviceHref, type Service } from "./services-data";
 import s from "./site.module.css";
 import { BlogArt } from "./blog-art";
 import { Mark } from "./mark";
@@ -104,7 +104,7 @@ const ABOUT: [string, ReactNode][] = [
   ["Who it’s for", "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000."],
   ["Where I work", "Remote from India, on calls booked in your time zone."],
   ["What it costs", <>{FROM} for the first 5 clients. <a href="/#pricing">See what you get</a>.</>],
-  ["How long it takes", `${LIVE_IN}, counted from your first payment and content. Dates are agreed in writing first.`],
+  ["How long it takes", DATES],
   ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
   [
     "Where else I am",
@@ -419,8 +419,8 @@ export function ServicesIndex() {
     <main>
       <PageHero
         topic="Sales pages and websites for coaches"
-        lines={[{ text: "Pick one." }, { text: "Or all four.", pink: true }]}
-        lede="Four things I build for creators, coaches and consultants who already sell a named offer. Take one on its own, or put them together into one path from your post to paid."
+        lines={[{ text: "One website." }, { text: "Three extras.", pink: true }]}
+        lede="My main offer is your website, written and built. If you need something smaller, there’s the Sprint. I also build sales and launch pages, set up emails and funnels, and set up platforms like Kajabi and Skool."
       >
         <div className={s.heroActions}>
           <BookCta />
@@ -431,7 +431,7 @@ export function ServicesIndex() {
       <section className={s.list} aria-labelledby="weeks-title">
         <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          How long does it take?
+          What happens after you book?
         </h2>
         <WeeksLine />
       </section>
@@ -442,7 +442,7 @@ export function ServicesIndex() {
 
 export function ServicePage({ slug }: { slug: string }) {
   const sv = SERVICES.find((item) => item.slug === slug)!;
-  const others = SERVICES.filter((o) => o.slug !== slug);
+  const others = OFFERS.filter((o) => o.href !== serviceHref(slug));
   const reading = POSTS.filter((post) => post.service === slug);
 
   return (
@@ -557,7 +557,7 @@ export function ServicePage({ slug }: { slug: string }) {
       <section className={s.list} aria-labelledby="weeks-title">
         <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
-          How long does it take?
+          What happens after you book?
         </h2>
         <WeeksLine />
       </section>
@@ -594,7 +594,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </h2>
         <div className={t.others}>
           {others.map((o) => (
-            <a key={o.slug} className={t.other} href={serviceHref(o.slug)}>
+            <a key={o.name} className={t.other} href={o.href}>
               <span className={t.otherName}>{o.name}</span>
               <span className={t.otherShort}>{o.short}</span>
               <span className={t.otherGo} aria-hidden="true">
