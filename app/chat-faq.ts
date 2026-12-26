@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { BUILD, CARE, DATES, GROW, SPRINT, STARTS_AT, money } from "./home-data";
+import { BUILD, CARE, DATES, GROW, SPRINT, STARTS_AT, money, withAddon } from "./home-data";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -13,16 +13,15 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["cost", "price", "pricing", "much", "budget", "charge", "fee", "fees", "rate", "rates", "expensive", "cheap", "pay", "payment", "upi", "invoice", "usd"],
-    answer: `${STARTS_AT}. Early prices are for the first 5 clients, in return for a video testimonial. Get your exact price on a quick call: cal.com/1655studio`,
+    answer: `${STARTS_AT}. Tick add-ons to see your total: 1655.studio/#pricing`,
   },
   {
-    keys: ["plan", "plans", "grow", "scale", "package", "packages", "founder", "discount", "tier", "tiers"],
-    answer: `Two plans. Build, from ${money(BUILD.early)}: up to 5 pages with the words, booking and payment done. Grow, from ${money(GROW.early)}: a bigger site plus 4 months of blogs, emails and platforms. See both: 1655.studio/#pricing`,
+    keys: ["plan", "plans", "grow", "scale", "package", "packages", "founder", "discount", "first 5", "free", "tier", "tiers"],
+    answer: `Two plans. Build, from ${money(BUILD.price)}: up to 5 pages with the words, booking and payment done. Grow, from ${money(GROW.price)}: a bigger site plus 4 months of blogs, emails and calls. See both: 1655.studio/#pricing`,
   },
   {
     keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
-    answer:
-      "Two, for the Build plan: 1 platform like Kajabi or Skool set up, or a 2-month contract with SEO, AEO, 5–7 blogs and your newsletter and emails set up. You get a price on the call: cal.com/1655studio",
+    answer: `You can add platform setup (${withAddon(BUILD, "platform").price}) or a 2-month SEO, blog and email contract (${withAddon(BUILD, "contract").price}). Tick them to see your total: 1655.studio/#pricing`,
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "sprint", "one page", "single page", "template"],

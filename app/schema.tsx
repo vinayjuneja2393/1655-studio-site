@@ -1,7 +1,7 @@
 import type { Post } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, CARE, EARLY_NOTE, EXACT_NOTE, PLANS, SPRINT, planText, type Plan } from "./home-data";
+import { CARE, EXACT_NOTE, FIRST_NOTE, PLANS, SPRINT, planText, type Plan } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
@@ -11,7 +11,7 @@ const STUDIO_ID = `${SITE_URL}/#studio`;
 const PERSON_ID = `${SITE_URL}/#vinay`;
 
 /** A plan's price is a starting point, so it goes out as a minimum, never as a fixed price. */
-const startingPrice = (p: Plan) => ({ "@type": "PriceSpecification", minPrice: p.early, priceCurrency: "USD" });
+const startingPrice = (p: Plan) => ({ "@type": "PriceSpecification", minPrice: p.price, priceCurrency: "USD" });
 
 /** Who 1655 is, in the form search and answer engines read: one graph, linked by @id. */
 export const siteGraph = {
@@ -59,14 +59,17 @@ export const siteGraph = {
             name: p.name,
             priceSpecification: startingPrice(p),
             url: `${SITE_URL}/#pricing`,
-            description: `${planText(p)} ${EARLY_NOTE} ${EXACT_NOTE}`,
+            description: `${planText(p)} ${FIRST_NOTE} ${EXACT_NOTE}`,
           })),
-          ...ADDONS.map((x) => ({
-            "@type": "Offer",
-            name: x.name,
-            url: `${SITE_URL}/#pricing`,
-            description: `${x.what} An add-on, quoted on the call.`,
-          })),
+          ...PLANS.flatMap((p) =>
+            p.addons.map((a) => ({
+              "@type": "Offer",
+              name: `${p.name} with ${a.name.toLowerCase()}`,
+              priceSpecification: { "@type": "PriceSpecification", minPrice: p.price + a.add, priceCurrency: "USD" },
+              url: `${SITE_URL}/#pricing`,
+              description: a.what,
+            })),
+          ),
           {
             "@type": "Offer",
             name: CARE.name,
@@ -159,7 +162,7 @@ function serviceNode(sv: Service) {
       return {
         "@type": "Offer",
         name,
-        // Add-ons have no listed price, so none goes out here either.
+        // Only the plans themselves carry a price here; add-on totals are in the main catalogue.
         ...(plan && { priceSpecification: startingPrice(plan) }),
         url: `${SITE_URL}/services/${sv.slug}`,
         description: `${what} When: ${time.toLowerCase()}.`,
@@ -257,7 +260,7 @@ export const coachGraph = {
         name: p.name,
         priceSpecification: startingPrice(p),
         url: `${SITE_URL}${COACH_PAGE.path}`,
-        description: `${p.line} ${EARLY_NOTE}`,
+        description: `${p.line} ${FIRST_NOTE}`,
       })),
     },
     faqNode(COACH_PAGE.faq),

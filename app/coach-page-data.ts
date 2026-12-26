@@ -1,25 +1,26 @@
 // The "Websites for coaches" page: the words people search and ask AI for, with the price in plain sight.
 // The page, its schema and the llms files all read from here.
 
-import { ADDONS, CARE_ROW, EARLY_NOTE, DATES, BUILD, EXACT_NOTE, FROM, SPRINT_ROW, STARTS_AT, addonRow, buildRow, growRow, money } from "./home-data";
+import { BUILD, CARE_ROW, DATES, EXACT_NOTE, FIRST_NOTE, FROM, SPRINT_ROW, STARTS_AT, addonRow, buildRow, growRow, money } from "./home-data";
 
 export const COACH_PAGE = {
   path: "/websites-for-coaches",
   topic: "Websites for coaches",
   seoTitle: "Websites for coaches, written and built",
-  seoDescription: `Websites for coaches from ${money(BUILD.early)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written.`,
+  seoDescription: `Websites for coaches from ${money(BUILD.price)}: up to 5 pages, a sales page for your program, booking or checkout, and every word written.`,
   headline: ["Get found.", "Get booked."],
   lede: `I write, design and build websites for coaches. You get up to 5 pages, with a sales page for your main program and booking or checkout set up. ${FROM}.`,
 
   priceTitle: "What does a coaching website cost?",
   priceRows: [
     buildRow("Up to 5 pages and a sales page, with every word written, booking or payment set up, and SEO and AEO done."),
-    growRow("Everything in Build, with up to 12 pages, 2 sales or landing pages, 15–20 blogs, 2 newsletters and 3 platforms set up."),
-    ...ADDONS.map((x) => addonRow(x.name, x.what)),
+    growRow("Everything in Build, with up to 12 pages, 2 sales or landing pages, 15–20 blogs and 2 newsletters."),
+    addonRow(BUILD, "platform"),
+    addonRow(BUILD, "contract"),
     CARE_ROW,
     SPRINT_ROW,
   ],
-  priceNote: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE}`,
+  priceNote: `${STARTS_AT}. ${FIRST_NOTE} ${EXACT_NOTE}`,
 
   pagesTitle: "What goes on a coaching website?",
   pages: [
@@ -61,7 +62,7 @@ export const COACH_PAGE = {
   faq: [
     {
       q: "How much does a website for a coach cost?",
-      a: `With me, from ${money(BUILD.early)} for the first 5 clients, and ${money(BUILD.regular)} after that. That’s up to 5 pages and a sales page, with the copy written. You get your exact price on the call. Other designers publish prices from $995 to $15,000. [See what coaching websites cost](/blog/coaching-website-cost).`,
+      a: `With me, from ${money(BUILD.price)}. That’s up to 5 pages and a sales page, with the copy written. You get your exact price on the call. Other designers publish prices from $995 to $15,000. [See what coaching websites cost](/blog/coaching-website-cost).`,
     },
     {
       q: "Do you write the words?",
@@ -85,7 +86,7 @@ export const COACH_PAGE = {
     },
     {
       q: "Can I see coaching websites you’ve built?",
-      a: "You can see two on [the home page](/#work). They’re concepts, not client work, because 1655 is a new studio. That’s why the first 5 clients pay less.",
+      a: "You can see two on [the home page](/#work). They’re concepts, not client work, because 1655 is a new studio. That’s why the first 5 clients get extras free.",
     },
   ],
 };

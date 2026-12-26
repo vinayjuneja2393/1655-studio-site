@@ -2098,7 +2098,7 @@
   line-height: 1.3;
 }
 .offerPrice {
-  /* The regular price sits beside the big one, or under it in one piece when a phone is too narrow. */
+  /* The real price sits beside the big one, or under it in one piece when a phone is too narrow. */
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -2186,43 +2186,79 @@
 .ticks span { text-wrap: pretty; }
 .ticks b { font-weight: 700; }
 
-.addons { margin: clamp(48px, 5.5vw, 84px) 0 0; }
-.addonsTitle {
-  font-size: clamp(28px, 3vw, 48px);
-  font-weight: 720;
-  letter-spacing: -.045em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.addonsList {
-  list-style: none;
+/* Add-ons inside a plan: the whole row is the target, and the box fills when it's ticked. */
+.adds {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
-  margin-top: clamp(22px, 2.4vw, 36px);
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 26px;
+  border: 0;
 }
-.addonsList li { padding-top: 18px; border-top: 2px solid var(--fg); }
-.addonsList h4 {
-  font-size: clamp(19px, 1.6vw, 24px);
+.adds legend { margin-bottom: 12px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; }
+.add {
+  border: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 14px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.add[data-on="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); }
+.add > label {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 16px;
+  font-size: clamp(16px, 1.15vw, 17px);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.add > label > input {
+  appearance: none;
+  color: inherit; /* inputs default to black, which vanishes on the black card */
+  width: 26px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 7px;
+  background: center / 18px no-repeat;
+  cursor: pointer;
+}
+.add > label > input:checked { background-color: currentColor; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.offer[data-tone="build"] .add > label > input:checked { border-color: var(--pink); background-color: var(--pink); }
+.offer[data-tone="grow"] .add > label > input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.add b { font-weight: 700; }
+.add em { float: right; margin-left: 12px; font-style: normal; font-weight: 600; }
+.offer[data-tone="build"] .add em { color: var(--yellow); }
+.add > label > span > span { display: block; margin-top: 2px; clear: left; text-wrap: pretty; }
+.add:has(> label > input:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .add:hover { border-color: currentColor; }
+}
+.howMany { display: flex; gap: 8px; padding: 0 16px 16px 56px; }
+.howMany label { cursor: pointer; }
+.howMany input { position: absolute; opacity: 0; pointer-events: none; }
+.howMany span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font-size: 17px;
   font-weight: 680;
-  letter-spacing: -.025em;
-  line-height: 1.25;
-  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
 }
-.addonsList p, .addonsNote {
-  margin-top: 10px;
-  color: var(--text-soft);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.addonsNote { margin-top: clamp(20px, 2vw, 30px); }
+.howMany input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.howMany input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @media (width < 960px) {
-  .offers, .addonsList { grid-template-columns: minmax(0, 1fr); }
+  .offers { grid-template-columns: minmax(0, 1fr); }
 }
 @media (width < 560px) {
   .offerActions { flex-direction: column; align-items: stretch; }
+  .add em { float: none; display: block; margin-left: 0; }
+  /* Keeps a line free under the big price, so ticking a box doesn't push the list down. */
+  .plans .offerPrice { align-content: flex-start; min-height: calc(1em + 24px); }
+  .adds { margin-top: 12px; }
+  .howMany { padding-left: 16px; }
   .offerActions .offerBtn { flex: none; }
   .offerContact { align-self: center; }
 }

@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
+import { ADDONS_NOTE, ADDON_LINES, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -79,7 +79,7 @@ export function llmsFull() {
     `${PLAN_SUMMARY} Prices in US dollars. ${PAYMENTS}`,
     "",
     ...PLANS.flatMap((p) => [
-      `### ${p.name}: early investment starts at ${money(p.early)}, regular price ${money(p.regular)}`,
+      `### ${p.name}: early investment starts at ${money(p.price)}`,
       "",
       `${p.tagline} ${p.line}`,
       "",
@@ -89,9 +89,9 @@ export function llmsFull() {
     ]),
     DATES,
     "",
-    "### Add-ons, quoted on the call",
+    "### Add-ons, optional",
     "",
-    ...ADDONS.map((x) => `- **${x.name}.** ${x.what}`),
+    ...ADDON_LINES.map((x) => `- ${x}`),
     "",
     ADDONS_NOTE,
     "",

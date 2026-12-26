@@ -77,7 +77,7 @@ function ThemeToggle() {
 
 const MENU: Row[] = [
   { label: "Services", detail: "Build · Grow · Sprint · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Pricing", detail: PLANS.map((p) => `${p.name} from ${money(p.early)}`).join(" · "), href: "/#pricing" },
+  { label: "Pricing", detail: PLANS.map((p) => `${p.name} from ${money(p.price)}`).join(" · "), href: "/#pricing" },
   { label: "Free tools", detail: "Platform picker · Website and SEO checks", href: TOOLS_PAGE.path },
   { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
   ...CONTACT.slice(1),

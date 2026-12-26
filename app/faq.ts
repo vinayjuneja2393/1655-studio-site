@@ -1,12 +1,12 @@
 // Shown on the home page, mirrored into FAQPage schema and written into llms.txt / llms-full.txt,
 // so every place an engine reads says the same thing. Ordered the way a buyer thinks it through.
 import {
-  ADDONS,
+  ADDON_LINES,
   ADDONS_NOTE,
   CARE,
   DATES,
-  EARLY_NOTE,
   EXACT_NOTE,
+  FIRST_NOTE,
   PAYMENTS,
   PLANS,
   SPRINT,
@@ -26,7 +26,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: `One of two plans.\n\n${PLANS.map((p) => `${p.name}: ${p.line} ${p.lead}: ${p.get.map(tick).join("; ")}.`).join("\n\n")}\n\nYou can also add to Build when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
+    a: `One of two plans.\n\n${PLANS.map((p) => `${p.name}: ${p.line} ${p.lead}: ${p.get.map(tick).join("; ")}.`).join("\n\n")}\n\nYou can add to either plan. ${ADDON_LINES.join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
   },
   {
     q: "Do you write the copy, or do I?",
@@ -42,7 +42,7 @@ export const FAQ = [
   },
   {
     q: "How much does it cost, and how do I pay?",
-    a: `${STARTS_AT}. ${EARLY_NOTE} ${EXACT_NOTE}\n\n${PAYMENTS} Add-ons are quoted on the same call. ${CARE.name} is ${money(CARE.price)} a month, only if you want it.\n\nPrices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
+    a: `${STARTS_AT}. ${FIRST_NOTE} ${EXACT_NOTE}\n\n${PAYMENTS} Add-ons are optional. ${ADDONS_NOTE} ${CARE.name} is ${money(CARE.price)} a month, only if you want it.\n\nPrices are in US dollars, paid by bank transfer, or UPI for clients in India. Anything outside the agreed scope is quoted separately, so there are no surprise bills.`,
   },
   {
     q: "Can I start with something smaller?",

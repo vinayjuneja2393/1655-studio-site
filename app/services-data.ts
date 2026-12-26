@@ -1,7 +1,7 @@
 // The service pages at /services/<slug>, also used by the schema, llms.txt and the chat prompt.
 // What the menu and the services lists show is OFFERS, at the bottom: the two plans, the Sprint and three extras.
 
-import { BUILD, DATES, FROM, PLANS, SPRINT, SPRINT_ROW, addonRow, buildRow, from, growRow, money, tick } from "./home-data";
+import { BUILD, DATES, FROM, GROW, PLANS, SPRINT, SPRINT_ROW, addonRow, buildRow, from, growRow, money, tick } from "./home-data";
 
 export type Service = {
   slug: string;
@@ -143,7 +143,7 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: "How much does a sales page for a coaching program cost?",
-        a: `With me, from ${money(BUILD.early)} for the first 5 clients, in return for a video testimonial, and ${money(BUILD.regular)} after that. That covers the sales page, the copy, booking or payment, and a site of up to 5 pages. You get your exact price on the call. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
+        a: `With me, from ${money(BUILD.price)}. That covers the sales page, the copy, booking or payment, and a site of up to 5 pages. You get your exact price on the call. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
       },
       {
         q: "How long does it take?",
@@ -203,7 +203,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does an email funnel cost?",
       rows: [
-        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to Build. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
+        addonRow(BUILD, "contract", " Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
         growRow("2 newsletters and up to 5 emails, designed and set up, along with 15–20 blogs."),
       ],
     },
@@ -270,8 +270,9 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does Kajabi or Skool setup cost?",
       rows: [
-        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to Build."),
-        growRow("3 platforms set up, with Zapier, email and up to 5 other apps connected."),
+        addonRow(BUILD, "platform", " Connected to your site and tested."),
+        addonRow(GROW, "platform", " The price shown is for the first one."),
+        addonRow(GROW, "apps"),
       ],
     },
     faq: [
@@ -285,7 +286,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "I’m on Circle, Thinkific or Podia. Do you set those up too?",
-        a: "Yes. The platform add-on covers one platform, and all three count. If you use more than one, Grow covers 3.",
+        a: "Yes. All three count for platform setup. You can add 1 platform to Build, or up to 3 to Grow.",
       },
       {
         q: "Can you move my course from another platform?",

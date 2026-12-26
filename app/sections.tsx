@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, PLANS, TOOLS, money } from "./home-data";
-import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
+import { CARE, CONCEPTS, EXACT_NOTE, FIRST_NOTE, PLANS, TOOLS, money } from "./home-data";
 import { Mark } from "./mark";
+import { PlanCard } from "./plan-card";
 import { OFFERS, SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import { StartSmall } from "./start-small";
@@ -80,7 +80,7 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* ---------- Pricing: a card each for Build and Grow, then the Sprint and maintenance. Add-ons go underneath. ---------- */
+/* ---------- Pricing: a card each for Build and Grow, with add-ons to tick inside, then the Sprint and maintenance. ---------- */
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
@@ -90,41 +90,12 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
         Build it. Then <Mark kind="underline">grow it.</Mark>
       </h2>
       <p className={t.pricingNote}>
-        {EARLY_NOTE} {EXACT_NOTE}
+        {FIRST_NOTE} {EXACT_NOTE}
       </p>
 
       <div className={`${t.offers} ${t.plans}`}>
         {PLANS.map((p) => (
-          <article key={p.name} id={p.name.toLowerCase()} className={t.offer} data-tone={p.name.toLowerCase()} aria-labelledby={`plan-${p.name}`}>
-            <h3 id={`plan-${p.name}`} className={t.planName}>
-              {p.name}
-            </h3>
-            <p className={t.planTagline}>{p.tagline}</p>
-            <p className={t.offerLine}>{p.line}</p>
-            <p className={t.offerLabel}>Early investment starts at</p>
-            <p className={t.offerPrice}>
-              {money(p.early)}{" "}
-              <small>
-                regular <s>{money(p.regular)}</s>
-              </small>
-            </p>
-            <div className={t.offerActions}>
-              <a
-                className={t.offerBtn}
-                href={CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${BOOK_LABEL} about ${p.name}`}
-              >
-                <Roll>{BOOK_LABEL}</Roll>
-                <Arrow />
-              </a>
-              <a className={t.offerContact} href={`mailto:${EMAIL}?subject=${p.name}%20plan`}>
-                Contact me
-              </a>
-            </div>
-            <TickList items={p.get} lead={p.lead} />
-          </article>
+          <PlanCard key={p.name} plan={p} />
         ))}
       </div>
 
@@ -139,19 +110,6 @@ export function Pricing({ surface }: { surface?: Surface } = {}) {
           </p>
           <TickList items={CARE.get} />
         </article>
-      </div>
-
-      <div className={t.addons}>
-        <h3 className={t.addonsTitle}>Add these to Build.</h3>
-        <ul className={t.addonsList}>
-          {ADDONS.map((x) => (
-            <li key={x.name}>
-              <h4>{x.outcome}</h4>
-              <p>{x.what}</p>
-            </li>
-          ))}
-        </ul>
-        <p className={t.addonsNote}>{ADDONS_NOTE}</p>
       </div>
     </section>
   );

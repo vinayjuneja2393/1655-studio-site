@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { DATES, EARLY_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
+import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
@@ -514,7 +514,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </h2>
         <PriceTable rows={sv.cost.rows} />
         <p className={s.sectionNote}>
-          {STARTS_AT}. {EARLY_NOTE} Only want this piece? Tell me on the call and I’ll price it on its own before you pay anything.{" "}
+          {STARTS_AT}. {FIRST_NOTE} Only want this piece? Tell me on the call and I’ll price it on its own before you pay anything.{" "}
           <a href="/#pricing">See everything you get</a>
         </p>
       </section>
