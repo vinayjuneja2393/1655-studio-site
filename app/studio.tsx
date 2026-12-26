@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
-import { DATES, EARLY_NOTE, FROM, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
+import { DATES, EARLY_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
@@ -103,7 +103,7 @@ const ABOUT: [string, ReactNode][] = [
   ["What I make", "Sales pages, bio link pages and websites, with the copy, checkout and emails."],
   ["Who it’s for", "Creators, coaches and consultants who already sell a named offer, usually priced between $1,000 and $5,000."],
   ["Where I work", "Remote from India, on calls booked in your time zone."],
-  ["What it costs", <>{FROM} for the first 5 clients. <a href="/#pricing">See what you get</a>.</>],
+  ["What it costs", <>{STARTS_AT}. <a href="/#pricing">See what you get</a>.</>],
   ["How long it takes", DATES],
   ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
   [
@@ -419,8 +419,8 @@ export function ServicesIndex() {
     <main>
       <PageHero
         topic="Sales pages and websites for coaches"
-        lines={[{ text: "One website." }, { text: "Three extras.", pink: true }]}
-        lede="My main offer is your website, written and built. If you need something smaller, there’s the Sprint. I also build sales and launch pages, set up emails and funnels, and set up platforms like Kajabi and Skool."
+        lines={[{ text: "Two plans." }, { text: "Three extras.", pink: true }]}
+        lede="Build gets your website ready. Grow scales it with you over 4 months. If you need something smaller, there’s the Sprint. I also build sales and launch pages, set up emails and funnels, and set up platforms like Kajabi and Skool."
       >
         <div className={s.heroActions}>
           <BookCta />

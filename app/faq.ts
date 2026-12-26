@@ -8,10 +8,11 @@ import {
   EARLY_NOTE,
   EXACT_NOTE,
   PAYMENTS,
-  PLAN,
+  PLANS,
   SPRINT,
   STARTS_AT,
   money,
+  tick,
 } from "./home-data";
 
 export const FAQ = [
@@ -25,7 +26,7 @@ export const FAQ = [
   },
   {
     q: "What exactly do I get?",
-    a: `${PLAN.name}: up to 5 pages and a sales page with every word written for you, booking and payment set up, SEO and AEO with Google Analytics and Search Console, an AI file that knows your business, how-to videos and 15 days of support after launch.\n\nYou can add more when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
+    a: `One of two plans.\n\n${PLANS.map((p) => `${p.name}: ${p.line} ${p.lead}: ${p.get.map(tick).join("; ")}.`).join("\n\n")}\n\nYou can also add to Build when you need it. ${ADDONS.map((x) => `${x.name}: ${x.what}`).join(" ")} ${ADDONS_NOTE}\n\nThe exact scope goes in writing after the call, so you know what’s included before you pay.`,
   },
   {
     q: "Do you write the copy, or do I?",
@@ -57,7 +58,7 @@ export const FAQ = [
   },
   {
     q: "What happens after launch?",
-    a: `Your bio link points to the new site, booking and payment are live, and you can run it yourself. You get 15 days of support from Vinay after the site goes live, for questions and small fixes.\n\nAfter that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it. ${CARE.text}`,
+    a: `Your bio link points to the new site, booking and payment are live, and you can run it yourself. You get support from Vinay for questions and small fixes: 15 days after the site goes live with Build, or 1 month after the 4 months with Grow.\n\nAfter that, ${CARE.name.toLowerCase()} is ${money(CARE.price)} a month if you want it. ${CARE.text}`,
   },
   {
     q: "Can you guarantee results?",

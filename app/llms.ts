@@ -1,7 +1,7 @@
 import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, DATES, PAYMENTS, PLAN, PLAN_SUMMARY, SPRINT, STARTS_AT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
@@ -30,7 +30,7 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plan and prices, how a project runs step by step, FAQ and contact.`,
+    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plans and prices, how a project runs step by step, FAQ and contact.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLAN_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
     `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
@@ -78,11 +78,16 @@ export function llmsFull() {
     "",
     `${PLAN_SUMMARY} Prices in US dollars. ${PAYMENTS}`,
     "",
-    `### ${PLAN.name}: ${STARTS_AT.toLowerCase()}`,
-    "",
-    `${PLAN.line} ${DATES}`,
-    "",
-    ...PLAN.get.map((x) => `- ${tick(x)}`),
+    ...PLANS.flatMap((p) => [
+      `### ${p.name}: early investment starts at ${money(p.early)}, regular price ${money(p.regular)}`,
+      "",
+      `${p.tagline} ${p.line}`,
+      "",
+      `${p.lead}:`,
+      ...p.get.map((x) => `- ${tick(x)}`),
+      "",
+    ]),
+    DATES,
     "",
     "### Add-ons, quoted on the call",
     "",

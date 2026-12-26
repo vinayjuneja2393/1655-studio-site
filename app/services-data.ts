@@ -1,7 +1,7 @@
 // The service pages at /services/<slug>, also used by the schema, llms.txt and the chat prompt.
-// What the menu and the services lists show is OFFERS, at the bottom: the main offer, the Sprint and three extras.
+// What the menu and the services lists show is OFFERS, at the bottom: the two plans, the Sprint and three extras.
 
-import { DATES, FROM, PLAN, SPRINT, SPRINT_ROW, addonRow, money, planRow, tick } from "./home-data";
+import { BUILD, DATES, FROM, PLANS, SPRINT, SPRINT_ROW, addonRow, buildRow, from, growRow, money, tick } from "./home-data";
 
 export type Service = {
   slug: string;
@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does a bio link page cost?",
       rows: [
-        planRow("The page your bio link opens, as part of a site of up to 5 pages, with booking or payment set up and every word written."),
+        buildRow("The page your bio link opens, as part of a site of up to 5 pages, with booking or payment set up and every word written."),
         SPRINT_ROW,
       ],
     },
@@ -136,13 +136,14 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does a sales page cost?",
       rows: [
-        planRow("One sales page with booking or payment set up, the copy, and a site of up to 5 pages around it."),
+        buildRow("One sales page with booking or payment set up, the copy, and a site of up to 5 pages around it."),
+        growRow("2 sales or landing pages, up to 3 onboarding or waitlist pages, and a site of up to 12 pages."),
       ],
     },
     faq: [
       {
         q: "How much does a sales page for a coaching program cost?",
-        a: `With me, from ${money(PLAN.from)} for the first 5 clients, in return for a video testimonial. That covers the sales page, the copy, booking or payment, and a site of up to 5 pages. You get your exact price on the call. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
+        a: `With me, from ${money(BUILD.early)} for the first 5 clients, in return for a video testimonial, and ${money(BUILD.regular)} after that. That covers the sales page, the copy, booking or payment, and a site of up to 5 pages. You get your exact price on the call. [See what others charge](/blog/how-much-does-a-sales-page-cost).`,
       },
       {
         q: "How long does it take?",
@@ -202,7 +203,8 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does an email funnel cost?",
       rows: [
-        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to your website. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
+        addonRow("SEO, blogs and email", "Your newsletter and emails set up, in a 2-month contract with SEO, AEO and 5–7 blogs. It’s an add-on to Build. Need the freebie, sales sequence or DM keywords too? Tell me on the call and I’ll price those with it."),
+        growRow("2 newsletters and up to 5 emails, designed and set up, along with 15–20 blogs."),
       ],
     },
     faq: [
@@ -268,7 +270,8 @@ export const SERVICES: Service[] = [
     cost: {
       title: "What does Kajabi or Skool setup cost?",
       rows: [
-        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to your website."),
+        addonRow("Platform setup", "1 platform set up for you, like Kajabi, Teachable or Skool, connected to your site and tested. It’s an add-on to Build."),
+        growRow("3 platforms set up, with Zapier, email and up to 5 other apps connected."),
       ],
     },
     faq: [
@@ -282,7 +285,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "I’m on Circle, Thinkific or Podia. Do you set those up too?",
-        a: "Yes. The platform add-on covers one platform, and all three count. If you use more than one, tell me on the call and I’ll price them together.",
+        a: "Yes. The platform add-on covers one platform, and all three count. If you use more than one, Grow covers 3.",
       },
       {
         q: "Can you move my course from another platform?",
@@ -305,9 +308,15 @@ export const serviceHref = (slug: string) => `/services/${slug}`;
 
 export type Offer = { name: string; short: string; href: string; price?: string; points: string[] };
 
-/** The two website offers. Both live in the pricing section. */
+/** The two plans and the Sprint. All three live in the pricing section. */
 export const MAIN_OFFERS: Offer[] = [
-  { name: PLAN.name, short: PLAN.short, href: "/#pricing", price: FROM, points: PLAN.get.slice(0, 4).map((x) => x.what) },
+  ...PLANS.map((p) => ({
+    name: p.name,
+    short: p.short,
+    href: `/#${p.name.toLowerCase()}`,
+    price: from(p),
+    points: p.get.slice(0, 4).map((x) => x.what),
+  })),
   { name: SPRINT.name, short: SPRINT.short, href: "/#sprint", price: money(SPRINT.price), points: SPRINT.get.map(tick) },
 ];
 

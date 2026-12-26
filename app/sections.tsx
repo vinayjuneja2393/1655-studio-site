@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
-import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, PLAN, TOOLS, money } from "./home-data";
+import { ADDONS, ADDONS_NOTE, CARE, CONCEPTS, EARLY_NOTE, EXACT_NOTE, PLANS, TOOLS, money } from "./home-data";
 import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
 import { Mark } from "./mark";
 import { OFFERS, SERVICES, serviceHref } from "./services-data";
@@ -80,55 +80,69 @@ export function Services({ title = "Services", surface }: { title?: string; surf
   );
 }
 
-/* ---------- Pricing: one card for the main offer, with the Sprint and maintenance beside it. Add-ons go underneath. ---------- */
+/* ---------- Pricing: a card each for Build and Grow, then the Sprint and maintenance. Add-ons go underneath. ---------- */
 
 export function Pricing({ surface }: { surface?: Surface } = {}) {
   return (
     <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
       <p className={s.listTitle}>Pricing</p>
       <h2 id="pricing-title" className={`${t.bigTitle} ${t.pricingTitle}`}>
-        Let’s get your <Mark kind="underline">base ready.</Mark>
+        Build it. Then <Mark kind="underline">grow it.</Mark>
       </h2>
+      <p className={t.pricingNote}>
+        {EARLY_NOTE} {EXACT_NOTE}
+      </p>
+
+      <div className={`${t.offers} ${t.plans}`}>
+        {PLANS.map((p) => (
+          <article key={p.name} id={p.name.toLowerCase()} className={t.offer} data-tone={p.name.toLowerCase()} aria-labelledby={`plan-${p.name}`}>
+            <h3 id={`plan-${p.name}`} className={t.planName}>
+              {p.name}
+            </h3>
+            <p className={t.planTagline}>{p.tagline}</p>
+            <p className={t.offerLine}>{p.line}</p>
+            <p className={t.offerLabel}>Early investment starts at</p>
+            <p className={t.offerPrice}>
+              {money(p.early)}{" "}
+              <small>
+                regular <s>{money(p.regular)}</s>
+              </small>
+            </p>
+            <div className={t.offerActions}>
+              <a
+                className={t.offerBtn}
+                href={CAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${BOOK_LABEL} about ${p.name}`}
+              >
+                <Roll>{BOOK_LABEL}</Roll>
+                <Arrow />
+              </a>
+              <a className={t.offerContact} href={`mailto:${EMAIL}?subject=${p.name}%20plan`}>
+                Contact me
+              </a>
+            </div>
+            <TickList items={p.get} lead={p.lead} />
+          </article>
+        ))}
+      </div>
 
       <div className={t.offers}>
-        <article className={t.offer} data-tone="main" aria-labelledby="offer-main">
-          <h3 id="offer-main" className={t.offerName}>
-            {PLAN.name}
+        <StartSmall />
+        <article className={t.offer} aria-labelledby="offer-care">
+          <h3 id="offer-care" className={t.offerName}>
+            {CARE.name}
           </h3>
-          <p className={t.offerLine}>{PLAN.line}</p>
-          <p className={t.offerLabel}>Early investment starts at</p>
-          <p className={t.offerPrice}>{money(PLAN.from)}</p>
-          <p className={t.offerNote}>
-            {EARLY_NOTE} {EXACT_NOTE}
+          <p className={t.offerPrice}>
+            {money(CARE.price)} <small>a month</small>
           </p>
-          <div className={t.offerActions}>
-            <a className={t.offerBtn} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-              <Roll>{BOOK_LABEL}</Roll>
-              <Arrow />
-            </a>
-            <a className={t.offerContact} href={`mailto:${EMAIL}`}>
-              Contact me
-            </a>
-          </div>
-          <TickList items={PLAN.get} />
+          <TickList items={CARE.get} />
         </article>
-
-        <div className={t.offersSide}>
-          <StartSmall />
-          <article className={t.offer} aria-labelledby="offer-care">
-            <h3 id="offer-care" className={t.offerName}>
-              {CARE.name}
-            </h3>
-            <p className={t.offerPrice}>
-              {money(CARE.price)} <small>a month</small>
-            </p>
-            <TickList items={CARE.get} />
-          </article>
-        </div>
       </div>
 
       <div className={t.addons}>
-        <h3 className={t.addonsTitle}>Add these when you’re ready to grow.</h3>
+        <h3 className={t.addonsTitle}>Add these to Build.</h3>
         <ul className={t.addonsList}>
           {ADDONS.map((x) => (
             <li key={x.name}>

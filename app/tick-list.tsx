@@ -1,10 +1,12 @@
-import { tickComma } from "./home-data";
+import { tickComma, type TickItem } from "./home-data";
 import t from "./studio.module.css";
 
 /** What's in the card: the thing in bold, then what it does for them. */
-export function TickList({ items }: { items: { what: string; why: string }[] }) {
+export function TickList({ items, lead }: { items: TickItem[]; lead?: string }) {
   return (
-    <ul className={t.ticks}>
+    <div className={t.ticks}>
+      {lead && <p className={t.ticksLead}>{lead}</p>}
+      <ul>
       {items.map((x) => (
         <li key={x.what}>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -16,6 +18,7 @@ export function TickList({ items }: { items: { what: string; why: string }[] }) 
           </span>
         </li>
       ))}
-    </ul>
+      </ul>
+    </div>
   );
 }

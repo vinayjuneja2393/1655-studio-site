@@ -6,7 +6,7 @@ import t from "./studio.module.css";
 import { TOOLS_PAGE } from "./tools-data";
 import { ArrowRight } from "./ui";
 
-/* ---------- Header nav: Services opens a menu: the two website offers, then the extras; hover on a mouse, tap or Enter anywhere.
+/* ---------- Header nav: Services opens a menu: the two plans and the Sprint, then the extras; hover on a mouse, tap or Enter anywhere.
    The menu stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
 
 function DropItem({ offer }: { offer: Offer }) {
@@ -89,7 +89,7 @@ export function HeaderNav() {
           className={t.dropdown}
           data-open={open}
           inert={!open}
-          // The website offers are sections of the home page, so following one there doesn't reload: close the menu.
+          // The plans are sections of the home page, so following one there doesn't reload: close the menu.
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}

@@ -94,7 +94,7 @@ type InputOptions = {
   autoFocus?: boolean;
 };
 
-/** The Sprint card, beside the main offer. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
+/** The Sprint card, under the two plans. The button opens a short form; /api/start-smaller emails the answers to Vinay. */
 export function StartSmall() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);

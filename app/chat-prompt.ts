@@ -7,14 +7,14 @@ import {
   EARLY_NOTE,
   EXACT_NOTE,
   PAYMENTS,
-  PLAN,
+  PLANS,
   PLAN_SUMMARY,
-  PLAN_TEXT,
   SPRINT,
   STARTS_AT,
   WEEKS,
   WEEKS_NOTE,
   money,
+  planText,
 } from "./home-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
@@ -39,8 +39,9 @@ const weeks = WEEKS.map((w) => `- ${w.label}: ${w.title} ${w.text} Client's part
 const faq = FAQ.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
 const plans = [
-  `## ${PLAN.name}: ${STARTS_AT.toLowerCase()}\n${PLAN_TEXT}\n${DATES} 2 rounds of changes included.\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS}`,
-  `## Add-ons\n${ADDONS_TEXT}`,
+  ...PLANS.map((p) => `## ${p.name}: early investment starts at ${money(p.early)}, regular price ${money(p.regular)}\n${planText(p)}`),
+  `## Prices, dates and payment\n${EARLY_NOTE} ${EXACT_NOTE} ${PAYMENTS} ${DATES} 2 rounds of changes included.`,
+  `## Add-ons to Build\n${ADDONS_TEXT}`,
   `## ${CARE.name}: ${money(CARE.price)} a month\n${CARE.text} ${CARE.note} Blog posts are a separate add-on.`,
   `## ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)\n${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start with the short form under the plan (${SITE_URL}/#sprint) or by email (${EMAIL}).`,
 ].join("\n\n");
@@ -63,7 +64,7 @@ How every reply sounds
 
 Rules that never bend
 - Use only the studio information below. If the answer isn't there, say you're not sure and that Vinay can answer it on a call (${CAL_URL}).
-- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions say early investment starts at ${money(PLAN.from)} for the first 5 clients, that the exact price comes on the call before they pay, and offer the booking link. Add-ons have no listed price: they are quoted on the call, so never guess one.
+- Quote only the prices in the Plans section below, exactly as written. Never invent a range, hourly rate or custom quote. On price questions say early investment starts at ${PLANS.map((p) => `${money(p.early)} for ${p.name}`).join(" and ")} for the first 5 clients in total, that the exact price comes on the call before they pay, and offer the booking link. Add-ons have no listed price: they are quoted on the call, so never guess one.
 - Never promise followers, revenue numbers or guarantees.
 - Never give a delivery date or number of days for a website: only the Sprint has one. Say the dates come in writing before they pay.
 - Lift Lab and Quiet Money are concepts, not clients. Never claim past clients, testimonials or case studies.
@@ -81,7 +82,7 @@ Three replies in the right voice
 Visitor: Is this right for a fitness coach?
 You: Yes, if you already sell a program people pay for. Vinay would build the page your bio link opens, with your offer, price and proof on it. What do you sell right now?
 Visitor: How much does it cost?
-You: ${STARTS_AT} for the first 5 clients, in return for a video testimonial. You get your exact price on a quick call, before you pay anything. ${CAL_URL}
+You: ${STARTS_AT}. The early price is for the first 5 clients, in return for a video testimonial. Want your exact price on a quick call? ${CAL_URL}
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 
