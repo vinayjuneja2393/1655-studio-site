@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FIRST_FIVE_OPEN, addonLabel, addonPrice, money, type Plan } from "./home-data";
 import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
+import s from "./site.module.css";
 import t from "./studio.module.css";
 import { TickList } from "./tick-list";
 import { Arrow, Roll } from "./ui";
@@ -25,13 +26,6 @@ export function PlanCard({ plan }: { plan: Plan }) {
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(summary)}`;
   const id = plan.name.toLowerCase();
 
-  const bookButton = (label: string) => (
-    <a className={t.offerBtn} href={book} target="_blank" rel="noopener noreferrer" aria-label={label}>
-      <Roll>{BOOK_LABEL}</Roll>
-      <Arrow />
-    </a>
-  );
-
   return (
     <article id={id} className={t.offer} data-tone={id} aria-labelledby={`plan-${id}`}>
       <h3 id={`plan-${id}`} className={t.planName}>
@@ -41,13 +35,6 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <p className={t.offerLine}>{plan.line}</p>
       <p className={t.offerLabel}>Early investment starts at</p>
       <p className={t.offerPrice}>{money(plan.price)}</p>
-      <div className={t.offerActions}>
-        {bookButton(`${BOOK_LABEL} about ${plan.name}`)}
-        <a className={t.offerContact} href={mail}>
-          Contact me
-        </a>
-      </div>
-
       <TickList items={plan.get} lead={plan.lead} />
 
       <fieldset className={t.adds}>
@@ -83,7 +70,15 @@ export function PlanCard({ plan }: { plan: Plan }) {
             )}
           </p>
         </div>
-        {bookButton(`${BOOK_LABEL} about ${summary}`)}
+        <a className={s.cta} href={book} target="_blank" rel="noopener noreferrer" aria-label={`${BOOK_LABEL} about ${summary}`}>
+          <Roll>{BOOK_LABEL}</Roll>
+          <span className={s.ctaIcon}>
+            <Arrow />
+          </span>
+        </a>
+        <a className={t.offerContact} href={mail}>
+          Or email me about it
+        </a>
       </div>
     </article>
   );

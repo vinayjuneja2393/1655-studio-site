@@ -1,7 +1,6 @@
 // The footer's "Ask your AI" block: hands the same fit question to the AI a visitor already uses.
 // Logo shapes are from Lobe Icons (MIT), drawn in the button's own text colour.
 import { ASK_AI } from "./links";
-import { Arrow } from "./ui";
 import s from "./site.module.css";
 
 const LOGOS: Record<(typeof ASK_AI)[number]["name"], string> = {
@@ -15,14 +14,9 @@ const LOGOS: Record<(typeof ASK_AI)[number]["name"], string> = {
 export function AskAi() {
   return (
     <section className={s.askAi} aria-labelledby="ask-ai-title">
-      <div>
-        <h2 id="ask-ai-title" className={s.askAiTitle}>
-          Not sure 1655 fits?
-          <br />
-          Ask your AI.
-        </h2>
-        <p className={s.askAiNote}>It asks you four quick questions, then tells you if we’re a good match.</p>
-      </div>
+      <h2 id="ask-ai-title" className={s.askAiTitle}>
+        Not sure 1655 fits? Ask your AI. It asks you four quick questions, then tells you if we’re a good match.
+      </h2>
       <div className={s.askAiLinks}>
         {ASK_AI.map(({ name, href }) => (
           <a
@@ -37,7 +31,6 @@ export function AskAi() {
               <path d={LOGOS[name]} />
             </svg>
             {name}
-            <Arrow />
           </a>
         ))}
       </div>

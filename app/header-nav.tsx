@@ -1,26 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { BOOK_LABEL, CAL_URL } from "./links";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
 import css from "./nav.module.css";
-import { PixelIcon } from "./pixel-icon";
-import { ArrowRight } from "./ui";
 
 /* ---------- The menu. On a wide screen each word opens a full-width panel; on a phone the same groups fold open.
    Everything stays in the HTML while closed (hidden and inert), so crawlers and screen readers see real links. ---------- */
 
-function Item({ item, stacked }: { item: NavItem; stacked?: boolean }) {
+function Item({ item }: { item: NavItem }) {
   const body = (
     <>
-      <span className={css.icon}>
-        <PixelIcon name={item.icon} />
+      <span className={css.itemName}>
+        {item.name}
+        {item.href ? item.side && <span>{item.side}</span> : <span>soon</span>}
       </span>
-      <span className={css.itemText}>
-        <span className={css.itemName}>{item.name}</span>
-        {stacked && item.text && <span className={css.itemNote}>{item.text}</span>}
-      </span>
-      {item.href ? item.side && <span className={css.side}>{item.side}</span> : <span className={css.side}>soon</span>}
+      {item.text && <span className={css.itemNote}>{item.text}</span>}
     </>
   );
   return item.href ? (
@@ -34,110 +28,21 @@ function Item({ item, stacked }: { item: NavItem; stacked?: boolean }) {
   );
 }
 
-function IndustryCard({ i }: { i: (typeof INDUSTRIES)[number] }) {
-  const body = (
-    <>
-      {/* A 1 KB flat PNG, scaled up on purpose, so it skips the image optimiser. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={css.cardArt} src={`/px/${i.art}.png`} alt="" width={160} height={100} loading="lazy" />
-      <span className={css.itemName}>
-        {i.name}
-        {!i.href && <span className={css.side}>soon</span>}
-      </span>
-      <span className={css.itemNote}>{i.text}</span>
-    </>
-  );
-  return i.href ? (
-    <a className={css.card} href={i.href}>
-      {body}
-    </a>
-  ) : (
-    <span className={css.card} data-soon="">
-      {body}
-    </span>
-  );
-}
+const list = (items: NavItem[]) => items.map((x) => <Item key={x.name} item={x} />);
 
-const BAR: Record<string, { label: string; href: string; out?: boolean }> = {
-  Services: { label: "See all services", href: "/services" },
-  Industries: { label: "See what changes for each one", href: "/#industries" },
-  Resources: { label: "Check my website, free", href: "/tools/website-analyzer" },
-  Company: { label: BOOK_LABEL, href: CAL_URL, out: true },
-};
+const services = SERVICE_COLUMNS.map((c) => (
+  <div key={c.title}>
+    <p className={css.label}>{c.title}</p>
+    {list(c.items)}
+  </div>
+));
 
-function Bar({ group }: { group: string }) {
-  const { label, href, out } = BAR[group];
-  return (
-    <a className={css.bar} href={href} {...(out && { target: "_blank", rel: "noopener noreferrer" })}>
-      {label}
-      <ArrowRight />
-    </a>
-  );
-}
-
-const PANELS: { name: string; body: ReactNode }[] = [
-  {
-    name: "Services",
-    body: (
-      <div className={css.columns}>
-        {SERVICE_COLUMNS.map((c) => (
-          <div key={c.title}>
-            <p className={css.label}>{c.title}</p>
-            {c.items.map((x) => (
-              <Item key={x.name} item={x} />
-            ))}
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    name: "Industries",
-    body: (
-      <>
-        <p className={css.label}>Industries</p>
-        <div className={css.cards}>
-          {INDUSTRIES.map((i) => (
-            <IndustryCard key={i.id} i={i} />
-          ))}
-        </div>
-      </>
-    ),
-  },
-  {
-    name: "Resources",
-    body: (
-      <div className={css.split}>
-        <div>
-          <p className={css.label}>Resources</p>
-          <div className={css.pairs}>
-            {RESOURCES.map((x) => (
-              <Item key={x.name} item={x} stacked />
-            ))}
-          </div>
-        </div>
-        <a className={css.feature} href="/tools/website-analyzer">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={css.featureArt} src="/px/search.png" alt="" width={96} height={116} loading="lazy" />
-          <span className={css.itemName}>Is your site losing people?</span>
-          <span className={css.itemNote}>Paste the link. It’s free, and I don’t ask for your email.</span>
-        </a>
-      </div>
-    ),
-  },
-  {
-    name: "Company",
-    body: (
-      <>
-        <p className={css.label}>Company</p>
-        <div className={css.four}>
-          {COMPANY.map((x) => (
-            <Item key={x.name} item={x} />
-          ))}
-        </div>
-      </>
-    ),
-  },
+/** Each group: its name, how many columns it takes on a wide screen, and its links. */
+const GROUPS: { name: string; cols: number; body: ReactNode }[] = [
+  { name: "Services", cols: 3, body: services },
+  { name: "Industries", cols: 5, body: list(INDUSTRIES) },
+  { name: "Resources", cols: 3, body: list(RESOURCES) },
+  { name: "Company", cols: 4, body: list(COMPANY) },
 ];
 
 /** The wide-screen menu. One panel at a time: hover on a mouse, tap or Enter anywhere. */
@@ -195,7 +100,7 @@ export function HeaderNav() {
         if ((e.target as HTMLElement).closest("a")) setOpen(null);
       }}
     >
-      {PANELS.map(({ name, body }) => (
+      {GROUPS.map(({ name, cols, body }) => (
         <div key={name}>
           <button
             type="button"
@@ -210,8 +115,9 @@ export function HeaderNav() {
             <span className={css.topName}>{name}</span>
           </button>
           <div id={`nav-${name}`} className={css.panel} data-open={open === name} inert={open !== name} onPointerEnter={stay}>
-            {body}
-            <Bar group={name} />
+            <div className={css.columns} style={{ "--cols": cols } as CSSProperties}>
+              {body}
+            </div>
           </div>
         </div>
       ))}
@@ -224,22 +130,6 @@ export function HeaderNav() {
 
 /** The phone menu: the same groups, one open at a time. The browser's own details element does the work. */
 export function MobileNav({ onClose }: { onClose: () => void }) {
-  const groups: [string, ReactNode][] = [
-    [
-      "Services",
-      SERVICE_COLUMNS.map((c) => (
-        <div key={c.title}>
-          <p className={css.label}>{c.title}</p>
-          {c.items.map((x) => (
-            <Item key={x.name} item={x} />
-          ))}
-        </div>
-      )),
-    ],
-    ["Industries", INDUSTRIES.map((i) => <Item key={i.id} item={{ ...i, icon: "person" }} stacked />)],
-    ["Resources", RESOURCES.map((x) => <Item key={x.name} item={x} stacked />)],
-    ["Company", COMPANY.map((x) => <Item key={x.name} item={x} />)],
-  ];
   return (
     <div
       className={css.mobile}
@@ -247,7 +137,7 @@ export function MobileNav({ onClose }: { onClose: () => void }) {
         if ((e.target as HTMLElement).closest("a")) onClose();
       }}
     >
-      {groups.map(([name, body]) => (
+      {GROUPS.map(({ name, body }) => (
         <details key={name} name="menu" className={css.group}>
           <summary>
             {name}

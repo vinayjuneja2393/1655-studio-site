@@ -64,11 +64,11 @@ export function BookCta({ label = BOOK_LABEL, className }: { label?: string; cla
   );
 }
 
-/** The free self-audit at /check, for visitors who aren't ready to book. Always the secondary button. */
+/** The free self-audit at /check, for visitors who aren't ready to book. Always the quiet link beside the button. */
 export function AuditCta({ label = "Audit my bio link" }: { label?: string }) {
   return (
     <a className={s.ctaGhost} href="/check">
-      <Roll>{label}</Roll>
+      {label}
       <ArrowRight />
     </a>
   );

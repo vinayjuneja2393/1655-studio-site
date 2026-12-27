@@ -4,7 +4,6 @@ import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
-import { PixelEdge } from "./pixel-edge";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
 import { OFFERS, SERVICES, serviceHref, type Service } from "./services-data";
@@ -165,7 +164,7 @@ export function rich(text: string): ReactNode {
   });
 }
 
-export function PostCover({ post, large }: { post: Post; large?: boolean }) {
+function PostCover({ post, large }: { post: Post; large?: boolean }) {
   return (
     <div className={`${t.postCover} ${large ? t.postCoverLarge : ""}`} data-tone={post.tone} aria-hidden="true">
       <BlogArt slug={post.slug} />
@@ -192,42 +191,21 @@ export function PostGrid({ posts }: { posts: Post[] }) {
   );
 }
 
-export function BlogPreview({ surface }: { surface?: Surface } = {}) {
-  return (
-    <section id="blog" className={s.list} data-surface={surface} aria-labelledby="blog-title">
-      <p className={s.listTitle}>From the blog</p>
-      <div className={t.sectionHead}>
-        <h2 id="blog-title" className={t.bigTitle}>
-          Notes on selling <Mark kind="underline">without DMs.</Mark>
-        </h2>
-        <a className={t.headLink} href="/blog">
-          All posts
-          <ArrowRight />
-        </a>
-      </div>
-      <PostGrid posts={POSTS.slice(0, 3)} />
-    </section>
-  );
-}
-
 /* ---------- Closing CTA: a yes for people ready to talk, a free first step for everyone else ---------- */
 
 export function ReadyCta() {
   return (
-    <section aria-labelledby="ready-title">
-      <PixelEdge from="cream" seed={11} />
-      <div className={t.ready}>
-        <h2 id="ready-title" className={t.readyTitle}>
-          Ready when <Mark kind="circle">you are.</Mark>
-        </h2>
-        <p className={t.readyText}>
-          Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
-          way.
-        </p>
-        <div className={t.readyActions}>
-          <BookCta label="Yes, book my free call" />
-          <AuditCta label="Not yet? Audit my bio link" />
-        </div>
+    <section className={t.ready} data-tone="pink" aria-labelledby="ready-title">
+      <h2 id="ready-title" className={t.readyTitle}>
+        Ready when you are.
+      </h2>
+      <p className={t.readyText}>
+        Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
+        way.
+      </p>
+      <div className={t.readyActions}>
+        <BookCta />
+        <AuditCta label="Not yet? Audit my bio link" />
       </div>
     </section>
   );
@@ -432,7 +410,7 @@ export function ServicesIndex() {
         </div>
       </PageHero>
       <Services title="All services" />
-      <section className={s.list} aria-labelledby="weeks-title">
+      <section id="how-it-works" className={s.list} aria-labelledby="weeks-title">
         <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           What happens after you book?
@@ -558,7 +536,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className={s.list} aria-labelledby="weeks-title">
+      <section id="how-it-works" className={s.list} aria-labelledby="weeks-title">
         <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           What happens after you book?

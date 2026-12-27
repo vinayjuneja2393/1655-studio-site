@@ -5,14 +5,12 @@ import * as m from "framer-motion/m";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AskAi } from "./ask-ai";
 import { Chat } from "./chat";
-import { openChat } from "./chat-events";
 import { FooterMark } from "./footer-mark";
-import { Fox } from "./fox";
 import { HeaderNav, MobileNav } from "./header-nav";
-import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
-import { RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
+import { BOOK_LABEL, CAL_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
+import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
 import s from "./site.module.css";
-import { Arrow, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
+import { BookCta, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
 import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
@@ -127,27 +125,23 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <MobileNav onClose={onClose} />
           </m.nav>
 
-          <m.a
+          <m.div
             className={s.menuCta}
-            href={CAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             onClick={onClose}
             variants={{
               closed: { opacity: 0, y: 16, transition: { duration: 0.15 } },
               open: { opacity: 1, y: 0, transition: { duration: 0.5, ease: OUT_EASE, delay: 0.3 } },
             }}
           >
-            <Roll>{BOOK_LABEL}</Roll>
-            <span className={s.ctaIcon}>
-              <Arrow />
-            </span>
-          </m.a>
+            <BookCta />
+          </m.div>
         </m.div>
       )}
     </AnimatePresence>
   );
 }
+
+const PRICING: NavItem = { name: "Pricing", href: "/#pricing" };
 
 /** A footer column. Only pages that exist: the "soon" ones stay in the menu. */
 function FootCol({ title, items }: { title: string; items: NavItem[] }) {
@@ -198,7 +192,7 @@ export default function Site({ children }: { children: ReactNode }) {
         <div className={s.headerActions}>
           <ThemeToggle />
           <a className={s.headerBook} href={CAL_URL} target="_blank" rel="noopener noreferrer">
-            <Roll>Book a call</Roll>
+            <Roll>{BOOK_LABEL}</Roll>
           </a>
           <button
             ref={menuBtn}
@@ -220,58 +214,27 @@ export default function Site({ children }: { children: ReactNode }) {
 
       {children}
 
-      <footer className={s.footer}>
-        <Fox className={s.footFox} eye="var(--foot-bg)" />
-        <div className={s.footTop}>
-          <nav className={s.footNav} aria-label="Services">
-            {SERVICE_COLUMNS.map((c) => (
-              <FootCol key={c.title} title={c.title} items={c.items} />
-            ))}
-          </nav>
-          <div className={s.footPitch}>
-            <p>
-              You scrolled all the way down. <span>Might as well say hi.</span>
-            </p>
-            <div className={s.footReach}>
-              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                {BOOK_LABEL}
-              </a>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <button type="button" onClick={openChat}>
-                Chat with 1655
-              </button>
-            </div>
+      <footer className={s.footer} data-tone="ink">
+        <nav className={s.footNav} aria-label="Footer">
+          <FootCol title="Services" items={[...SERVICE_COLUMNS.flatMap((c) => c.items).filter((x) => x.href?.startsWith("/services")), PRICING]} />
+          <FootCol title="Resources" items={RESOURCES} />
+          <FootCol title="1655" items={[...COMPANY, INDUSTRIES[0]]} />
+          <div className={s.footCol}>
+            <p className={s.footLabel}>Follow</p>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`X, ${X_HANDLE}`}>
+              <XIcon className={s.socialIcon} />X
+            </a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
+              <InstagramIcon className={s.socialIcon} />
+              Instagram
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, Vinay Juneja">
+              <LinkedInIcon className={s.socialIcon} />
+              LinkedIn
+            </a>
           </div>
-        </div>
-        <div className={s.footTop}>
-          <nav className={s.footNav} aria-label="Footer">
-            <FootCol title="Resources" items={RESOURCES} />
-            <div className={s.footCol}>
-              <p className={s.footLabel}>1655</p>
-              <a href="/about">About me</a>
-              <a href="/services">All services</a>
-              <a href="/websites-for-coaches">Websites for coaches</a>
-              <a href="/#pricing">Pricing</a>
-              <a href="/#how-it-works">How it works</a>
-              <a href="/#faq">Questions</a>
-            </div>
-            <div className={s.footCol}>
-              <p className={s.footLabel}>Follow</p>
-              <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`X, ${X_HANDLE}`}>
-                <XIcon className={s.socialIcon} />X
-              </a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
-                <InstagramIcon className={s.socialIcon} />
-                Instagram
-              </a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, Vinay Juneja">
-                <LinkedInIcon className={s.socialIcon} />
-                LinkedIn
-              </a>
-            </div>
-          </nav>
-          <AskAi />
-        </div>
+        </nav>
+        <AskAi />
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>
           <a href="/privacy">Privacy policy</a>

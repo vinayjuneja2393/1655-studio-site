@@ -4,8 +4,8 @@ import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } 
 import { SPRINT, money } from "./home-data";
 import { EMAIL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
+import s from "./site.module.css";
 import t from "./studio.module.css";
-import { TickList } from "./tick-list";
 import { ArrowRight, Roll } from "./ui";
 
 type Answers = {
@@ -308,18 +308,17 @@ export function StartSmall() {
 
   return (
     <>
-      <article id="sprint" className={t.offer} data-tone="sprint" aria-labelledby="offer-sprint">
-        <h3 id="offer-sprint" className={t.offerName}>
-          {SPRINT.name}
+      <article id="sprint" aria-labelledby="offer-sprint">
+        <h3 id="offer-sprint">
+          {SPRINT.name} <span>{money(SPRINT.price)}, one time</span>
         </h3>
-        <p className={t.offerPrice}>
-          {money(SPRINT.price)} <small>one time</small>
+        <p>
+          {SPRINT.text} Live in {SPRINT.days}.
         </p>
-        <button type="button" className={t.offerBtn} onClick={open} aria-haspopup="dialog">
-          <Roll>Start a Sprint</Roll>
+        <button type="button" className={s.ctaGhost} onClick={open} aria-haspopup="dialog">
+          Start a Sprint
           <ArrowRight />
         </button>
-        <TickList items={SPRINT.get} />
       </article>
 
       <dialog

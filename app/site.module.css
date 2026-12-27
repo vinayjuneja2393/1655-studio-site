@@ -272,7 +272,8 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: 50%;
+  corner-shape: var(--curve);
   border: 2px solid var(--line-strong);
   color: var(--fg);
   transition: border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
@@ -314,7 +315,8 @@
   gap: 14px;
   height: 48px;
   padding: 0 9px 0 22px;
-  border-radius: 8px;
+  border-radius: 999px;
+  corner-shape: var(--curve);
   background: var(--fg);
   color: var(--cream);
   font-size: 15px;
@@ -360,7 +362,8 @@
   gap: 5px;
   width: 30px;
   height: 30px;
-  border-radius: 5px;
+  border-radius: 50%;
+  corner-shape: var(--curve);
   background: var(--bg);
   transition: background-color 200ms ease-out;
 }
@@ -400,10 +403,6 @@
     background: var(--cream);
     color: var(--ink);
   }
-  .ctaGhost:hover {
-    background: var(--fg);
-    color: var(--bg);
-  }
   .ctaGhost:hover .arrowRight {
     transform: translateX(4px);
   }
@@ -419,14 +418,6 @@
   display: flex;
   flex-direction: column;
   border-bottom: 1px solid currentColor;
-}
-
-.rowMask {
-  overflow: hidden;
-}
-
-.rowWrap {
-  position: relative;
 }
 
 .rowLink,
@@ -487,30 +478,6 @@
   width: 64px;
 }
 
-.copyBtn {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  translate: 0 -50%;
-  min-width: 64px;
-  height: 44px;
-  text-align: end;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  color: var(--muted);
-  transition: color 150ms ease-out;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .copyBtn:hover {
-    color: var(--fg);
-  }
-}
-
 /* Give yellow type an ink field in both themes. */
 :global(#contact) .rowLink:is(:hover, :focus-visible) {
   background: var(--ink);
@@ -522,8 +489,7 @@
   color: var(--yellow);
   transition: transform 220ms var(--ease-out);
 }
-:global(#contact) .rowLink:is(:hover, :focus-visible) .rowDetail,
-:global(#contact) .rowLink:is(:hover, :focus-visible) + .copyBtn {
+:global(#contact) .rowLink:is(:hover, :focus-visible) .rowDetail {
   color: var(--paper);
 }
 :global(#contact) .rowLink:focus-visible {
@@ -555,41 +521,11 @@
   border-top: 2px solid var(--ink);
 }
 
-
-/* The menu's one booking button, under the links. The menu is pink, so this one is ink with a pink arrow. */
+/* The menu's one booking button, under the links. */
 .menuCta {
-  composes: press from "./press.module.css";
-  --edge: var(--ink);
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: clamp(56px, 8vh, 72px);
   margin: 20px var(--gutter) 0;
-  padding: 0 7px 0 24px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: clamp(16px, 1.6vw, 20px);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.menuCta .ctaIcon {
-  width: clamp(42px, 6vh, 56px);
-  height: clamp(42px, 6vh, 56px);
-  background: var(--pink);
-  color: var(--ink);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .menuCta:hover {
-    background: var(--paper);
-    color: var(--ink);
-  }
-  .menuCta:hover .arrow {
-    transform: rotate(45deg);
-  }
+  flex-shrink: 0;
+  --edge: var(--ink);
 }
 
 .menuCurtains {
@@ -658,27 +594,6 @@
 .hero:not(.pageHero) .heroFoot {
   margin-top: 0;
 }
-
-.homeTitle {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .18em .32em;
-  font-size: min(7.95vw, 115px);
-  font-weight: 800;
-  font-stretch: var(--wide-l);
-  letter-spacing: -.04em;
-  line-height: 1.05;
-}
-.homeTitle .lineMask:nth-child(3) { margin-left: auto; }
-@media (max-width: 760px) {
-  .homeTitle {
-    display: grid;
-    font-size: 12.6vw;
-    row-gap: .09em;
-    line-height: 1.06;
-  }
-  .homeTitle .lineMask:nth-child(n) { text-align: start; margin-left: 0; }
-}
 .pageHero {
   min-height: auto;
   padding-top: calc(var(--header-h) + clamp(48px, 10vh, 120px));
@@ -718,18 +633,6 @@
   text-align: end;
 }
 
-/* Once the home lines are up, the mask lets go so the hand-drawn marks can spill past the letters. */
-.homeTitle .lineMask {
-  overflow: visible;
-  clip-path: inset(-1em);
-  animation: unmask calc(var(--in-base) + 0.95s) steps(1, end) backwards;
-}
-
-@keyframes unmask {
-  from { clip-path: inset(0); }
-  to { clip-path: inset(-1em); }
-}
-
 .line {
   display: inline-block;
 }
@@ -764,31 +667,18 @@
   gap: 24px 20px;
 }
 
-/* Says what booking gets you. contain keeps this line from widening the buttons' column. */
-.ctaNote {
-  flex-basis: 100%;
-  contain: inline-size;
-  font-size: 14px;
-  line-height: 1.45;
-  text-align: end;
-  text-wrap: balance;
-  color: var(--muted);
-}
-
 .ctaGhost {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  height: 56px;
-  padding: 0 24px;
-  border-radius: 8px;
-  border: 1.5px solid var(--line-strong);
+  gap: 10px;
+  min-height: 56px;
   color: var(--fg);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
   white-space: nowrap;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out,
-    transform 150ms ease-out;
 }
 
 .arrowRight {
@@ -796,20 +686,18 @@
   transition: transform 200ms var(--ease-out);
 }
 
-.ctaGhost:active {
-  transform: scale(0.96);
-}
-
 .cta {
   composes: press from "./press.module.css";
+  --raised-shadow: var(--yellow);
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  height: 56px;
-  padding: 0 5px 0 24px;
-  background: var(--pink);
+  justify-content: space-between;
+  gap: 18px;
+  height: 60px;
+  padding: 0 7px 0 26px;
+  background: var(--yellow);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -826,9 +714,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 5px;
+  border-radius: 50%;
+  corner-shape: var(--curve);
   background: var(--ink);
-  color: var(--pink);
+  color: var(--yellow);
 }
 
 .ctaIcon .arrow {
@@ -839,8 +728,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
-    background: var(--fg);
-    color: var(--bg);
+    background: var(--ink);
+    color: var(--cream);
   }
   .cta:hover .ctaIcon {
     background: var(--yellow);
@@ -1008,17 +897,6 @@
   transition: transform 420ms var(--ease-out);
 }
 
-.outcomeName {
-  font-size: clamp(40px, 6.4vw, 92px);
-  font-weight: 600;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  word-spacing: normal;
-  text-transform: none;
-  transition: transform 420ms var(--ease-out);
-}
-
 .outcomeText {
   font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 400;
@@ -1056,7 +934,8 @@
   font-size: 14px;
   font-weight: 600;
   border: 1.5px solid currentColor;
-  border-radius: 8px;
+  border-radius: 999px;
+  corner-shape: var(--curve);
 }
 
 .outcome:is(:hover, :focus-within) .outcomeLink {
@@ -1093,9 +972,6 @@
   .outcome:hover .outcomeIncludes {
     color: oklch(0 0 0 / 0.72);
   }
-  .outcome:hover .outcomeName {
-    transform: translateX(12px);
-  }
 }
 
 .sectionNote {
@@ -1116,75 +992,6 @@
   .sectionNote a:hover {
     color: var(--hover-text);
   }
-}
-
-/* Works with: two marquee rows driven by scroll velocity (motion values, no re-renders) */
-
-.toolsSection {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.toolsSection .listTitle {
-  padding: 0 var(--gutter);
-}
-
-.marquee {
-  display: grid;
-  gap: clamp(6px, 1vw, 14px);
-  overflow: hidden;
-  padding: clamp(16px, 2.4vw, 28px) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-}
-
-.vRow {
-  overflow: hidden;
-}
-
-.vTrack {
-  display: flex;
-  width: max-content;
-  animation: platforms 90s linear infinite;
-}
-
-@keyframes platforms {
-  to { transform: translateX(-50%); }
-}
-
-.vRow:hover .vTrack {
-  animation-play-state: paused;
-}
-
-.marqueeList {
-  display: flex;
-  flex-shrink: 0;
-  list-style: none;
-}
-
-.marqueeList li {
-  display: flex;
-  align-items: center;
-  font-size: clamp(40px, 6vw, 86px);
-  font-weight: 600;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: none;
-  white-space: nowrap;
-}
-
-.marqueeList li::after {
-  content: "●";
-  margin: 0 clamp(18px, 2.4vw, 36px);
-  font-size: 0.24em;
-  color: var(--marquee-dot, var(--yellow));
-  -webkit-text-stroke: 0;
-}
-
-.vTrack .marqueeList li {
-  font-size: clamp(30px, 3.6vw, 52px);
 }
 
 /* FAQ accordion. Height opens through grid rows (0fr -> 1fr), so no measuring and it can reverse mid-way.
@@ -1229,37 +1036,21 @@
 }
 
 .faqToggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  width: fit-content;
+  gap: 12px;
   min-height: 56px;
-  margin: clamp(40px, 5vw, 72px) auto 0;
-  padding: 0 28px 0 32px;
-  border-radius: 8px;
-  border: 2px solid var(--edge);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 16px;
+  margin-top: 12px;
+  font-size: 17px;
   font-weight: 650;
-  white-space: nowrap;
-  transition: transform 150ms ease-out;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 .faqToggle:focus-visible {
   outline: 3px solid var(--fg);
   outline-offset: 5px;
 }
-.faqToggle:is(:hover, :focus-visible) {
-  background: var(--yellow);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.faqToggle:active {
-  transform: scale(0.96);
-}
-
 .faqToggle .faqIcon {
   width: 16px;
   height: 16px;
@@ -1270,23 +1061,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .homeTitle .lineMask {
-    animation: none;
-  }
   /* No travel: the names wrap into a plain list, and the copy that made the loop seamless goes. */
-  .vTrack {
-    width: auto;
-    animation: none;
-  }
-  .vTrack .marqueeList {
-    flex-shrink: 1;
-    flex-wrap: wrap;
-    row-gap: 12px;
-    padding: 0 var(--gutter);
-  }
-  .vTrack .marqueeList[aria-hidden] {
-    display: none;
-  }
   .faqMore,
   .faqMoreItem {
     transition: none !important;
@@ -1474,6 +1249,7 @@
 
 .qAnswer {
   border-radius: 999px;
+  corner-shape: var(--curve);
   position: relative;
   overflow: hidden;
   min-width: 112px;
@@ -1649,7 +1425,8 @@
 }
 
 .ghostBtn {
-  border-radius: 8px;
+  border-radius: 999px;
+  corner-shape: var(--curve);
   height: 56px;
   padding: 0 28px;
   border: 2px solid var(--fg);
@@ -1786,99 +1563,42 @@
   }
 }
 
-/* Footer: the menu's columns again, over one very large fox. */
+/* Footer */
 
 .footer {
-  --foot-bg: var(--tone-cream);
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
-  padding: clamp(40px, 5vw, 80px) var(--gutter) env(safe-area-inset-bottom);
-  background: var(--foot-bg);
-  border-top: 2px solid var(--edge);
+  padding: clamp(56px, 6vw, 96px) var(--gutter) env(safe-area-inset-bottom);
 }
-.footFox {
-  position: absolute;
-  z-index: -1;
-  top: 3%;
-  left: -6%;
-  width: 104%;
-  height: auto;
-  color: var(--tone-beige);
-}
-.footTop {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(36px, 5vw, 88px);
-  padding-bottom: clamp(36px, 4vw, 64px);
-}
-.footTop + .footTop { padding-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line-strong); }
-
-/* Ask your AI: a small box beside the links. */
-.askAi {
-  align-self: start;
-  padding: clamp(20px, 2vw, 30px);
-  border: 2px solid var(--edge);
-  border-radius: 14px;
-  background: var(--foot-bg);
-}
-.askAiTitle { font-size: clamp(24px, 2vw, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
-.askAiNote { margin: 8px 0 20px; font-size: 17px; line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
-.askAiLinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.askAiLink {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  border: 2px solid var(--edge);
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 650;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-.askAiLogo { flex-shrink: 0; width: 22px; height: 22px; }
-.askAiLink > :last-child:not(.askAiLogo) { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .askAiLink:hover { background: var(--yellow); color: var(--ink); }
-}
-
-.footPitch p {
-  max-width: 14ch;
-  font-size: clamp(30px, 3.3vw, 50px);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-.footPitch p span { color: var(--muted); }
-.footReach { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 24px; }
-.footReach :is(a, button) {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 17px;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.footNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+.footNav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
 .footCol { display: flex; flex-direction: column; align-items: flex-start; }
-.footLabel { margin-bottom: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.footLabel { margin-bottom: 6px; font-size: 16px; color: var(--muted); }
 .footCol a {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 7px 0;
+  min-height: 44px;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 550;
   line-height: 1.25;
-  color: var(--fg);
 }
+
+/* Ask your AI: one line of words and three links. */
+.askAi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 48px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+.askAiTitle { max-width: 60ch; font-size: 17px; font-weight: 450; line-height: 1.45; color: var(--text-soft); text-wrap: pretty; }
+.askAiLinks { display: flex; flex-wrap: wrap; gap: 0 32px; }
+.askAiLink { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 17px; font-weight: 650; }
+.askAiLogo { flex-shrink: 0; width: 20px; height: 20px; }
 @media (hover: hover) and (pointer: fine) {
-  .footCol a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .footCol a:hover,
+  .askAiLink:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 }
 .socialIcon { width: 18px; height: 18px; margin-right: 10px; flex-shrink: 0; }
 
@@ -1886,9 +1606,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px 24px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-top: 28px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -1941,14 +1660,6 @@
 /* Responsive */
 
 @media (width < 1080px) {
-  .footTop {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .footFox {
-    top: 20%;
-    left: -30%;
-    width: 180%;
-  }
   .heroFoot {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -1956,9 +1667,6 @@
   .heroActions {
     width: 100%;
     justify-content: flex-start;
-  }
-  .ctaNote {
-    text-align: start;
   }
 }
 
@@ -2000,18 +1708,8 @@
   .brandMark {
     height: clamp(22px, calc(10vw - 10px), 26px);
   }
-  .footTop {
-    grid-template-columns: 1fr;
-  }
   .footNav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .askAiLinks {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .askAiLink {
-    justify-content: flex-start;
-    padding: 0 18px;
   }
   /* Phones: every action group is one column of full-width buttons, labels on the left, arrows on the right. */
   .heroActions {
@@ -2021,21 +1719,7 @@
     width: 100%;
   }
   /* In the column, the note sizes to the column like any block, so it can't push the page sideways. */
-  .ctaNote {
-    flex-basis: auto;
-    contain: none;
-  }
-  .ctaGhost {
-    width: 100%;
-    justify-content: space-between;
-    padding: 0 22px 0 26px;
-  }
   .cta {
-    width: 100%;
-    justify-content: space-between;
-  }
-  /* Full width like the other buttons, but its words stay centred so it doesn't read as a fourth question. */
-  .faqToggle {
     width: 100%;
   }
   .rowLink,
@@ -2052,28 +1736,6 @@
   .rowLink > .copySlot {
     grid-column: 2;
     grid-row: 1;
-  }
-  .copyBtn {
-    top: 14px;
-    translate: none;
-  }
-  /* Phone menu: labels only, sized so all seven rows fit on a small phone with the browser bar showing. */
-  .menu {
-    padding-top: calc(var(--header-h) + 12px);
-  }
-  .menu .rowLink {
-    padding: 12px 0 10px;
-    row-gap: 0;
-  }
-  .menu .rowLabel {
-    font-size: clamp(30px, 9vw, 44px);
-  }
-  .menu .rowDetail {
-    display: none;
-  }
-  .menu .arrow {
-    width: 24px;
-    height: 24px;
   }
   .check {
     grid-template-columns: minmax(0, 1fr) 36px;
@@ -2112,54 +1774,15 @@
   }
 }
 
-/* Button colours follow their section. */
-.hero .cta, [aria-labelledby="ready-title"] .cta {
-  --raised-shadow: var(--primary);
-  background-color: var(--primary);
-  color: var(--ink);
-}
-
-.hero .ctaIcon, [aria-labelledby="ready-title"] .ctaIcon {
-  background-color: var(--ink);
-  color: var(--primary);
-}
-
-.hero .ctaGhost, [aria-labelledby="ready-title"] .ctaGhost {
-  background-color: transparent;
-  border-color: currentColor;
-  color: var(--fg);
-}
-
-.headerBook:focus-visible {
+.headerBook:focus-visible,
+.cta:focus-visible {
   background-color: var(--ink);
   color: var(--cream);
-}
-
-:is(.hero, [aria-labelledby="ready-title"]) .cta:focus-visible {
-  background-color: var(--secondary);
-  color: var(--secondary-ink);
-}
-
-:is(.hero, [aria-labelledby="ready-title"]) .cta:focus-visible .ctaIcon {
-  background-color: var(--yellow);
-  color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .headerBook:hover {
     background-color: var(--ink);
     color: var(--cream);
-  }
-  :is(.hero, [aria-labelledby="ready-title"]) .cta:hover,
-  :is(.hero, [aria-labelledby="ready-title"]) .ctaGhost:hover {
-    background-color: var(--secondary);
-    color: var(--secondary-ink);
-  }
-  :is(.hero, [aria-labelledby="ready-title"]) .ctaGhost:hover {
-    border-color: var(--secondary);
-  }
-  :is(.hero, [aria-labelledby="ready-title"]) .cta:hover .ctaIcon {
-    background-color: var(--yellow);
-    color: var(--ink);
   }
 }

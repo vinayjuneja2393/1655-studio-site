@@ -30,11 +30,11 @@ const pages = () =>
   [
     "## Pages",
     "",
-    `- [Home](${SITE_URL}/): what 1655 does, concept work, the plans and prices, how a project runs step by step, FAQ and contact.`,
+    `- [Home](${SITE_URL}/): what 1655 does, the plans and prices, concept work, FAQ and how to book.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLAN_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
     `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
-    `- [Services](${SITE_URL}/services): the website offers and what else 1655 does.`,
+    `- [Services](${SITE_URL}/services): the website offers, what else 1655 does and how a project runs step by step.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
     ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),

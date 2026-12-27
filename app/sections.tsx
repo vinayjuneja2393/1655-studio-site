@@ -1,16 +1,12 @@
 import type { CSSProperties } from "react";
-import { BuyerStory } from "./buyer-story";
-import { CARE, CONCEPTS, EXACT_NOTE, FIRST_NOTE, PLANS, TOOLS, money } from "./home-data";
-import { Mark } from "./mark";
+import { CARE, CONCEPTS, EXACT_NOTE, FIRST_FIVE_OPEN, FIRST_NOTE, PLANS, money } from "./home-data";
 import home from "./home.module.css";
-import { PixelEdge, type Tone } from "./pixel-edge";
 import { PlanCard } from "./plan-card";
-import { OFFERS, SERVICES, serviceHref } from "./services-data";
+import { OFFERS } from "./services-data";
 import s from "./site.module.css";
 import { StartSmall } from "./start-small";
 import t from "./studio.module.css";
-import { TickList } from "./tick-list";
-import { Arrow, Roll, type Surface } from "./ui";
+import { Arrow, type Surface } from "./ui";
 
 /** A hand-drawn-looking arrow between two steps. Points right; CSS turns it down on narrow screens. */
 export function SketchArrow({ className }: { className?: string }) {
@@ -19,28 +15,6 @@ export function SketchArrow({ className }: { className?: string }) {
       <path d="M2 15C16 4 40 3 58 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <path d="M50 5.5L58.5 12.2 49.5 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-/* ---------- What changes: the moment after the bio-link tap, today and with 1655 ---------- */
-
-export function HowIHelp({ surface }: { surface?: Surface } = {}) {
-  return (
-    <section id="how-i-help" className={s.list} data-surface={surface} aria-labelledby="help-title">
-      <p className={s.listTitle}>What changes</p>
-      <div className={t.sectionHead}>
-        <h2 id="help-title" className={t.bigTitle}>
-          From <Mark kind="strike">“DM me”</Mark> to <Mark kind="circle" delay={0.35}>paid.</Mark>
-        </h2>
-        <p className={t.headNote}>
-          Imagine someone finds your coaching offer at 11:42 PM. Give them the price, the details and a way to pay while they’re still interested.
-        </p>
-      </div>
-      <div className={t.stories}>
-        <BuyerStory />
-        <BuyerStory checkout />
-      </div>
-    </section>
   );
 }
 
@@ -84,37 +58,33 @@ export function Services({ title = "Services", surface }: { title?: string; surf
 
 /* ---------- Pricing: a card each for Build and Grow, with add-ons to tick inside, then the Sprint and maintenance. ---------- */
 
-export function Pricing({ tone, from }: { tone: Tone; from: Tone }) {
+export function Pricing() {
   return (
-    <section id="pricing" data-tone={tone} aria-labelledby="pricing-title">
-      <PixelEdge from={from} seed={29} />
-      <div className={home.band}>
-        <p className={home.label}>Pricing</p>
-        <h2 id="pricing-title" className={home.title}>
-          Build it. Then <Mark kind="underline">grow it.</Mark>
-        </h2>
-        <p className={t.pricingNote}>
-          {FIRST_NOTE} {EXACT_NOTE}
-        </p>
+    <section id="pricing" className={home.band} data-tone="cream" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" className={home.title}>
+        Build it. Then grow it.
+      </h2>
+      <p className={t.pricingNote}>
+        {FIRST_NOTE} {EXACT_NOTE}
+      </p>
 
-        <div className={`${t.offers} ${t.plans}`}>
-          {PLANS.map((p) => (
-            <PlanCard key={p.name} plan={p} />
-          ))}
-        </div>
+      <div className={`${t.offers} ${t.plans}`}>
+        {PLANS.map((p) => (
+          <PlanCard key={p.name} plan={p} />
+        ))}
+      </div>
 
-        <div className={t.offers}>
-          <StartSmall />
-          <article id="maintenance" className={t.offer} aria-labelledby="offer-care">
-            <h3 id="offer-care" className={t.offerName}>
-              {CARE.name}
-            </h3>
-            <p className={t.offerPrice}>
-              {money(CARE.price)} <small>a month</small>
-            </p>
-            <TickList items={CARE.get} />
-          </article>
-        </div>
+      <div className={home.also}>
+        <StartSmall />
+        <article id="maintenance" aria-labelledby="offer-care">
+          <h3 id="offer-care">
+            {CARE.name} <span>{money(CARE.price)} a month</span>
+          </h3>
+          <p>
+            {CARE.text} {CARE.note}
+            {FIRST_FIVE_OPEN && " The first month is free for the first 5 clients."}
+          </p>
+        </article>
       </div>
     </section>
   );
@@ -158,68 +128,12 @@ export function ConceptCard({ c }: { c: Concept }) {
         </div>
       </div>
       <div>
-        <p className={t.conceptNum}>Concept</p>
         <h3 className={t.conceptName}>{c.name}</h3>
         <p className={t.conceptWho}>
-          {c.who} · {c.offer}
+          Concept for a {c.who.toLowerCase()}
         </p>
         <p className={t.conceptBrief}>{c.brief}</p>
       </div>
     </article>
-  );
-}
-
-export function Work({ surface }: { surface?: Surface } = {}) {
-  return (
-    <section id="work" className={s.list} data-surface={surface} aria-labelledby="work-title">
-      <p className={s.listTitle}>Work</p>
-      <div className={t.sectionHead}>
-        <h2 id="work-title" className={t.bigTitle}>
-          Two pages I’d build <Mark kind="underline">for you.</Mark>
-        </h2>
-        <p className={t.headNote}>
-          Concepts, not clients (yet). Each one is a real kind of business I build for, and the problem I’d fix first.
-        </p>
-      </div>
-      <div className={t.workGrid}>
-        {CONCEPTS.map((c) => (
-          <ConceptCard key={c.name} c={c} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Works with ---------- */
-
-function MarqueeRow({ items }: { items: string[] }) {
-  const list = (hidden: boolean) => (
-    <ul className={s.marqueeList} aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-
-  return (
-    <div className={s.vRow}>
-      <div className={s.vTrack}>
-        {list(false)}
-        {list(true)}
-      </div>
-    </div>
-  );
-}
-
-export function Tools({ surface }: { surface?: Surface } = {}) {
-  return (
-    <section className={`${s.list} ${s.toolsSection}`} data-surface={surface} aria-labelledby="tools-title">
-      <h2 id="tools-title" className={s.listTitle}>
-        Works with
-      </h2>
-      <div className={s.marquee}>
-        <MarqueeRow items={TOOLS} />
-      </div>
-    </section>
   );
 }

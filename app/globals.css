@@ -15,6 +15,8 @@
   --gutter: max(clamp(16px, 2.2vw, 32px), 50vw - 688px);
   --header-h: 76px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Every button is fully rounded, bent halfway to a squircle (1 is round, 2 is a squircle). Older browsers just round it. */
+  --curve: superellipse(1.5);
 
   --z-menu: 70;
   --z-header: 90;
@@ -24,7 +26,6 @@
 /* Colour bands for the home page. data-tone on a section picks one; the text colours come with it. */
 :root {
   --tone-cream: oklch(0.187 0.003 20);
-  --tone-beige: #211f1c;
   --tone-sage: #2c3327;
   --tone-yellow: var(--yellow);
   --tone-pink: var(--pink);
@@ -32,12 +33,10 @@
 }
 :root[data-theme="light"] {
   --tone-cream: #fffaf0;
-  --tone-beige: #f3eadd;
   --tone-sage: #cfd8c4;
 }
 [data-tone] { background: var(--bg); color: var(--fg); }
 [data-tone="cream"] { --bg: var(--tone-cream); }
-[data-tone="beige"] { --bg: var(--tone-beige); }
 [data-tone="sage"] { --bg: var(--tone-sage); }
 /* These three look the same in both themes, so their text never flips. */
 [data-tone="yellow"],
@@ -115,18 +114,6 @@
   color: var(--fg);
 }
 [data-surface="soft"], [data-surface="sun"] { --bg: var(--inset); }
-[data-surface="sun"] { --marquee-dot: var(--pink); }
-[aria-labelledby="ready-title"] {
-  --bg: var(--banner-bg);
-  --marker: var(--pen);
-  background-color: var(--bg);
-}
-:root[data-theme="light"] [aria-labelledby="ready-title"] {
-  --marker: var(--paper);
-  --text-soft: var(--ink);
-  --line-strong: var(--ink);
-}
-
 /* Vercel can inject its feedback launcher after the initial page render. */
 html[data-preview] vercel-live-feedback,
 html[data-preview] iframe[src^="https://vercel.live/_next-live/feedback/"] {
