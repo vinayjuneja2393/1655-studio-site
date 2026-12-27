@@ -271,7 +271,7 @@ export const SERVICES: Service[] = [
       title: "What does Kajabi or Skool setup cost?",
       rows: [
         addonRow(BUILD, "platform", " Connected to your site and tested."),
-        addonRow(GROW, "platform", " The price shown is for the first one."),
+        addonRow(GROW, "platform"),
         addonRow(GROW, "apps"),
       ],
     },

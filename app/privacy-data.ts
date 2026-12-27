@@ -6,7 +6,7 @@ import { EMAIL } from "./links";
 import { PHONE_TEST } from "./scan/phone";
 
 /** ISO date, YYYY-MM-DD. */
-export const PRIVACY_UPDATED = "2026-12-24";
+export const PRIVACY_UPDATED = "2026-12-27";
 
 export const PRIVACY_LEDE =
   "What this website collects about you, who sees it and how to get it deleted. There’s no mailing list, and I don’t sell your details.";
@@ -28,7 +28,7 @@ export const PRIVACY: Block[] = [
   table(
     ["When you", "What’s collected", "Who handles it"],
     ["Read the site", "Pages you open, the site you came from, your rough location, device and browser", "[Vercel](https://vercel.com/legal/privacy-policy), which hosts the site, and [Microsoft Clarity](https://www.microsoft.com/privacy/privacystatement)"],
-    ["Send the form", "Your name, email, website, what you sell, what isn’t working and any notes", "[Resend](https://resend.com/legal/privacy-policy) delivers it to my Gmail inbox"],
+    ["Send the form", "Your name, email, website, what you sell, what isn’t working and any notes", "[Resend](https://resend.com/legal/privacy-policy) delivers it to my inbox, hello@1655.studio"],
     ["Use the chat", "What you type", "[Google Gemini](https://policies.google.com/privacy)"],
     ["Use a website checker", "The link you type in", PHONE_TEST ? "My server opens that page, then forgets it. The website analyzer also sends the link to [Google](https://policies.google.com/privacy)" : "My server opens that page, then forgets it"],
     ["Book a call", "Your name, email and anything you add to the booking", "[Cal.com](https://cal.com/privacy)"],

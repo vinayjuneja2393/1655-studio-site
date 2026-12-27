@@ -166,7 +166,6 @@
 
 .dropPrice {
   float: right;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Splits the two website offers from everything else. */
@@ -2036,8 +2035,8 @@
 .plans { margin-top: clamp(32px, 4vw, 60px); }
 /* The two plans share their rows, so taglines, prices, buttons and lists start on the same lines. */
 @media (width >= 960px) {
-  .plans { grid-template-rows: repeat(6, auto) 1fr; row-gap: 0; }
-  .plans .offer { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+  .plans { grid-template-rows: repeat(9, auto); row-gap: 0; }
+  .plans .offer { display: grid; grid-row: span 9; grid-template-rows: subgrid; }
 }
 .offer {
   --tick: currentColor;
@@ -2098,7 +2097,6 @@
   line-height: 1.3;
 }
 .offerPrice {
-  /* The real price sits beside the big one, or under it in one piece when a phone is too narrow. */
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -2186,32 +2184,30 @@
 .ticks span { text-wrap: pretty; }
 .ticks b { font-weight: 700; }
 
-/* Add-ons inside a plan: the whole row is the target, and the box fills when it's ticked. */
+/* Add-ons at the end of a plan: the whole row is the target, and the box fills when it's ticked. */
 .adds {
   display: grid;
   align-content: start;
   gap: 10px;
   min-width: 0;
-  margin-top: 26px;
+  margin-top: 30px;
   border: 0;
 }
-.adds legend { margin-bottom: 12px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; }
+.adds legend { margin-bottom: 14px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; }
 .add {
-  border: 2px solid color-mix(in srgb, currentColor 34%, transparent);
-  border-radius: 14px;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.add[data-on="true"] { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); }
-.add > label {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);
   gap: 14px;
   padding: 15px 16px;
+  border: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 14px;
   font-size: clamp(16px, 1.15vw, 17px);
   line-height: 1.4;
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-.add > label > input {
+.add:has(input:checked) { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); }
+.add input {
   appearance: none;
   color: inherit; /* inputs default to black, which vanishes on the black card */
   width: 26px;
@@ -2221,44 +2217,59 @@
   background: center / 18px no-repeat;
   cursor: pointer;
 }
-.add > label > input:checked { background-color: currentColor; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-.offer[data-tone="build"] .add > label > input:checked { border-color: var(--pink); background-color: var(--pink); }
-.offer[data-tone="grow"] .add > label > input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-.add b { font-weight: 700; }
-.add em { float: right; margin-left: 12px; font-style: normal; font-weight: 600; }
+.offer[data-tone="build"] .add input:checked {
+  border-color: var(--pink);
+  background-color: var(--pink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.offer[data-tone="grow"] .add input:checked {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.add span { display: block; text-wrap: pretty; }
+.add .addHead { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.add b, .add strong { font-weight: 700; }
+.add em { display: block; margin-top: 4px; font-style: normal; font-weight: 600; text-wrap: pretty; }
 .offer[data-tone="build"] .add em { color: var(--yellow); }
-.add > label > span > span { display: block; margin-top: 2px; clear: left; text-wrap: pretty; }
-.add:has(> label > input:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+.add:has(input:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+.add input:focus-visible { outline: none; }
 @media (hover: hover) and (pointer: fine) {
   .add:hover { border-color: currentColor; }
 }
-.howMany { display: flex; gap: 8px; padding: 0 16px 16px 56px; }
-.howMany label { cursor: pointer; }
-.howMany input { position: absolute; opacity: 0; pointer-events: none; }
-.howMany span {
+
+/* What it all comes to, right under the boxes. */
+.total {
   display: grid;
-  place-items: center;
-  width: 48px;
-  height: 44px;
-  border: 2px solid currentColor;
-  border-radius: 10px;
-  font-size: 17px;
-  font-weight: 680;
-  font-variant-numeric: tabular-nums;
+  gap: 20px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
 }
-.howMany input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.howMany input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 3px; }
+.totalPrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+.totalPrice span {
+  font-size: clamp(44px, 4vw, 56px);
+  font-weight: 740;
+  letter-spacing: -.05em;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.totalPrice small { font-size: 17px; white-space: nowrap; }
+.total .offerBtn { margin-top: 0; }
 
 @media (width < 960px) {
   .offers { grid-template-columns: minmax(0, 1fr); }
 }
 @media (width < 560px) {
   .offerActions { flex-direction: column; align-items: stretch; }
-  .add em { float: none; display: block; margin-left: 0; }
-  /* Keeps a line free under the big price, so ticking a box doesn't push the list down. */
-  .plans .offerPrice { align-content: flex-start; min-height: calc(1em + 24px); }
-  .adds { margin-top: 12px; }
-  .howMany { padding-left: 16px; }
   .offerActions .offerBtn { flex: none; }
   .offerContact { align-self: center; }
 }

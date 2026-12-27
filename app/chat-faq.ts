@@ -1,7 +1,7 @@
 // The free answer engine: no AI, no outside service. It matches the visitor's question to the closest
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
-import { BUILD, CARE, DATES, GROW, SPRINT, STARTS_AT, money, withAddon } from "./home-data";
+import { BUILD, CARE, DATES, GROW, SPRINT, STARTS_AT, money } from "./home-data";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -21,7 +21,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
-    answer: `You can add platform setup (${withAddon(BUILD, "platform").price}) or a 2-month SEO, blog and email contract (${withAddon(BUILD, "contract").price}). Tick them to see your total: 1655.studio/#pricing`,
+    answer: "On Build, platform setup is free for the first 5 clients and the 2-month contract adds $300. On Grow, up to 3 platforms adds $600 and app connections add $300. Tick them: 1655.studio/#pricing",
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "sprint", "one page", "single page", "template"],

@@ -97,14 +97,16 @@ export const TOOLS = [
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export type TickItem = { what: string; why: string };
-/** Something a visitor can tick inside a plan's card. Amounts end in 0, so the total still ends in 7. */
+/** Something a visitor can tick at the end of a plan's card. Amounts end in 0, so the total still ends in 7. */
 export type Addon = {
   id: string;
   name: string;
   what: string;
+  /** What it normally adds. */
   add: number;
-  /** How many they can take. Only shown when it's more than one. */
-  max?: number;
+  /** How much of that the first 5 clients don't pay, and the line that says so. */
+  free?: number;
+  freeNote?: string;
 };
 export type Plan = {
   name: string;
@@ -119,7 +121,9 @@ export type Plan = {
 };
 
 /** While this is on, the first 5 clients get one platform setup and a month of maintenance free. Turn it off after the fifth. */
-export const FIRST_FIVE = { open: true, freeAddon: "platform" };
+export const FIRST_FIVE_OPEN: boolean = true;
+/** What an add-on costs right now. */
+export const addonPrice = (a: Addon) => a.add - (FIRST_FIVE_OPEN ? (a.free ?? 0) : 0);
 
 /** The two plans. The site gives a starting price; the exact figure is given on the call. */
 export const BUILD: Plan = {
@@ -140,12 +144,19 @@ export const BUILD: Plan = {
     { what: "15 days of support", why: "after your site is live" },
   ],
   addons: [
-    { id: "platform", name: "Platform setup", what: "1 platform, like Kajabi, Teachable or Skool.", add: 300 },
+    {
+      id: "platform",
+      name: "Platform setup",
+      what: "1 platform, like Kajabi, Teachable or Skool.",
+      add: 300,
+      free: 300,
+      freeNote: "Free for the first 5 clients. $300 after that.",
+    },
     {
       id: "contract",
       name: "2-month contract",
       what: "SEO and AEO, 5–7 blogs, and your newsletter and emails set up.",
-      add: 700,
+      add: 300,
     },
   ],
 };
@@ -167,27 +178,32 @@ export const GROW: Plan = {
     { what: "1 month of support", why: "after the 4 months" },
   ],
   addons: [
-    { id: "platform", name: "Platform setup", what: "Up to 3 platforms, like Kajabi, Teachable or Skool.", add: 300, max: 3 },
+    {
+      id: "platform",
+      name: "Platform setup",
+      what: "Up to 3 platforms, like Kajabi, Teachable or Skool.",
+      add: 900,
+      free: 300,
+      freeNote: "1 is free for the first 5 clients. More than one costs $600.",
+    },
     { id: "apps", name: "App connections", what: "Zapier, email and up to 5 other apps.", add: 300 },
   ],
 };
 
 export const PLANS = [BUILD, GROW];
 
-/** What a plan comes to with one of its add-ons: "$1,297 with Build". */
-export const withAddon = (p: Plan, id: string) => {
-  const a = p.addons.find((x) => x.id === id)!;
-  return { a, price: `${money(p.price + a.add)} with ${p.name}` };
-};
+/** "+$600", or "Free" while the first-5 offer covers all of it. */
+export const addonLabel = (a: Addon) => (addonPrice(a) === 0 ? "Free" : `+${money(addonPrice(a))}`);
+/** One add-on as a sentence: what it adds, what it is and what the first 5 get. */
+const addonLine = (a: Addon) =>
+  `${a.name}: ${addonPrice(a) === 0 ? "" : `adds ${money(addonPrice(a))}. `}${a.what}${FIRST_FIVE_OPEN && a.freeNote ? ` ${a.freeNote}` : ""}`;
 /** Every add-on in one plain line each, for the FAQ, the chat and the llms files. */
-export const ADDON_LINES = PLANS.flatMap((p) =>
-  p.addons.map((a) => `${p.name} with ${a.name.toLowerCase()}: ${money(p.price + a.add)}${a.max ? " for the first one" : ""}. ${a.what}`),
-);
-export const ADDONS_NOTE = "Tick them inside each plan at 1655.studio/#pricing to see your total.";
+export const ADDON_LINES = PLANS.flatMap((p) => p.addons.map((a) => `${p.name} + ${addonLine(a)}`));
+export const ADDONS_NOTE = "Tick them at the end of each plan at 1655.studio/#pricing to see your total.";
 
 export const CARE = {
   name: "Monthly maintenance",
-  price: 297,
+  price: 367,
   text: "Up to 15 hours in total, every month: site edits, copy changes, fixes and a monthly check on how you show up in Google and AI answers.",
   note: "It’s optional, and starts when your support ends.",
   get: [
@@ -195,14 +211,14 @@ export const CARE = {
     { what: "Site edits", why: "copy changes and fixes" },
     { what: "A monthly check", why: "on how you show up in Google and AI answers" },
     { what: "Optional", why: "and starts when your support ends" },
-    ...(FIRST_FIVE.open ? [{ what: "First month free", why: "for the first 5 clients" }] : []),
+    ...(FIRST_FIVE_OPEN ? [{ what: "First month free", why: "for the first 5 clients" }] : []),
   ],
 };
 
 /** The one smaller way in. Not a plan: one page, with the client's own words. */
 export const SPRINT = {
   name: "Sprint Website Design",
-  price: 297,
+  price: 197,
   text: "One page, or a ready-made template, set up for you with your words and photos.",
   short: "One page or a template, set up fast.",
   days: "3–5 days",
@@ -228,8 +244,9 @@ export const PRICE_HEAD = ["What", "Price", "What you get", "When"];
 export const buildRow = (what: string) => [BUILD.name, from(BUILD), what, "Agreed in writing"];
 export const growRow = (what: string) => [GROW.name, from(GROW), what, "4-month contract"];
 export const addonRow = (p: Plan, id: string, more = "") => {
-  const { a, price } = withAddon(p, id);
-  return [`${p.name} + ${a.name.toLowerCase()}`, price.replace(` with ${p.name}`, ""), `${a.what}${more}`, "Agreed in writing"];
+  const a = p.addons.find((x) => x.id === id)!;
+  const note = FIRST_FIVE_OPEN && a.freeNote ? ` ${a.freeNote}` : "";
+  return [`${p.name} + ${a.name.toLowerCase()}`, addonLabel(a), `${a.what}${note}${more}`, "Agreed in writing"];
 };
 export const SPRINT_ROW = [SPRINT.name, `${money(SPRINT.price)}, one time`, `${SPRINT.text} ${SPRINT.vsPlan}`, SPRINT.days];
 export const CARE_ROW = [CARE.name, `${money(CARE.price)} a month`, CARE.text, "Starts after launch"];
