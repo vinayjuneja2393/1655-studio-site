@@ -156,7 +156,7 @@ export const BUILD: Plan = {
       id: "contract",
       name: "2-month contract",
       what: "SEO and AEO, 5–7 blogs, and your newsletter and emails set up.",
-      add: 300,
+      add: 500,
     },
   ],
 };

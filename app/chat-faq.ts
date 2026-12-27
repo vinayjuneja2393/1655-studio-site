@@ -21,7 +21,7 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
   },
   {
     keys: ["add on", "add ons", "addon", "addons", "extra", "extras"],
-    answer: "On Build, platform setup is free for the first 5 clients and the 2-month contract adds $300. On Grow, up to 3 platforms adds $600 and app connections add $300. Tick them: 1655.studio/#pricing",
+    answer: "On Build, platform setup is free for the first 5 clients and the 2-month contract adds $500. On Grow, up to 3 platforms adds $600 and app connections add $300. Tick them: 1655.studio/#pricing",
   },
   {
     keys: ["small", "cheaper", "starter", "smaller", "sprint", "one page", "single page", "template"],
