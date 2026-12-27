@@ -21,6 +21,48 @@
   --z-intro: 100;
 }
 
+/* Colour bands for the home page. data-tone on a section picks one; the text colours come with it. */
+:root {
+  --tone-cream: oklch(0.187 0.003 20);
+  --tone-beige: #211f1c;
+  --tone-sage: #2c3327;
+  --tone-yellow: var(--yellow);
+  --tone-pink: var(--pink);
+  --tone-ink: #000;
+}
+:root[data-theme="light"] {
+  --tone-cream: #fffaf0;
+  --tone-beige: #f3eadd;
+  --tone-sage: #cfd8c4;
+}
+[data-tone] { background: var(--bg); color: var(--fg); }
+[data-tone="cream"] { --bg: var(--tone-cream); }
+[data-tone="beige"] { --bg: var(--tone-beige); }
+[data-tone="sage"] { --bg: var(--tone-sage); }
+/* These three look the same in both themes, so their text never flips. */
+[data-tone="yellow"],
+[data-tone="pink"] {
+  --fg: var(--ink);
+  --text-soft: #000000d9;
+  --muted: #000000bf;
+  --line: #00000033;
+  --line-strong: #000;
+  --edge: var(--ink);
+  --hover-text: var(--ink);
+}
+[data-tone="yellow"] { --bg: var(--tone-yellow); }
+[data-tone="pink"] { --bg: var(--tone-pink); }
+[data-tone="ink"] {
+  --bg: var(--tone-ink);
+  --fg: var(--cream);
+  --text-soft: #fff7e8d9;
+  --muted: #fff7e8b3;
+  --line: #ffffff33;
+  --line-strong: #ffffff66;
+  --edge: var(--cream);
+  --hover-text: var(--yellow);
+}
+
 /* The site uses a paper canvas, one inset tone and a dark field for process. */
 :root {
   --edge: var(--cream);
@@ -49,8 +91,8 @@
 
 :root[data-theme="light"] {
   --edge: var(--ink);
-  --bg: oklch(0.986 0.004 85);
-  --inset: oklch(0.958 0.006 85);
+  --bg: #fffaf0;
+  --inset: #f8f0e3;
   --fg: var(--ink);
   --text-soft: oklch(0.292 0.004 72);
   --muted: oklch(0.427 0.005 72);
@@ -72,20 +114,8 @@
   background: var(--bg);
   color: var(--fg);
 }
-[data-surface="soft"], [data-surface="sun"], #pricing { --bg: var(--inset); }
+[data-surface="soft"], [data-surface="sun"] { --bg: var(--inset); }
 [data-surface="sun"] { --marquee-dot: var(--pink); }
-#about { --marker: var(--pink); }
-#how-it-works {
-  --bg: oklch(0.15 0.003 20);
-  --fg: var(--paper);
-  --text-soft: #f8f7f5;
-  --muted: #d0cecc;
-  --line: #ffffff40;
-  --line-strong: #ffffff66;
-  --hover-text: #ff6497;
-  --accent-text: var(--pink);
-  --edge: var(--cream);
-}
 [aria-labelledby="ready-title"] {
   --bg: var(--banner-bg);
   --marker: var(--pen);

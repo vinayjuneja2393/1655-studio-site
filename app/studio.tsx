@@ -4,6 +4,7 @@ import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
+import { PixelEdge } from "./pixel-edge";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
 import { OFFERS, SERVICES, serviceHref, type Service } from "./services-data";
@@ -164,7 +165,7 @@ export function rich(text: string): ReactNode {
   });
 }
 
-function PostCover({ post, large }: { post: Post; large?: boolean }) {
+export function PostCover({ post, large }: { post: Post; large?: boolean }) {
   return (
     <div className={`${t.postCover} ${large ? t.postCoverLarge : ""}`} data-tone={post.tone} aria-hidden="true">
       <BlogArt slug={post.slug} />
@@ -211,19 +212,22 @@ export function BlogPreview({ surface }: { surface?: Surface } = {}) {
 
 /* ---------- Closing CTA: a yes for people ready to talk, a free first step for everyone else ---------- */
 
-export function ReadyCta({ surface }: { surface?: Surface } = {}) {
+export function ReadyCta() {
   return (
-    <section className={t.ready} data-surface={surface} aria-labelledby="ready-title">
-      <h2 id="ready-title" className={t.readyTitle}>
-        Ready when <Mark kind="circle">you are.</Mark>
-      </h2>
-      <p className={t.readyText}>
-        Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
-        way.
-      </p>
-      <div className={t.readyActions}>
-        <BookCta label="Yes, book my free call" />
-        <AuditCta label="Not yet? Audit my bio link" />
+    <section aria-labelledby="ready-title">
+      <PixelEdge from="cream" seed={11} />
+      <div className={t.ready}>
+        <h2 id="ready-title" className={t.readyTitle}>
+          Ready when <Mark kind="circle">you are.</Mark>
+        </h2>
+        <p className={t.readyText}>
+          Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
+          way.
+        </p>
+        <div className={t.readyActions}>
+          <BookCta label="Yes, book my free call" />
+          <AuditCta label="Not yet? Audit my bio link" />
+        </div>
       </div>
     </section>
   );

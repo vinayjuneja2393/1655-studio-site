@@ -1,41 +1,10 @@
-import { EMAIL } from "../../links";
+import { limited, sendForm, text } from "../../send-form";
 import { ISSUES, OTHER, SELLS, describe } from "../../start-small-options";
 
 export const maxDuration = 15;
 
 // The Sprint form on the pricing section posts here, and Resend emails the answers to Vinay.
-// Needs RESEND_API_KEY in Vercel. Without it this answers 503 and the form opens a prefilled email
-// instead. The sender must be on a domain verified in Resend (1655.studio is).
-const KEY = process.env.RESEND_API_KEY;
-const FROM = "1655 Studio <forms@1655.studio>";
-const TO = EMAIL;
-
-const WINDOW_MS = 10 * 60 * 1000;
-const PER_WINDOW = 5;
-
-// Best effort: counts live per server instance, enough to stop one person from flooding the inbox.
-const hits = new Map<string, { count: number; reset: number }>();
-
-function limited(ip: string) {
-  const now = Date.now();
-  const entry = hits.get(ip);
-  if (!entry || entry.reset < now) {
-    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > PER_WINDOW;
-}
-
 const fail = (status: number, error: string) => Response.json({ error }, { status });
-
-/** A trimmed answer, "" when missing, null when it's longer than the form allows. Only the note keeps line breaks. */
-function text(value: unknown, max: number, keepLines = false) {
-  if (typeof value !== "string") return "";
-  const v = value.trim();
-  if (v.length > max) return null;
-  return keepLines ? v : v.replace(/\s+/g, " ");
-}
 
 /** Ticked options, in list order. null unless there's at least one and every one is on the list. */
 function picks(value: unknown, allowed: readonly string[]) {
@@ -72,10 +41,7 @@ export async function POST(req: Request) {
   if ((sells.includes(OTHER) && !sellsOther) || (issue.includes(OTHER) && !issueOther)) return fail(400, "invalid");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "invalid");
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (limited(ip)) return fail(429, "too_many");
-
-  if (!KEY) return fail(503, "not_configured");
+  if (limited(req)) return fail(429, "too_many");
 
   const lines = [
     `Name: ${name}`,
@@ -91,27 +57,6 @@ export async function POST(req: Request) {
   if (found) lines.push("", `Found 1655 through: ${found}`);
   lines.push("", "Sent from the Sprint form on 1655.studio. Reply to this email to answer them.");
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: FROM,
-        to: [TO],
-        reply_to: email,
-        subject: `Sprint: ${name}`,
-        text: lines.join("\n"),
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) {
-      console.error(`1655 form: Resend answered ${res.status}`);
-      return fail(502, "send_failed");
-    }
-  } catch (error) {
-    console.error("1655 form: Resend unreachable", error instanceof Error ? error.message : error);
-    return fail(502, "send_failed");
-  }
-
-  return Response.json({ ok: true });
+  const status = await sendForm({ subject: `Sprint: ${name}`, lines, replyTo: email });
+  return status === 200 ? Response.json({ ok: true }) : fail(status, status === 503 ? "not_configured" : "send_failed");
 }

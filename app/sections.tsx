@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import { BuyerStory } from "./buyer-story";
 import { CARE, CONCEPTS, EXACT_NOTE, FIRST_NOTE, PLANS, TOOLS, money } from "./home-data";
 import { Mark } from "./mark";
+import home from "./home.module.css";
+import { PixelEdge, type Tone } from "./pixel-edge";
 import { PlanCard } from "./plan-card";
 import { OFFERS, SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
@@ -82,34 +84,37 @@ export function Services({ title = "Services", surface }: { title?: string; surf
 
 /* ---------- Pricing: a card each for Build and Grow, with add-ons to tick inside, then the Sprint and maintenance. ---------- */
 
-export function Pricing({ surface }: { surface?: Surface } = {}) {
+export function Pricing({ tone, from }: { tone: Tone; from: Tone }) {
   return (
-    <section id="pricing" className={s.list} data-surface={surface} aria-labelledby="pricing-title">
-      <p className={s.listTitle}>Pricing</p>
-      <h2 id="pricing-title" className={`${t.bigTitle} ${t.pricingTitle}`}>
-        Build it. Then <Mark kind="underline">grow it.</Mark>
-      </h2>
-      <p className={t.pricingNote}>
-        {FIRST_NOTE} {EXACT_NOTE}
-      </p>
+    <section id="pricing" data-tone={tone} aria-labelledby="pricing-title">
+      <PixelEdge from={from} seed={29} />
+      <div className={home.band}>
+        <p className={home.label}>Pricing</p>
+        <h2 id="pricing-title" className={home.title}>
+          Build it. Then <Mark kind="underline">grow it.</Mark>
+        </h2>
+        <p className={t.pricingNote}>
+          {FIRST_NOTE} {EXACT_NOTE}
+        </p>
 
-      <div className={`${t.offers} ${t.plans}`}>
-        {PLANS.map((p) => (
-          <PlanCard key={p.name} plan={p} />
-        ))}
-      </div>
+        <div className={`${t.offers} ${t.plans}`}>
+          {PLANS.map((p) => (
+            <PlanCard key={p.name} plan={p} />
+          ))}
+        </div>
 
-      <div className={t.offers}>
-        <StartSmall />
-        <article className={t.offer} aria-labelledby="offer-care">
-          <h3 id="offer-care" className={t.offerName}>
-            {CARE.name}
-          </h3>
-          <p className={t.offerPrice}>
-            {money(CARE.price)} <small>a month</small>
-          </p>
-          <TickList items={CARE.get} />
-        </article>
+        <div className={t.offers}>
+          <StartSmall />
+          <article id="maintenance" className={t.offer} aria-labelledby="offer-care">
+            <h3 id="offer-care" className={t.offerName}>
+              {CARE.name}
+            </h3>
+            <p className={t.offerPrice}>
+              {money(CARE.price)} <small>a month</small>
+            </p>
+            <TickList items={CARE.get} />
+          </article>
+        </div>
       </div>
     </section>
   );
@@ -159,13 +164,6 @@ export function ConceptCard({ c }: { c: Concept }) {
           {c.who} · {c.offer}
         </p>
         <p className={t.conceptBrief}>{c.brief}</p>
-        <p className={t.conceptTags}>
-          {c.services.map((slug) => (
-            <a key={slug} href={serviceHref(slug)}>
-              {SERVICES.find((sv) => sv.slug === slug)?.name}
-            </a>
-          ))}
-        </p>
       </div>
     </article>
   );

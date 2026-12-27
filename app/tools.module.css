@@ -181,7 +181,7 @@
   height: 60px;
   padding: 0 22px;
   border: 2px solid var(--fg);
-  border-radius: 999px;
+  border-radius: 8px;
   background: transparent;
   color: var(--fg);
   font: inherit;
@@ -206,7 +206,7 @@
   min-width: 168px;
   height: 60px;
   padding: 0 28px;
-  border-radius: 999px;
+  border-radius: 5px;
   background: var(--primary);
   color: var(--ink);
   font-size: 16px;

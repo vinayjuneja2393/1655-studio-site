@@ -5,7 +5,7 @@
   --shift: 0px;
   --depth: calc(var(--lift) - var(--shift));
   border: 2px solid var(--edge);
-  border-radius: 999px;
+  border-radius: 8px;
   box-shadow: var(--depth) var(--depth) 0 var(--shadow-color, var(--edge));
   translate: var(--shift) var(--shift);
   /* Swap text and face colours together to avoid losing contrast mid-transition. */

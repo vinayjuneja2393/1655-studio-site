@@ -7,12 +7,11 @@ import { AskAi } from "./ask-ai";
 import { Chat } from "./chat";
 import { openChat } from "./chat-events";
 import { FooterMark } from "./footer-mark";
-import { HeaderNav } from "./header-nav";
-import { PLANS, money } from "./home-data";
-import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
-import { CONTACT, RowLink, type Row } from "./rows";
+import { Fox } from "./fox";
+import { HeaderNav, MobileNav } from "./header-nav";
+import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
+import { RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
 import s from "./site.module.css";
-import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 import { Arrow, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
 import { Wordmark } from "./wordmark";
 
@@ -75,14 +74,6 @@ function ThemeToggle() {
   );
 }
 
-const MENU: Row[] = [
-  { label: "Services", detail: "Build · Grow · Sprint · Sales pages · Emails · Platforms", href: "/services" },
-  { label: "Pricing", detail: PLANS.map((p) => `${p.name} from ${money(p.price)}`).join(" · "), href: "/#pricing" },
-  { label: "Free tools", detail: "Platform picker · Website and SEO checks", href: TOOLS_PAGE.path },
-  { label: "Blog", detail: "Notes on selling without DMs", href: "/blog" },
-  ...CONTACT.slice(1),
-  { label: "AI Labs", detail: LABS.map((lab) => lab.name).join(", "), href: "/labs" },
-];
 
 function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navRef = useRef<HTMLElement>(null);
@@ -92,7 +83,7 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    navRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    navRef.current?.querySelector("summary")?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
@@ -117,27 +108,24 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
               <m.div
                 key={i}
                 variants={{
-                  closed: { scaleY: 0, transition: { duration: 0.32, ease: CURTAIN_EASE, delay: (COLS - 1 - i) * 0.025 } },
-                  open: { scaleY: 1, transition: { duration: 0.45, ease: CURTAIN_EASE, delay: i * 0.035 } },
+                  closed: { scaleY: 0, transition: { duration: 0.28, ease: CURTAIN_EASE, delay: (COLS - 1 - i) * 0.02 } },
+                  open: { scaleY: 1, transition: { duration: 0.36, ease: CURTAIN_EASE, delay: i * 0.025 } },
                 }}
               />
             ))}
           </div>
 
-          <nav ref={navRef} className={s.rows}>
-            {MENU.map((row, i) => (
-              <div key={row.label} className={s.rowMask}>
-                <m.div
-                  variants={{
-                    closed: { y: "110%", transition: { duration: 0.18 } },
-                    open: { y: "0%", transition: { duration: 0.5, ease: OUT_EASE, delay: 0.22 + i * 0.045 } },
-                  }}
-                >
-                  <RowLink row={row} onClick={onClose} />
-                </m.div>
-              </div>
-            ))}
-          </nav>
+          <m.nav
+            ref={navRef}
+            className={s.menuNav}
+            aria-label="Main"
+            variants={{
+              closed: { opacity: 0, transition: { duration: 0.12 } },
+              open: { opacity: 1, transition: { duration: 0.25, ease: OUT_EASE, delay: 0.22 } },
+            }}
+          >
+            <MobileNav onClose={onClose} />
+          </m.nav>
 
           <m.a
             className={s.menuCta}
@@ -147,7 +135,7 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
             onClick={onClose}
             variants={{
               closed: { opacity: 0, y: 16, transition: { duration: 0.15 } },
-              open: { opacity: 1, y: 0, transition: { duration: 0.5, ease: OUT_EASE, delay: 0.22 + MENU.length * 0.045 } },
+              open: { opacity: 1, y: 0, transition: { duration: 0.5, ease: OUT_EASE, delay: 0.3 } },
             }}
           >
             <Roll>{BOOK_LABEL}</Roll>
@@ -158,6 +146,22 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </m.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** A footer column. Only pages that exist: the "soon" ones stay in the menu. */
+function FootCol({ title, items }: { title: string; items: NavItem[] }) {
+  return (
+    <div className={s.footCol}>
+      <p className={s.footLabel}>{title}</p>
+      {items
+        .filter((x) => x.href)
+        .map((x) => (
+          <a key={x.name} href={x.href}>
+            {x.name}
+          </a>
+        ))}
+    </div>
   );
 }
 
@@ -217,44 +221,39 @@ export default function Site({ children }: { children: ReactNode }) {
       {children}
 
       <footer className={s.footer}>
-        <AskAi />
+        <Fox className={s.footFox} eye="var(--foot-bg)" />
         <div className={s.footTop}>
-          <p className={s.footPitch}>
-            Your content sells.
-            <br />
-            Your page should too.
-          </p>
-          <nav className={s.footNav} aria-label="Footer">
-            <div className={s.footCol}>
-              <p className={s.footLabel}>Free tools</p>
-              {SITE_TOOLS.map((tool) => (
-                <a key={tool.path} href={tool.path}>
-                  {tool.name.replace("Website ", "").replace(/^./, (c) => c.toUpperCase())}
-                </a>
-              ))}
-              <a href="/check">Bio link audit</a>
-            </div>
-            <div className={s.footCol}>
-              <p className={s.footLabel}>Studio</p>
-              <a href="/services">Services</a>
-              <a href="/websites-for-coaches">Websites for coaches</a>
-              <a href="/about">About</a>
-              <a href="/#work">Work</a>
-              <a href="/#pricing">Pricing</a>
-              <a href="/#how-it-works">How it works</a>
-              <a href="/blog">Blog</a>
-              <a href="/#faq">FAQs</a>
-              <a href="/labs">AI Labs</a>
-            </div>
-            <div className={s.footCol}>
-              <p className={s.footLabel}>Contact</p>
+          <nav className={s.footNav} aria-label="Services">
+            {SERVICE_COLUMNS.map((c) => (
+              <FootCol key={c.title} title={c.title} items={c.items} />
+            ))}
+          </nav>
+          <div className={s.footPitch}>
+            <p>
+              You scrolled all the way down. <span>Might as well say hi.</span>
+            </p>
+            <div className={s.footReach}>
               <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                Book a call
+                {BOOK_LABEL}
               </a>
-              <a href={`mailto:${EMAIL}`}>Email me</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <button type="button" onClick={openChat}>
                 Chat with 1655
               </button>
+            </div>
+          </div>
+        </div>
+        <div className={s.footTop}>
+          <nav className={s.footNav} aria-label="Footer">
+            <FootCol title="Resources" items={RESOURCES} />
+            <div className={s.footCol}>
+              <p className={s.footLabel}>1655</p>
+              <a href="/about">About me</a>
+              <a href="/services">All services</a>
+              <a href="/websites-for-coaches">Websites for coaches</a>
+              <a href="/#pricing">Pricing</a>
+              <a href="/#how-it-works">How it works</a>
+              <a href="/#faq">Questions</a>
             </div>
             <div className={s.footCol}>
               <p className={s.footLabel}>Follow</p>
@@ -271,6 +270,7 @@ export default function Site({ children }: { children: ReactNode }) {
               </a>
             </div>
           </nav>
+          <AskAi />
         </div>
         <div className={s.footRow}>
           <span>© 2026 1655 Studio</span>

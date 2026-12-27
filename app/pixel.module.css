@@ -1,0 +1,40 @@
+/* The blocky edge between two colour bands, and every pixel picture. */
+
+.edge {
+  margin-top: -1px;
+  background: var(--edge-from);
+  color: var(--bg);
+}
+.edge[data-from="cream"] { --edge-from: var(--tone-cream); }
+.edge[data-from="yellow"] { --edge-from: var(--tone-yellow); }
+.edge[data-from="sage"] { --edge-from: var(--tone-sage); }
+.edge[data-from="beige"] { --edge-from: var(--tone-beige); }
+.edge[data-from="pink"] { --edge-from: var(--tone-pink); }
+.edge[data-from="ink"] { --edge-from: var(--tone-ink); }
+
+.edge svg { display: block; overflow: visible; }
+.wide,
+.narrow { width: 100%; height: auto; margin-bottom: -1px; }
+.edge > .narrow { display: none; }
+@media (width < 720px) {
+  .edge > .wide { display: none; }
+  .edge > .narrow { display: block; }
+}
+
+/* A slow blink, now and then. */
+.blink { animation: blink 7s steps(1) infinite; }
+.edge svg svg:nth-of-type(2) .blink { animation-delay: -2.6s; }
+.edge svg svg:nth-of-type(3) .blink { animation-delay: -4.9s; }
+@keyframes blink {
+  0%, 95% { opacity: 1; }
+  96%, 98% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; }
+}
+
+.art {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}

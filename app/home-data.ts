@@ -5,7 +5,7 @@
 export const WEEKS = [
   {
     label: "Before we start",
-    title: "Book a call. Get a free teardown.",
+    title: "Book a call. Get a free video.",
     text: "Pick a time and answer a few questions. Within 24 hours you get a short video of what’s costing you buyers. Then a 30-minute call, your exact price and scope in writing, and the first of 3 payments.",
     you: "Two minutes to book.",
   },

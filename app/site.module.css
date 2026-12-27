@@ -272,7 +272,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 2px solid var(--line-strong);
   color: var(--fg);
   transition: border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
@@ -314,7 +314,7 @@
   gap: 14px;
   height: 48px;
   padding: 0 9px 0 22px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--fg);
   color: var(--cream);
   font-size: 15px;
@@ -360,7 +360,7 @@
   gap: 5px;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--bg);
   transition: background-color 200ms ease-out;
 }
@@ -541,22 +541,20 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: calc(var(--header-h) + clamp(16px, 4vh, 40px)) var(--gutter)
-    calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+  padding: var(--header-h) 0 calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   color: var(--ink);
 }
 
 /* Give the rows their own scroll area below the header. */
-.menu > nav {
+.menuNav {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  border-top: 2px solid var(--ink);
 }
 
-.menu .rowLabel {
-  font-size: clamp(36px, min(7.4vw, 8.5vh), 107px);
-}
 
 /* The menu's one booking button, under the links. The menu is pink, so this one is ink with a pink arrow. */
 .menuCta {
@@ -567,9 +565,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: 100%;
   height: clamp(56px, 8vh, 72px);
-  margin-top: clamp(28px, 5vh, 56px);
+  margin: 20px var(--gutter) 0;
   padding: 0 7px 0 24px;
   background: var(--ink);
   color: var(--paper);
@@ -784,7 +781,7 @@
   gap: 12px;
   height: 56px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1.5px solid var(--line-strong);
   color: var(--fg);
   font-size: 16px;
@@ -829,7 +826,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--ink);
   color: var(--pink);
 }
@@ -860,7 +857,8 @@
   padding: clamp(64px, 10vw, 140px) var(--gutter) 0;
 }
 
-.list:last-of-type {
+.list:last-of-type,
+.list:has(+ [aria-labelledby="ready-title"]) {
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 
@@ -1058,7 +1056,7 @@
   font-size: 14px;
   font-weight: 600;
   border: 1.5px solid currentColor;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .outcome:is(:hover, :focus-within) .outcomeLink {
@@ -1239,7 +1237,7 @@
   min-height: 56px;
   margin: clamp(40px, 5vw, 72px) auto 0;
   padding: 0 28px 0 32px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 2px solid var(--edge);
   background: var(--ink);
   color: var(--paper);
@@ -1651,7 +1649,7 @@
 }
 
 .ghostBtn {
-  border-radius: 999px;
+  border-radius: 8px;
   height: 56px;
   padding: 0 28px;
   border: 2px solid var(--fg);
@@ -1788,190 +1786,101 @@
   }
 }
 
-/* Footer */
+/* Footer: the menu's columns again, over one very large fox. */
 
 .footer {
+  --foot-bg: var(--tone-cream);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: 24px var(--gutter) env(safe-area-inset-bottom);
-  border-top: 1px solid var(--line);
+  padding: clamp(40px, 5vw, 80px) var(--gutter) env(safe-area-inset-bottom);
+  background: var(--foot-bg);
+  border-top: 2px solid var(--edge);
 }
-
+.footFox {
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  left: -6%;
+  width: 104%;
+  height: auto;
+  color: var(--tone-beige);
+}
 .footTop {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
-  gap: clamp(32px, 5vw, 80px);
-  padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 56px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(36px, 5vw, 88px);
+  padding-bottom: clamp(36px, 4vw, 64px);
 }
+.footTop + .footTop { padding-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line-strong); }
 
-/* Ask your AI: the footer's one loud block. Same columns as the links below it. */
+/* Ask your AI: a small box beside the links. */
 .askAi {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 80px);
-  padding: clamp(40px, 5vw, 72px) 0;
-  border-bottom: 2px solid var(--line-strong);
+  align-self: start;
+  padding: clamp(20px, 2vw, 30px);
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  background: var(--foot-bg);
 }
-
-.askAiTitle {
-  font-size: clamp(34px, 3.6vw, 56px);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-}
-
-.askAiNote {
-  margin-top: 14px;
-  font-size: clamp(16px, 1.25vw, 18px);
-  line-height: 1.5;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.askAiLinks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
+.askAiTitle { font-size: clamp(24px, 2vw, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+.askAiNote { margin: 8px 0 20px; font-size: 17px; line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
+.askAiLinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .askAiLink {
-  composes: press from "./press.module.css";
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 72px;
-  padding: 0 18px 0 22px;
-  background: var(--inset);
-  color: var(--fg);
-  font-size: clamp(18px, 1.4vw, 20px);
-  font-weight: 700;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  transition: background-color 150ms ease, color 150ms ease;
 }
-
-:global([data-theme="light"]) .askAiLink {
-  background: var(--paper);
-}
-
-.askAiLogo {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-}
-
-.askAiLink > :last-child {
-  width: 22px;
-  height: 22px;
-  margin-left: auto;
-}
-
+.askAiLogo { flex-shrink: 0; width: 22px; height: 22px; }
+.askAiLink > :last-child:not(.askAiLogo) { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .askAiLink.askAiLink:hover {
-    background: var(--yellow);
-    color: var(--ink);
-  }
+  .askAiLink:hover { background: var(--yellow); color: var(--ink); }
 }
 
-@media (width < 1200px) {
-  .askAi {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.footPitch p {
+  max-width: 14ch;
+  font-size: clamp(30px, 3.3vw, 50px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
-
-/* Phones: full-width buttons in one column, like every other action group. */
-@media (max-width: 720px) {
-  .askAiLinks {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .askAiLink {
-    height: 64px;
-  }
+.footPitch p span { color: var(--muted); }
+.footReach { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 24px; }
+.footReach :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
-
-.footPitch {
-  font-size: clamp(26px, 3vw, 44px);
-  font-weight: 500;
-  font-stretch: 100%;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  text-transform: none;
-}
-
-.footNav {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.footCol {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.footLabel {
-  margin-bottom: 8px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.footCol a,
-.footCol button {
+.footNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+.footCol { display: flex; flex-direction: column; align-items: flex-start; }
+.footLabel { margin-bottom: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.footCol a {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  font-size: clamp(17px, 1.4vw, 20px);
+  padding: 7px 0;
+  font-size: 17px;
   font-weight: 500;
-  font-stretch: 100%;
-  color: var(--text-soft);
-  transition: color 150ms ease-out, transform 200ms var(--ease-out);
+  line-height: 1.25;
+  color: var(--fg);
 }
-
-.socialIcon {
-  width: 18px;
-  height: 18px;
-  margin-right: 10px;
-  flex-shrink: 0;
-}
-
-/* A pink dot slides in beside the hovered link. Positioned outside the text, so nothing reflows. */
-.footCol a::before,
-.footCol button::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -12px;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: var(--pink);
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 150ms ease-out, transform 200ms var(--ease-out);
-}
-
-.footCol a:focus-visible::before,
-.footCol button:focus-visible::before {
-  opacity: 1;
-  transform: none;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .footCol a:hover,
-  .footCol button:hover {
-    color: var(--fg);
-    transform: translateX(6px);
-  }
-  .footCol a:hover::before,
-  .footCol button:hover::before {
-    opacity: 1;
-    transform: none;
-  }
+  .footCol a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
+.socialIcon { width: 18px; height: 18px; margin-right: 10px; flex-shrink: 0; }
 
 .footRow {
   display: flex;
@@ -2035,6 +1944,11 @@
   .footTop {
     grid-template-columns: minmax(0, 1fr);
   }
+  .footFox {
+    top: 20%;
+    left: -30%;
+    width: 180%;
+  }
   .heroFoot {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -2091,6 +2005,13 @@
   }
   .footNav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .askAiLinks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .askAiLink {
+    justify-content: flex-start;
+    padding: 0 18px;
   }
   /* Phones: every action group is one column of full-width buttons, labels on the left, arrows on the right. */
   .heroActions {
