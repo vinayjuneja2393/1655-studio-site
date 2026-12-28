@@ -2,6 +2,7 @@
 // answer by keywords. Used when no AI key is set, and as a fallback when the AI errors.
 // Answers are written for a small chat window: two or three short sentences, one link at most.
 import { BUILD, CARE, DATES, GROW, SPRINT, STARTS_AT, money } from "./home-data";
+import { WHATSAPP_URL } from "./links";
 
 const UNSURE = "Hmm, I’m not sure about that one. Vinay can answer it himself on a quick call: cal.com/1655studio";
 
@@ -81,7 +82,11 @@ const ENTRIES: { keys: string[]; answer: string }[] = [
     answer: "Yes, a written contract with the scope, price and timeline. An NDA too, if you want one.",
   },
   {
-    keys: ["start", "book", "call", "contact", "email", "talk", "reach", "not sure", "teardown", "next step"],
+    keys: ["whatsapp", "message vinay", "text you", "your number", "phone number", "phone", "contact", "email you", "email vinay", "reach"],
+    answer: `Message Vinay on WhatsApp: ${WHATSAPP_URL.replace("https://", "")} or email hello@1655.studio. He answers himself.`,
+  },
+  {
+    keys: ["start", "book", "call", "talk", "not sure", "teardown", "next step"],
     answer: "Book a call at cal.com/1655studio. Within 24 hours you get a short video of what’s costing you buyers, before you even talk.",
   },
   {

@@ -8,7 +8,7 @@ import { Chat } from "./chat";
 import { FooterMark } from "./footer-mark";
 import { HeaderNav, MobileNav } from "./header-nav";
 import { BOOK_LABEL, CAL_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
-import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
+import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, outside, type NavItem } from "./nav-data";
 import s from "./site.module.css";
 import { BookCta, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
 import { Wordmark } from "./wordmark";
@@ -151,7 +151,7 @@ function FootCol({ title, items }: { title: string; items: NavItem[] }) {
       {items
         .filter((x) => x.href)
         .map((x) => (
-          <a key={x.name} href={x.href}>
+          <a key={x.name} href={x.href} {...outside(x.href)}>
             {x.name}
           </a>
         ))}

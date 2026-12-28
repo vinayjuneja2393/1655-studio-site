@@ -2,7 +2,7 @@ import { POSTS, type Block } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
 import { ADDONS_NOTE, ADDON_LINES, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
-import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, X_URL } from "./links";
+import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
@@ -47,7 +47,7 @@ const pages = () =>
   ].join("\n");
 
 const contact = () =>
-  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- X: ${X_URL}`, `- Instagram: ${INSTAGRAM_URL}`, `- LinkedIn: ${LINKEDIN_URL}`, `- Contra: ${CONTRA_URL}`, `- Email: ${EMAIL}`].join("\n");
+  ["## Contact", "", `- Book a call: ${CAL_URL}`, `- WhatsApp: ${WHATSAPP_URL}`, `- Email: ${EMAIL}`, `- X: ${X_URL}`, `- Instagram: ${INSTAGRAM_URL}`, `- LinkedIn: ${LINKEDIN_URL}`, `- Contra: ${CONTRA_URL}`].join("\n");
 
 export function llmsSummary() {
   return [

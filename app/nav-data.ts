@@ -1,8 +1,11 @@
 // Everything in the menu and the footer columns. An item without an href isn't written yet: it shows as "soon" and can't be clicked.
 import { BUILD, CARE, GROW, SPRINT, from, money } from "./home-data";
-import { EMAIL } from "./links";
+import { EMAIL, WHATSAPP_URL } from "./links";
 
 export type NavItem = { name: string; text?: string; href?: string; side?: string };
+
+/** Links that leave the site open in a new tab. */
+export const outside = (href?: string) => (href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export const SERVICE_COLUMNS: { title: string; items: NavItem[] }[] = [
   {
@@ -55,5 +58,6 @@ export const COMPANY: NavItem[] = [
   { name: "About", href: "/about" },
   { name: "How it works", href: "/services#how-it-works" },
   { name: "Questions", href: "/#faq" },
-  { name: "Contact", href: `mailto:${EMAIL}` },
+  { name: "WhatsApp me", href: WHATSAPP_URL },
+  { name: "Email me", href: `mailto:${EMAIL}` },
 ];

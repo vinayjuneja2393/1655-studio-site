@@ -29,6 +29,11 @@ export const CONTRA_URL = "https://contra.com/vinayjunejaa";
 export const PROFILES = [X_URL, INSTAGRAM_URL, LINKEDIN_URL, CONTRA_URL];
 /** Public contact address. */
 export const EMAIL = "hello@1655.studio";
+/** WhatsApp's own link format: country code then number, no plus sign or spaces. */
+export const WHATSAPP_URL = "https://wa.me/919911727880";
+export const WHATSAPP_NUMBER = "+91 99117 27880";
+/** A WhatsApp chat with the first message already typed. The visitor still presses send. */
+export const whatsapp = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
 // Each lab is its own Vercel project, served at /labs/<slug> through a rewrite in next.config.ts.
 // Inside each tool the logo reads "1655/Lab-<num>", not the tool's name, so keep num in step with those builds.

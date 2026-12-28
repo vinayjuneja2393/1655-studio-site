@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, type NavItem } from "./nav-data";
+import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, outside, type NavItem } from "./nav-data";
 import css from "./nav.module.css";
 
 /* ---------- The menu. On a wide screen each word opens a full-width panel; on a phone the same groups fold open.
@@ -18,7 +18,7 @@ function Item({ item }: { item: NavItem }) {
     </>
   );
   return item.href ? (
-    <a className={css.item} href={item.href}>
+    <a className={css.item} href={item.href} {...outside(item.href)}>
       {body}
     </a>
   ) : (
@@ -42,7 +42,7 @@ const GROUPS: { name: string; cols: number; body: ReactNode }[] = [
   { name: "Services", cols: 3, body: services },
   { name: "Industries", cols: 5, body: list(INDUSTRIES) },
   { name: "Resources", cols: 3, body: list(RESOURCES) },
-  { name: "Company", cols: 4, body: list(COMPANY) },
+  { name: "Company", cols: 5, body: list(COMPANY) },
 ];
 
 /** The wide-screen menu. One panel at a time: hover on a mouse, tap or Enter anywhere. */

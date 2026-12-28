@@ -1637,10 +1637,15 @@
   .offer[data-tone="build"] .offerContact:hover { color: var(--yellow); }
   .offer[data-tone="grow"] .offerContact:hover { color: var(--paper); }
 }
-.offerContact {
-  flex-shrink: 0;
-  padding: 12px 0;
+/* The links are 48px tall to tap, so the line pulls in by the same amount to sit close under the button. */
+.offerAsk {
+  margin-block: -12px;
   font-size: 17px;
+  font-weight: 450;
+}
+.offerContact {
+  display: inline-block;
+  padding: 12px 0;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -1748,13 +1753,9 @@
   font-variant-numeric: lining-nums;
 }
 .totalPrice small { font-size: 17px; white-space: nowrap; }
-.total .offerContact { justify-self: start; padding: 0; }
 
 @media (width < 960px) {
   .offers { grid-template-columns: minmax(0, 1fr); }
-}
-@media (width < 560px) {
-  .offerContact { align-self: center; }
 }
 
 /* The form popup: a native dialog, so focus trapping, Escape and the top layer come from the browser. */

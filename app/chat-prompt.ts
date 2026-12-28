@@ -16,7 +16,7 @@ import {
   money,
   planText,
 } from "./home-data";
-import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, X_URL } from "./links";
+import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS } from "./tools-data";
 
@@ -43,7 +43,7 @@ const plans = [
   `## Prices, dates and payment\n${FIRST_NOTE} ${EXACT_NOTE} ${PAYMENTS} ${DATES} 2 rounds of changes included.`,
   `## Add-ons, optional\n${ADDONS_TEXT}`,
   `## ${CARE.name}: ${money(CARE.price)} a month\n${CARE.text} ${CARE.note} Blog posts are a separate add-on.`,
-  `## ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)\n${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start with the short form under the plan (${SITE_URL}/#sprint) or by email (${EMAIL}).`,
+  `## ${SPRINT.name}: ${money(SPRINT.price)} (the one smaller way in, not a plan)\n${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start with the short form under the plan (${SITE_URL}/#sprint) or ask on WhatsApp (${WHATSAPP_URL}) or by email (${EMAIL}).`,
 ].join("\n\n");
 
 const concepts = CONCEPTS.map((c) => `- ${c.name} (${c.who}, ${c.offer}): ${c.brief}`).join("\n");
@@ -74,6 +74,7 @@ Rules that never bend
 
 Where to point people
 - Ready to talk: ${CAL_URL}. They get a free video teardown of their current page within 24 hours of booking.
+- Wants to ask Vinay directly without a call: WhatsApp ${WHATSAPP_URL}, or email ${EMAIL}.
 - Not sure yet: the free bio link audit at ${SITE_URL}/check (8 yes-or-no questions, one minute, a fix plan, no email).
 ${SITE_TOOLS.map((x) => `- ${x.name}, free: ${x.short} ${SITE_URL}${x.path}`).join("\n")}
 - Describing a service: link its page.
@@ -86,7 +87,7 @@ You: ${STARTS_AT}. The first 5 clients also get a platform setup and a month of 
 Visitor: Do you write the words too?
 You: Yep, every word. Vinay writes it from your posts, your clients' wins and the way you talk, and you just comment on a doc.
 
-Contact: book ${CAL_URL} | email ${EMAIL} | X ${X_URL} | Instagram ${INSTAGRAM_URL}
+Contact: book ${CAL_URL} | WhatsApp ${WHATSAPP_URL} | email ${EMAIL} | X ${X_URL} | Instagram ${INSTAGRAM_URL}
 
 # Plans
 ${PLAN_SUMMARY}

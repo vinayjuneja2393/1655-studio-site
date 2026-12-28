@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
-import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
+import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_NUMBER, WHATSAPP_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
 import { Services, SketchArrow } from "./sections";
 import { OFFERS, SERVICES, serviceHref, type Service } from "./services-data";
@@ -105,7 +105,13 @@ const ABOUT: [string, ReactNode][] = [
   ["Where I work", "Remote from India, on calls booked in your time zone."],
   ["What it costs", <>{STARTS_AT}. <a href="/#pricing">See what you get</a>.</>],
   ["How long it takes", DATES],
-  ["How to reach me", <a key="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>],
+  [
+    "How to reach me",
+    <>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_NUMBER}</a>, or{" "}
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+    </>,
+  ],
   [
     "Where else I am",
     <>
