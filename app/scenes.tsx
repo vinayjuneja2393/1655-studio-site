@@ -193,7 +193,7 @@ function Platforms() {
           </text>
         </g>
       ))}
-      <g className={c.pop} style={at(0.2)}>
+      <g>
         <circle className={c.core} cx={200} cy={160} r={52} />
         <text className={c.label} data-on="pink" x={200} y={156} textAnchor="middle">
           Your

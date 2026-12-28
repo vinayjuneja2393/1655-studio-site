@@ -86,8 +86,8 @@
 }
 @keyframes leave { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-26px); } }
 @keyframes pulse {
-  from { opacity: 1; transform: none; }
-  80% { opacity: 1; }
+  from { opacity: 0; transform: none; }
+  5%, 80% { opacity: 1; }
   to { opacity: 0; transform: translate(var(--x), var(--y)); }
 }
 @keyframes draw {
