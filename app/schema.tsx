@@ -2,7 +2,7 @@ import type { Post } from "./blog-data";
 import { COACH_PAGE } from "./coach-page-data";
 import { FAQ } from "./faq";
 import { addonPrice, CARE, EXACT_NOTE, FIRST_NOTE, PLANS, SPRINT, planText, type Plan } from "./home-data";
-import { CAL_URL, EMAIL, PROFILES, SITE_URL } from "./links";
+import { CAL_URL, EMAIL, PROFILES, SITE_URL, WHATSAPP_URL } from "./links";
 import { cardUrl } from "./meta";
 import { SERVICES, type Service } from "./services-data";
 import { TOOLS_PAGE, type Tool } from "./tools-data";
@@ -32,6 +32,7 @@ export const siteGraph = {
         "A one-person web design and copywriting studio at 1655.studio, run by Vinay Juneja. It isn’t a building, an apartment or a street address.",
       slogan: "Your content sells. Your page should too.",
       email: EMAIL,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: EMAIL, url: WHATSAPP_URL },
       founder: { "@id": PERSON_ID },
       address: { "@type": "PostalAddress", addressCountry: "IN" },
       areaServed: "Worldwide",

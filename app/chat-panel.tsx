@@ -13,9 +13,9 @@ const STARTERS = ["What do you build?", "How long does it take?", "What does it 
 
 const OWN_ERRORS: string[] = Object.values(CHAT_ERRORS);
 
-/** Turns URLs and bare cal.com / 1655.studio links in a reply into real links. */
+/** Turns URLs and bare cal.com / wa.me / 1655.studio links in a reply into real links. */
 function linkify(text: string): ReactNode[] {
-  const pattern = /(https?:\/\/[^\s)]+|(?:www\.)?(?:cal\.com|1655\.studio)\/?[^\s)]*)/g;
+  const pattern = /(https?:\/\/[^\s)]+|(?:www\.)?(?:cal\.com|wa\.me|1655\.studio)\/?[^\s)]*)/g;
   return text.split(pattern).map((chunk, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{chunk}</Fragment>;
     const trimmed = chunk.replace(/[.,!?]+$/, "");

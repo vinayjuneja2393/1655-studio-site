@@ -6,7 +6,7 @@ import { EMAIL } from "./links";
 import { PHONE_TEST } from "./scan/phone";
 
 /** ISO date, YYYY-MM-DD. */
-export const PRIVACY_UPDATED = "2026-12-27";
+export const PRIVACY_UPDATED = "2026-12-28";
 
 export const PRIVACY_LEDE =
   "What this website collects about you, who sees it and how to get it deleted. There’s no mailing list, and I don’t sell your details.";
@@ -17,7 +17,7 @@ export const PRIVACY: Block[] = [
   h2("The short version"),
   ul(
     "You can read the whole site without telling me who you are.",
-    "If you fill in a form, book a call or email me, I use what you send to reply to you and work with you. Nothing else.",
+    "If you fill in a form, book a call, email me or message me on WhatsApp, I use what you send to reply to you and work with you. Nothing else.",
     "Two tools show me how people use the site. One of them records visits, with anything you type hidden.",
     "The chat is answered by Google’s AI, so please keep private details out of it.",
     `Want your details deleted? Email ${MAIL}.`,
@@ -33,6 +33,7 @@ export const PRIVACY: Block[] = [
     ["Use a website checker", "The link you type in", PHONE_TEST ? "My server opens that page, then forgets it. The website analyzer also sends the link to [Google](https://policies.google.com/privacy)" : "My server opens that page, then forgets it"],
     ["Book a call", "Your name, email and anything you add to the booking", "[Cal.com](https://cal.com/privacy)"],
     ["Email me", "Your address and whatever you write", "My email provider"],
+    ["Message me on WhatsApp", "Your phone number, your WhatsApp name and photo, and whatever you write", "[WhatsApp](https://www.whatsapp.com/legal/privacy-policy)"],
   ),
   p("Like any website, the server also sees your IP address. The form, the chat and the website checkers use it for a short time to stop spam."),
   h2("Recordings of visits"),
@@ -50,7 +51,7 @@ export const PRIVACY: Block[] = [
   h2("The AI Labs tools"),
   p("The [Labs tools](/labs) work on your photos and videos inside your browser. Your files aren’t uploaded to me. Some tools save your settings or projects on your device, and some download fonts or other files they need from companies such as Google, which then see your IP address. Reelsmith’s image search sends your search words to [Openverse](https://openverse.org/privacy)."),
   h2("How long I keep things"),
-  p("I keep form answers and emails for as long as I need them to reply to you or work with you, plus any records the law makes me keep, such as invoices. Ask me to delete the rest and I will."),
+  p("I keep form answers, emails and WhatsApp messages for as long as I need them to reply to you or work with you, plus any records the law makes me keep, such as invoices. Ask me to delete the rest and I will."),
   h2("Who else sees it"),
   p("Only the companies named on this page, or an authority if the law makes me share it. I don’t sell your details. These companies work in several countries, including the United States, so your details may be handled outside the country you live in."),
   h2("What you can ask for"),

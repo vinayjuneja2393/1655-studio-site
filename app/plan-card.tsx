@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FIRST_FIVE_OPEN, addonLabel, addonPrice, money, type Plan } from "./home-data";
-import { BOOK_LABEL, CAL_URL, EMAIL } from "./links";
+import { BOOK_LABEL, CAL_URL, EMAIL, whatsapp } from "./links";
 import t from "./studio.module.css";
 import { TickList } from "./tick-list";
 import { Arrow, Roll } from "./ui";
@@ -19,10 +19,11 @@ export function PlanCard({ plan }: { plan: Plan }) {
   const pays = plan.price + picked.reduce((sum, a) => sum + addonPrice(a), 0);
   const real = plan.price + picked.reduce((sum, a) => sum + a.add, 0);
 
-  // The booking form and the email both open with the plan and the ticks already written in.
+  // The booking form, the email and the WhatsApp chat all open with the plan and the ticks already written in.
   const summary = [plan.name, ...picked.map((a) => a.name)].join(" + ");
   const book = `${CAL_URL}?notes=${encodeURIComponent(`Plan: ${summary}`)}`;
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(summary)}`;
+  const chat = whatsapp(`Hi Vinay, I have a question about ${summary}.`);
   const id = plan.name.toLowerCase();
 
   const bookButton = (label: string) => (
@@ -43,9 +44,16 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <p className={t.offerPrice}>{money(plan.price)}</p>
       <div className={t.offerActions}>
         {bookButton(`${BOOK_LABEL} about ${plan.name}`)}
-        <a className={t.offerContact} href={mail}>
-          Contact me
-        </a>
+        <p className={t.offerAsk}>
+          Or ask me on{" "}
+          <a className={t.offerContact} href={chat} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>{" "}
+          or by{" "}
+          <a className={t.offerContact} href={mail}>
+            email
+          </a>
+        </p>
       </div>
 
       <TickList items={plan.get} lead={plan.lead} />

@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { SPRINT, money } from "./home-data";
-import { EMAIL } from "./links";
+import { EMAIL, WHATSAPP_URL } from "./links";
 import { ISSUES, OTHER, SELLS, describe } from "./start-small-options";
 import t from "./studio.module.css";
 import { TickList } from "./tick-list";
@@ -406,7 +406,9 @@ export function StartSmall() {
                   </p>
                   {status === "error" && (
                     <p className={t.formError} role="alert">
-                      {failure} Try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                      {failure} Try again, message me on{" "}
+                      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>, or email{" "}
+                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
                     </p>
                   )}
                 </div>

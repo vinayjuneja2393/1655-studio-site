@@ -9,7 +9,7 @@ import { openChat } from "./chat-events";
 import { FooterMark } from "./footer-mark";
 import { HeaderNav } from "./header-nav";
 import { PLANS, money } from "./home-data";
-import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
+import { BOOK_LABEL, CAL_URL, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LABS, LINKEDIN_URL, WHATSAPP_URL, X_HANDLE, X_URL } from "./links";
 import { CONTACT, RowLink, type Row } from "./rows";
 import s from "./site.module.css";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
@@ -250,6 +250,9 @@ export default function Site({ children }: { children: ReactNode }) {
               <p className={s.footLabel}>Contact</p>
               <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
                 Book a call
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                WhatsApp me
               </a>
               <a href={`mailto:${EMAIL}`}>Email me</a>
               <button type="button" onClick={openChat}>
