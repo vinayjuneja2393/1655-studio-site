@@ -43,8 +43,8 @@
 .label { fill: var(--ink); font: 650 16px var(--font-text), sans-serif; }
 .small { fill: var(--ink); font: 700 12.5px var(--font-text), sans-serif; }
 .day { fill: #000000a6; font: 600 15px var(--font-text), sans-serif; }
-.price { fill: var(--ink); font: 400 31px var(--font-head), serif; letter-spacing: -0.03em; }
-.hand { fill: var(--pink); font: 400 52px var(--font-hand), cursive; }
+.price { fill: var(--ink); font: 400 27px var(--font-head), sans-serif; letter-spacing: -0.03em; }
+.hand { fill: var(--pink); font: 400 64px var(--font-hand), cursive; }
 
 /* ---------- Movement: each piece starts at its own --d, plays once and stays. playing.tsx starts the round again. ---------- */
 .drop, .slide, .pop, .press, .arrive, .leave, .stamp, .hop, .point, .grow, .pulse, .wire, .pen, .scroll, .tap, .type text {

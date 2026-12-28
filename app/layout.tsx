@@ -1,16 +1,16 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Figtree, La_Belle_Aurore } from "next/font/google";
+import { Covered_By_Your_Grace, Dela_Gothic_One, Figtree } from "next/font/google";
 import { Clarity } from "./clarity";
 import "./globals.css";
 import { FROM } from "./home-data";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
-// Three voices: a warm heavy serif for headlines, a plain sans for reading, and handwriting for one or two words a page.
-const head = Caprasimo({ variable: "--font-head", subsets: ["latin"], weight: "400" });
+// Three voices: a wide heavy face that matches the logo for headlines and prices, a plain sans for reading, and a marker for one or two words a page.
+const head = Dela_Gothic_One({ variable: "--font-head", subsets: ["latin"], weight: "400" });
 const text = Figtree({ variable: "--font-text", subsets: ["latin"] });
-const hand = La_Belle_Aurore({ variable: "--font-hand", subsets: ["latin"], weight: "400" });
+const hand = Covered_By_Your_Grace({ variable: "--font-hand", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

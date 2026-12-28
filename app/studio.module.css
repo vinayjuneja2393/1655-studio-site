@@ -5,9 +5,9 @@
 
 .bigTitle {
   max-width: 16ch;
-  font-size: clamp(40px, 6.4vw, 92px);
+  font-size: calc(clamp(40px, 6.4vw, 92px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   text-wrap: balance;
@@ -17,9 +17,9 @@
 
 .serviceName {
   max-width: 12ch;
-  font-size: clamp(30px, 3.8vw, 56px);
+  font-size: calc(clamp(30px, 3.8vw, 56px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   text-wrap: balance;
@@ -453,9 +453,9 @@
 .readyTitle {
   --marker: var(--cream);
   max-width: 12ch;
-  font-size: clamp(48px, 7.5vw, 108px);
+  font-size: calc(clamp(48px, 7.5vw, 108px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   text-wrap: balance;
@@ -616,9 +616,9 @@
 }
 
 .articleTitle {
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: calc(clamp(36px, 5vw, 72px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   text-wrap: balance;
@@ -1253,8 +1253,8 @@
 }
 .planTagline {
   margin-top: 6px;
-  font-size: clamp(30px, 3.1vw, 48px);
-  font-family: var(--font-head), Georgia, serif;
+  font-size: calc(clamp(30px, 3.1vw, 48px) * var(--head-size));
+  font-family: var(--font-head), system-ui, sans-serif;
   font-weight: var(--head-weight);
   letter-spacing: var(--head-track);
   line-height: 1.06;
@@ -1279,8 +1279,8 @@
   align-items: baseline;
   gap: 6px 12px;
   margin: 16px 0 0 -.03em; /* the $ has space built in on its left; this lines it up with the text */
-  font-size: clamp(56px, 5vw, 76px);
-  font-family: var(--font-head), Georgia, serif;
+  font-size: calc(clamp(56px, 5vw, 76px) * var(--head-size));
+  font-family: var(--font-head), system-ui, sans-serif;
   font-weight: var(--head-weight);
   letter-spacing: var(--head-track);
   line-height: 1;
@@ -1294,7 +1294,7 @@
 }
 .plans .offerPrice {
   margin-top: 4px;
-  font-size: clamp(76px, 8.2vw, 124px);
+  font-size: clamp(56px, 17.6vw, clamp(66px, 7.8vw, 116px)); /* $2,797 has to fit the card on a 320px phone */
 }
 @media (hover: hover) and (pointer: fine) {
   .offer[data-tone="build"] .offerContact:hover { color: var(--yellow); }
@@ -1495,10 +1495,9 @@
 
 .dialogTitle {
   font-size: clamp(26px, 3.4vw, 34px);
-  font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
-  line-height: var(--head-lead);
-  letter-spacing: var(--head-track);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 

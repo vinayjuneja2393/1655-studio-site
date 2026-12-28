@@ -143,8 +143,10 @@ html {
 /* Headlines have their own face with one weight, so every headline rule reads these. */
 :root {
   --head-weight: 400;
-  --head-track: -0.022em;
-  --head-lead: 1.04;
+  --head-track: -0.035em;
+  --head-lead: 1.08;
+  /* The face is wide, so each headline is set a little under the size written in its rule. */
+  --head-size: 0.88;
 }
 
 body {

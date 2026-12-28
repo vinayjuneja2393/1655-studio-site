@@ -112,7 +112,7 @@ function Sales() {
               <circle className={c.ink} cx={x + 20} cy={358} r={6} />
             </g>
           ))}
-          <text className={c.price} x={200} y={466} textAnchor="middle" style={{ fontSize: 42 }}>
+          <text className={c.price} x={200} y={466} textAnchor="middle" style={{ fontSize: 29 }}>
             $1,200
           </text>
           <g className={c.tap}>

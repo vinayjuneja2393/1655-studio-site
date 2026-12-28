@@ -95,9 +95,9 @@
   display: flex;
   align-items: center;
   border-top: 1px solid var(--line-strong);
-  font-size: clamp(44px, 5vw, 74px);
+  font-size: calc(clamp(44px, 5vw, 74px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   color: var(--faint);
@@ -116,9 +116,9 @@
 
 .winner {
   margin-bottom: clamp(32px, 4vw, 56px);
-  font-size: clamp(72px, 15vw, 216px);
+  font-size: calc(clamp(72px, 15vw, 216px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   color: var(--headline-accent);

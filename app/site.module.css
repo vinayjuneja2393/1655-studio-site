@@ -410,9 +410,9 @@
 }
 
 .rowLabel {
-  font-size: clamp(36px, 6.4vw, 92px);
+  font-size: calc(clamp(36px, 6.4vw, 92px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   word-spacing: normal;
@@ -579,9 +579,9 @@
 
 .headline {
   display: grid;
-  font-size: clamp(56px, min(10.5vw, 15.5vh), 151px);
+  font-size: calc(clamp(56px, min(10.5vw, 15.5vh), 151px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
 }
@@ -1664,7 +1664,7 @@
     padding-left: 18px;
   }
   .headline {
-    font-size: clamp(40px, 11.5vw, 88px);
+    font-size: calc(clamp(40px, 11.5vw, 88px) * var(--head-size));
   }
   .lineMask:nth-child(even of .lineMask) {
     text-align: start;

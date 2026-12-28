@@ -6,9 +6,9 @@
 
 .title {
   max-width: 15ch;
-  font-size: clamp(38px, 4.9vw, 72px);
+  font-size: calc(clamp(38px, 4.9vw, 72px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
   text-wrap: balance;
@@ -35,9 +35,9 @@
 :global([data-intro-seen]) .hero { --in-base: 0.1s; }
 .heroTitle {
   grid-area: title;
-  font-size: clamp(44px, 5.95vw, 86px);
+  font-size: calc(clamp(44px, 5.95vw, 86px) * var(--head-size));
   font-weight: var(--head-weight);
-  font-family: var(--font-head), Georgia, serif;
+  font-family: var(--font-head), system-ui, sans-serif;
   line-height: var(--head-lead);
   letter-spacing: var(--head-track);
 }
@@ -48,7 +48,7 @@
   from { transform: translateY(150%); }
 }
 .heroTitle [data-kind="underline"] { --marker: var(--yellow); }
-.hand { display: inline-block; font-family: var(--font-hand), cursive; font-size: 0.96em; letter-spacing: -0.05em; line-height: 0.7; color: var(--leaf); transform: rotate(-4deg); }
+.hand { display: inline-block; font-family: var(--font-hand), cursive; font-size: 1.2em; letter-spacing: 0.01em; line-height: 0.6; color: var(--leaf); transform: rotate(-4deg); }
 .pitch { grid-area: pitch; align-self: end; }
 .pitch > p { max-width: 42ch; font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; line-height: 1.42; letter-spacing: -0.012em; text-wrap: pretty; }
 .pitch b { font-weight: 720; }
@@ -129,7 +129,7 @@
     padding-bottom: 36px;
   }
   /* The sentence wraps as one, instead of keeping the laptop's line break. */
-  .heroTitle { font-size: clamp(40px, 12.2vw, 84px); text-wrap: balance; }
+  .heroTitle { font-size: calc(clamp(40px, 12.2vw, 84px) * var(--head-size)); text-wrap: balance; }
   .mask { display: inline; clip-path: none; }
   .mask > span { display: inline; animation: none; }
   .actions { gap: 4px; }
