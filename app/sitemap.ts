@@ -1,20 +1,29 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "./blog-data";
-import { COACH_PAGE } from "./coach-page-data";
+import { GUIDES, GUIDES_CHECKED, guideHref } from "./guides-data";
+import { INDUSTRIES } from "./industries-data";
 import { LABS, SITE_URL } from "./links";
 import { PRIVACY_UPDATED } from "./privacy-data";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 
-// Only posts carry a date. Stamping every page with the build time tells crawlers nothing true.
+// Only posts and guides carry a date. Stamping every page with the build time tells crawlers nothing true.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}${COACH_PAGE.path}`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/industries`, changeFrequency: "monthly", priority: 0.7 },
+    ...INDUSTRIES.map((x) => ({ url: `${SITE_URL}${x.path}`, changeFrequency: "monthly" as const, priority: 0.9 })),
     ...SERVICES.map((sv) => ({
       url: `${SITE_URL}/services/${sv.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: `${SITE_URL}/guides`, changeFrequency: "monthly", priority: 0.7 },
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}${guideHref(g.slug)}`,
+      lastModified: new Date(GUIDES_CHECKED),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

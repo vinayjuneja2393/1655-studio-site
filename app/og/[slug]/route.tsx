@@ -1,15 +1,16 @@
 import { POSTS } from "../../blog-data";
-import { COACH_PAGE } from "../../coach-page-data";
+import { GUIDES } from "../../guides-data";
+import { INDUSTRIES } from "../../industries-data";
 import { LABS } from "../../links";
 import { ogCard } from "../../og-card";
 import { SERVICES } from "../../services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "../../tools-data";
 
-// One share card per post, service and lab, at a plain address the schema can point to as well.
-const COACH_SLUG = COACH_PAGE.path.slice(1);
+// One share card per post, guide, service, industry and lab, at a plain address the schema can point to as well.
+const INDUSTRY_CARDS = INDUSTRIES.map((x) => ({ ...x, slug: x.path.slice(1) }));
 
 export function generateStaticParams() {
-  return [...POSTS, ...SERVICES, ...LABS, ...SITE_TOOLS, { slug: COACH_SLUG }, { slug: "tools" }].map(({ slug }) => ({ slug }));
+  return [...POSTS, ...GUIDES, ...SERVICES, ...INDUSTRY_CARDS, ...LABS, ...SITE_TOOLS, { slug: "tools" }].map(({ slug }) => ({ slug }));
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
@@ -22,7 +23,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const lines = service.headline;
     return ogCard({ white: lines.slice(0, -1).join(" "), pink: lines[lines.length - 1], label: service.topic });
   }
-  if (slug === COACH_SLUG) return ogCard({ white: COACH_PAGE.headline[0], pink: COACH_PAGE.headline[1], label: COACH_PAGE.topic });
+  const industry = INDUSTRY_CARDS.find((x) => x.slug === slug);
+  if (industry) return ogCard({ white: industry.headline[0], pink: industry.headline[1], label: industry.topic });
+
+  const guide = GUIDES.find((g) => g.slug === slug);
+  if (guide) return ogCard({ white: guide.cover[0], pink: guide.cover[1], label: "Free migration guide" });
 
   const tool = SITE_TOOLS.find((x) => x.slug === slug);
   if (tool) return ogCard({ white: tool.headline[0], pink: tool.headline[1], label: `${tool.name} · Free, no email` });

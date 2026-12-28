@@ -60,7 +60,7 @@ export function Services({ title = "Services", surface }: { title?: string; surf
 
 export function Pricing() {
   return (
-    <section id="pricing" className={home.band} data-tone="cream" aria-labelledby="pricing-title">
+    <section id="pricing" className={`${home.band} ${home.joined}`} data-tone="cream" aria-labelledby="pricing-title">
       <h2 id="pricing-title" className={home.title}>
         Build it. Then grow it.
       </h2>

@@ -1,11 +1,12 @@
-// Everything in the menu and the footer columns. An item without an href isn't written yet: it shows as "soon" and can't be clicked.
+// Everything in the menu and the footer columns.
 import { BUILD, CARE, GROW, SPRINT, from, money } from "./home-data";
+import { INDUSTRIES as PAGES } from "./industries-data";
 import { EMAIL, WHATSAPP_URL } from "./links";
 
-export type NavItem = { name: string; text?: string; href?: string; side?: string };
+export type NavItem = { name: string; text?: string; href: string; side?: string };
 
 /** Links that leave the site open in a new tab. */
-export const outside = (href?: string) => (href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+export const outside = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export const SERVICE_COLUMNS: { title: string; items: NavItem[] }[] = [
   {
@@ -22,7 +23,7 @@ export const SERVICE_COLUMNS: { title: string; items: NavItem[] }[] = [
     items: [
       { name: "Platform setup", href: "/services/platforms" },
       { name: "App connections", href: "/#grow" },
-      { name: "Website migration" },
+      { name: "Website migration", href: "/services/website-migration" },
       { name: CARE.name, side: `${money(CARE.price)} a month`, href: "/#maintenance" },
     ],
   },
@@ -37,18 +38,12 @@ export const SERVICE_COLUMNS: { title: string; items: NavItem[] }[] = [
   },
 ];
 
-export const INDUSTRIES: NavItem[] = [
-  { name: "Coaches", text: "Life, business, fitness and career", href: "/websites-for-coaches" },
-  { name: "Course creators", text: "Courses, cohorts and memberships" },
-  { name: "Consultants", text: "Independent experts with a method" },
-  { name: "Therapists", text: "Private practices and counsellors" },
-  { name: "Speakers and authors", text: "Talks, books and workshops" },
-];
+export const INDUSTRIES: NavItem[] = PAGES.map((x) => ({ name: x.name, text: x.short, href: x.path }));
 
 export const RESOURCES: NavItem[] = [
   { name: "Blog", text: "What things cost, and what to do first", href: "/blog" },
   { name: "Free tools", text: "Check your website, SEO and platform", href: "/tools" },
-  { name: "Migration guides", text: "Moving without losing your visitors" },
+  { name: "Migration guides", text: "Moving without losing your visitors", href: "/guides" },
   { name: "Bio link audit", text: "Eight questions, one minute, no email", href: "/check" },
   { name: "Concept work", text: "Two builds, so you can see how I think", href: "/#work" },
   { name: "AI Labs", text: "Browser toys I build between projects", href: "/labs" },

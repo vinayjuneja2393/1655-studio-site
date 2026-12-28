@@ -32,7 +32,7 @@
   --tone-ink: #000;
 }
 :root[data-theme="light"] {
-  --tone-cream: #fffaf0;
+  --tone-cream: var(--cream);
   --tone-sage: #cfd8c4;
 }
 [data-tone] { background: var(--bg); color: var(--fg); }
@@ -80,8 +80,9 @@
   --accent-text: #ff639b;
   --headline-accent: #ff4286;
   --pen: var(--pink);
+  /* The green pen, for handwriting. Dark enough to read on cream. */
+  --leaf: #8fc7a0;
   --hero-bg: var(--bg);
-  --banner-bg: var(--inset);
   --primary: var(--pink);
   --secondary: var(--cream);
   --secondary-ink: var(--ink);
@@ -90,8 +91,8 @@
 
 :root[data-theme="light"] {
   --edge: var(--ink);
-  --bg: #fffaf0;
-  --inset: #f8f0e3;
+  --bg: var(--cream);
+  --inset: #f6ead2;
   --fg: var(--ink);
   --text-soft: oklch(0.292 0.004 72);
   --muted: oklch(0.427 0.005 72);
@@ -101,8 +102,8 @@
   --hover-text: #a60040;
   --coral-text: #aa2424;
   --accent-text: #ac0042;
-  --headline-accent: oklch(0.592 0.235 11.226);
-  --banner-bg: var(--pink);
+  --headline-accent: var(--pink);
+  --leaf: #1f6b45;
   --primary: var(--yellow);
   --secondary: var(--ink);
   --secondary-ink: var(--cream);
@@ -139,15 +140,16 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Mona Sans width axis: headlines go wide, everything else stays at 100%. */
+/* Headlines have their own face with one weight, so every headline rule reads these. */
 :root {
-  --wide-xl: 115%;
-  --wide-l: 110%;
+  --head-weight: 400;
+  --head-track: -0.022em;
+  --head-lead: 1.04;
 }
 
 body {
   background: var(--bg);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-text), system-ui, sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

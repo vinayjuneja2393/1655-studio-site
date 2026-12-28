@@ -5,13 +5,16 @@ import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from 
 import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
 import { CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_NUMBER, WHATSAPP_URL, X_URL } from "./links";
 import { PRIVACY, PRIVACY_LEDE, PRIVACY_UPDATED } from "./privacy-data";
+import { GUIDES, GUIDES_CHECKED, guideHref } from "./guides-data";
+import { INDUSTRIES } from "./industries-data";
+import { Scene } from "./scenes";
 import { Services, SketchArrow } from "./sections";
-import { OFFERS, SERVICES, serviceHref, type Service } from "./services-data";
+import { OFFERS, SERVICES, serviceHref } from "./services-data";
 import s from "./site.module.css";
 import { BlogArt } from "./blog-art";
 import { Mark } from "./mark";
 import t from "./studio.module.css";
-import { Arrow, ArrowRight, AuditCta, BookCta, InstagramIcon, LinkedInIcon, PageHero, XIcon, pad, type Surface } from "./ui";
+import { Arrow, ArrowRight, AuditCta, BookCta, InstagramIcon, LinkedInIcon, PageHero, XIcon, type Surface } from "./ui";
 
 /* ---------- Meet Vinay ---------- */
 
@@ -203,7 +206,7 @@ export function ReadyCta() {
   return (
     <section className={t.ready} data-tone="pink" aria-labelledby="ready-title">
       <h2 id="ready-title" className={t.readyTitle}>
-        Ready when you are.
+        Ready when <Mark kind="circle">you are.</Mark>
       </h2>
       <p className={t.readyText}>
         Book a 30-minute call. Within 24 hours you get a free video of what’s costing you buyers. Yours to keep either
@@ -215,142 +218,6 @@ export function ReadyCta() {
       </div>
     </section>
   );
-}
-
-/* ---------- Service visuals: code-built diagrams, one per service ---------- */
-
-function Callout({ n, label }: { n: number; label: string }) {
-  return (
-    <span className={t.callout}>
-      <span className={t.calloutDot}>{n}</span>
-      {label}
-    </span>
-  );
-}
-
-function PhoneVisual() {
-  return (
-    <div className={t.vRow} role="img" aria-label="A list of nine links turns into one page with the offer, price, proof and one button">
-      <div className={t.vCol}>
-        <p className={t.vTag}>Before</p>
-        <div className={t.linkList}>
-          {Array.from({ length: 7 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </div>
-      </div>
-      <SketchArrow className={t.vArrow} />
-      <div className={t.vCol}>
-        <p className={t.vTag}>After</p>
-        <div className={t.phone}>
-          <span className={t.phoneAvatar} />
-          <span className={t.phoneHead}>Get strong in 12 weeks.</span>
-          <span className={t.phoneLine} />
-          <span className={t.phonePrice}>From $1,200</span>
-          <span className={t.phoneProof}>
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={t.phoneBtn}>Book a call</span>
-        </div>
-      </div>
-      <div className={t.callouts}>
-        <Callout n={1} label="Who it’s for" />
-        <Callout n={2} label="The offer, named" />
-        <Callout n={3} label="The price" />
-        <Callout n={4} label="Proof" />
-        <Callout n={5} label="One button" />
-      </div>
-    </div>
-  );
-}
-
-const SALES_SECTIONS = ["The problem", "Your method", "What’s inside", "Proof", "Price", "FAQ"];
-
-function SalesVisual() {
-  return (
-    <div className={t.vRow} role="img" aria-label="A sales page in six sections leads to a checkout, then a paid order">
-      <div className={t.salesPage}>
-        {SALES_SECTIONS.map((label, i) => (
-          <span key={label} className={t.salesBlock}>
-            <span className={t.calloutDot}>{i + 1}</span>
-            {label}
-          </span>
-        ))}
-      </div>
-      <SketchArrow className={t.vArrow} />
-      <div className={t.checkout}>
-        <span className={t.checkoutTitle}>Checkout</span>
-        <span className={t.checkoutLine}>
-          <span>Your program</span>
-          <span>$1,200</span>
-        </span>
-        <span className={t.checkoutLine}>
-          <span>or 3 payments</span>
-          <span>$400</span>
-        </span>
-        <span className={t.phoneBtn}>Pay</span>
-      </div>
-      <SketchArrow className={t.vArrow} />
-      <span className={t.bigCircle}>Paid</span>
-    </div>
-  );
-}
-
-const EMAIL_STEPS = [
-  { day: "Day 0", label: "Welcome" },
-  { day: "Day 2", label: "Your story" },
-  { day: "Day 4", label: "The offer" },
-  { day: "Day 7", label: "Last call" },
-];
-
-function EmailsVisual() {
-  return (
-    <div className={t.vRow} role="img" aria-label="Someone downloads a freebie, then gets four emails over a week, then buys">
-      <span className={t.bigCircle}>Freebie</span>
-      <SketchArrow className={t.vArrow} />
-      <div className={t.emailTrack}>
-        {EMAIL_STEPS.map((e) => (
-          <span key={e.day} className={t.envelope}>
-            <span className={t.envelopeDay}>{e.day}</span>
-            {e.label}
-          </span>
-        ))}
-      </div>
-      <SketchArrow className={t.vArrow} />
-      <span className={t.bigCircle}>Bought</span>
-    </div>
-  );
-}
-
-const HUB_NODES = ["Your page", "Checkout", "Emails", "Members"];
-
-function HubVisual() {
-  return (
-    <div className={t.hub} role="img" aria-label="Your course or community in the middle, connected to your page, checkout, emails and members">
-      <span className={t.hubCore}>
-        Your course
-        <br />
-        or community
-      </span>
-      {HUB_NODES.map((label, i) => (
-        <span key={label} className={t.hubNode} data-pos={i}>
-          {label}
-        </span>
-      ))}
-      <svg className={t.hubLines} viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M200 130L70 50M200 130L330 50M200 130L70 210M200 130L330 210" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" />
-      </svg>
-    </div>
-  );
-}
-
-function ServiceVisual({ kind }: { kind: Service["visual"] }) {
-  if (kind === "phone") return <PhoneVisual />;
-  if (kind === "salespage") return <SalesVisual />;
-  if (kind === "emails") return <EmailsVisual />;
-  return <HubVisual />;
 }
 
 /* ---------- Services pages ---------- */
@@ -407,8 +274,8 @@ export function ServicesIndex() {
     <main>
       <PageHero
         topic="Sales pages and websites for coaches"
-        lines={[{ text: "Two plans." }, { text: "Three extras.", pink: true }]}
-        lede="Build gets your website ready. Grow scales it with you over 4 months. If you need something smaller, there’s the Sprint. I also build sales and launch pages, set up emails and funnels, and set up platforms like Kajabi and Skool."
+        lines={[{ text: "Two plans." }, { text: "Four extras.", pink: true }]}
+        lede="Build gets your website ready. Grow scales it with you over 4 months. If you need something smaller, there’s the Sprint. I also build sales and launch pages, move websites, write emails and funnels, and set up platforms like Kajabi and Skool."
       >
         <div className={s.heroActions}>
           <BookCta />
@@ -417,7 +284,6 @@ export function ServicesIndex() {
       </PageHero>
       <Services title="All services" />
       <section id="how-it-works" className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           What happens after you book?
         </h2>
@@ -443,9 +309,7 @@ export function ServicePage({ slug }: { slug: string }) {
       </PageHero>
 
       <section className={t.stageWrap} aria-labelledby="result-title">
-        <div className={t.stage} data-kind={sv.visual}>
-          <ServiceVisual kind={sv.visual} />
-        </div>
+        <Scene kind={sv.visual} large />
         <div className={t.result}>
           <span className={t.resultMark} aria-hidden="true">
             <ArrowRight />
@@ -460,9 +324,6 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="pain-title">
-        <p className={s.listTitle}>
-          {sv.name}
-        </p>
         <h2 id="pain-title" className={t.bigTitle}>
           Sound familiar?
         </h2>
@@ -476,14 +337,12 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="includes-title">
-        <p className={s.listTitle}>What you get</p>
         <h2 id="includes-title" className={t.bigTitle}>
           {sv.includesTitle}
         </h2>
         <ol className={t.incGrid}>
-          {sv.includes.map((x, k) => (
+          {sv.includes.map((x) => (
             <li key={x.title} className={t.inc}>
-              <span className={t.incCircle}>{pad(k + 1)}</span>
               <h3 className={t.incTitle}>{x.title}</h3>
               <p className={t.incText}>{x.text}</p>
             </li>
@@ -496,7 +355,6 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="cost-title">
-        <p className={s.listTitle}>Price</p>
         <h2 id="cost-title" className={t.bigTitle}>
           {sv.cost.title}
         </h2>
@@ -508,7 +366,6 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section className={s.list} aria-labelledby="fit-title">
-        <p className={s.listTitle}>Fit</p>
         <h2 id="fit-title" className={t.bigTitle}>
           Is this for you?
         </h2>
@@ -543,7 +400,6 @@ export function ServicePage({ slug }: { slug: string }) {
       </section>
 
       <section id="how-it-works" className={s.list} aria-labelledby="weeks-title">
-        <p className={s.listTitle}>How it works</p>
         <h2 id="weeks-title" className={t.bigTitle}>
           What happens after you book?
         </h2>
@@ -552,7 +408,6 @@ export function ServicePage({ slug }: { slug: string }) {
 
       {sv.faq && (
         <section className={s.list} aria-labelledby="service-faq-title">
-          <p className={s.listTitle}>Questions</p>
           <h2 id="service-faq-title" className={t.bigTitle}>
             Before you book.
           </h2>
@@ -580,17 +435,7 @@ export function ServicePage({ slug }: { slug: string }) {
         <h2 id="more-title" className={s.listTitle}>
           Other services
         </h2>
-        <div className={t.others}>
-          {others.map((o) => (
-            <a key={o.name} className={t.other} href={o.href}>
-              <span className={t.otherName}>{o.name}</span>
-              <span className={t.otherShort}>{o.short}</span>
-              <span className={t.otherGo} aria-hidden="true">
-                <Arrow />
-              </span>
-            </a>
-          ))}
-        </div>
+        <LinkCards items={others.map((o) => ({ name: o.name, text: o.short, href: o.href }))} />
       </section>
 
       <ReadyCta />
@@ -667,6 +512,111 @@ function Prose({ blocks }: { blocks: Block[] }) {
         );
       })}
     </div>
+  );
+}
+
+/* ---------- Lists of pages: industries and guides ---------- */
+
+function LinkCards({ items }: { items: { name: string; text: string; href: string }[] }) {
+  return (
+    <div className={t.others}>
+      {items.map((x) => (
+        <a key={x.name} className={t.other} href={x.href}>
+          <span className={t.otherName}>{x.name}</span>
+          <span className={t.otherShort}>{x.text}</span>
+          <span className={t.otherGo} aria-hidden="true">
+            <Arrow />
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function IndustriesIndex() {
+  return (
+    <main>
+      <PageHero
+        topic="Who I work with"
+        lines={[{ text: "You know it." }, { text: "I make it sell.", pink: true }]}
+        lede="I build websites for people who get paid for what they know. The price is the same for everyone. What goes on the page isn’t, because a coach, a therapist and a keynote speaker each have to answer different questions. Pick yours."
+      />
+      <section className={s.list} aria-label="Kinds of clients">
+        <LinkCards items={INDUSTRIES.map((x) => ({ name: x.topic, text: x.seoDescription, href: x.path }))} />
+        <p className={s.sectionNote}>
+          Not on the list? If you sell a service or a program under your own name, it still fits. <a href="/#pricing">See the two plans</a>
+        </p>
+      </section>
+      <ReadyCta />
+    </main>
+  );
+}
+
+export function GuidesIndex() {
+  return (
+    <main>
+      <PageHero
+        topic="Website migration guides"
+        lines={[{ text: "Move house." }, { text: "Keep the visitors.", pink: true }]}
+        lede="Free guides for moving your website yourself: what to save first, what you have to rebuild, and how to keep your place on Google. No email needed."
+      />
+      <section className={s.list} aria-label="Guides">
+        <LinkCards items={GUIDES.map((g) => ({ name: g.name, text: g.description, href: guideHref(g.slug) }))} />
+        <p className={s.sectionNote}>
+          Want it done for you? <a href="/services/website-migration">See how a move works</a>
+        </p>
+      </section>
+      <ReadyCta />
+    </main>
+  );
+}
+
+export function GuidePage({ slug }: { slug: string }) {
+  const guide = GUIDES.find((g) => g.slug === slug)!;
+  return (
+    <main>
+      <article className={t.article}>
+        <header className={t.articleHead}>
+          <a className={t.back} href="/guides">
+            <ArrowRight />
+            All guides
+          </a>
+          <p className={t.postMeta}>
+            Facts and prices checked on {formatDate(GUIDES_CHECKED)} · By <a href="/about">Vinay Juneja</a>
+          </p>
+          <h1 className={t.articleTitle}>{guide.title}</h1>
+          <p className={t.articleLede}>{guide.description}</p>
+        </header>
+        <div className={t.guideArt}>
+          <Scene kind="move" large />
+        </div>
+        <Prose blocks={guide.body} />
+        <aside className={t.articleCta} aria-labelledby="article-cta-title">
+          <p id="article-cta-title" className={t.articleCtaTitle}>
+            Want it moved for you?
+          </p>
+          <p className={t.articleCtaText}>
+            I list the old pages, write and build the new ones and set up the redirects. Book a call and get a free video of
+            what I’d fix on your site within 24 hours.
+          </p>
+          <div className={t.articleCtaActions}>
+            <BookCta />
+            <a className={t.articleCtaLink} href="/services/website-migration">
+              See what a move includes
+              <ArrowRight />
+            </a>
+          </div>
+        </aside>
+      </article>
+      <section className={s.list} aria-labelledby="more-guides">
+        <h2 id="more-guides" className={s.listTitle}>
+          Other guides
+        </h2>
+        <LinkCards
+          items={GUIDES.filter((g) => g.slug !== slug).map((g) => ({ name: g.name, text: g.description, href: guideHref(g.slug) }))}
+        />
+      </section>
+    </main>
   );
 }
 

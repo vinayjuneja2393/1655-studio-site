@@ -34,10 +34,10 @@ export type Post = {
 
 export const p = (text: string): Block => ({ type: "p", text });
 export const h2 = (text: string): Block => ({ type: "h2", text });
-const h3 = (text: string): Block => ({ type: "h3", text });
+export const h3 = (text: string): Block => ({ type: "h3", text });
 const quote = (text: string): Block => ({ type: "quote", text });
 export const ul = (...items: string[]): Block => ({ type: "ul", items });
-const ol = (...items: string[]): Block => ({ type: "ol", items });
+export const ol = (...items: string[]): Block => ({ type: "ol", items });
 export const table = (head: string[], ...rows: string[][]): Block => ({ type: "table", head, rows });
 
 export const POSTS: Post[] = [

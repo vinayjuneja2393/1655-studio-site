@@ -12,19 +12,15 @@ function Item({ item }: { item: NavItem }) {
     <>
       <span className={css.itemName}>
         {item.name}
-        {item.href ? item.side && <span>{item.side}</span> : <span>soon</span>}
+        {item.side && <span>{item.side}</span>}
       </span>
       {item.text && <span className={css.itemNote}>{item.text}</span>}
     </>
   );
-  return item.href ? (
+  return (
     <a className={css.item} href={item.href} {...outside(item.href)}>
       {body}
     </a>
-  ) : (
-    <span className={css.item} data-soon="">
-      {body}
-    </span>
   );
 }
 

@@ -96,10 +96,10 @@
   align-items: center;
   border-top: 1px solid var(--line-strong);
   font-size: clamp(44px, 5vw, 74px);
-  font-weight: 700;
-  font-stretch: var(--wide-l);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-weight: var(--head-weight);
+  font-family: var(--font-head), Georgia, serif;
+  line-height: var(--head-lead);
+  letter-spacing: var(--head-track);
   color: var(--faint);
   transition: transform 460ms var(--ease-out), color 200ms ease-out;
 }
@@ -117,10 +117,10 @@
 .winner {
   margin-bottom: clamp(32px, 4vw, 56px);
   font-size: clamp(72px, 15vw, 216px);
-  font-weight: 800;
-  font-stretch: var(--wide-xl);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-weight: var(--head-weight);
+  font-family: var(--font-head), Georgia, serif;
+  line-height: var(--head-lead);
+  letter-spacing: var(--head-track);
   color: var(--headline-accent);
 }
 

@@ -1,23 +1,21 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import { Caprasimo, Figtree, La_Belle_Aurore } from "next/font/google";
 import { Clarity } from "./clarity";
 import "./globals.css";
 import { FROM } from "./home-data";
 import { SITE_URL, X_HANDLE, X_URL } from "./links";
 import { JsonLd, siteGraph } from "./schema";
 
-// One family for everything: wide and heavy for headlines, normal width for text.
-const display = Mona_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+// Three voices: a warm heavy serif for headlines, a plain sans for reading, and handwriting for one or two words a page.
+const head = Caprasimo({ variable: "--font-head", subsets: ["latin"], weight: "400" });
+const text = Figtree({ variable: "--font-text", subsets: ["latin"] });
+const hand = La_Belle_Aurore({ variable: "--font-hand", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sales pages for coaches, creators and consultants · 1655 Studio",
+    default: "Websites for coaches, creators and consultants · 1655 Studio",
     template: "%s · 1655 Studio",
   },
   description:
@@ -32,7 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "1655 Studio",
-    description: "Your content sells. Your page should too. 1655 builds the path from your post to your checkout.",
+    description: "Websites for people who sell what they already know, written, designed and built by one person.",
     url: SITE_URL,
     siteName: "1655 Studio",
     locale: "en_US",
@@ -61,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={display.variable}
+      className={`${head.variable} ${text.variable} ${hand.variable}`}
       data-preview={process.env.VERCEL_ENV === "preview" ? "true" : undefined}
       suppressHydrationWarning
     >

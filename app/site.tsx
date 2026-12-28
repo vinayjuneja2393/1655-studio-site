@@ -7,10 +7,10 @@ import { AskAi } from "./ask-ai";
 import { Chat } from "./chat";
 import { FooterMark } from "./footer-mark";
 import { HeaderNav, MobileNav } from "./header-nav";
-import { BOOK_LABEL, CAL_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, LINKEDIN_URL, X_HANDLE, X_URL } from "./links";
+import { BOOK_LABEL, CAL_URL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from "./links";
 import { COMPANY, INDUSTRIES, RESOURCES, SERVICE_COLUMNS, outside, type NavItem } from "./nav-data";
 import s from "./site.module.css";
-import { BookCta, InstagramIcon, LinkedInIcon, OUT_EASE, Roll, XIcon } from "./ui";
+import { BookCta, OUT_EASE, Roll } from "./ui";
 import { Wordmark } from "./wordmark";
 
 const CURTAIN_EASE = [0.76, 0, 0.24, 1] as const;
@@ -143,18 +143,23 @@ function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 const PRICING: NavItem = { name: "Pricing", href: "/#pricing" };
 
-/** A footer column. Only pages that exist: the "soon" ones stay in the menu. */
+/** Services with a page of their own, then the prices. */
+const SERVICE_LINKS = [...SERVICE_COLUMNS.flatMap((c) => c.items).filter((x) => x.href.startsWith("/services")), PRICING];
+const FOLLOW: NavItem[] = [
+  { name: "X", href: X_URL },
+  { name: "Instagram", href: INSTAGRAM_URL },
+  { name: "LinkedIn", href: LINKEDIN_URL },
+];
+
 function FootCol({ title, items }: { title: string; items: NavItem[] }) {
   return (
     <div className={s.footCol}>
       <p className={s.footLabel}>{title}</p>
-      {items
-        .filter((x) => x.href)
-        .map((x) => (
-          <a key={x.name} href={x.href} {...outside(x.href)}>
-            {x.name}
-          </a>
-        ))}
+      {items.map((x) => (
+        <a key={x.name} href={x.href} {...outside(x.href)}>
+          {x.name}
+        </a>
+      ))}
     </div>
   );
 }
@@ -216,23 +221,10 @@ export default function Site({ children }: { children: ReactNode }) {
 
       <footer className={s.footer} data-tone="ink">
         <nav className={s.footNav} aria-label="Footer">
-          <FootCol title="Services" items={[...SERVICE_COLUMNS.flatMap((c) => c.items).filter((x) => x.href?.startsWith("/services")), PRICING]} />
+          <FootCol title="Services" items={SERVICE_LINKS} />
+          <FootCol title="Who I work with" items={INDUSTRIES} />
           <FootCol title="Resources" items={RESOURCES} />
-          <FootCol title="1655" items={[...COMPANY, INDUSTRIES[0]]} />
-          <div className={s.footCol}>
-            <p className={s.footLabel}>Follow</p>
-            <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`X, ${X_HANDLE}`}>
-              <XIcon className={s.socialIcon} />X
-            </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram, ${INSTAGRAM_HANDLE}`}>
-              <InstagramIcon className={s.socialIcon} />
-              Instagram
-            </a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, Vinay Juneja">
-              <LinkedInIcon className={s.socialIcon} />
-              LinkedIn
-            </a>
-          </div>
+          <FootCol title="1655" items={[...COMPANY, ...FOLLOW]} />
         </nav>
         <AskAi />
         <div className={s.footRow}>

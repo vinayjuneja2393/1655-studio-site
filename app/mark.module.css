@@ -21,7 +21,7 @@
 }
 
 .mark[data-kind="underline"] .svg {
-  top: calc(100% - 0.02em);
+  top: calc(100% - 0.08em);
   left: -0.02em;
   width: calc(100% + 0.04em);
   height: 0.2em;
@@ -34,12 +34,14 @@
   height: 0.22em;
 }
 
-/* The hero's marks. Hidden until their turn: a round cap would show as a dot before the pen moves. */
+/* Hidden until their turn: a round cap would show as a dot before the pen moves. */
 .draw {
   stroke-dasharray: 1;
   opacity: 0;
   animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--in-base, 0s) + var(--in-delay, 0s)) forwards;
 }
+
+.svg[data-wait] .draw { animation-play-state: paused; }
 
 @keyframes draw {
   from { opacity: 1; stroke-dashoffset: 1; }

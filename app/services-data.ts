@@ -2,6 +2,7 @@
 // What the menu and the services lists show is OFFERS, at the bottom: the two plans, the Sprint and three extras.
 
 import { BUILD, DATES, FROM, GROW, PLANS, SPRINT, SPRINT_ROW, addonRow, buildRow, from, growRow, money, tick } from "./home-data";
+import type { SceneKind } from "./scenes";
 
 export type Service = {
   slug: string;
@@ -30,8 +31,8 @@ export type Service = {
   cost: { title: string; rows: string[][] };
   /** Questions buyers ask about this service. Answers can hold [links](/path). */
   faq?: { q: string; a: string }[];
-  /** Which code-built illustration the page shows. */
-  visual: "phone" | "salespage" | "emails" | "hub";
+  /** Which moving drawing the page shows. */
+  visual: SceneKind;
 };
 
 export const SERVICES: Service[] = [
@@ -100,7 +101,7 @@ export const SERVICES: Service[] = [
         a: "Then it’s too early to pay me. Put up a free page, sell to a few people in your DMs, and write down what they ask before they pay. Come back when you know.",
       },
     ],
-    visual: "phone",
+    visual: "bio",
   },
   {
     slug: "sales-pages",
@@ -166,7 +167,7 @@ export const SERVICES: Service[] = [
         a: "Yes. I can build it in Kajabi, Podia, Teachable or Thinkific, or on your own site. You don’t have to move platforms.",
       },
     ],
-    visual: "salespage",
+    visual: "sales",
   },
   {
     slug: "emails",
@@ -301,7 +302,74 @@ export const SERVICES: Service[] = [
         a: "With Kajabi, not always, because it comes with one. With Skool, yes, if your program costs enough that people want to read about it before they pay. [See websites for coaches](/websites-for-coaches).",
       },
     ],
-    visual: "hub",
+    visual: "platforms",
+  },
+  {
+    slug: "website-migration",
+    name: "Website migration",
+    topic: "Website migration, done for you",
+    seoTitle: "Website migration to Framer, done for you",
+    seoDescription: `Your site moved from Squarespace, Wix, WordPress, Linktree or Stan, with your domain kept and your old links still working. ${FROM}.`,
+    short: "Your site in a better home, with your address and old links still working.",
+    headline: ["New home.", "Same address."],
+    lede: "I move websites for coaches, creators and consultants, from Squarespace, Wix, WordPress, Linktree or Stan. I’d usually pick Framer as the new home, because you can edit your own pages there. You keep your domain, your words and your posts, and every old link still leads somewhere useful.",
+    pain: [
+      "You pay every month for a site you’re scared to touch.",
+      "Changing one line means finding the right plugin, or the person who built it.",
+      "You’d like to leave, but you’re worried Google will forget you.",
+    ],
+    result: "Your site lives somewhere you can edit yourself, at the same address, and every old link opens the right page.",
+    includesTitle: "What’s included in a move?",
+    includes: [
+      { title: "A list of every page", text: "Each address on the old site, how many people it gets, and where it will go." },
+      { title: "The words, gone over", text: "I bring your copy across and rewrite what isn’t working. Nothing gets pasted in blind." },
+      { title: "The pages, rebuilt", text: "Wix and Squarespace designs can’t be copied out, so I build them again. That’s your chance to fix them too." },
+      { title: "Old links, redirected", text: "Each old address sends people to the page that replaced it, the way Google asks for it." },
+      { title: "Domain and email, safe", text: "I note every setting before I point your domain at the new site, and leave your email alone." },
+      { title: "Checked after launch", text: "I test the redirects, send Google the new sitemap and look for broken links while your support lasts." },
+    ],
+    goodFit: [
+      "Your site is mostly pages and a blog.",
+      "People already find you on Google and you don’t want to lose that.",
+      "You want to change your own words without calling anyone.",
+    ],
+    notFit: ["You run a big online shop. Stay on a shop platform.", "You need logins or custom software moved."],
+    platforms: ["Framer", "Webflow", "Astro", "Kajabi"],
+    cost: {
+      title: "What does a website migration cost?",
+      rows: [
+        buildRow("Up to 5 pages moved and rebuilt, every word gone over, redirects set up, and booking or payment connected."),
+        growRow("Up to 12 pages, for a bigger site, plus 15–20 new blogs over the 4 months after the move."),
+      ],
+    },
+    faq: [
+      {
+        q: "Will I lose my place on Google?",
+        a: "Nobody can promise you won’t see a dip. Google says to expect some movement while it reads the site again, and that a small or medium site takes a few weeks. It also says proper redirects don’t cost you the value of your old links. [Read Google’s advice](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).",
+      },
+      {
+        q: "Will my site go offline?",
+        a: "No. I build the new one in private while the old one keeps working. On moving day I point your domain at it, and visitors switch over through the day.",
+      },
+      {
+        q: "Will my email stop working?",
+        a: "It shouldn’t. Email has its own settings on your domain. I write them all down first, change only what the website needs, and test your email the same day.",
+      },
+      {
+        q: "I have a lot of blog posts. Can they come too?",
+        a: "Yes. From WordPress and Squarespace they can be exported and imported. Wix has no blog export, so they’re copied by hand. Tell me how many you have on the call and I’ll price it before you pay anything.",
+      },
+      {
+        q: "Does it have to be Framer?",
+        a: "No. I also build in Webflow, Astro and Kajabi. I pick the one you’ll find easiest to run, and tell you why.",
+      },
+      {
+        q: "Can I do it myself?",
+        a: "Yes, and I wrote the steps down. [Linktree or Stan to a website](/guides/linktree-or-stan-to-website), [Squarespace or Wix to Framer](/guides/squarespace-or-wix-to-framer) and [WordPress to Framer](/guides/wordpress-to-framer).",
+      },
+      { q: "How long does it take?", a: DATES },
+    ],
+    visual: "move",
   },
 ];
 

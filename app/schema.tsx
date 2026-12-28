@@ -1,5 +1,6 @@
 import type { Post } from "./blog-data";
-import { COACH_PAGE } from "./coach-page-data";
+import { GUIDES_CHECKED, guideHref, type Guide } from "./guides-data";
+import type { Industry } from "./industries-data";
 import { FAQ } from "./faq";
 import { addonPrice, CARE, EXACT_NOTE, FIRST_NOTE, PLANS, SPRINT, planText, type Plan } from "./home-data";
 import { CAL_URL, EMAIL, PROFILES, SITE_URL, WHATSAPP_URL } from "./links";
@@ -30,7 +31,7 @@ export const siteGraph = {
       // Searching the name brings up homes at 1655 street addresses, so say plainly what this is.
       disambiguatingDescription:
         "A one-person web design and copywriting studio at 1655.studio, run by Vinay Juneja. It isn’t a building, an apartment or a street address.",
-      slogan: "Your content sells. Your page should too.",
+      slogan: "Websites for people who sell what they already know.",
       email: EMAIL,
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: EMAIL, url: WHATSAPP_URL },
       founder: { "@id": PERSON_ID },
@@ -242,38 +243,52 @@ export const toolGraph = (tool: Tool) => ({
   ],
 });
 
-/** The websites-for-coaches page: what it is, what it costs, and its questions. */
-export const coachGraph = {
+/** A page for one kind of client: what it is, what it costs, and its questions. */
+export const industryGraph = (x: Industry) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Service",
-      name: COACH_PAGE.topic,
-      serviceType: "Website design and copywriting for coaches",
-      image: cardUrl(COACH_PAGE.path.slice(1)),
-      description: COACH_PAGE.lede,
-      url: `${SITE_URL}${COACH_PAGE.path}`,
+      name: x.topic,
+      serviceType: "Website design and copywriting",
+      image: cardUrl(x.path.slice(1)),
+      description: x.lede,
+      url: `${SITE_URL}${x.path}`,
       provider: { "@id": STUDIO_ID },
       areaServed: "Worldwide",
-      audience: { "@type": "Audience", audienceType: "Life, business, fitness, career and executive coaches" },
+      audience: { "@type": "Audience", audienceType: x.audience },
       offers: PLANS.map((p) => ({
         "@type": "Offer",
         name: p.name,
         priceSpecification: startingPrice(p),
-        url: `${SITE_URL}${COACH_PAGE.path}`,
+        url: `${SITE_URL}${x.path}`,
         description: `${p.line} ${FIRST_NOTE}`,
       })),
     },
-    faqNode(COACH_PAGE.faq),
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "1655 Studio", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: COACH_PAGE.topic },
-      ],
-    },
+    faqNode(x.faq),
+    trail("Who I work with", "/industries", x.topic),
   ],
-};
+});
+
+export const guideGraph = (g: Guide) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: g.title,
+      description: g.description,
+      datePublished: g.date,
+      dateModified: GUIDES_CHECKED,
+      url: `${SITE_URL}${guideHref(g.slug)}`,
+      mainEntityOfPage: `${SITE_URL}${guideHref(g.slug)}`,
+      image: cardUrl(g.slug),
+      author: { "@id": PERSON_ID, "@type": "Person", name: "Vinay Juneja", url: `${SITE_URL}/about` },
+      publisher: { "@id": STUDIO_ID },
+      inLanguage: "en",
+    },
+    trail("Migration guides", "/guides", g.name),
+  ],
+});
 
 export function JsonLd({ data }: { data: object }) {
   return (

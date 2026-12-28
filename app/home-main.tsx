@@ -3,22 +3,34 @@ import { FoxPuzzle } from "./fox-puzzle";
 import { BUILD, CONCEPTS, from } from "./home-data";
 import css from "./home.module.css";
 import { Intro } from "./intro";
+import { Mark } from "./mark";
+import { Scene, type SceneKind } from "./scenes";
 import { ConceptCard, Pricing } from "./sections";
 import { ReadyCta } from "./studio";
 import { ArrowRight, BookCta, fade, rise, slide } from "./ui";
 import s from "./site.module.css";
 
-const HEADLINE = ["Websites for people", "who sell what they know."];
-
 function Hero() {
   return (
-    <section className={css.hero} data-tone="pink">
+    <section className={css.hero} data-tone="cream">
       <h1 className={css.heroTitle}>
-        {HEADLINE.map((line, i) => (
-          <span key={line} className={css.mask}>
-            <span {...rise(i * 0.08)}>{line}</span>{" "}
-          </span>
-        ))}
+        <span className={css.mask}>
+          <span {...rise(0)}>
+            Websites for{" "}
+            <Mark kind="circle" drawAt={0.7}>
+              people
+            </Mark>
+          </span>{" "}
+        </span>
+        <span className={css.mask}>
+          <span {...rise(0.08)}>
+            who{" "}
+            <Mark kind="underline" drawAt={1.15}>
+              sell
+            </Mark>{" "}
+            what they <span className={css.hand}>(already)</span> know.
+          </span>{" "}
+        </span>
       </h1>
       <div className={css.pitch}>
         <p {...slide()}>
@@ -55,6 +67,40 @@ function Ticker() {
             </ul>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+const MAKES: { kind: SceneKind; name: string; text: string; href: string }[] = [
+  { kind: "website", name: "Websites", text: "Up to 5 pages with every word written, and a button that books or takes payment.", href: "/#build" },
+  { kind: "sales", name: "Sales and launch pages", text: "One long page for one offer, from the promise to the checkout.", href: "/services/sales-pages" },
+  { kind: "emails", name: "Emails and funnels", text: "A freebie, a welcome and a few follow-ups that sell while you’re offline.", href: "/services/emails" },
+  { kind: "platforms", name: "Platform setup", text: "Kajabi, Skool or Circle set up so members can pay, join and start.", href: "/services/platforms" },
+  { kind: "move", name: "Website migration", text: "Your site in a better home, with your address and your old links still working.", href: "/services/website-migration" },
+  { kind: "search", name: "Google and AI search", text: "Clear titles, fast pages and answers AI can quote. Check your site free.", href: "/tools/seo-checker" },
+];
+
+/** What you can buy, shown being made. On a phone the six sit in one row you swipe. */
+function Makes() {
+  return (
+    <section id="services" className={css.band} data-tone="cream" aria-labelledby="makes-title">
+      <h2 id="makes-title" className={`${css.title} ${css.makesTitle}`}>
+        What I can <Mark kind="underline">make</Mark> for you
+      </h2>
+      <div className={css.makes}>
+        {MAKES.map((x) => (
+          <article key={x.name} className={css.make}>
+            <Scene kind={x.kind} />
+            <h3>
+              <a href={x.href}>
+                {x.name}
+                <ArrowRight />
+              </a>
+            </h3>
+            <p>{x.text}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -116,6 +162,7 @@ export function HomeMain() {
       <Intro />
       <Hero />
       <Ticker />
+      <Makes />
       <Pricing />
       <Work />
       <OnePerson />

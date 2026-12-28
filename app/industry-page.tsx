@@ -1,16 +1,15 @@
 import { AskButton } from "./ask-button";
 import { POSTS } from "./blog-data";
-import { COACH_PAGE as c } from "./coach-page-data";
+import type { Industry } from "./industries-data";
+import { Scene } from "./scenes";
 import { EXTRA_OFFERS } from "./services-data";
 import s from "./site.module.css";
 import { PostGrid, PriceTable, ReadyCta, rich } from "./studio";
 import t from "./studio.module.css";
-import { Arrow, BookCta, PageHero, pad } from "./ui";
+import { Arrow, BookCta, PageHero } from "./ui";
 
-const READING = ["web-designers-for-coaches", "coaching-website-cost", "stan-store-vs-your-own-website"];
-
-/** /websites-for-coaches: one page for people comparing web designers, with the price near the top. */
-export function CoachPage() {
+/** One page for one kind of client, for people comparing web designers, with the price near the top. */
+export function IndustryPage({ page: c }: { page: Industry }) {
   return (
     <main>
       <PageHero topic={c.topic} lines={c.headline.map((text, i, all) => ({ text, pink: i === all.length - 1 }))} lede={c.lede}>
@@ -20,8 +19,11 @@ export function CoachPage() {
         </div>
       </PageHero>
 
+      <div className={t.stageWrap}>
+        <Scene kind={c.scene} large />
+      </div>
+
       <section className={s.list} aria-labelledby="price-title">
-        <p className={s.listTitle}>Coaching website prices</p>
         <h2 id="price-title" className={t.bigTitle}>
           {c.priceTitle}
         </h2>
@@ -32,14 +34,12 @@ export function CoachPage() {
       </section>
 
       <section className={s.list} aria-labelledby="pages-title">
-        <p className={s.listTitle}>What’s on a coaching website</p>
         <h2 id="pages-title" className={t.bigTitle}>
           {c.pagesTitle}
         </h2>
         <ol className={t.incGrid}>
-          {c.pages.map((x, k) => (
+          {c.pages.map((x) => (
             <li key={x.title} className={t.inc}>
-              <span className={t.incCircle}>{pad(k + 1)}</span>
               <h3 className={t.incTitle}>{x.title}</h3>
               <p className={t.incText}>{x.text}</p>
             </li>
@@ -48,7 +48,6 @@ export function CoachPage() {
       </section>
 
       <section className={s.list} aria-labelledby="kinds-title">
-        <p className={s.listTitle}>Built around how your clients choose</p>
         <h2 id="kinds-title" className={t.bigTitle}>
           {c.kindsTitle}
         </h2>
@@ -62,8 +61,24 @@ export function CoachPage() {
         </div>
       </section>
 
+      {c.care && (
+        <section className={`${s.list} ${t.band}`} data-tone="sage" aria-labelledby="care-title">
+          <h2 id="care-title" className={t.bigTitle}>
+            {c.care.title}
+          </h2>
+          <div className={t.serviceFaq}>
+            {c.care.items.map((x) => (
+              <div key={x.title}>
+                <h3 className={t.incTitle}>{x.title}</h3>
+                <p>{rich(x.text)}</p>
+              </div>
+            ))}
+          </div>
+          {c.care.note && <p className={s.sectionNote}>{c.care.note}</p>}
+        </section>
+      )}
+
       <section className={s.list} aria-labelledby="fit-title">
-        <p className={s.listTitle}>Fit</p>
         <h2 id="fit-title" className={t.bigTitle}>
           Is this for you?
         </h2>
@@ -89,9 +104,8 @@ export function CoachPage() {
         </div>
       </section>
 
-      <section className={s.list} aria-labelledby="coach-faq-title">
-        <p className={s.listTitle}>Questions</p>
-        <h2 id="coach-faq-title" className={t.bigTitle}>
+      <section className={s.list} aria-labelledby="faq-title">
+        <h2 id="faq-title" className={t.bigTitle}>
           Before you book.
         </h2>
         <div className={t.serviceFaq}>
@@ -104,15 +118,15 @@ export function CoachPage() {
         </div>
       </section>
 
-      <section className={s.list} aria-labelledby="coach-reading-title">
-        <h2 id="coach-reading-title" className={s.listTitle}>
+      <section className={s.list} aria-labelledby="reading-title">
+        <h2 id="reading-title" className={s.listTitle}>
           Read before you decide
         </h2>
-        <PostGrid posts={POSTS.filter((post) => READING.includes(post.slug))} />
+        <PostGrid posts={POSTS.filter((post) => c.reading.includes(post.slug))} />
       </section>
 
-      <section className={s.list} aria-labelledby="coach-more-title">
-        <h2 id="coach-more-title" className={s.listTitle}>
+      <section className={s.list} aria-labelledby="more-title">
+        <h2 id="more-title" className={s.listTitle}>
           Only need one piece?
         </h2>
         <div className={t.others}>

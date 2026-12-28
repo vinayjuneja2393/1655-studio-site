@@ -1,22 +1,19 @@
-import { CoachPage } from "../coach-page";
-import { COACH_PAGE } from "../coach-page-data";
-import { pageMeta } from "../meta";
-import { JsonLd, coachGraph } from "../schema";
+import { industryAt } from "../industries-data";
+import { IndustryPage } from "../industry-page";
+import { industryMeta } from "../meta";
+import { JsonLd, industryGraph } from "../schema";
 import Site from "../site";
 
-export const metadata = pageMeta({
-  title: COACH_PAGE.seoTitle,
-  description: COACH_PAGE.seoDescription,
-  path: COACH_PAGE.path,
-  card: "websites-for-coaches",
-});
+const page = industryAt("/websites-for-coaches");
+
+export const metadata = industryMeta(page);
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={coachGraph} />
+      <JsonLd data={industryGraph(page)} />
       <Site>
-        <CoachPage />
+        <IndustryPage page={page} />
       </Site>
     </>
   );

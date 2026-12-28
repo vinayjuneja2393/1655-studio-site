@@ -16,6 +16,8 @@ import {
   money,
   planText,
 } from "./home-data";
+import { GUIDES } from "./guides-data";
+import { INDUSTRIES } from "./industries-data";
 import { CAL_URL, EMAIL, INSTAGRAM_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS } from "./tools-data";
@@ -78,6 +80,8 @@ Where to point people
 - Not sure yet: the free bio link audit at ${SITE_URL}/check (8 yes-or-no questions, one minute, a fix plan, no email).
 ${SITE_TOOLS.map((x) => `- ${x.name}, free: ${x.short} ${SITE_URL}${x.path}`).join("\n")}
 - Describing a service: link its page.
+- Asking about their kind of business: ${INDUSTRIES.map((x) => `${x.name} ${SITE_URL}${x.path}`).join(", ")}.
+- Moving a website themselves: the free guides at ${SITE_URL}/guides (${GUIDES.map((g) => g.name).join("; ")}).
 
 Three replies in the right voice
 Visitor: Is this right for a fitness coach?

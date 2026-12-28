@@ -1,5 +1,6 @@
 import { POSTS, type Block } from "./blog-data";
-import { COACH_PAGE } from "./coach-page-data";
+import { GUIDES, guideHref } from "./guides-data";
+import { INDUSTRIES } from "./industries-data";
 import { FAQ } from "./faq";
 import { ADDONS_NOTE, ADDON_LINES, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
 import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
@@ -33,9 +34,12 @@ const pages = () =>
     `- [Home](${SITE_URL}/): what 1655 does, the plans and prices, concept work, FAQ and how to book.`,
     `  - [Pricing](${SITE_URL}/#pricing): ${PLAN_SUMMARY}`,
     `- [About](${SITE_URL}/about): who runs 1655, where it’s based, who it’s for and what it costs.`,
-    `- [${COACH_PAGE.topic}](${SITE_URL}${COACH_PAGE.path}): ${COACH_PAGE.seoDescription}`,
+    `- [Who 1655 works with](${SITE_URL}/industries): one page per kind of client, with prices.`,
+    ...INDUSTRIES.map((x) => `  - [${x.topic}](${SITE_URL}${x.path}): ${x.seoDescription}`),
     `- [Services](${SITE_URL}/services): the website offers, what else 1655 does and how a project runs step by step.`,
     ...SERVICES.map((sv) => `  - [${sv.name}](${SITE_URL}/services/${sv.slug}): ${sv.short}`),
+    `- [Website migration guides](${SITE_URL}/guides): free steps for moving a website without losing its visitors.`,
+    ...GUIDES.map((g) => `  - [${g.name}](${SITE_URL}${guideHref(g.slug)}): ${g.description}`),
     `- [Blog](${SITE_URL}/blog): practical posts on pages, offers and selling without DMs.`,
     ...POSTS.map((post) => `  - [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`),
     `- [${TOOLS_PAGE.topic}](${SITE_URL}${TOOLS_PAGE.path}): ${TOOLS_PAGE.seoDescription}`,
@@ -103,15 +107,17 @@ export function llmsFull() {
     "",
     `${SPRINT.text} Live in ${SPRINT.days}. ${SPRINT.vsPlan} Start at ${SITE_URL}/#sprint.`,
     "",
-    `## ${COACH_PAGE.topic}`,
-    "",
-    COACH_PAGE.lede,
-    "",
-    "What’s on it:",
-    ...COACH_PAGE.pages.map((x) => `- **${x.title}.** ${x.text}`),
-    "",
-    ...COACH_PAGE.kinds.flatMap((x) => [`**${x.title}.** ${x.text}`, ""]),
-    ...COACH_PAGE.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
+    ...INDUSTRIES.flatMap((c) => [
+      `## ${c.topic}`,
+      "",
+      c.lede,
+      "",
+      "What’s on it:",
+      ...c.pages.map((x) => `- **${x.title}.** ${x.text}`),
+      "",
+      ...[...c.kinds, ...(c.care?.items ?? [])].flatMap((x) => [`**${x.title}.** ${x.text}`, ""]),
+      ...c.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
+    ]),
     "## Services",
     "",
     "What the website and the extras are made of.",
