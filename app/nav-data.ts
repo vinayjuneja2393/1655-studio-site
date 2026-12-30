@@ -46,7 +46,6 @@ export const RESOURCES: NavItem[] = [
   { name: "Migration guides", text: "Moving without losing your visitors", href: "/guides" },
   { name: "Bio link audit", text: "Eight questions, one minute, no email", href: "/check" },
   { name: "Concept work", text: "Two builds, so you can see how I think", href: "/#work" },
-  { name: "AI Labs", text: "Browser toys I build between projects", href: "/labs" },
 ];
 
 export const COMPANY: NavItem[] = [

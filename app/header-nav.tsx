@@ -37,7 +37,7 @@ const services = SERVICE_COLUMNS.map((c) => (
 const GROUPS: { name: string; cols: number; body: ReactNode }[] = [
   { name: "Services", cols: 3, body: services },
   { name: "Industries", cols: 5, body: list(INDUSTRIES) },
-  { name: "Resources", cols: 3, body: list(RESOURCES) },
+  { name: "Resources", cols: 5, body: list(RESOURCES) },
   { name: "Company", cols: 5, body: list(COMPANY) },
 ];
 

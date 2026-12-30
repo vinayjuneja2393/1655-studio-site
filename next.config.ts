@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { LABS } from "./app/links";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
@@ -16,11 +15,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async rewrites() {
-    return LABS.flatMap((lab) => [
-      { source: `/labs/${lab.slug}`, destination: `${lab.origin}/` },
-      { source: `/labs/${lab.slug}/:path*`, destination: `${lab.origin}/:path*` },
-    ]);
+  // AI Labs is hidden. Old links to it and to its tools go to the home page.
+  async redirects() {
+    return [{ source: "/labs/:path*", destination: "/", permanent: true }];
   },
 };
 

@@ -390,91 +390,12 @@
   }
 }
 
-/* Rows: one pattern shared by the contact list and the menu */
-
-.rows {
-  display: flex;
-  flex-direction: column;
-  border-bottom: 1px solid currentColor;
-}
-
-.rowLink,
-.rowStatic {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 44px;
-  align-items: center;
-  gap: 24px;
-  min-height: 44px;
-  padding: 14px 0 10px;
-  border-top: 1px solid currentColor;
-}
-
-.rowLabel {
-  font-size: calc(clamp(36px, 6.4vw, 92px) * var(--head-size));
-  font-weight: var(--head-weight);
-  font-family: var(--font-head), system-ui, sans-serif;
-  line-height: var(--head-lead);
-  letter-spacing: var(--head-track);
-  word-spacing: normal;
-  text-transform: none;
-  transition: color 150ms ease-out, transform 220ms var(--ease-out);
-}
-
-.rowDetail {
-  font-size: 14px;
-  text-align: end;
-}
-
 .arrow {
   justify-self: end;
   width: 32px;
   height: 32px;
   transition: transform 220ms var(--ease-out);
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .rowLink:hover .rowLabel {
-    transform: translateX(12px);
-  }
-  .rowLink:hover .arrow {
-    transform: rotate(45deg);
-  }
-}
-
-/* Page row accents adapt to their background. */
-.list .rowLink:focus-visible .rowLabel {
-  color: var(--hover-text);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .list .rowLink:hover .rowLabel {
-    color: var(--hover-text);
-  }
-}
-
-.copySlot {
-  width: 64px;
-}
-
-/* Give yellow type an ink field in both themes. */
-:global(#contact) .rowLink:is(:hover, :focus-visible) {
-  background: var(--ink);
-  box-shadow: 0 0 0 100vmax var(--ink);
-  clip-path: inset(0 -100vmax);
-  color: var(--yellow);
-}
-:global(#contact) .rowLink:is(:hover, :focus-visible) .rowLabel {
-  color: var(--yellow);
-  transition: transform 220ms var(--ease-out);
-}
-:global(#contact) .rowLink:is(:hover, :focus-visible) .rowDetail {
-  color: var(--paper);
-}
-:global(#contact) .rowLink:focus-visible {
-  outline: 2px solid var(--yellow);
-  outline-offset: -3px;
-}
-:global(#contact) .rowLink:focus-visible .rowLabel { transform: translateX(12px); }
 
 /* Menu */
 
@@ -718,7 +639,7 @@
   }
 }
 
-/* Lists: contact and labs */
+/* Lists */
 
 .list {
   padding: clamp(64px, 10vw, 140px) var(--gutter) 0;
@@ -740,109 +661,6 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
-}
-
-.list .rows,
-.list .rowLink,
-.list .rowStatic {
-  border-color: var(--line-strong);
-}
-
-.list .rowDetail {
-  color: var(--muted);
-}
-
-.list .rowStatic .rowLabel {
-  color: var(--faint);
-}
-
-/* Labs: under each tool's row, what it does on the left and how it works on the right. */
-
-.labGuide {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 80px);
-  padding: clamp(16px, 2vw, 28px) 0 clamp(48px, 6vw, 88px);
-}
-
-.labIntro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.labLede {
-  max-width: 24ch;
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.labLede strong {
-  font-weight: 700;
-}
-
-.labFor {
-  margin: 14px 0 28px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.labFor b {
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.labStepsTitle {
-  margin-bottom: 4px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--muted);
-}
-
-.labSteps {
-  list-style: none;
-  counter-reset: step;
-}
-
-.labSteps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.5;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.labSteps li:last-child {
-  border-bottom: 0;
-}
-
-.labSteps li::before {
-  content: counter(step, decimal-leading-zero);
-  padding-top: 0.2em;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-text);
-}
-
-.labSteps strong {
-  font-weight: 600;
-  color: var(--fg);
-}
-
-@media (max-width: 720px) {
-  .labGuide {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* What you get: rows that flood white on hover or keyboard focus */
@@ -1692,21 +1510,6 @@
   /* In the column, the note sizes to the column like any block, so it can't push the page sideways. */
   .cta {
     width: 100%;
-  }
-  .rowLink,
-  .rowStatic {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 6px;
-  }
-  .rowDetail {
-    grid-column: 1;
-    grid-row: 2;
-    text-align: start;
-  }
-  .rowLink > .arrow,
-  .rowLink > .copySlot {
-    grid-column: 2;
-    grid-row: 1;
   }
   .check {
     grid-template-columns: minmax(0, 1fr) 36px;

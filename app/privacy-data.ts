@@ -6,7 +6,7 @@ import { EMAIL } from "./links";
 import { PHONE_TEST } from "./scan/phone";
 
 /** ISO date, YYYY-MM-DD. */
-export const PRIVACY_UPDATED = "2026-12-28";
+export const PRIVACY_UPDATED = "2026-12-30";
 
 export const PRIVACY_LEDE =
   "What this website collects about you, who sees it and how to get it deleted. There’s no mailing list, and I don’t sell your details.";
@@ -48,8 +48,6 @@ export const PRIVACY: Block[] = [
   h2("The free website checkers"),
   p("The [website analyzer and the SEO checker](/tools) open the page you type in, read its code and show you the results. The site you check sees a visit from my server, not from you. I don’t save the link or the results. The platform picker and the bio link audit run in your browser and don’t send me your answers, though a recording of your visit may show what you tapped."),
   ...(PHONE_TEST ? [p("The website analyzer also sends the link to Google’s PageSpeed test, which opens the page on a simulated phone. Google gets the link and nothing about you.")] : []),
-  h2("The AI Labs tools"),
-  p("The [Labs tools](/labs) work on your photos and videos inside your browser. Your files aren’t uploaded to me. Some tools save your settings or projects on your device, and some download fonts or other files they need from companies such as Google, which then see your IP address. Reelsmith’s image search sends your search words to [Openverse](https://openverse.org/privacy)."),
   h2("How long I keep things"),
   p("I keep form answers, emails and WhatsApp messages for as long as I need them to reply to you or work with you, plus any records the law makes me keep, such as invoices. Ask me to delete the rest and I will."),
   h2("Who else sees it"),

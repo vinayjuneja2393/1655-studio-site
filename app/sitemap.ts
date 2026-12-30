@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { POSTS } from "./blog-data";
 import { GUIDES, GUIDES_CHECKED, guideHref } from "./guides-data";
 import { INDUSTRIES } from "./industries-data";
-import { LABS, SITE_URL } from "./links";
+import { SITE_URL } from "./links";
 import { PRIVACY_UPDATED } from "./privacy-data";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
@@ -49,13 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: `${SITE_URL}/check`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/labs`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/privacy`, lastModified: new Date(PRIVACY_UPDATED), changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/llms-full.txt`, changeFrequency: "monthly", priority: 0.3 },
-    ...LABS.map((lab) => ({
-      url: `${SITE_URL}/labs/${lab.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
   ];
 }

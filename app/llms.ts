@@ -3,7 +3,7 @@ import { GUIDES, guideHref } from "./guides-data";
 import { INDUSTRIES } from "./industries-data";
 import { FAQ } from "./faq";
 import { ADDONS_NOTE, ADDON_LINES, CARE, CONCEPTS, DATES, PAYMENTS, PLANS, PLAN_SUMMARY, SPRINT, TOOLS, WEEKS, WEEKS_NOTE, money, tick } from "./home-data";
-import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LABS, LINKEDIN_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
+import { CAL_URL, CONTRA_URL, EMAIL, INSTAGRAM_URL, LINKEDIN_URL, SITE_URL, WHATSAPP_URL, X_URL } from "./links";
 import { STEPS } from "./path-check-data";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
@@ -45,8 +45,6 @@ const pages = () =>
     `- [${TOOLS_PAGE.topic}](${SITE_URL}${TOOLS_PAGE.path}): ${TOOLS_PAGE.seoDescription}`,
     ...SITE_TOOLS.map((x) => `  - [${x.name}](${SITE_URL}${x.path}): ${x.seoDescription}`),
     `- [Bio link audit](${SITE_URL}/check): a free 8-question self-audit for coaches, creators and consultants, following the path from a social post to checkout, with a downloadable step-by-step fix plan (PDF). No email required.`,
-    `- [AI Labs](${SITE_URL}/labs): browser tools built at 1655.`,
-    ...LABS.map((l) => `  - [${l.name}](${SITE_URL}/labs/${l.slug}): ${l.blurb}.`),
     `- [Full text for AI tools](${SITE_URL}/llms-full.txt): every FAQ answer and every bio link audit fix plan.`,
   ].join("\n");
 

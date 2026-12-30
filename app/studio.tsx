@@ -51,8 +51,7 @@ export function MeetVinay({ surface }: { surface?: Surface } = {}) {
           </p>
           <p className={t.meetText}>
             I work from India with clients mostly in the US, through async updates and calls booked in your time zone. When a
-            project needs an extra pair of hands, I bring in people I trust, and you’ll know who they are. Between projects I
-            build small tools in the <a href="/labs">Labs</a>.
+            project needs an extra pair of hands, I bring in people I trust, and you’ll know who they are.
           </p>
           <div>
             <p className={s.listTitle}>Things I believe</p>
