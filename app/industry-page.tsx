@@ -4,7 +4,7 @@ import type { Industry } from "./industries-data";
 import { Scene } from "./scenes";
 import { EXTRA_OFFERS } from "./services-data";
 import s from "./site.module.css";
-import { PostGrid, PriceTable, ReadyCta, rich } from "./studio";
+import { ClientLinks, PostGrid, PriceTable, ReadyCta, rich } from "./studio";
 import t from "./studio.module.css";
 import { Arrow, BookCta, PageHero } from "./ui";
 
@@ -140,6 +140,9 @@ export function IndustryPage({ page: c }: { page: Industry }) {
             </a>
           ))}
         </div>
+        <p className={s.sectionNote}>
+          <a href="/services">See all services</a>. I also build websites for <ClientLinks except={c.path} />.
+        </p>
       </section>
 
       <ReadyCta />

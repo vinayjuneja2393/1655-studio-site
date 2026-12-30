@@ -7,16 +7,25 @@ import { PRIVACY_UPDATED } from "./privacy-data";
 import { SERVICES } from "./services-data";
 import { SITE_TOOLS, TOOLS_PAGE } from "./tools-data";
 
-// Only posts and guides carry a date. Stamping every page with the build time tells crawlers nothing true.
+// The day the words or links on these pages last really changed. Move it by hand, and only then:
+// stamping every page with the build time tells crawlers nothing true.
+const PAGES_UPDATED = new Date("2026-12-30");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
+    { url: SITE_URL, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/industries`, changeFrequency: "monthly", priority: 0.7 },
-    ...INDUSTRIES.map((x) => ({ url: `${SITE_URL}${x.path}`, changeFrequency: "monthly" as const, priority: 0.9 })),
+    { url: `${SITE_URL}/services`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/industries`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    ...INDUSTRIES.map((x) => ({
+      url: `${SITE_URL}${x.path}`,
+      lastModified: PAGES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...SERVICES.map((sv) => ({
       url: `${SITE_URL}/services/${sv.slug}`,
+      lastModified: PAGES_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

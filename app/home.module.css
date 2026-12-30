@@ -101,8 +101,11 @@
 .make a:focus-visible::after { outline: 3px solid var(--fg); outline-offset: 4px; }
 .make a svg { flex-shrink: 0; transition: transform 200ms var(--ease-out); }
 .make p { max-width: 38ch; margin-top: 8px; font-size: 17px; line-height: 1.45; color: var(--text-soft); text-wrap: pretty; }
+.makesNote { max-width: 60ch; margin-top: clamp(32px, 3.4vw, 52px); font-size: 17px; line-height: 1.6; color: var(--text-soft); text-wrap: pretty; }
+.makesNote a { font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .make:hover a svg { transform: translateX(4px); }
+  .makesNote a:hover { color: var(--hover-text); }
 }
 
 /* ---------- Under the plans: the smaller job and the care plan, as plain text ---------- */

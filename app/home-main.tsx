@@ -6,7 +6,7 @@ import { Intro } from "./intro";
 import { Mark } from "./mark";
 import { Scene, type SceneKind } from "./scenes";
 import { ConceptCard, Pricing } from "./sections";
-import { ReadyCta } from "./studio";
+import { ClientLinks, ReadyCta } from "./studio";
 import { ArrowRight, BookCta, fade, rise, slide } from "./ui";
 import s from "./site.module.css";
 
@@ -102,6 +102,9 @@ function Makes() {
           </article>
         ))}
       </div>
+      <p className={css.makesNote}>
+        I work with <ClientLinks />. <a href="/services">See all services</a>
+      </p>
     </section>
   );
 }

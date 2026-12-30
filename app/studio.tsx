@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { AskButton } from "./ask-button";
 import { POSTS, formatDate, postHref, readMinutes, type Block, type Post } from "./blog-data";
 import { DATES, FIRST_NOTE, PRICE_HEAD, STARTS_AT, WEEKS, WEEKS_NOTE } from "./home-data";
@@ -269,6 +269,17 @@ function WeeksLine() {
   );
 }
 
+/** "coaches, consultants and therapists", each word a link to its own page. */
+export function ClientLinks({ except }: { except?: string }) {
+  const list = INDUSTRIES.filter((x) => x.path !== except);
+  return list.map((x, i) => (
+    <Fragment key={x.path}>
+      {i > 0 && (i < list.length - 1 || x.name.includes(" and ") ? ", " : " and ")}
+      <a href={x.path}>{x.name.toLowerCase()}</a>
+    </Fragment>
+  ));
+}
+
 export function ServicesIndex() {
   return (
     <main>
@@ -436,6 +447,9 @@ export function ServicePage({ slug }: { slug: string }) {
           Other services
         </h2>
         <LinkCards items={others.map((o) => ({ name: o.name, text: o.short, href: o.href }))} />
+        <p className={s.sectionNote}>
+          Not sure which one you need? <a href="/services">Compare all services</a> or see <a href="/industries">who I work with</a>.
+        </p>
       </section>
 
       <ReadyCta />
@@ -660,8 +674,8 @@ export function PostPage({ slug }: { slug: string }) {
         <PostCover post={post} large />
         <Prose blocks={post.body} />
         <p className={t.author}>
-          <strong>Vinay Juneja</strong> runs <a href="/about">1655 Studio</a>, a one-person studio that writes and builds
-          websites and sales pages for coaches, creators and consultants. Find him on{" "}
+          <strong>Vinay Juneja</strong> runs <a href="/about">1655 Studio</a>, a one-person studio that writes and builds{" "}
+          <a href="/services">websites and sales pages</a> for coaches, creators and consultants. Find him on{" "}
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>{" "}
